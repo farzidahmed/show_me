@@ -1,10 +1,20 @@
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomButton extends StatelessWidget {
   final VoidCallback onTap;
   final String btnName;
-  const CustomButton({super.key, required this.onTap, required this.btnName});
+  final TextStyle? textStyle;
+  final double? borderRadius;
+  const CustomButton({
+    super.key,
+    required this.onTap,
+    required this.btnName,
+    this.textStyle,
+    this.borderRadius,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,24 +22,17 @@ class CustomButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        height: 46.h,
-        alignment: Alignment.center, 
+        height: 54.h,
+        alignment: Alignment.center,
         decoration: ShapeDecoration(
-          gradient: LinearGradient(
-            begin: Alignment(0.00, 0.50),
-            end: Alignment(1.00, 0.50),
-            colors: [const Color(0xFF2852A4), const Color(0xFF3C68BE)],
+          color: AppColor.primaryCOlor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(borderRadius ?? 8),
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Text(
           btnName,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w500,
-          ),
+          style: textStyle ?? TextFontStyle.headline16w500cFFFFFFsfPro,
         ),
       ),
     );

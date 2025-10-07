@@ -1,9 +1,9 @@
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants/text_font_style.dart';
-import '../gen/colors.gen.dart';
 
 final class CustomFormField extends StatelessWidget {
   final String? hintText;
@@ -34,6 +34,7 @@ final class CustomFormField extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final Color? enableBorderColor;
   final Color? focusBorderColor;
+  final Color? fillColor;
 
   const CustomFormField({
     super.key,
@@ -65,6 +66,7 @@ final class CustomFormField extends StatelessWidget {
     this.hintFontSize,
     this.enableBorderColor,
     this.focusBorderColor,
+    this.fillColor,
   });
 
   @override
@@ -74,7 +76,7 @@ final class CustomFormField extends StatelessWidget {
       child: TextFormField(
         readOnly: isRead,
         cursorHeight: cursorHeight ?? 20.h,
-        cursorColor: AppColors.c242424,
+        cursorColor: AppColor.c2C3E50,
         focusNode: focusNode,
         obscureText: isPass ? isObsecure : false,
         textInputAction: textInputAction,
@@ -90,6 +92,8 @@ final class CustomFormField extends StatelessWidget {
         inputFormatters: inputFormatters,
         enabled: isEnabled,
         decoration: InputDecoration(
+          filled: true,
+          fillColor: fillColor,
           isDense: true,
           suffixIcon: suffixIcon,
           prefixIcon:
@@ -97,7 +101,7 @@ final class CustomFormField extends StatelessWidget {
                   ? Padding(padding: EdgeInsets.all(12.sp), child: prefixIcon)
                   : null,
           hintText: hintText,
-          hintStyle: TextFontStyle.headline14w400C9A9A9AInter.copyWith(
+          hintStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
             fontSize: hintFontSize ?? 14.sp,
           ),
           labelText: labelText,
@@ -108,12 +112,12 @@ final class CustomFormField extends StatelessWidget {
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
-            borderSide: BorderSide(color: AppColors.c878787, width: 1.w),
+            borderSide: BorderSide(color: AppColor.c2C3E50, width: 1.w),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
             borderSide: BorderSide(
-              color: focusBorderColor ?? AppColors.c2953A5,
+              color: focusBorderColor ?? AppColor.c2C3E50,
               width: 1.w,
             ),
           ),
@@ -131,12 +135,12 @@ final class CustomFormField extends StatelessWidget {
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
             borderSide: BorderSide(
-              color: enableBorderColor ?? AppColors.cE9E9E9,
-              width: 1.w,
+              color: enableBorderColor ?? AppColor.cE2E5F0,
+              width: 0.2.w,
             ),
           ),
         ),
-        style: style ?? TextFontStyle.headline14w500C212B36Inter,
+        style: style ?? TextFontStyle.headline16w400c52595FsfPro,
         keyboardType: inputType,
       ),
     );

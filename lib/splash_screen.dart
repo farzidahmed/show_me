@@ -1,6 +1,8 @@
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -8,27 +10,26 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Image.asset(
-            Assets.images.splashBg.path,
-            height: double.maxFinite,
-            width: double.maxFinite,
-            fit: BoxFit.cover,
-          ),
-          Positioned(
-            top: 0,
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Text(
-                "Loop",
-                style: TextFontStyle.headline48w600CFFFFFFInter,
+      body: Container(
+        decoration: BoxDecoration(color: AppColor.cFFFFFF),
+        child: Column(
+          spacing: 8.h,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Center(
+              child: Image.asset(
+                Assets.images.splashImg7.path,
+                width: 242.w,
+                height: 70.h,
               ),
             ),
-          ),
-        ],
+            Text(
+              "Your travel, simplified",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro,
+            ),
+          ],
+        ),
       ),
     );
   }

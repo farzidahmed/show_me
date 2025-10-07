@@ -1,10 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
-import '../gen/colors.gen.dart';
 
 final class ToastUtil {
   ToastUtil._();
@@ -44,7 +43,7 @@ final class ToastUtil {
       ),
       "",
       message,
-      backgroundColor: AppColors.allPrimaryColor,
+      backgroundColor: AppColor.primaryCOlor,
       borderRadius: 26.r,
       margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 8.h, bottom: 10.h),
       snackPosition: SnackPosition.TOP,
