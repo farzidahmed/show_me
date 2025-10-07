@@ -42,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
+              
             ],
           ),
           UIHelper.verticalSpace(68.h),
