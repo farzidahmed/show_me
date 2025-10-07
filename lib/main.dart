@@ -2,6 +2,8 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:auto_animated/auto_animated.dart';
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,13 +12,11 @@ import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
-import 'gen/colors.gen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helpers_method.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
-import 'loading.dart';
 import 'networks/dio/dio.dart';
 
 // Future<void> backgroundHandler(RemoteMessage message) async {}
@@ -102,17 +102,17 @@ class UtillScreenMobile extends StatelessWidget {
           title: 'Priche',
           theme: ThemeData(
             primarySwatch: CustomTheme.kToDark,
-            primaryColor: AppColors.allPrimaryColor,
+            primaryColor: AppColor.primaryCOlor,
             useMaterial3: false,
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.scaffoldColor,
+              backgroundColor: AppColor.scaffoldColor,
               elevation: 0,
-              foregroundColor: AppColors.c000000,
+              foregroundColor: AppColor.c000000,
             ),
             textSelectionTheme: const TextSelectionThemeData(
-              cursorColor: AppColors.allPrimaryColor,
+              cursorColor: AppColor.primaryCOlor,
             ),
-            scaffoldBackgroundColor: AppColors.scaffoldColor,
+            scaffoldBackgroundColor: AppColor.scaffoldColor,
           ),
 
           builder: (context, widget) {

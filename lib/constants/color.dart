@@ -1,0 +1,22 @@
+import 'dart:ui';
+
+class AppColor {
+  AppColor._();
+  static const Color scaffoldColor = Color(0xFFF9FAFB);
+  static const Color primaryCOlor = Color(0xFF294957);
+
+  static const Color c22252D = Color(0xFF22252D);
+  static const Color c000000 = Color(0xFF000000);
+  static const Color cFFFFFF = Color(0xFFFFFFFF);
+  static const Color c6C757D = Color(0xFF6C757D);
+  static const Color c294957 = Color(0xFF294957);
+  static const Color cA0A4B8 = Color(0xFFA0A4B8);
+  static const Color cE2E5F0 = Color(0xFFE2E5F0);
+  static const Color c60AEE1 = Color(0xFF60AEE1);
+  static const Color c1A1A1A = Color(0xFF1A1A1A);
+  static const Color c2C3E50 = Color(0xFF2C3E50);
+  static const Color c52595F = Color(0xFF52595F);
+  static const Color cF9FAFB = Color(0xFFF9FAFB);
+  static const Color c3D4040 = Color(0xFF3D4040);
+  static const Color cC4CDD5 = Color(0xFFC4CDD5);
+}

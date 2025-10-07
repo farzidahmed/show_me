@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-  <color name="allPrimaryColor">#FF7E6DFC</color>
+  <!-- <color name="allPrimaryColor">#FF7E6DFC</color>
   <color name="scaffoldColor">#FFF3F9FF</color>
   <color name="c000000">#FF000000</color>
   <color name="cFFFFFF">#FFFFFFFF</color>
@@ -13,6 +13,6 @@
   <color name="c9A9A9A">#FF9A9A9A</color> 
   <color name="cCCCCCC">#FFCCCCCC</color>
   <color name="cE5FFF6">#FFE5FFF6</color>
-  <color name="cF5F5F5">#FFF5F5F5</color>
+  <color name="cF5F5F5">#FFF5F5F5</color> -->
 
 </colors>

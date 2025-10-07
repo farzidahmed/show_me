@@ -1,12 +1,12 @@
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
 
-import '../gen/colors.gen.dart';
 import 'navigation_service.dart';
 
 extension Loader on Future {
   Future<dynamic> waitingForSucess() async {
     showDialog(
-      barrierColor: AppColors.c000000.withValues(alpha: 0.1),
+      barrierColor: AppColor.c000000.withValues(alpha: 0.1),
       context: NavigationService.context,
       builder:
           (context) => Center(

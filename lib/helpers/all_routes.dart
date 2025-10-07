@@ -1,5 +1,12 @@
 // ignore_for_file: unused_element
 
+import 'dart:io';
+
+import 'package:claradonaldson_app/features/auth/presentation/forget_password/forget_password.dart';
+import 'package:claradonaldson_app/features/auth/presentation/login/login_screen.dart';
+import 'package:claradonaldson_app/features/auth/presentation/otp_verify/otp_verify_screen.dart';
+import 'package:claradonaldson_app/features/auth/presentation/reset_password/reset_password_screen.dart';
+import 'package:claradonaldson_app/features/auth/presentation/sign_up_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -11,6 +18,9 @@ final class Routes {
 
   static const String loginScreen = '/login_screen';
   static const String signupScreen = '/signup_screen';
+  static const String forgetPasswordScreen = '/forgetPasswordScreen';
+  static const String otpVerifyScreen = '/otpVerifyScreen';
+  static const String resetPasswordScreen = '/resetPasswordScreen';
 }
 
 final class RouteGenerator {
@@ -30,21 +40,50 @@ final class RouteGenerator {
       //         builder: (context) => const NavigationScreen(),
       //       );
 
-      // case Routes.loginScreen:
-      //   return Platform.isAndroid
-      //       ? _FadedTransitionRoute(
-      //         widget: const LoginScreen(),
-      //         settings: settings,
-      //       )
-      //       : CupertinoPageRoute(builder: (context) => const LoginScreen());
+      case Routes.loginScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: const LoginScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => const LoginScreen());
 
-      // case Routes.signupScreen:
-      //   return Platform.isAndroid
-      //       ? _FadedTransitionRoute(
-      //         widget: const SignupScreen(),
-      //         settings: settings,
-      //       )
-      //       : CupertinoPageRoute(builder: (context) => const SignupScreen());
+      case Routes.signupScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: const SignUpScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => const SignUpScreen());
+      case Routes.forgetPasswordScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: const ForgetPasswordScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => const ForgetPasswordScreen(),
+            );
+      case Routes.otpVerifyScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: OtpVerifyScreen(email: args['email']),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => OtpVerifyScreen(email: args['email']),
+            );
+      case Routes.resetPasswordScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: ResetPasswordScreen(email: args['email']),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => ResetPasswordScreen(email: args['email']),
+            );
 
       default:
         return null;

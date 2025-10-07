@@ -1,5 +1,3 @@
-// dart format width=80
-
 /// GENERATED CODE - DO NOT MODIFY BY HAND
 /// *****************************************************
 ///  FlutterGen
@@ -7,7 +5,7 @@
 
 // coverage:ignore-file
 // ignore_for_file: type=lint
-// ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
+// ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
 
 import 'package:flutter/widgets.dart';
 
@@ -17,8 +15,24 @@ class $AssetsFontsGen {
   /// File path: assets/fonts/Inter.ttf
   String get inter => 'assets/fonts/Inter.ttf';
 
+  /// File path: assets/fonts/sfPro.ttf
+  String get sfPro => 'assets/fonts/sfPro.ttf';
+
   /// List of all assets
-  List<String> get values => [inter];
+  List<String> get values => [inter, sfPro];
+}
+
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/eye_close.svg
+  String get eyeClose => 'assets/icons/eye_close.svg';
+
+  /// File path: assets/icons/google_icon (6).svg
+  String get googleIcon6 => 'assets/icons/google_icon (6).svg';
+
+  /// List of all assets
+  List<String> get values => [eyeClose, googleIcon6];
 }
 
 class $AssetsImagesGen {
@@ -28,17 +42,22 @@ class $AssetsImagesGen {
   AssetGenImage get splashBg =>
       const AssetGenImage('assets/images/splash_bg.png');
 
+  /// File path: assets/images/splash_img (7).png
+  AssetGenImage get splashImg7 =>
+      const AssetGenImage('assets/images/splash_img (7).png');
+
   /// File path: assets/images/top_bg.png
   AssetGenImage get topBg => const AssetGenImage('assets/images/top_bg.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [splashBg, topBg];
+  List<AssetGenImage> get values => [splashBg, splashImg7, topBg];
 }
 
 class Assets {
-  const Assets._();
+  Assets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 
@@ -47,14 +66,12 @@ class AssetGenImage {
     this._assetName, {
     this.size,
     this.flavors = const {},
-    this.animation,
   });
 
   final String _assetName;
 
   final Size? size;
   final Set<String> flavors;
-  final AssetGenImageAnimation? animation;
 
   Image image({
     Key? key,
@@ -74,10 +91,10 @@ class AssetGenImage {
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Rect? centerSlice,
     bool matchTextDirection = false,
-    bool gaplessPlayback = true,
+    bool gaplessPlayback = false,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.medium,
+    FilterQuality filterQuality = FilterQuality.low,
     int? cacheWidth,
     int? cacheHeight,
   }) {
@@ -109,23 +126,18 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({AssetBundle? bundle, String? package}) {
-    return AssetImage(_assetName, bundle: bundle, package: package);
+  ImageProvider provider({
+    AssetBundle? bundle,
+    String? package,
+  }) {
+    return AssetImage(
+      _assetName,
+      bundle: bundle,
+      package: package,
+    );
   }
 
   String get path => _assetName;
 
   String get keyName => _assetName;
-}
-
-class AssetGenImageAnimation {
-  const AssetGenImageAnimation({
-    required this.isAnimation,
-    required this.duration,
-    required this.frames,
-  });
-
-  final bool isAnimation;
-  final Duration duration;
-  final int frames;
 }

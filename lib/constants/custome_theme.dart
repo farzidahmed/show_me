@@ -1,6 +1,5 @@
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
-
-import '../gen/colors.gen.dart';
 
 final class CustomTheme {
   CustomTheme._();
@@ -21,9 +20,9 @@ final class CustomTheme {
   );
   static ThemeData get mainTheme {
     return ThemeData(
-      primaryColor: AppColors.c2953A5,
+      primaryColor: AppColor.primaryCOlor,
       primarySwatch: CustomTheme.kToDark,
-      scaffoldBackgroundColor: AppColors.scaffoldColor,
+      scaffoldBackgroundColor: AppColor.scaffoldColor,
       useMaterial3: true,
     );
   }

@@ -1,12 +1,18 @@
+import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
+import 'package:claradonaldson_app/common/custom_white_button_widget.dart';
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
-import 'package:claradonaldson_app/gen/colors.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/providers/auth_provider.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../common/custom_button.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,71 +22,140 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.scaffoldColor,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        // mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Stack(
-            children: [
-              Image.asset(
-                Assets.images.topBg.path,
-                width: double.maxFinite,
-                fit: BoxFit.cover,
-              ),
-              Positioned(
-                bottom: 30.h,
-                left: 0,
-                right: 0,
-                child: Center(
+      backgroundColor: AppColor.cF9FAFB,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              // mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                UIHelper.verticalSpace(24.h),
+
+                Center(
                   child: Text(
-                    "Login",
-                    style: TextFontStyle.headline32w600CFFFFFFInter,
+                    "Log In",
+                    style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
-              ),
-              
-            ],
-          ),
-          UIHelper.verticalSpace(68.h),
-
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              //
-
-              // mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Email ID",
-                  style: TextFontStyle.headline14w500C212B36Inter,
-                ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpace(144.h),
                 CustomFormField(
-                  hintText: "Email",
-                  textInputAction: TextInputAction.done,
+                  fillColor: AppColor.cFFFFFF,
+                  hintText: "Email address",
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Email is required';
+                    } else if (!RegExp(
+                      r'^[^@]+@[^@]+\.[^@]+',
+                    ).hasMatch(value)) {
+                      return "The email address you entered isn't connected to an account.";
+                    }
+                    return null;
+                  },
                 ),
                 UIHelper.verticalSpace(20.h),
+                Consumer<AuthProvider>(
+                  builder: (context, provider, child) {
+                    return CustomFormField(
+                      isPass: true,
+                      isObsecure: provider.isPassVisible,
+                      fillColor: AppColor.cFFFFFF,
+                      hintText: "Password",
+                      textInputAction: TextInputAction.done,
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          provider.togglePassword();
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.all(12.sp),
+                          child: SvgPicture.asset(
+                            provider.isPassVisible
+                                ? Assets.icons.eyeClose
+                                : Assets.icons.eyeClose,
+                          ),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Password is required';
+                        } else if (value.length < 8) {
+                          return 'Password must be at least 8 characters';
+                        }
+                        return null;
+                      },
+                    );
+                  },
+                ),
+                UIHelper.verticalSpace(16.h),
+                GestureDetector(
+                  onTap: () {
+                    NavigationService.navigateTo(Routes.forgetPasswordScreen);
+                  },
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      "Forget Password ?",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro,
+                    ),
+                  ),
+                ),
+                UIHelper.verticalSpace(140.h),
+                CustomButton(
+                  onTap: () {},
+                  btnName: "Log in",
+                  borderRadius: 100.r,
+                ),
+                UIHelper.verticalSpace(16.h),
 
-                Text(
-                  "Password",
-                  style: TextFontStyle.headline14w500C212B36Inter,
+                CustomWhiteButtonWIdget(onTap: () {}),
+
+                UIHelper.verticalSpace(60.h),
+                Center(
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: "Don’t have an account? ",
+                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
+                      children: [
+                        TextSpan(
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  NavigationService.navigateTo(
+                                    Routes.signupScreen,
+                                  );
+                                },
+                          text: "  Sign up",
+                          style: TextFontStyle.headline16w500C9A9A9AsfPro
+                              .copyWith(color: AppColor.c60AEE1),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                UIHelper.verticalSpace(8.h),
-                CustomFormField(
-                  hintText: "Email",
-                  textInputAction: TextInputAction.done,
-                ),
-                UIHelper.verticalSpace(20.h),
-                CustomButton(onTap: () {}, btnName: 'Log In'),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
