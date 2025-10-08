@@ -3,6 +3,8 @@ import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/providers/reset_pass_provider.dart';
 import 'package:flutter/material.dart';
@@ -123,7 +125,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 UIHelper.verticalSpace(68.h),
 
                 CustomButton(
-                  onTap: () {},
+                  onTap: () {
+                    NavigationService.navigateToReplacementUntil(
+                      Routes.loginScreen,
+                    );
+                  },
                   btnName: "Continue",
                   borderRadius: 100.r,
                 ),

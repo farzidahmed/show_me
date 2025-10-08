@@ -2,11 +2,13 @@
 
 import 'dart:io';
 
+import 'package:claradonaldson_app/features/auth/presentation/confirm/confirm_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/forget_password/forget_password.dart';
 import 'package:claradonaldson_app/features/auth/presentation/login/login_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/otp_verify/otp_verify_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/reset_password/reset_password_screen.dart';
-import 'package:claradonaldson_app/features/auth/presentation/sign_up_screen.dart';
+import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
+import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -21,6 +23,8 @@ final class Routes {
   static const String forgetPasswordScreen = '/forgetPasswordScreen';
   static const String otpVerifyScreen = '/otpVerifyScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';
+  static const String confirmScreen = '/confirmScreen';
+  static const String userVerifyScreen = '/userVerifyScreen';
 }
 
 final class RouteGenerator {
@@ -63,6 +67,23 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(
               builder: (context) => const ForgetPasswordScreen(),
+            );
+      case Routes.confirmScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: const ConfirmScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => const ConfirmScreen());
+      case Routes.userVerifyScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget:  UserVerifyScreen(email: args['email'],),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) =>  UserVerifyScreen(email: args['email'],),
             );
       case Routes.otpVerifyScreen:
         final args = settings.arguments as Map;
