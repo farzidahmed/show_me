@@ -27,6 +27,12 @@ class TextFontStyle {
     fontWeight: FontWeight.w500,
     fontFamily: Assets.fonts.sfPro,
   );
+  static final headline16w600C9A9A9AsfPro = TextStyle(
+    color: AppColor.c6C757D,
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    fontFamily: Assets.fonts.sfPro,
+  );
   static final headline16w500cFFFFFFsfPro = TextStyle(
     color: AppColor.cFFFFFF,
     fontSize: 16.sp,
@@ -49,6 +55,12 @@ class TextFontStyle {
     color: AppColor.cA0A4B8,
     fontSize: 16.sp,
     fontWeight: FontWeight.w200,
+    fontFamily: Assets.fonts.sfPro,
+  );
+  static final headline18w600c1A1A1AsfPro = TextStyle(
+    color: AppColor.c1A1A1A,
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w600,
     fontFamily: Assets.fonts.sfPro,
   );
 }

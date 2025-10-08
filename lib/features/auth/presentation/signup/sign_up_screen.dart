@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/common/custom_white_button_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/providers/sign_up_provider.dart';
@@ -129,7 +130,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 UIHelper.verticalSpace(80.h),
                 CustomButton(
-                  onTap: () {},
+                  onTap: () {
+                    NavigationService.navigateToWithArgs(
+                      Routes.userVerifyScreen,
+                      {'email': _emailController.text},
+                    );
+                  },
                   btnName: "Sign up",
                   borderRadius: 100.r,
                 ),

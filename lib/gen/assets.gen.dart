@@ -25,6 +25,9 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/confirm_icon.svg
+  String get confirmIcon => 'assets/icons/confirm_icon.svg';
+
   /// File path: assets/icons/eye_close.svg
   String get eyeClose => 'assets/icons/eye_close.svg';
 
@@ -32,7 +35,7 @@ class $AssetsIconsGen {
   String get googleIcon6 => 'assets/icons/google_icon (6).svg';
 
   /// List of all assets
-  List<String> get values => [eyeClose, googleIcon6];
+  List<String> get values => [confirmIcon, eyeClose, googleIcon6];
 }
 
 class $AssetsImagesGen {
