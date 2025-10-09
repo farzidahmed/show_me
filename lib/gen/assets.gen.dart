@@ -34,12 +34,19 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google_icon (6).svg
   String get googleIcon6 => 'assets/icons/google_icon (6).svg';
 
+  /// File path: assets/icons/search_icon.svg
+  String get searchIcon => 'assets/icons/search_icon.svg';
+
   /// List of all assets
-  List<String> get values => [confirmIcon, eyeClose, googleIcon6];
+  List<String> get values => [confirmIcon, eyeClose, googleIcon6, searchIcon];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/no_img (2).png
+  AssetGenImage get noImg2 =>
+      const AssetGenImage('assets/images/no_img (2).png');
 
   /// File path: assets/images/splash_bg.png
   AssetGenImage get splashBg =>
@@ -53,7 +60,7 @@ class $AssetsImagesGen {
   AssetGenImage get topBg => const AssetGenImage('assets/images/top_bg.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [splashBg, splashImg7, topBg];
+  List<AssetGenImage> get values => [noImg2, splashBg, splashImg7, topBg];
 }
 
 class Assets {
