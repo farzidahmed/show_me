@@ -45,16 +45,52 @@ class TextFontStyle {
     fontWeight: FontWeight.w400,
     fontFamily: Assets.fonts.sfPro,
   );
+  static final headline14w400c52595FsfPro = TextStyle(
+    color: AppColor.c52595F,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: Assets.fonts.sfPro,
+  );
   static final headline14w400c3D4040sfPro = TextStyle(
     color: AppColor.c3D4040,
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
     fontFamily: Assets.fonts.sfPro,
   );
+  static final headline14w400c6C757DsfPro = TextStyle(
+    color: AppColor.c6C757D,
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    fontFamily: Assets.fonts.sfPro,
+  );
   static final headline16w200cA0A4B8sfPro = TextStyle(
     color: AppColor.cA0A4B8,
     fontSize: 16.sp,
     fontWeight: FontWeight.w200,
+    fontFamily: Assets.fonts.sfPro,
+  );
+  static final headline12w300cA0A4B8sfPro = TextStyle(
+    color: AppColor.c0369A1,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w300,
+    fontFamily: Assets.fonts.sfPro,
+  );
+  static final headline12w400c6C757DsfPro = TextStyle(
+    color: AppColor.c6C757D,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    fontFamily: Assets.fonts.sfPro,
+  );
+  static final headline28w600c2C3E50sfPro = TextStyle(
+    color: AppColor.c2C3E50,
+    fontSize: 28.sp,
+    fontWeight: FontWeight.w600,
+    fontFamily: Assets.fonts.sfPro,
+  );
+  static final headline20w600c1A1A1AsfPro = TextStyle(
+    color: AppColor.c1A1A1A,
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w600,
     fontFamily: Assets.fonts.sfPro,
   );
   static final headline18w600c1A1A1AsfPro = TextStyle(

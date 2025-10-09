@@ -118,7 +118,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 UIHelper.verticalSpace(140.h),
                 CustomButton(
-                  onTap: () {},
+                  onTap: () {
+                    NavigationService.navigateToReplacementUntil(
+                      Routes.homeScreen,
+                    );
+                  },
                   btnName: "Log in",
                   borderRadius: 100.r,
                 ),

@@ -9,6 +9,7 @@ import 'package:claradonaldson_app/features/auth/presentation/otp_verify/otp_ver
 import 'package:claradonaldson_app/features/auth/presentation/reset_password/reset_password_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
+import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -25,6 +26,7 @@ final class Routes {
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String confirmScreen = '/confirmScreen';
   static const String userVerifyScreen = '/userVerifyScreen';
+  static const String homeScreen = '/homeScreen';
 }
 
 final class RouteGenerator {
@@ -79,11 +81,11 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget:  UserVerifyScreen(email: args['email'],),
+              widget: UserVerifyScreen(email: args['email']),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) =>  UserVerifyScreen(email: args['email'],),
+              builder: (context) => UserVerifyScreen(email: args['email']),
             );
       case Routes.otpVerifyScreen:
         final args = settings.arguments as Map;
@@ -105,6 +107,10 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder: (context) => ResetPasswordScreen(email: args['email']),
             );
+      case Routes.homeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: HomeScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => HomeScreen());
 
       default:
         return null;
