@@ -153,6 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     margin: EdgeInsets.only(bottom: 10.h),
                     padding: EdgeInsets.all(8.sp),
                     decoration: BoxDecoration(
+                      border: Border.all(color: AppColor.cE2E5F0),
                       boxShadow: [
                         BoxShadow(
                           color: Color(0x0A001C52),
