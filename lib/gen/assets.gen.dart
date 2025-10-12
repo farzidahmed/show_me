@@ -25,8 +25,20 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/calender_bold_icon.svg
+  String get calenderBoldIcon => 'assets/icons/calender_bold_icon.svg';
+
+  /// File path: assets/icons/calender_icon_bold.svg
+  String get calenderIconBold => 'assets/icons/calender_icon_bold.svg';
+
   /// File path: assets/icons/confirm_icon.svg
   String get confirmIcon => 'assets/icons/confirm_icon.svg';
+
+  /// File path: assets/icons/expensive_bold_icon.svg
+  String get expensiveBoldIcon => 'assets/icons/expensive_bold_icon.svg';
+
+  /// File path: assets/icons/expensive_fill_icon.svg
+  String get expensiveFillIcon => 'assets/icons/expensive_fill_icon.svg';
 
   /// File path: assets/icons/eye_close.svg
   String get eyeClose => 'assets/icons/eye_close.svg';
@@ -34,11 +46,44 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google_icon (6).svg
   String get googleIcon6 => 'assets/icons/google_icon (6).svg';
 
+  /// File path: assets/icons/home_bold (3).svg
+  String get homeBold3 => 'assets/icons/home_bold (3).svg';
+
+  /// File path: assets/icons/home_fill (4).svg
+  String get homeFill4 => 'assets/icons/home_fill (4).svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
+  /// File path: assets/icons/to_do_bold_icon.svg
+  String get toDoBoldIcon => 'assets/icons/to_do_bold_icon.svg';
+
+  /// File path: assets/icons/to_do_icon.svg
+  String get toDoIcon => 'assets/icons/to_do_icon.svg';
+
+  /// File path: assets/icons/wallet_bold_icon.svg
+  String get walletBoldIcon => 'assets/icons/wallet_bold_icon.svg';
+
+  /// File path: assets/icons/wallet_file_icon.svg
+  String get walletFileIcon => 'assets/icons/wallet_file_icon.svg';
+
   /// List of all assets
-  List<String> get values => [confirmIcon, eyeClose, googleIcon6, searchIcon];
+  List<String> get values => [
+        calenderBoldIcon,
+        calenderIconBold,
+        confirmIcon,
+        expensiveBoldIcon,
+        expensiveFillIcon,
+        eyeClose,
+        googleIcon6,
+        homeBold3,
+        homeFill4,
+        searchIcon,
+        toDoBoldIcon,
+        toDoIcon,
+        walletBoldIcon,
+        walletFileIcon
+      ];
 }
 
 class $AssetsImagesGen {

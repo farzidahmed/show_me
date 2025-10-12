@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 CustomButton(
                   onTap: () {
                     NavigationService.navigateToReplacementUntil(
-                      Routes.homeScreen,
+                      Routes.navigationScreen,
                     );
                   },
                   btnName: "Log in",
