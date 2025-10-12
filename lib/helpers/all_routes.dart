@@ -10,6 +10,7 @@ import 'package:claradonaldson_app/features/auth/presentation/reset_password/res
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
+import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -36,15 +37,15 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      // case Routes.navigationScreen:
-      //   return Platform.isAndroid
-      //       ? _FadedTransitionRoute(
-      //         widget: const NavigationScreen(),
-      //         settings: settings,
-      //       )
-      //       : CupertinoPageRoute(
-      //         builder: (context) => const NavigationScreen(),
-      //       );
+      case Routes.navigationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: const NavigationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => const NavigationScreen(),
+            );
 
       case Routes.loginScreen:
         return Platform.isAndroid
