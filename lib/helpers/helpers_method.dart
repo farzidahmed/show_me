@@ -1,10 +1,9 @@
 import 'dart:io';
 
-import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
-import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/helpers/navigation_service.dart';
-import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -209,7 +208,7 @@ void rotation() {
   ]);
 }
 
-void showCustomDialog({required BuildContext context}) {
+void showAddtripDialog({required BuildContext context}) {
   showDialog(
     context: context,
 
@@ -222,87 +221,55 @@ void showCustomDialog({required BuildContext context}) {
             vertical: 24.h,
           ),
           insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cFFFFFF,
+          backgroundColor: AppColor.cF9FAFB,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: SizedBox(
-            width: double.infinity,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Add New Trip",
-                      style: TextFontStyle.headline20w600c2C3E50fPro,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                UIHelper.verticalSpace(28.h),
-                Text(
-                  "Trip Name",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
-                ),
+          content: CustomAddTripWidget(),
+        ),
+  );
+}
 
-                UIHelper.verticalSpace(8.h),
-                CustomFormField(hintText: "Summer in Paris"),
-                UIHelper.verticalSpace(28.h),
-                Text(
-                  "Destination",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
-                ),
+void showAddbookingDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
 
-                UIHelper.verticalSpace(8.h),
-                CustomFormField(hintText: "Paris, France"),
-                UIHelper.verticalSpace(20.h),
-                Row(
-                  spacing: 16.w,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            "Start Date",
-                            style: TextFontStyle.headline16w400c52595FsfPro
-                                .copyWith(color: AppColor.c1A1A1A),
-                          ),
+    barrierDismissible: true,
 
-                          UIHelper.verticalSpace(8.h),
-                          CustomFormField(hintText: "Paris, France"),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: Column(                        children: [
-                          Text(
-                            "End Date",
-                            style: TextFontStyle.headline16w400c52595FsfPro
-                                .copyWith(color: AppColor.c1A1A1A),
-                          ),
-
-                          UIHelper.verticalSpace(8.h),
-                          CustomFormField(hintText: "Paris, France"),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+    builder:
+        (context) => AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 24.h,
           ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          content: CustomAddBookingWidget(),
+        ),
+  );
+}
+
+void showEditTripDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 24.h,
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          content: CustomEditTripWidget(),
         ),
   );
 }

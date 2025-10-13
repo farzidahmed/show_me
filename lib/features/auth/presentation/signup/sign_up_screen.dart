@@ -33,6 +33,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
+  bool isChecked = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -128,7 +130,73 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     );
                   },
                 ),
-                UIHelper.verticalSpace(80.h),
+                UIHelper.verticalSpace(20.h),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: isChecked,
+                      onChanged: (val) {
+                        setState(() {
+                          isChecked = val!;
+                        });
+                      },
+                      side: const BorderSide(color: Colors.black),
+                      activeColor: Colors.black,
+                      checkColor: Colors.white,
+                    ),
+
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: RichText(
+                          text: TextSpan(
+                            text:
+                                "By registering, I confirm that I accept ShowMe’s ",
+                            style: TextFontStyle.headline14w400c3D4040sfPro,
+
+                            children: [
+                              TextSpan(
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        // NavigationService.navigateTo(
+                                        //   Routes.termsAndConditionScreen,
+                                        // );
+                                      },
+                                text: "Terms & Conditions",
+                                style: TextFontStyle.headline14w400c3D4040sfPro
+                                    .copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
+                              ),
+                              TextSpan(
+                                text: " and  ",
+
+                                style: TextFontStyle.headline14w400c3D4040sfPro,
+                              ),
+                              TextSpan(
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        // NavigationService.navigateTo(
+                                        //   Routes.privecyPolicyScreeen,
+                                        // );
+                                      },
+                                text: "Privacy Policy",
+                                style: TextFontStyle.headline14w400c3D4040sfPro
+                                    .copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(40.h),
                 CustomButton(
                   onTap: () {
                     NavigationService.navigateToWithArgs(
