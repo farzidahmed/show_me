@@ -1,0 +1,193 @@
+import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_booking_date_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class TripDetailsScreen extends StatefulWidget {
+  const TripDetailsScreen({super.key});
+
+  @override
+  State<TripDetailsScreen> createState() => _TripDetailsScreenState();
+}
+
+class _TripDetailsScreenState extends State<TripDetailsScreen> {
+  List<String> participantImages = [
+    'https://randomuser.me/api/portraits/women/44.jpg',
+    'https://randomuser.me/api/portraits/men/32.jpg',
+    'https://randomuser.me/api/portraits/women/68.jpg',
+  ];
+  List<Map<String, String>> dates = List.generate(10, (index) {
+    return {
+      'day': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index % 7],
+      'date': (10 + index).toString(),
+    };
+  });
+  int isSelectedDate = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColor.cF9FAFB,
+      appBar: AppBar(
+        backgroundColor: AppColor.cF9FAFB,
+        automaticallyImplyLeading: false,
+        title: CustomAppBarWidget(titile: 'Summer in Santorini'),
+      ),
+
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomTripDetailsHeadWidget(
+              img:
+                  "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
+              tile: "Santorini, Greece",
+              onTap: () {
+                showEditTripDialog(context: context);
+              },
+            ),
+            UIHelper.verticalSpace(16.h),
+
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 12.w),
+              decoration: BoxDecoration(
+                color: AppColor.cFFFFFF,
+                borderRadius: BorderRadius.circular(14.h),
+                border: Border(
+                  top: BorderSide(color: AppColor.cEEF1F5, width: 1.0),
+                  bottom: BorderSide(color: AppColor.cEEF1F5, width: 1.0),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Trip Members",
+                    style: TextFontStyle.headline18w500c1A1A1AsfPro,
+                  ),
+                  UIHelper.verticalSpace(12.h),
+                  Row(
+                    spacing: 8.w,
+                    children: [
+                      SizedBox(
+                        width: (participantImages.length * 24).w,
+                        height: 32.h,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: List.generate(participantImages.length, (
+                            index,
+                          ) {
+                            return Positioned(
+                              left: index * 24.w,
+                              child: CircleAvatar(
+                                radius: 16.r,
+                                backgroundImage: NetworkImage(
+                                  participantImages[index],
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                      ),
+                      UIHelper.horizontalSpace(8.w),
+                      Text(
+                        "You, Dominic, Clara",
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c6C757D),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            UIHelper.verticalSpace(28.h),
+            Text("Bookings", style: TextFontStyle.headline18w500c1A1A1AsfPro),
+            UIHelper.verticalSpace(16.h),
+            SizedBox(
+              height: 62.h,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: dates.length,
+                itemBuilder: (context, index) {
+                  var item = dates[index];
+                  return CustomBookingDateWidget(
+                    onTap: () {
+                      setState(() {
+                        isSelectedDate = index;
+                      });
+                    },
+                    day: item['day']!,
+                    date: item['date']!,
+                    borderColor:
+                        isSelectedDate == index
+                            ? Colors.transparent
+                            : AppColor.cDFE2F0,
+                    bgColor:
+                        isSelectedDate == index
+                            ? AppColor.c2C3E50
+                            : AppColor.cFFFFFF,
+                    textStyle:
+                        isSelectedDate == index
+                            ? TextFontStyle.headline14w400c52595FsfPro.copyWith(
+                              color: AppColor.cFFFFFF,
+                            )
+                            : TextFontStyle.headline14w400c52595FsfPro,
+                  );
+                },
+              ),
+            ),
+
+            UIHelper.verticalSpace(14.h),
+            Text(
+              "${dates[isSelectedDate]['day']}, July ${dates[isSelectedDate]['date']}",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                color: AppColor.c1A1A1A,
+              ),
+            ),
+
+            UIHelper.verticalSpace(16.h),
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 3,
+              itemBuilder: (context, index) {
+                return CustomBookingCardTileWidget(
+                  title: "Flight to Athens",
+                  time: "6:30 AM - 2:15 PM",
+                  confirmation: "Confirmation: ABC123",
+                  iconPath: Assets.icons.planIcon,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: GestureDetector(
+        onTap: () {
+          //  showPickImageBottomSheet(context, imagePath);
+          showEditTripDialog(context: context);
+        },
+        child: Container(
+          height: 48.h,
+          width: 48.w,
+          padding: EdgeInsets.all(10.sp),
+          decoration: BoxDecoration(
+            color: AppColor.c3C4D5E,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
+        ),
+      ),
+    );
+  }
+}

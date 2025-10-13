@@ -1,0 +1,53 @@
+
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class CustomBookingDateWidget extends StatelessWidget {
+  final String day;
+  final String date;
+  final Color? borderColor;
+  final Color? bgColor;
+  final VoidCallback? onTap;
+  final TextStyle? textStyle;
+  const CustomBookingDateWidget({
+    super.key,
+    required this.day,
+    required this.date,
+    required this.borderColor,
+    required this.bgColor,
+    required this.textStyle,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.only(right: 12.w),
+        width: 50.w,
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: bgColor ?? AppColor.cFFFFFF,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: borderColor ?? AppColor.cDFE2F0),
+        ),
+        child: Column(
+          spacing: 4.h,
+          children: [
+            Text(
+              day,
+              style: textStyle ?? TextFontStyle.headline14w400c52595FsfPro,
+            ),
+            Text(
+              date,
+              style: textStyle ?? TextFontStyle.headline14w400c52595FsfPro,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

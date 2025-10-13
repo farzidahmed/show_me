@@ -25,6 +25,12 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/albums_icon (2).svg
+  String get albumsIcon2 => 'assets/icons/albums_icon (2).svg';
+
+  /// File path: assets/icons/arrow_left.svg
+  String get arrowLeft => 'assets/icons/arrow_left.svg';
+
   /// File path: assets/icons/calender_bold_icon.svg
   String get calenderBoldIcon => 'assets/icons/calender_bold_icon.svg';
 
@@ -33,6 +39,12 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/confirm_icon.svg
   String get confirmIcon => 'assets/icons/confirm_icon.svg';
+
+  /// File path: assets/icons/date_icon.svg
+  String get dateIcon => 'assets/icons/date_icon.svg';
+
+  /// File path: assets/icons/edit_trip_icon.svg
+  String get editTripIcon => 'assets/icons/edit_trip_icon.svg';
 
   /// File path: assets/icons/expensive_bold_icon.svg
   String get expensiveBoldIcon => 'assets/icons/expensive_bold_icon.svg';
@@ -52,8 +64,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home_fill (4).svg
   String get homeFill4 => 'assets/icons/home_fill (4).svg';
 
+  /// File path: assets/icons/plan_icon.svg
+  String get planIcon => 'assets/icons/plan_icon.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
+
+  /// File path: assets/icons/tabler_clock.svg
+  String get tablerClock => 'assets/icons/tabler_clock.svg';
 
   /// File path: assets/icons/to_do_bold_icon.svg
   String get toDoBoldIcon => 'assets/icons/to_do_bold_icon.svg';
@@ -69,16 +87,22 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<String> get values => [
+        albumsIcon2,
+        arrowLeft,
         calenderBoldIcon,
         calenderIconBold,
         confirmIcon,
+        dateIcon,
+        editTripIcon,
         expensiveBoldIcon,
         expensiveFillIcon,
         eyeClose,
         googleIcon6,
         homeBold3,
         homeFill4,
+        planIcon,
         searchIcon,
+        tablerClock,
         toDoBoldIcon,
         toDoIcon,
         walletBoldIcon,

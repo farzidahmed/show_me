@@ -11,6 +11,7 @@ import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_scr
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -28,6 +29,7 @@ final class Routes {
   static const String confirmScreen = '/confirmScreen';
   static const String userVerifyScreen = '/userVerifyScreen';
   static const String homeScreen = '/homeScreen';
+  static const String tripDetailsScreen = '/tripDetailsScreen';
 }
 
 final class RouteGenerator {
@@ -112,6 +114,10 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: HomeScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => HomeScreen());
+      case Routes.tripDetailsScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: TripDetailsScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => TripDetailsScreen());
 
       default:
         return null;
