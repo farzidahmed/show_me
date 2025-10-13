@@ -1,6 +1,8 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +38,11 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             ),
             UIHelper.verticalSpace(40.h),
             CustomButton(
-              onTap: () {},
+              onTap: () {
+                NavigationService.navigateToReplacementUntil(
+                  Routes.navigationScreen,
+                );
+              },
               btnName: "Get Started",
               borderRadius: 100.r,
             ),
