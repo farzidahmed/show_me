@@ -5,6 +5,9 @@ import 'package:claradonaldson_app/features/home/presentation/widget/custom_dest
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_home_headling_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_trip_card_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -76,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   "https://randomuser.me/api/portraits/women/3.jpg",
                 ],
                 onTap: () {
-                  //  NavigationService.navigateTo(Routes.tripDetailsScreen);
+                  NavigationService.navigateTo(Routes.tripDetailsScreen);
                 },
               ),
               UIHelper.verticalSpace(32.h),
@@ -107,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: GestureDetector(
         onTap: () {
           //  showPickImageBottomSheet(context, imagePath);
-          //    showAddtripDialog(context: context);
+          showAddtripDialog(context: context);
         },
         child: Container(
           height: 48.h,
