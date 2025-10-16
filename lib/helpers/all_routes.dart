@@ -2,6 +2,7 @@
 
 import 'dart:io';
 
+import 'package:claradonaldson_app/features/add_to_do_list/presentation/add_to_list_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/confirm/confirm_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/forget_password/forget_password.dart';
 import 'package:claradonaldson_app/features/auth/presentation/login/login_screen.dart';
@@ -12,6 +13,7 @@ import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_v
 import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -31,6 +33,7 @@ final class Routes {
   static const String homeScreen = '/homeScreen';
   static const String tripDetailsScreen = '/tripDetailsScreen';
   static const String bookingCardDetailsScreen = '/bookingCardDetailsScreen';
+  static const String addToListScreen = '/addToListScreen';
 }
 
 final class RouteGenerator {
@@ -115,6 +118,13 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: HomeScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => HomeScreen());
+      case Routes.tripDetailsScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: TripDetailsScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => TripDetailsScreen());
 
       case Routes.bookingCardDetailsScreen:
         return Platform.isAndroid
@@ -124,6 +134,15 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(
               builder: (context) => BookingCardDetailsScreen(),
+            );
+      case Routes.addToListScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: AddToListScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => AddToListScreen(),
             );
 
       default:

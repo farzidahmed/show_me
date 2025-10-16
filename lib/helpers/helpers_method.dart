@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
@@ -270,6 +271,28 @@ void showEditTripDialog({required BuildContext context}) {
             borderRadius: BorderRadius.circular(20.r),
           ),
           content: CustomEditTripWidget(),
+        ),
+  );
+}
+
+void showEditBookingDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 24.h,
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          content: CustomEditBookingCardWidget(),
         ),
   );
 }

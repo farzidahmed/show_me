@@ -5,7 +5,9 @@ import 'package:claradonaldson_app/features/home/presentation/widget/custom_book
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -166,6 +168,11 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   time: "6:30 AM - 2:15 PM",
                   confirmation: "Confirmation: ABC123",
                   iconPath: Assets.icons.planIcon,
+                  onTap: () {
+                    NavigationService.navigateTo(
+                      Routes.bookingCardDetailsScreen,
+                    );
+                  },
                 );
               },
             ),

@@ -75,6 +75,12 @@ class TextFontStyle {
     fontWeight: FontWeight.w200,
     fontFamily: Assets.fonts.sfPro,
   );
+  static final headline24w600cA0A4B8sfPro = TextStyle(
+    color: AppColor.cA0A4B8,
+    fontSize: 24.sp,
+    fontWeight: FontWeight.w600,
+    fontFamily: Assets.fonts.sfPro,
+  );
   static final headline12w300cA0A4B8sfPro = TextStyle(
     color: AppColor.c0369A1,
     fontSize: 12.sp,
