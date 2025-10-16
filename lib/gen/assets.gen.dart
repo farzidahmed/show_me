@@ -31,17 +31,29 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
 
+  /// File path: assets/icons/biman_icon.svg
+  String get bimanIcon => 'assets/icons/biman_icon.svg';
+
   /// File path: assets/icons/calender_bold_icon.svg
   String get calenderBoldIcon => 'assets/icons/calender_bold_icon.svg';
 
   /// File path: assets/icons/calender_icon_bold.svg
   String get calenderIconBold => 'assets/icons/calender_icon_bold.svg';
 
+  /// File path: assets/icons/chat_msg_icon.svg
+  String get chatMsgIcon => 'assets/icons/chat_msg_icon.svg';
+
   /// File path: assets/icons/confirm_icon.svg
   String get confirmIcon => 'assets/icons/confirm_icon.svg';
 
   /// File path: assets/icons/date_icon.svg
   String get dateIcon => 'assets/icons/date_icon.svg';
+
+  /// File path: assets/icons/done_icon (2).svg
+  String get doneIcon2 => 'assets/icons/done_icon (2).svg';
+
+  /// File path: assets/icons/edit_icon (4).svg
+  String get editIcon4 => 'assets/icons/edit_icon (4).svg';
 
   /// File path: assets/icons/edit_trip_icon.svg
   String get editTripIcon => 'assets/icons/edit_trip_icon.svg';
@@ -58,11 +70,20 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google_icon (6).svg
   String get googleIcon6 => 'assets/icons/google_icon (6).svg';
 
+  /// File path: assets/icons/google_maps.svg
+  String get googleMaps => 'assets/icons/google_maps.svg';
+
   /// File path: assets/icons/home_bold (3).svg
   String get homeBold3 => 'assets/icons/home_bold (3).svg';
 
   /// File path: assets/icons/home_fill (4).svg
   String get homeFill4 => 'assets/icons/home_fill (4).svg';
+
+  /// File path: assets/icons/pass.svg
+  String get pass => 'assets/icons/pass.svg';
+
+  /// File path: assets/icons/people_icon.svg
+  String get peopleIcon => 'assets/icons/people_icon.svg';
 
   /// File path: assets/icons/plan_icon.svg
   String get planIcon => 'assets/icons/plan_icon.svg';
@@ -70,14 +91,23 @@ class $AssetsIconsGen {
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
+  /// File path: assets/icons/selected_ration.svg
+  String get selectedRation => 'assets/icons/selected_ration.svg';
+
   /// File path: assets/icons/tabler_clock.svg
   String get tablerClock => 'assets/icons/tabler_clock.svg';
+
+  /// File path: assets/icons/tabler_map-pin.svg
+  String get tablerMapPin => 'assets/icons/tabler_map-pin.svg';
 
   /// File path: assets/icons/to_do_bold_icon.svg
   String get toDoBoldIcon => 'assets/icons/to_do_bold_icon.svg';
 
   /// File path: assets/icons/to_do_icon.svg
   String get toDoIcon => 'assets/icons/to_do_icon.svg';
+
+  /// File path: assets/icons/unselected_ratio.svg
+  String get unselectedRatio => 'assets/icons/unselected_ratio.svg';
 
   /// File path: assets/icons/wallet_bold_icon.svg
   String get walletBoldIcon => 'assets/icons/wallet_bold_icon.svg';
@@ -89,22 +119,32 @@ class $AssetsIconsGen {
   List<String> get values => [
         albumsIcon2,
         arrowLeft,
+        bimanIcon,
         calenderBoldIcon,
         calenderIconBold,
+        chatMsgIcon,
         confirmIcon,
         dateIcon,
+        doneIcon2,
+        editIcon4,
         editTripIcon,
         expensiveBoldIcon,
         expensiveFillIcon,
         eyeClose,
         googleIcon6,
+        googleMaps,
         homeBold3,
         homeFill4,
+        pass,
+        peopleIcon,
         planIcon,
         searchIcon,
+        selectedRation,
         tablerClock,
+        tablerMapPin,
         toDoBoldIcon,
         toDoIcon,
+        unselectedRatio,
         walletBoldIcon,
         walletFileIcon
       ];
@@ -112,6 +152,10 @@ class $AssetsIconsGen {
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/google_maps (2).png
+  AssetGenImage get googleMaps2 =>
+      const AssetGenImage('assets/images/google_maps (2).png');
 
   /// File path: assets/images/no_img (2).png
   AssetGenImage get noImg2 =>
@@ -129,7 +173,8 @@ class $AssetsImagesGen {
   AssetGenImage get topBg => const AssetGenImage('assets/images/top_bg.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [noImg2, splashBg, splashImg7, topBg];
+  List<AssetGenImage> get values =>
+      [googleMaps2, noImg2, splashBg, splashImg7, topBg];
 }
 
 class Assets {

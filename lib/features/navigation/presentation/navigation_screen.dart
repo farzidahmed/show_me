@@ -1,6 +1,8 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
+import 'package:claradonaldson_app/features/to_do_list/presentation/to_do_list_screen.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,8 +21,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const Text("Calendar"),
-    const Text("Expenses"),
-    const Text("To-do"),
+    TravelExpenseScreen(),
+    ToDoListScreen(),
     const Text("Wallet"),
   ];
 
