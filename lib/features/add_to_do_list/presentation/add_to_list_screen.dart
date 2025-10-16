@@ -18,6 +18,7 @@ class AddToListScreen extends StatefulWidget {
 
 class _AddToListScreenState extends State<AddToListScreen> {
   int seletedIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,34 +42,54 @@ class _AddToListScreenState extends State<AddToListScreen> {
             ),
 
             UIHelper.verticalSpace(12.h),
-            CustomContainerWidget(
-              child: Row(
-                children: [
-                  Column(
-                    children: [
-                      Row(
-                        spacing: 6.w,
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 10.h),
+                  child: GestureDetector(
+                    onTap: () {},
+                    child: CustomContainerWidget(
+                      child: Row(
+                        spacing: 12.w,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           SvgPicture.asset(
                             Assets.icons.unselectedRatio,
                             width: 16.w,
                           ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Buy souvenirs in Oia",
+                                  style: TextFontStyle
+                                      .headline16w400c52595FsfPro
+                                      .copyWith(color: AppColor.c1A1A1A),
+                                ),
+                                Text(
+                                  "Jul 15, 2025",
+                                  style: TextFontStyle
+                                      .headline14w400c6C757DsfPro
+                                      .copyWith(color: AppColor.c6C757D),
+                                ),
+                              ],
+                            ),
+                          ),
                           Text(
-                            "Buy souvenirs in Oia",
-                            style: TextFontStyle.headline16w400c52595FsfPro
-                                .copyWith(color: AppColor.c1A1A1A),
+                            "Saima",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c0D9488),
                           ),
                         ],
                       ),
-                      Text(
-                        "Jul 15, 2025",
-                        style: TextFontStyle.headline14w400c6C757DsfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                    ],
+                    ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ],
         ),
