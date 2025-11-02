@@ -1,0 +1,103 @@
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class CustomExpanse extends StatelessWidget {
+  final String title;
+  final String amount;
+  final String subtitle;
+  final String iconPath;
+  final VoidCallback? onTap;
+  final VoidCallback? onEdit;
+
+  const CustomExpanse({
+    Key? key,
+    required this.title,
+    required this.amount,
+    required this.subtitle,
+    required this.iconPath,
+
+    this.onTap,
+    this.onEdit,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+        decoration: BoxDecoration(
+          color: AppColor.cFFFFFF,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: AppColor.cE2E5F0),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              alignment: Alignment.center,
+              padding: EdgeInsets.all(8.sp),
+              decoration: BoxDecoration(
+                color: AppColor.cE0F2FE,
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: SvgPicture.asset(iconPath, width: 20.w),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: TextFontStyle.headline16w500C9A9A9AsfPro
+                              .copyWith(color: AppColor.c1A1A1A),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (onEdit != null)
+                        GestureDetector(
+                          onTap: onEdit,
+                          child: SvgPicture.asset(
+                            Assets.icons.editIcon4,
+                            height: 20.h,
+                            width: 20.w,
+                          ),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: 4.h),
+                  Text(
+                    amount,
+                    style: TextFontStyle.headline18w500c1A1A1AsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
+                  ),
+                  SizedBox(height: 4.h),
+                  Text(
+                    subtitle,
+                    style: TextFontStyle.headline14w400c52595FsfPro.copyWith(
+                      fontWeight: FontWeight.w200,
+                      color: AppColor.c6C757D,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
