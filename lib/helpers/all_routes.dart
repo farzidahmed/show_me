@@ -13,6 +13,7 @@ import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_v
 import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/presentation/travel_expense_list_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -34,6 +35,7 @@ final class Routes {
   static const String tripDetailsScreen = '/tripDetailsScreen';
   static const String bookingCardDetailsScreen = '/bookingCardDetailsScreen';
   static const String addToListScreen = '/addToListScreen';
+  static const String travelExpenseListScreen = '/travelExpenseListScreen';
 }
 
 final class RouteGenerator {
@@ -143,6 +145,15 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(
               builder: (context) => AddToListScreen(),
+            );
+      case Routes.travelExpenseListScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: TravelExpenseListScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => TravelExpenseListScreen(),
             );
 
       default:

@@ -6,6 +6,7 @@ import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -50,7 +51,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
         ),
       ),
 
-      body: Padding(
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,9 +98,103 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
               country: "United States",
               number: "123456789",
               expiryDate: "May 15, 2028",
-              status: "Valid",
+              status: "",
               iconPath: Assets.icons.pass,
             ),
+            UIHelper.verticalSpace(8.h),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14.r),
+              child: DottedBorder(
+                options: RectDottedBorderOptions(
+                  dashPattern: [5, 3],
+                  strokeWidth: 1.5,
+
+                  color: AppColor.cE2E5F0,
+                ),
+                child: Container(
+                  padding: EdgeInsets.all(16.sp),
+                  decoration: BoxDecoration(
+                    color: AppColor.cFFFFFF,
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Add Document",
+                        style: TextFontStyle.headline16w200cA0A4B8sfPro
+                            .copyWith(color: AppColor.c6C757D),
+                      ),
+
+                      Container(
+                        padding: EdgeInsets.all(15.sp),
+                        decoration: BoxDecoration(
+                          color: AppColor.cEEF1F5,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.add, size: 18.h),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            UIHelper.verticalSpace(40.h),
+            CustomCheckInButton(
+              text: 'Check In Online',
+              img: Assets.icons.checkIcons,
+              onTap: () {},
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomCheckInButton(
+              text: 'Visit Website',
+              img: Assets.icons.earthIcons,
+              onTap: () {},
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomCheckInButton(
+              text: 'Open in Maps',
+              img: Assets.icons.mapsIcons,
+              onTap: () {},
+            ),
+            UIHelper.verticalSpace(20.h),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CustomCheckInButton extends StatelessWidget {
+  final String text;
+  final String img;
+  final VoidCallback onTap;
+  const CustomCheckInButton({
+    super.key,
+    required this.text,
+    required this.img,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.h),
+
+        width: double.infinity,
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColor.c2C3E50),
+          color: AppColor.cFFFFFF,
+          borderRadius: BorderRadius.circular(14.r),
+        ),
+        child: Row(
+          spacing: 8.w,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(img, width: 18.w),
+            Text(text, style: TextFontStyle.headline16w400c52595FsfPro),
           ],
         ),
       ),

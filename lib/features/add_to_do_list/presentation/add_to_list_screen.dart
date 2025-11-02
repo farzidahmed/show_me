@@ -26,7 +26,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
         automaticallyImplyLeading: false,
         title: CustomAppBarWidget(titile: "Greek Islands Tasks"),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           children: [

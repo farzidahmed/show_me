@@ -1,9 +1,10 @@
-
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomHomeHeadlingWidget extends StatelessWidget {
   const CustomHomeHeadlingWidget({super.key});
@@ -11,6 +12,7 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: 10.w,
       children: [
         ClipOval(
@@ -21,24 +23,27 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
                 "https://icon2.cleanpng.com/20240328/zfv/transparent-indian-woman-meditation-yoga-spirituality-relaxati-woman-in-white-sari-meditating-peacefully6605b8d815cf29.35211639.webp",
           ),
         ),
-        Column(
-          spacing: 4.h,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Hi, Saima!",
-              style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
-                color: AppColor.c454545,
+        Expanded(
+          child: Column(
+            spacing: 4.h,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Hi, Saima!",
+                style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
+                  color: AppColor.c454545,
+                ),
               ),
-            ),
-            Text(
-              "Welcome back",
-              style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                color: AppColor.c6C757D,
+              Text(
+                "Welcome back",
+                style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                  color: AppColor.c6C757D,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        SvgPicture.asset(Assets.icons.menuIcon),
       ],
     );
   }

@@ -43,6 +43,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/chat_msg_icon.svg
   String get chatMsgIcon => 'assets/icons/chat_msg_icon.svg';
 
+  /// File path: assets/icons/check_icons.svg
+  String get checkIcons => 'assets/icons/check_icons.svg';
+
   /// File path: assets/icons/confirm_icon.svg
   String get confirmIcon => 'assets/icons/confirm_icon.svg';
 
@@ -51,6 +54,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/done_icon (2).svg
   String get doneIcon2 => 'assets/icons/done_icon (2).svg';
+
+  /// File path: assets/icons/earth_icons.svg
+  String get earthIcons => 'assets/icons/earth_icons.svg';
 
   /// File path: assets/icons/edit_icon (4).svg
   String get editIcon4 => 'assets/icons/edit_icon (4).svg';
@@ -78,6 +84,12 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/home_fill (4).svg
   String get homeFill4 => 'assets/icons/home_fill (4).svg';
+
+  /// File path: assets/icons/maps_icons.svg
+  String get mapsIcons => 'assets/icons/maps_icons.svg';
+
+  /// File path: assets/icons/menu_icon.svg
+  String get menuIcon => 'assets/icons/menu_icon.svg';
 
   /// File path: assets/icons/pass.svg
   String get pass => 'assets/icons/pass.svg';
@@ -123,9 +135,11 @@ class $AssetsIconsGen {
         calenderBoldIcon,
         calenderIconBold,
         chatMsgIcon,
+        checkIcons,
         confirmIcon,
         dateIcon,
         doneIcon2,
+        earthIcons,
         editIcon4,
         editTripIcon,
         expensiveBoldIcon,
@@ -135,6 +149,8 @@ class $AssetsIconsGen {
         googleMaps,
         homeBold3,
         homeFill4,
+        mapsIcons,
+        menuIcon,
         pass,
         peopleIcon,
         planIcon,

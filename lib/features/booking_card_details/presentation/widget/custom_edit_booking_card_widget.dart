@@ -260,7 +260,7 @@ class _CustomEditBookingCardWidgetState
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(onTap: () {}, btnName: 'Create Trip'),
+                  child: CustomButton(onTap: () {}, btnName: 'Save Changes'),
                 ),
               ],
             ),
