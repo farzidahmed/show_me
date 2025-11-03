@@ -1,0 +1,183 @@
+import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class HelpAndSupportScreen extends StatefulWidget {
+  const HelpAndSupportScreen({super.key});
+
+  @override
+  State<HelpAndSupportScreen> createState() => _HelpAndSupportScreenState();
+}
+
+class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Row(
+          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 12.w,
+          children: [
+            GestureDetector(
+              onTap: () {
+                NavigationService.goBack;
+              },
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+            ),
+            Text(
+              "Help & Support",
+              style: TextFontStyle.headline20w600c1A1A1AsfPro,
+            ),
+          ],
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "We’re here for you ✨ If you need a hand, our team is just a message away.",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            UIHelper.verticalSpace(30.h),
+            Container(
+              width: 30.w,
+              height: 1.h,
+              decoration: BoxDecoration(color: AppColor.c454F5B),
+            ),
+            UIHelper.verticalSpace(26.h),
+            Text(
+              " 💬 Chat on Messenger",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            UIHelper.verticalSpace(4.h),
+            Text(
+              "Have a quick question or need instant help? Message us directly on Messenger — we usually reply within a few hours.",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            UIHelper.verticalSpace(4.h),
+            GestureDetector(
+              onTap: () {
+                NavigationService.navigateTo(Routes.chattingScreen);
+              },
+              child: Text(
+                "Open Messenger",
+                style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                  color: AppColor.c3B67BC,
+                ),
+              ),
+            ),
+            UIHelper.verticalSpace(30.h),
+            Container(
+              width: 30.w,
+              height: 1.h,
+              decoration: BoxDecoration(color: AppColor.c454F5B),
+            ),
+            UIHelper.verticalSpace(26.h),
+            Text(
+              "📩 Email Us",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            Text(
+              "Prefer to write it out?",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            RichText(
+              text: TextSpan(
+                text: "Send us an email at ",
+                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                  color: AppColor.c454F5B,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'support@showme.app',
+                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                      color: AppColor.c454F5B,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'and we’ll get back to you within 24 hours.',
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c454F5B),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            UIHelper.verticalSpace(4.h),
+            GestureDetector(
+              onTap: () {
+                _sendEmail();
+              },
+              child: Text(
+                "Send Email",
+                style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                  color: AppColor.c3B67BC,
+                ),
+              ),
+            ),
+            UIHelper.verticalSpace(30.h),
+            Container(
+              width: 30.w,
+              height: 1.h,
+              decoration: BoxDecoration(color: AppColor.c454F5B),
+            ),
+            UIHelper.verticalSpace(26.h),
+            Text(
+              "Availability",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            Text(
+              "Monday to Friday, 09:00 – 18:00 CET",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+            UIHelper.verticalSpace(30.h),
+            Text(
+              "If Messenger isn’t available, please contact us by email.  ⸻  From the ShowMe team, with care 💛",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c454F5B,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _sendEmail() async {
+    final Uri emailUri = Uri(
+      scheme: 'mailto',
+      path: 'support@showme.app',
+      query: 'subject=Support Request', // optional
+    );
+    if (await canLaunchUrl(emailUri)) {
+      await launchUrl(emailUri);
+    } else {
+      debugPrint('Could not launch $emailUri');
+    }
+  }
+}

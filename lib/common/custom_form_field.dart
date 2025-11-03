@@ -35,6 +35,7 @@ final class CustomFormField extends StatelessWidget {
   final Color? enableBorderColor;
   final Color? focusBorderColor;
   final Color? fillColor;
+  final TextStyle? hintTextStyle;
 
   const CustomFormField({
     super.key,
@@ -66,7 +67,7 @@ final class CustomFormField extends StatelessWidget {
     this.hintFontSize,
     this.enableBorderColor,
     this.focusBorderColor,
-    this.fillColor,
+    this.fillColor, this.hintTextStyle,
   });
 
   @override
@@ -101,7 +102,7 @@ final class CustomFormField extends StatelessWidget {
                   ? Padding(padding: EdgeInsets.all(12.sp), child: prefixIcon)
                   : null,
           hintText: hintText,
-          hintStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
+          hintStyle:hintTextStyle?? TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
             fontSize: hintFontSize ?? 14.sp,
           ),
           labelText: labelText,

@@ -1,14 +1,19 @@
 import 'dart:io';
 
+import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
 import '../constants/app_constants.dart';
@@ -293,6 +298,79 @@ void showEditBookingDialog({required BuildContext context}) {
             borderRadius: BorderRadius.circular(20.r),
           ),
           content: CustomEditBookingCardWidget(),
+        ),
+  );
+}
+
+void showCustomDialog({
+  required BuildContext context,
+  required String titile,
+  required String subTitile,
+  required String confirmButtonName,
+  required String cancleButtonName,
+  required String img,
+  VoidCallback? noTap,
+  required VoidCallback yesTap,
+}) {
+  showDialog(
+    context: context,
+
+    builder:
+        (context) => Dialog(
+          backgroundColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Container(
+            width: double.infinity,
+
+            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.all(16.sp),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFFFF),
+              border: Border.all(color: Colors.white.withAlpha(41), width: 1.5),
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
+                UIHelper.verticalSpace(12.h),
+                Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  subTitile,
+                  style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+                    color: AppColor.c6C757D,
+                  ),
+                ),
+                UIHelper.verticalSpace(24.h),
+                CustomButton(
+                  onTap: yesTap,
+                  btnName: confirmButtonName,
+                  borderRadius: 100.r,
+                ),
+                UIHelper.verticalSpace(12.h),
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  decoration: BoxDecoration(
+                    color: Colors.transparent,
+                    border: Border.all(color: AppColor.c667798),
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  child: Center(
+                    child: Text(
+                      cancleButtonName,
+                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                        color: AppColor.c2C3E50,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
   );
 }
