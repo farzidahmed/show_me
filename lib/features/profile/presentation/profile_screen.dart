@@ -1,6 +1,9 @@
 import 'package:claradonaldson_app/common/custom_network_image.dart';
+import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -34,9 +37,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ],
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
               child: CustomNetworkImage(
@@ -48,7 +53,160 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             UIHelper.verticalSpace(8.h),
-            Text("Clara", style: TextFontStyle.headline18w600c1A1A1AsfPro),
+            Center(
+              child: Text(
+                "Clara",
+                style: TextFontStyle.headline18w600c1A1A1AsfPro,
+              ),
+            ),
+            UIHelper.verticalSpace(20.h),
+            CustomProfileTileWidget(
+              titile: "Edit Profile",
+              img: Assets.icons.editIcon4,
+              isArrow: true,
+              ontap: () {
+                NavigationService.navigateTo(Routes.editProfileScreen);
+              },
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomProfileTileWidget(
+              titile: "Change Password",
+              img: Assets.icons.lockIcons,
+              isArrow: true,
+              ontap: () {},
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomProfileTileWidget(
+              titile: "Notifications",
+              img: Assets.icons.notificationIcons,
+              isArrow: true,
+              ontap: () {
+                NavigationService.navigateTo(Routes.notificationScreen);
+              },
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomProfileTileWidget(
+              titile: "Help & Support",
+              img: Assets.icons.headPhoneIcons,
+              isArrow: true,
+              ontap: () {
+                NavigationService.navigateTo(Routes.helpAndSupportScreen);
+              },
+            ),
+            UIHelper.verticalSpace(24.h),
+            Divider(thickness: 1, color: AppColor.c87ADB7),
+            UIHelper.verticalSpace(24.h),
+            Text(
+              "Legal",
+              style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
+                color: AppColor.c1A1A1A,
+              ),
+            ),
+            UIHelper.verticalSpace(20.h),
+            CustomProfileTileWidget(
+              titile: "Privacy Policy",
+              img: Assets.icons.privacyPolicyIcons,
+              isArrow: true,
+              ontap: () {
+                NavigationService.navigateTo(Routes.privecyPolicyScreen);
+              },
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomProfileTileWidget(
+              titile: "Terms & Conditions",
+              img: Assets.icons.teamrsIcons,
+              isArrow: true,
+              ontap: () {
+                NavigationService.navigateTo(Routes.termdAndConditionScreen);
+              },
+            ),
+            UIHelper.verticalSpace(24.h),
+            Divider(thickness: 1, color: AppColor.c87ADB7),
+            UIHelper.verticalSpace(24.h),
+            CustomProfileTileWidget(
+              titile: "Log Out",
+              img: Assets.icons.logOutIcons2,
+              color: AppColor.cFF5C5C,
+              ontap: () {
+                showCustomDialog(
+                  context: context,
+                  titile: 'Log Out?',
+                  subTitile: 'Are you sure you want to log out?',
+                  confirmButtonName: 'Yes, Log Out',
+                  cancleButtonName: 'No, Cancel',
+                  img: '',
+                  yesTap: () {},
+                );
+              },
+            ),
+            UIHelper.verticalSpace(16.h),
+            CustomProfileTileWidget(
+              titile: "Delete Account",
+              img: Assets.icons.deleteIcons,
+              color: AppColor.cFF5C5C,
+              ontap: () {
+                showCustomDialog(
+                  context: context,
+                  titile: 'Delete?',
+                  subTitile: 'Are you sure you want to delete?',
+                  confirmButtonName: 'Yes, Delete Account',
+                  cancleButtonName: 'No, Cancel',
+                  img: '',
+                  yesTap: () {},
+                );
+              },
+            ),
+            UIHelper.verticalSpace(30.h),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CustomProfileTileWidget extends StatelessWidget {
+  final String titile;
+  final String img;
+  final bool? isArrow;
+  final Color? color;
+  final VoidCallback ontap;
+  const CustomProfileTileWidget({
+    super.key,
+    required this.titile,
+    required this.img,
+    this.isArrow,
+    this.color,
+    required this.ontap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: ontap,
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.h),
+        decoration: BoxDecoration(
+          color: AppColor.cFFFFFF,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: AppColor.c87ADB7),
+        ),
+        child: Row(
+          spacing: 12.w,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SvgPicture.asset(img, width: 24.w),
+            Expanded(
+              child: Text(
+                titile,
+                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                  color: color ?? AppColor.c6C757D,
+                ),
+              ),
+            ),
+            if (isArrow == true)
+              SvgPicture.asset(Assets.icons.arrowRightIcons, width: 24.w),
           ],
         ),
       ),

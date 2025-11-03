@@ -11,9 +11,15 @@ import 'package:claradonaldson_app/features/auth/presentation/reset_password/res
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
+import 'package:claradonaldson_app/features/chatting/presentation/chatting_screen.dart';
+import 'package:claradonaldson_app/features/edit_profile/presentation/edit_profile_screen.dart';
+import 'package:claradonaldson_app/features/help_center/presentation/help_and_support_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
+import 'package:claradonaldson_app/features/notification/presentation/notification_screen.dart';
+import 'package:claradonaldson_app/features/privecy_policy/presentation/privecy_policy_screen.dart';
 import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
+import 'package:claradonaldson_app/features/terms_and_condition/presentation/terms_and_condition_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/travel_expense_list_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -38,6 +44,12 @@ final class Routes {
   static const String addToListScreen = '/addToListScreen';
   static const String travelExpenseListScreen = '/travelExpenseListScreen';
   static const String profileScreen = '/profileScreen';
+  static const String editProfileScreen = '/editProfileScreen';
+  static const String notificationScreen = '/notificationScreen';
+  static const String helpAndSupportScreen = '/helpAndSupportScreen';
+  static const String chattingScreen = '/chattingScreen';
+  static const String privecyPolicyScreen = '/privecyPolicyScreen';
+  static const String termdAndConditionScreen = '/termdAndConditionScreen';
 }
 
 final class RouteGenerator {
@@ -165,6 +177,60 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(
               builder: (context) => ProfileScreen(),
+            );
+      case Routes.editProfileScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: EditProfileScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => EditProfileScreen(),
+            );
+      case Routes.notificationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: NotificationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => NotificationScreen(),
+            );
+      case Routes.helpAndSupportScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: HelpAndSupportScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => HelpAndSupportScreen(),
+            );
+      case Routes.chattingScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: ChattingScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => ChattingScreen(),
+            );
+      case Routes.privecyPolicyScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: PrivecyPolicyScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => PrivecyPolicyScreen(),
+            );
+      case Routes.termdAndConditionScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: TermdAndConditionScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => TermdAndConditionScreen(),
             );
 
       default:

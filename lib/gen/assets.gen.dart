@@ -31,6 +31,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
 
+  /// File path: assets/icons/arrow_right_icons.svg
+  String get arrowRightIcons => 'assets/icons/arrow_right_icons.svg';
+
   /// File path: assets/icons/biman_icon.svg
   String get bimanIcon => 'assets/icons/biman_icon.svg';
 
@@ -51,6 +54,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/date_icon.svg
   String get dateIcon => 'assets/icons/date_icon.svg';
+
+  /// File path: assets/icons/delete_icons.svg
+  String get deleteIcons => 'assets/icons/delete_icons.svg';
 
   /// File path: assets/icons/done_icon (2).svg
   String get doneIcon2 => 'assets/icons/done_icon (2).svg';
@@ -79,17 +85,29 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google_maps.svg
   String get googleMaps => 'assets/icons/google_maps.svg';
 
+  /// File path: assets/icons/head_phone_icons.svg
+  String get headPhoneIcons => 'assets/icons/head_phone_icons.svg';
+
   /// File path: assets/icons/home_bold (3).svg
   String get homeBold3 => 'assets/icons/home_bold (3).svg';
 
   /// File path: assets/icons/home_fill (4).svg
   String get homeFill4 => 'assets/icons/home_fill (4).svg';
 
+  /// File path: assets/icons/lock_icons.svg
+  String get lockIcons => 'assets/icons/lock_icons.svg';
+
+  /// File path: assets/icons/logOut_icons (2).svg
+  String get logOutIcons2 => 'assets/icons/logOut_icons (2).svg';
+
   /// File path: assets/icons/maps_icons.svg
   String get mapsIcons => 'assets/icons/maps_icons.svg';
 
   /// File path: assets/icons/menu_icon.svg
   String get menuIcon => 'assets/icons/menu_icon.svg';
+
+  /// File path: assets/icons/notification_icons.svg
+  String get notificationIcons => 'assets/icons/notification_icons.svg';
 
   /// File path: assets/icons/pass.svg
   String get pass => 'assets/icons/pass.svg';
@@ -100,17 +118,26 @@ class $AssetsIconsGen {
   /// File path: assets/icons/plan_icon.svg
   String get planIcon => 'assets/icons/plan_icon.svg';
 
+  /// File path: assets/icons/privacy_policy_icons.svg
+  String get privacyPolicyIcons => 'assets/icons/privacy_policy_icons.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
   /// File path: assets/icons/selected_ration.svg
   String get selectedRation => 'assets/icons/selected_ration.svg';
 
+  /// File path: assets/icons/send_icons.svg
+  String get sendIcons => 'assets/icons/send_icons.svg';
+
   /// File path: assets/icons/tabler_clock.svg
   String get tablerClock => 'assets/icons/tabler_clock.svg';
 
   /// File path: assets/icons/tabler_map-pin.svg
   String get tablerMapPin => 'assets/icons/tabler_map-pin.svg';
+
+  /// File path: assets/icons/teamrs_icons.svg
+  String get teamrsIcons => 'assets/icons/teamrs_icons.svg';
 
   /// File path: assets/icons/to_do_bold_icon.svg
   String get toDoBoldIcon => 'assets/icons/to_do_bold_icon.svg';
@@ -127,10 +154,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/wallet_file_icon.svg
   String get walletFileIcon => 'assets/icons/wallet_file_icon.svg';
 
+  /// File path: assets/icons/warning_icons.svg
+  String get warningIcons => 'assets/icons/warning_icons.svg';
+
   /// List of all assets
   List<String> get values => [
         albumsIcon2,
         arrowLeft,
+        arrowRightIcons,
         bimanIcon,
         calenderBoldIcon,
         calenderIconBold,
@@ -138,6 +169,7 @@ class $AssetsIconsGen {
         checkIcons,
         confirmIcon,
         dateIcon,
+        deleteIcons,
         doneIcon2,
         earthIcons,
         editIcon4,
@@ -147,22 +179,30 @@ class $AssetsIconsGen {
         eyeClose,
         googleIcon6,
         googleMaps,
+        headPhoneIcons,
         homeBold3,
         homeFill4,
+        lockIcons,
+        logOutIcons2,
         mapsIcons,
         menuIcon,
+        notificationIcons,
         pass,
         peopleIcon,
         planIcon,
+        privacyPolicyIcons,
         searchIcon,
         selectedRation,
+        sendIcons,
         tablerClock,
         tablerMapPin,
+        teamrsIcons,
         toDoBoldIcon,
         toDoIcon,
         unselectedRatio,
         walletBoldIcon,
-        walletFileIcon
+        walletFileIcon,
+        warningIcons
       ];
 }
 
