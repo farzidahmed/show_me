@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_added_to_widget.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_do_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
@@ -352,18 +354,22 @@ void showCustomDialog({
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(12.h),
-                Container(
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  decoration: BoxDecoration(
-                    color: Colors.transparent,
-                    border: Border.all(color: AppColor.c667798),
-                    borderRadius: BorderRadius.circular(100.r),
-                  ),
-                  child: Center(
-                    child: Text(
-                      cancleButtonName,
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c2C3E50,
+                InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: noTap,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(vertical: 14.h),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      border: Border.all(color: AppColor.c667798),
+                      borderRadius: BorderRadius.circular(100.r),
+                    ),
+                    child: Center(
+                      child: Text(
+                        cancleButtonName,
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c2C3E50),
                       ),
                     ),
                   ),
@@ -371,6 +377,50 @@ void showCustomDialog({
               ],
             ),
           ),
+        ),
+  );
+}
+
+void showAddToListDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 24.h,
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          content: CustomAddedToWidget(),
+        ),
+  );
+}
+
+void showEditTodoDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => AlertDialog(
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 24.w,
+            vertical: 24.h,
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          content: CustomEditTodoWidget(),
         ),
   );
 }

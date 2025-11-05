@@ -1,0 +1,174 @@
+import 'package:claradonaldson_app/common/custom_button.dart';
+import 'package:claradonaldson_app/common/custom_form_field.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/providers/change_pass_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+
+class ChangePassword extends StatefulWidget {
+  const ChangePassword({super.key});
+
+  @override
+  State<ChangePassword> createState() => _ChangePasswordState();
+}
+
+class _ChangePasswordState extends State<ChangePassword> {
+  final _confirmPasswordController = TextEditingController();
+  final _oldPasswordController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  final _confirmPassFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _oldPasswordController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Row(
+          children: [
+            GestureDetector(
+              onTap: () => NavigationService.goBack,
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+            ),
+            SizedBox(width: 12.w),
+            Text(
+              "Change Password",
+              style: TextFontStyle.headline20w600c1A1A1AsfPro,
+            ),
+          ],
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              UIHelper.verticalSpace(36.h),
+              Consumer<ChangePassProvider>(
+                builder: (context, provider, child) {
+                  return CustomFormField(
+                    isObsecure: provider.oldPass,
+                    isPass: true,
+                    controller: _oldPasswordController,
+                    borderRadius: 12.r,
+                    hintText: "old Password",
+                    // inputType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
+                    suffixIcon: Padding(
+                      padding: EdgeInsets.all(10.sp),
+                      child: GestureDetector(
+                        onTap: () => provider.toggleOldPassword(),
+                        child: SvgPicture.asset(
+                          provider.oldPass
+                              ? Assets.icons.eyeClose
+                              : Assets.icons.eyeClose,
+                          width: 24.w,
+                        ),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter a password';
+                      } else if (value.length < 8) {
+                        return 'Password must be at least 8 characters';
+                      }
+                      return null;
+                    },
+                  );
+                },
+              ),
+              UIHelper.verticalSpace(16.h),
+              Consumer<ChangePassProvider>(
+                builder: (context, provider, child) {
+                  return CustomFormField(
+                    isObsecure: provider.isCurrenPass,
+                    isPass: true,
+                    controller: _passwordController,
+                    borderRadius: 12.r,
+                    hintText: "Password",
+                    // inputType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
+                    suffixIcon: Padding(
+                      padding: EdgeInsets.all(10.sp),
+                      child: GestureDetector(
+                        onTap: () => provider.toggleCurrentPassword(),
+                        child: SvgPicture.asset(
+                          provider.isCurrenPass
+                              ? Assets.icons.eyeClose
+                              : Assets.icons.eyeClose,
+                          width: 24.w,
+                        ),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter a password';
+                      } else if (value.length < 8) {
+                        return 'Password must be at least 8 characters';
+                      }
+                      return null;
+                    },
+                  );
+                },
+              ),
+              UIHelper.verticalSpace(16.h),
+              Consumer<ChangePassProvider>(
+                builder: (context, provider, child) {
+                  return CustomFormField(
+                    focusNode: _confirmPassFocus,
+                    isObsecure: provider.changePass,
+                    isPass: true,
+                    controller: _confirmPasswordController,
+                    borderRadius: 12.r,
+                    hintText: "Confirm Password",
+                    textInputAction: TextInputAction.done,
+                    prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
+                    suffixIcon: Padding(
+                      padding: EdgeInsets.all(10.sp),
+                      child: GestureDetector(
+                        onTap: () => provider.toggleChangePassword(),
+                        child: SvgPicture.asset(
+                          provider.changePass
+                              ? Assets.icons.eyeClose
+                              : Assets.icons.eyeClose,
+                          width: 24.w,
+                        ),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please confirm your password';
+                      } else if (value != _passwordController.text) {
+                        return 'Passwords do not match';
+                      }
+                      return null;
+                    },
+                  );
+                },
+              ),
+              UIHelper.verticalSpace(36.h),
+              CustomButton(onTap: () {}, btnName: "Save"),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

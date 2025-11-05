@@ -21,6 +21,7 @@ class CustomButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
         width: double.infinity,
         height: 54.h,
         alignment: Alignment.center,

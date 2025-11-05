@@ -11,10 +11,13 @@ import 'package:claradonaldson_app/features/auth/presentation/reset_password/res
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
+import 'package:claradonaldson_app/features/change_password/presentation/change_password_screen.dart';
 import 'package:claradonaldson_app/features/chatting/presentation/chatting_screen.dart';
 import 'package:claradonaldson_app/features/edit_profile/presentation/edit_profile_screen.dart';
+import 'package:claradonaldson_app/features/group_chat/presentation/group_chat_screen.dart';
 import 'package:claradonaldson_app/features/help_center/presentation/help_and_support_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
+import 'package:claradonaldson_app/features/map_view/presentation/map_view_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
 import 'package:claradonaldson_app/features/notification/presentation/notification_screen.dart';
 import 'package:claradonaldson_app/features/privecy_policy/presentation/privecy_policy_screen.dart';
@@ -50,6 +53,9 @@ final class Routes {
   static const String chattingScreen = '/chattingScreen';
   static const String privecyPolicyScreen = '/privecyPolicyScreen';
   static const String termdAndConditionScreen = '/termdAndConditionScreen';
+  static const String changePassword = '/changePassword';
+  static const String groupChatScreen = '/groupChatScreen';
+  static const String mapScreen = '/mapScreen';
 }
 
 final class RouteGenerator {
@@ -157,9 +163,7 @@ final class RouteGenerator {
               widget: AddToListScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => AddToListScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => AddToListScreen());
       case Routes.travelExpenseListScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -171,58 +175,43 @@ final class RouteGenerator {
             );
       case Routes.profileScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(
-              widget: ProfileScreen(),
-              settings: settings,
-            )
-            : CupertinoPageRoute(
-              builder: (context) => ProfileScreen(),
-            );
+            ? _FadedTransitionRoute(widget: ProfileScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ProfileScreen());
       case Routes.editProfileScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: EditProfileScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => EditProfileScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => EditProfileScreen());
       case Routes.notificationScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: NotificationScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => NotificationScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => NotificationScreen());
       case Routes.helpAndSupportScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: HelpAndSupportScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => HelpAndSupportScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => HelpAndSupportScreen());
       case Routes.chattingScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: ChattingScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => ChattingScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => ChattingScreen());
       case Routes.privecyPolicyScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: PrivecyPolicyScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(
-              builder: (context) => PrivecyPolicyScreen(),
-            );
+            : CupertinoPageRoute(builder: (context) => PrivecyPolicyScreen());
       case Routes.termdAndConditionScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -232,6 +221,24 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder: (context) => TermdAndConditionScreen(),
             );
+      case Routes.changePassword:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: ChangePassword(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => ChangePassword());
+      case Routes.groupChatScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: GroupChatScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => GroupChatScreen());
+      case Routes.mapScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: MapScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => MapScreen());
 
       default:
         return null;
