@@ -23,6 +23,7 @@ class AddToListScreen extends StatefulWidget {
 class _AddToListScreenState extends State<AddToListScreen> {
   int seletedIndex = 0;
   final Set<int> _selectedIndexes = {};
+  final Set<int> _selectedMineIndexes = {};
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +60,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
                   onTap: () {
                     NavigationService.navigateTo(Routes.groupChatScreen);
+                    showEditTodoList(context: context);
                   },
                 ),
               ],
@@ -110,19 +112,33 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 : seletedIndex == 1
                 ? ListView.builder(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: 10,
                   itemBuilder: (context, index) {
+                    final bool isSelectedMine = _selectedMineIndexes.contains(
+                      index,
+                    );
+
                     return Padding(
                       padding: EdgeInsets.only(bottom: 10.h),
                       child: CustomAddToDoListTileWidget(
                         titile: 'Buy souvenirs in Oia',
                         date: 'Jul 15, 2025',
                         name: 'Saima',
-
-                        isIcons: false,
-                        onTap: () {},
-                        icons: '',
+                        isIcons: true,
+                        icons:
+                            isSelectedMine
+                                ? Assets.icons.selectedRation
+                                : Assets.icons.unselectedRatio,
+                        onTap: () {
+                          setState(() {
+                            if (isSelectedMine) {
+                              _selectedMineIndexes.remove(index);
+                            } else {
+                              _selectedMineIndexes.add(index);
+                            }
+                          });
+                        },
                       ),
                     );
                   },
@@ -141,6 +157,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                         icons: Assets.icons.selectedRation,
 
                         isIcons: true,
+
                         onTap: () {},
                       ),
                     );
