@@ -3,6 +3,7 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_flight_card_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_passport_card_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
@@ -155,7 +156,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             CustomCheckInButton(
               text: 'Open in Maps',
               img: Assets.icons.mapsIcons,
-              onTap: () {},
+              onTap: () {
+                NavigationService.navigateTo(Routes.mapScreen);
+              },
             ),
             UIHelper.verticalSpace(20.h),
           ],

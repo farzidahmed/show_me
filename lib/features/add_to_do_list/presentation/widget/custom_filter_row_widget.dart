@@ -60,23 +60,23 @@ class _TagFilterRowState extends State<TagFilterRow> {
             );
           }),
         ),
-        if (widget.includeIcon)
-          CustomTagWidget(
-            horizontal: 9.h,
-            vertivcal: 9.h,
-            borderRadius: 100.r,
-            isImg: true,
-            backgroundColor: AppColor.cFFFFFF,
-            textColor:
-                selectedIndex == widget.tags.length
-                    ? AppColor.cFFFFFF
-                    : AppColor.c2C3E50,
-            borderColor:
-                selectedIndex == widget.tags.length
-                    ? AppColor.cE2E5F0
-                    : Colors.transparent,
-            onTap: () => _onTagTap(widget.tags.length),
-          ),
+
+        // CustomTagWidget(
+        //   horizontal: 9.h,
+        //   vertivcal: 9.h,
+        //   borderRadius: 100.r,
+        //   isImg: true,
+        //   backgroundColor: AppColor.cFFFFFF,
+        //   textColor:
+        //       selectedIndex == widget.tags.length
+        //           ? AppColor.cFFFFFF
+        //           : AppColor.c2C3E50,
+        //   borderColor:
+        //       selectedIndex == widget.tags.length
+        //           ? AppColor.cE2E5F0
+        //           : Colors.transparent,
+        //   onTap: () {},
+        // ),
       ],
     );
   }

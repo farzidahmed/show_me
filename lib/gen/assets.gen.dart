@@ -28,6 +28,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/albums_icon (2).svg
   String get albumsIcon2 => 'assets/icons/albums_icon (2).svg';
 
+  /// File path: assets/icons/arrow_down.svg
+  String get arrowDown => 'assets/icons/arrow_down.svg';
+
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
 
@@ -160,6 +163,7 @@ class $AssetsIconsGen {
   /// List of all assets
   List<String> get values => [
         albumsIcon2,
+        arrowDown,
         arrowLeft,
         arrowRightIcons,
         bimanIcon,

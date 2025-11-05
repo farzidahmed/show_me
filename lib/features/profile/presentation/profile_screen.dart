@@ -73,7 +73,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               titile: "Change Password",
               img: Assets.icons.lockIcons,
               isArrow: true,
-              ontap: () {},
+              ontap: () {
+                NavigationService.navigateTo(Routes.changePassword);
+              },
             ),
             UIHelper.verticalSpace(16.h),
             CustomProfileTileWidget(
@@ -136,6 +138,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   cancleButtonName: 'No, Cancel',
                   img: '',
                   yesTap: () {},
+                  noTap: () {
+                    NavigationService.goBack;
+                  },
                 );
               },
             ),
@@ -153,6 +158,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   cancleButtonName: 'No, Cancel',
                   img: '',
                   yesTap: () {},
+                  noTap: () {
+                    NavigationService.goBack;
+                  },
                 );
               },
             ),
