@@ -60,7 +60,6 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
                   onTap: () {
                     NavigationService.navigateTo(Routes.groupChatScreen);
-                    showEditTodoList(context: context);
                   },
                 ),
               ],
@@ -68,7 +67,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
             UIHelper.verticalSpace(12.h),
             GestureDetector(
               onTap: () {
-                showEditTodoDialog(context: context);
+                //     showEditTodoDialog(context: context);
+                showEditTodoList(context: context);
               },
               child: Align(
                 alignment: Alignment.centerRight,
@@ -169,7 +169,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
       floatingActionButton: GestureDetector(
         onTap: () {
           //  showPickImageBottomSheet(context, imagePath);
-          showEditTodoDialog(context: context);
+          showAddToListDialog(context: context);
         },
         child: Container(
           height: 48.h,
