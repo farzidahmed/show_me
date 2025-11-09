@@ -7,6 +7,8 @@ import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/c
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_do_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_list_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
@@ -444,6 +446,7 @@ void showEditTodoList({required BuildContext context}) {
         ),
   );
 }
+
 void showAddExpense({required BuildContext context}) {
   showDialog(
     context: context,
@@ -458,7 +461,26 @@ void showAddExpense({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditToListWidget(),
+          child: CustomAddExpense(),
+        ),
+  );
+}
+
+void showEditExpense({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => Dialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: CustomEditExpense(),
         ),
   );
 }
