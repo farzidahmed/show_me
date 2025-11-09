@@ -86,7 +86,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                         print("Card tapped");
                       },
                       onEdit: () {
-                        print("Edit tapped");
+                        showEditExpense(context: context);
                       },
                     ),
                   ],
@@ -101,7 +101,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
               ? GestureDetector(
                 onTap: () {
                   //  showPickImageBottomSheet(context, imagePath);
-                  showAddtripDialog(context: context);
+                  showAddExpense(context: context);
                 },
                 child: Container(
                   height: 48.h,

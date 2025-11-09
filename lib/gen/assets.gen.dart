@@ -97,6 +97,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home_fill (4).svg
   String get homeFill4 => 'assets/icons/home_fill (4).svg';
 
+  /// File path: assets/icons/info_icons.svg
+  String get infoIcons => 'assets/icons/info_icons.svg';
+
+  /// File path: assets/icons/location_icons.svg
+  String get locationIcons => 'assets/icons/location_icons.svg';
+
   /// File path: assets/icons/lock_icons.svg
   String get lockIcons => 'assets/icons/lock_icons.svg';
 
@@ -114,6 +120,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/pass.svg
   String get pass => 'assets/icons/pass.svg';
+
+  /// File path: assets/icons/pass_icon.svg
+  String get passIcon => 'assets/icons/pass_icon.svg';
 
   /// File path: assets/icons/people_icon.svg
   String get peopleIcon => 'assets/icons/people_icon.svg';
@@ -186,12 +195,15 @@ class $AssetsIconsGen {
         headPhoneIcons,
         homeBold3,
         homeFill4,
+        infoIcons,
+        locationIcons,
         lockIcons,
         logOutIcons2,
         mapsIcons,
         menuIcon,
         notificationIcons,
         pass,
+        passIcon,
         peopleIcon,
         planIcon,
         privacyPolicyIcons,

@@ -14,6 +14,7 @@ class CustomDropdown extends StatelessWidget {
   final bool isBorder;
   final Color? dropDownColor;
   final Color? borderColor;
+  final double? height;
 
   const CustomDropdown({
     super.key,
@@ -25,12 +26,13 @@ class CustomDropdown extends StatelessWidget {
     required this.isBorder,
     this.dropDownColor,
     this.borderColor,
+    this.height,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50.h,
+      height: height ?? 50.h,
       //  padding: EdgeInsets.symmetric(horizontal: 12.w),
       decoration: BoxDecoration(
         color: backgroundColor ?? Colors.transparent,

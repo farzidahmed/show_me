@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/features/calender/presentation/calender_scree
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/to_do_list/presentation/to_do_list_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
+import 'package:claradonaldson_app/features/wallet/presentation/wallet_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     CalenderScreen(),
     TravelExpenseScreen(),
     ToDoListScreen(),
-    const Text("Wallet"),
+    WalletScreen(),
   ];
 
   @override
