@@ -38,6 +38,7 @@ dependencies:
   url_launcher: ^6.3.2
   dropdown_button2: ^2.3.9
   google_maps_flutter: ^2.14.0
+  file_picker: ^10.3.3
 
 dev_dependencies:
   dependency_validator: ^4.1.0

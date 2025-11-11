@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/c
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_do_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_list_widget.dart';
 import 'package:claradonaldson_app/features/auth/wallet_list/presentation/widget/custom_add_documents_widget.dart';
+import 'package:claradonaldson_app/features/auth/wallet_list/presentation/widget/custom_edit_documents_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
@@ -501,6 +502,54 @@ void showAddDocuments({required BuildContext context}) {
             borderRadius: BorderRadius.circular(20.r),
           ),
           child: CustomAddDocumentsWidget(),
+        ),
+  );
+}
+
+void showEditDocumentes({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => Dialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: CustomEditDocumentesWidget(),
+        ),
+  );
+}
+
+void shwoSeletedDialog({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => Dialog(
+          alignment: Alignment.centerRight,
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(20.sp),
+            child: Text(
+              "Expense simplification is available only when all expenses are in the same currency. • If multiple currencies are used, simplification will apply separately within each currency group. • For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together. • Once all expenses are converted into a single currency, all expenses can be simplified together.",
+              style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
+                fontWeight: FontWeight.w400,
+                color: AppColor.c6C757D,
+              ),
+            ),
+          ),
         ),
   );
 }

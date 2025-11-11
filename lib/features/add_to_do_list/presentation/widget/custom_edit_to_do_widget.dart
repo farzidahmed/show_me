@@ -121,7 +121,11 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
               selectedValue: person,
               hintText: 'Select',
               items: persons,
-              onChanged: (value) {},
+              onChanged: (value) {
+                setState(() {
+                  person = value;
+                });
+              },
               isBorder: false,
               backgroundColor: AppColor.cFFFFFF,
               dropDownColor: AppColor.cFFFFFF,
