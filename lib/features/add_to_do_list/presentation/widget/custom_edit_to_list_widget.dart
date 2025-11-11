@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/add_to_list_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -70,7 +71,13 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
             alignment: Alignment.bottomRight,
             child: SizedBox(
               width: 104.w,
-              child: CustomButton(onTap: () {}, btnName: "Edit"),
+              child: CustomButton(
+                onTap: () {
+                  NavigationService.goBack;
+                  showEditTodoDialog(context: context);
+                },
+                btnName: "Edit",
+              ),
             ),
           ),
         ],

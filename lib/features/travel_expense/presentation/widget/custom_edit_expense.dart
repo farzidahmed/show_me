@@ -93,7 +93,13 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              SvgPicture.asset(Assets.icons.infoIcons, width: 16.w),
+              GestureDetector(
+                onTap: () {
+                  log("Icons taped");
+                  shwoSeletedDialog(context: context);
+                },
+                child: SvgPicture.asset(Assets.icons.infoIcons, width: 16.w),
+              ),
             ],
           ),
           UIHelper.verticalSpace(8.h),

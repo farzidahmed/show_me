@@ -122,7 +122,11 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               selectedValue: person,
               hintText: 'Select',
               items: persons,
-              onChanged: (value) {},
+              onChanged: (value) {
+                setState(() {
+                  person = value; // <-- update state here
+                });
+              },
               isBorder: false,
               backgroundColor: AppColor.cFFFFFF,
               dropDownColor: AppColor.cFFFFFF,
