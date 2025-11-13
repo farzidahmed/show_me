@@ -6,6 +6,7 @@ import 'package:claradonaldson_app/features/to_do_list/presentation/to_do_list_s
 import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/features/wallet/presentation/wallet_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,6 +28,11 @@ class _NavigationScreenState extends State<NavigationScreen> {
     ToDoListScreen(),
     WalletScreen(),
   ];
+  @override
+  void initState() {
+    getProfileRx.getProfile();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

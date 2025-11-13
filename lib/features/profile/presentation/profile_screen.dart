@@ -1,11 +1,17 @@
 import 'package:claradonaldson_app/common/custom_network_image.dart';
+import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -43,21 +49,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: CustomNetworkImage(
-                width: 96.w,
-                height: 96.h,
-                borderRadius: 100.r,
-                urls:
-                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            Center(
-              child: Text(
-                "Clara",
-                style: TextFontStyle.headline18w600c1A1A1AsfPro,
-              ),
+            StreamBuilder(
+              stream: getProfileRx.getProfileStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return SizedBox.shrink();
+                } else if (snapShot.hasData) {
+                  ProfileResponse response = snapShot.data;
+                  return Column(
+                    children: [
+                      Center(
+                        child: CustomNetworkImage(
+                          width: 96.w,
+                          height: 96.h,
+                          borderRadius: 100.r,
+                          urls: response.data?.avatar ?? "",
+                          //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
+                        ),
+                      ),
+                      UIHelper.verticalSpace(8.h),
+                      Center(
+                        child: Text(
+                          response.data?.fullName ?? "",
+                          style: TextFontStyle.headline18w600c1A1A1AsfPro,
+                        ),
+                      ),
+                    ],
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
             UIHelper.verticalSpace(20.h),
             CustomProfileTileWidget(
@@ -137,7 +159,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   confirmButtonName: 'Yes, Log Out',
                   cancleButtonName: 'No, Cancel',
                   img: '',
-                  yesTap: () {},
+                  yesTap: () {
+                    appData.write(kKeyIsLoggedIn, false);
+                    logoutRX
+                        .logOut(refreshToken: loginRx.refreshToken ?? "")
+                        .waitingForSucess()
+                        .then((sucess) {
+                          if (sucess) {
+                            ToastUtil.showLongToast("Log out successfully");
+                            NavigationService.navigateToReplacementUntil(
+                              Routes.loginScreen,
+                            );
+                          }
+                        });
+                  },
                   noTap: () {
                     NavigationService.goBack;
                   },
