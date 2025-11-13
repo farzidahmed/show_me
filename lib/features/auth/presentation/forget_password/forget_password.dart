@@ -3,8 +3,10 @@ import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -74,10 +76,17 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 UIHelper.verticalSpace(104.h),
                 CustomButton(
                   onTap: () {
-                    NavigationService.navigateToWithArgs(
-                      Routes.otpVerifyScreen,
-                      {'email': _emailController.text},
-                    );
+                    forgetPassRx
+                        .forgetPass(email: _emailController.text)
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            NavigationService.navigateToWithArgs(
+                              Routes.otpVerifyScreen,
+                              {'email': _emailController.text},
+                            );
+                          }
+                        });
                   },
                   btnName: "Next",
                   borderRadius: 100.r,

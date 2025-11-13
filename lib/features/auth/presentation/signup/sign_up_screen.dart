@@ -5,8 +5,10 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/sign_up_provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -22,18 +24,22 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  bool isChecked = false;
+
   @override
   void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
-
-  bool isChecked = false;
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +53,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              // mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 UIHelper.verticalSpace(24.h),
-
                 Center(
                   child: Text(
                     "Sign Up",
@@ -58,7 +62,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(144.h),
+
+                // Full Name
                 CustomFormField(
+                  controller: _nameController,
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Full name",
                   textInputAction: TextInputAction.next,
@@ -70,7 +77,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(16.h),
+
+                // Phone Number
                 CustomFormField(
+                  inputType: TextInputType.number,
+                  controller: _phoneController,
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Phone number",
                   textInputAction: TextInputAction.next,
@@ -82,7 +93,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(16.h),
+
+                // Email
                 CustomFormField(
+                  controller: _emailController,
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Email address",
                   textInputAction: TextInputAction.next,
@@ -98,9 +112,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(20.h),
+
+                // Password
                 Consumer<SignUpProvider>(
                   builder: (context, provider, child) {
                     return CustomFormField(
+                      controller: _passwordController,
                       isPass: true,
                       isObsecure: provider.newPass,
                       fillColor: AppColor.cFFFFFF,
@@ -122,14 +139,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Password is required';
-                        } else if (value.length < 8) {
-                          return 'Password must be at least 8 characters';
+                        } else if (value.length < 6) {
+                          return 'Password must be at least 6 characters';
                         }
                         return null;
                       },
                     );
                   },
                 ),
+
+                // The rest of your UI (Checkbox, Buttons, RichText)
                 UIHelper.verticalSpace(20.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -145,7 +164,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       activeColor: Colors.black,
                       checkColor: Colors.white,
                     ),
-
                     Expanded(
                       child: GestureDetector(
                         onTap: () {},
@@ -154,16 +172,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             text:
                                 "By registering, I confirm that I accept ShowMe’s ",
                             style: TextFontStyle.headline14w400c3D4040sfPro,
-
                             children: [
                               TextSpan(
                                 recognizer:
-                                    TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // NavigationService.navigateTo(
-                                        //   Routes.termsAndConditionScreen,
-                                        // );
-                                      },
+                                    TapGestureRecognizer()..onTap = () {},
                                 text: "Terms & Conditions",
                                 style: TextFontStyle.headline14w400c3D4040sfPro
                                     .copyWith(
@@ -172,17 +184,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ),
                               TextSpan(
                                 text: " and  ",
-
                                 style: TextFontStyle.headline14w400c3D4040sfPro,
                               ),
                               TextSpan(
                                 recognizer:
-                                    TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // NavigationService.navigateTo(
-                                        //   Routes.privecyPolicyScreeen,
-                                        // );
-                                      },
+                                    TapGestureRecognizer()..onTap = () {},
                                 text: "Privacy Policy",
                                 style: TextFontStyle.headline14w400c3D4040sfPro
                                     .copyWith(
@@ -197,21 +203,37 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ],
                 ),
                 UIHelper.verticalSpace(40.h),
+
                 CustomButton(
                   onTap: () {
-                    NavigationService.navigateToWithArgs(
-                      Routes.userVerifyScreen,
-                      {'email': _emailController.text},
-                    );
+                    if (isChecked) {
+                      if (_formKey.currentState!.validate()) {
+                        signupRx
+                            .signup(
+                              name: _nameController.text,
+                              email: _emailController.text,
+                              phone: _phoneController.text.toString(),
+                              password: _passwordController.text,
+                            )
+                            .waitingForSucess()
+                            .then((success) {
+                              if (success) {
+                                NavigationService.navigateToWithArgs(
+                                  Routes.userVerifyScreen,
+                                  {'email': _emailController.text},
+                                );
+                              }
+                            });
+                      }
+                    }
                   },
                   btnName: "Sign up",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),
-
                 CustomWhiteButtonWIdget(onTap: () {}),
-
                 UIHelper.verticalSpace(60.h),
+
                 Center(
                   child: RichText(
                     text: TextSpan(
@@ -224,7 +246,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {
-                                  NavigationService.goBack;
+                                  NavigationService.goBack();
                                 },
                           text: "  Log in",
                           style: TextFontStyle.headline16w400c52595FsfPro

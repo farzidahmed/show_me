@@ -5,8 +5,11 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/auth_provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -56,6 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 UIHelper.verticalSpace(144.h),
                 CustomFormField(
+                  controller: _emailController,
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Email address",
                   textInputAction: TextInputAction.next,
@@ -74,6 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Consumer<AuthProvider>(
                   builder: (context, provider, child) {
                     return CustomFormField(
+                      controller: _passwordController,
                       isPass: true,
                       isObsecure: provider.isPassVisible,
                       fillColor: AppColor.cFFFFFF,
@@ -95,8 +100,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Password is required';
-                        } else if (value.length < 8) {
-                          return 'Password must be at least 8 characters';
+                        } else if (value.length < 6) {
+                          return 'Password must be at least 6 characters';
                         }
                         return null;
                       },
@@ -119,9 +124,27 @@ class _LoginScreenState extends State<LoginScreen> {
                 UIHelper.verticalSpace(140.h),
                 CustomButton(
                   onTap: () {
-                    NavigationService.navigateToReplacementUntil(
-                      Routes.navigationScreen,
-                    );
+                    try {
+                      if (_formKey.currentState!.validate()) {
+                        loginRx
+                            .login(
+                              email: _emailController.text,
+                              password: _passwordController.text,
+                            )
+                            .waitingForSucess()
+                            .then((success) {
+                              if (success) {
+                                NavigationService.navigateToReplacementUntil(
+                                  Routes.navigationScreen,
+                                );
+                              } else {
+                                ToastUtil.showLongToast("Api call failed");
+                              }
+                            });
+                      }
+                    } catch (e) {
+                      ToastUtil.showLongToast("Api failed");
+                    }
                   },
                   btnName: "Log in",
                   borderRadius: 100.r,
