@@ -192,7 +192,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   confirmButtonName: 'Yes, Delete Account',
                   cancleButtonName: 'No, Cancel',
                   img: '',
-                  yesTap: () {},
+                  yesTap: () {
+                    deleteAccountRx.deleteAccount().waitingForSucess().then((
+                      sucess,
+                    ) {
+                      if (sucess) {
+                        ToastUtil.showLongToast("Delete your account ");
+                        NavigationService.navigateToReplacementUntil(
+                          Routes.loginScreen,
+                        );
+                      }
+                    });
+                  },
                   noTap: () {
                     NavigationService.goBack;
                   },

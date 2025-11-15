@@ -1,12 +1,17 @@
+import 'dart:io';
+
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/edit_profile/presentation/widget/custom_profile_image_picker_widget.dart';
+import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -59,64 +64,90 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
-        child: Column(
-          children: [
-            ProfileImagePicker(
-              imageNotifier: imagePath,
-              placeholderUrl:
-                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
-              onTap: () {
-                showPickImageBottomSheet(context, imagePath);
-              },
-            ),
-            UIHelper.verticalSpace(32.h),
-            CustomFormField(
-              fillColor: AppColor.cFFFFFF,
-              controller: _nameController,
-              hintText: "Enter you name",
-              hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
-                fontSize: 14.sp,
-                color: AppColor.c6C757D,
-              ),
-            ),
-            UIHelper.verticalSpace(12.h),
-            CustomFormField(
-              fillColor: AppColor.cFFFFFF,
-              controller: _emailController,
-              hintText: "Enter you email",
-              hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
-                fontSize: 14.sp,
-                color: AppColor.c6C757D,
-              ),
-            ),
-            UIHelper.verticalSpace(12.h),
-            CustomFormField(
-              fillColor: AppColor.cFFFFFF,
-              controller: _phoneController,
-              hintText: "Enter you number",
-              hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
-                fontSize: 14.sp,
-                color: AppColor.c6C757D,
-              ),
-            ),
-            UIHelper.verticalSpace(12.h),
-            CustomFormField(
-              fillColor: AppColor.cFFFFFF,
-              controller: _areaController,
-              hintText: "Enter you area",
-              hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro.copyWith(
-                fontSize: 14.sp,
-                color: AppColor.c6C757D,
-              ),
-            ),
+        child: StreamBuilder(
+          stream: getProfileRx.getProfileStream,
+          builder: (context, snapShot) {
+            if (snapShot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            } else if (snapShot.hasData) {
+              ProfileResponse response = snapShot.data;
+              _nameController.text = response.data?.fullName ?? '';
+              _emailController.text = response.data?.email ?? '';
+              _phoneController.text = response.data?.phoneNumber ?? '';
+              _areaController.text = response.data?.address ?? '';
+              return Column(
+                children: [
+                  ProfileImagePicker(
+                    imageNotifier: imagePath,
+                    placeholderUrl: response.data?.avatar ?? "",
+                    onTap: () {
+                      showPickImageBottomSheet(context, imagePath);
+                    },
+                  ),
+                  UIHelper.verticalSpace(32.h),
+                  CustomFormField(
+                    fillColor: AppColor.cFFFFFF,
+                    controller: _nameController,
+                    hintText: "Enter you name",
+                    hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
+                        .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
+                  ),
+                  UIHelper.verticalSpace(12.h),
+                  CustomFormField(
+                    isRead: true,
+                    fillColor: AppColor.cFFFFFF,
+                    controller: _emailController,
+                    hintText: "Enter you email",
+                    hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
+                        .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
+                  ),
+                  UIHelper.verticalSpace(12.h),
+                  CustomFormField(
+                    fillColor: AppColor.cFFFFFF,
+                    controller: _phoneController,
+                    hintText: "Enter you number",
+                    hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
+                        .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
+                  ),
+                  UIHelper.verticalSpace(12.h),
+                  CustomFormField(
+                    fillColor: AppColor.cFFFFFF,
+                    controller: _areaController,
+                    hintText: "Enter you area",
+                    hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
+                        .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
+                  ),
 
-            UIHelper.verticalSpace(40.h),
-            CustomButton(
-              onTap: () {},
-              btnName: "Save Changes",
-              borderRadius: 100.r,
-            ),
-          ],
+                  UIHelper.verticalSpace(40.h),
+                  CustomButton(
+                    onTap: () {
+                      editProfileRx
+                          .editProfile(
+                            name: _nameController.text,
+                            phone: _phoneController.text,
+                            address: _areaController.text,
+                            image:
+                                imagePath.value != null
+                                    ? File(imagePath.value!.path)
+                                    : null,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              NavigationService.goBack;
+                              getProfileRx.getProfile();
+                            }
+                          });
+                    },
+                    btnName: "Save Changes",
+                    borderRadius: 100.r,
+                  ),
+                ],
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
         ),
       ),
     );

@@ -2,8 +2,10 @@ import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/change_pass_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -76,8 +78,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                         onTap: () => provider.toggleOldPassword(),
                         child: SvgPicture.asset(
                           provider.oldPass
-                              ? Assets.icons.eyeClose
-                              : Assets.icons.eyeClose,
+                              ? Assets.icons.hideEyeIcons
+                              : Assets.icons.openEyeIcons,
                           width: 24.w,
                         ),
                       ),
@@ -85,8 +87,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter a password';
-                      } else if (value.length < 8) {
-                        return 'Password must be at least 8 characters';
+                      } else if (value.length < 6) {
+                        return 'Password must be at least 6 characters';
                       }
                       return null;
                     },
@@ -111,8 +113,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                         onTap: () => provider.toggleCurrentPassword(),
                         child: SvgPicture.asset(
                           provider.isCurrenPass
-                              ? Assets.icons.eyeClose
-                              : Assets.icons.eyeClose,
+                              ? Assets.icons.hideEyeIcons
+                              : Assets.icons.openEyeIcons,
                           width: 24.w,
                         ),
                       ),
@@ -120,8 +122,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter a password';
-                      } else if (value.length < 8) {
-                        return 'Password must be at least 8 characters';
+                      } else if (value.length < 6) {
+                        return 'Password must be at least 6 characters';
                       }
                       return null;
                     },
@@ -146,8 +148,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                         onTap: () => provider.toggleChangePassword(),
                         child: SvgPicture.asset(
                           provider.changePass
-                              ? Assets.icons.eyeClose
-                              : Assets.icons.eyeClose,
+                              ? Assets.icons.hideEyeIcons
+                              : Assets.icons.openEyeIcons,
                           width: 24.w,
                         ),
                       ),
@@ -164,7 +166,23 @@ class _ChangePasswordState extends State<ChangePassword> {
                 },
               ),
               UIHelper.verticalSpace(36.h),
-              CustomButton(onTap: () {}, btnName: "Save"),
+              CustomButton(
+                onTap: () {
+                  changePassRx
+                      .changePass(
+                        oldPass: _oldPasswordController.text,
+                        newPass: _passwordController.text,
+                        confirmPass: _confirmPasswordController.text,
+                      )
+                      .waitingForSucess()
+                      .then((success) {
+                        if (success) {
+                          NavigationService.goBack;
+                        }
+                      });
+                },
+                btnName: "Save",
+              ),
             ],
           ),
         ),
