@@ -53,20 +53,11 @@ final class LoginRx extends RxResponseInt<LoginResponse> {
   handleErrorWithReturn(error) {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
-        errorMessage =
-            error.response?.data['message'] ??
-            "Please check your email and password";
-        ToastUtil.showLongToast(error.response!.data['message']);
+        ToastUtil.showLongToast(error.response?.data['message']);
       } else if (error.response!.data['code'] == 403) {
-        errorMessage =
-            error.response?.data['message'] ??
-            "Please check your email and password";
-        ToastUtil.showLongToast(error.response!.data['message']);
+        ToastUtil.showLongToast(error.response?.data['message']);
       } else {
-        errorMessage =
-            error.response?.data['message'] ??
-            "Please check your email and password";
-        ToastUtil.showLongToast(error.response!.data['message']);
+        ToastUtil.showLongToast(error.response?.data['message']);
       }
     }
     // log(error.toString());

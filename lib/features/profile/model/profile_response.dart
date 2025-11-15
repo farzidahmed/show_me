@@ -50,7 +50,7 @@ class Data {
     String? fullName;
     String? email;
     String? phoneNumber;
-    dynamic avatar;
+    String? avatar;
     String? address;
     DateTime? createdAt;
     DateTime? updatedAt;
@@ -71,7 +71,7 @@ class Data {
         String? fullName,
         String? email,
         String? phoneNumber,
-        dynamic avatar,
+        String? avatar,
         String? address,
         DateTime? createdAt,
         DateTime? updatedAt,

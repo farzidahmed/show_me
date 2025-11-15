@@ -91,6 +91,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/head_phone_icons.svg
   String get headPhoneIcons => 'assets/icons/head_phone_icons.svg';
 
+  /// File path: assets/icons/hide_eye_icons.svg
+  String get hideEyeIcons => 'assets/icons/hide_eye_icons.svg';
+
   /// File path: assets/icons/home_bold (3).svg
   String get homeBold3 => 'assets/icons/home_bold (3).svg';
 
@@ -117,6 +120,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/notification_icons.svg
   String get notificationIcons => 'assets/icons/notification_icons.svg';
+
+  /// File path: assets/icons/open_eye_icons.svg
+  String get openEyeIcons => 'assets/icons/open_eye_icons.svg';
 
   /// File path: assets/icons/pass.svg
   String get pass => 'assets/icons/pass.svg';
@@ -193,6 +199,7 @@ class $AssetsIconsGen {
         googleIcon6,
         googleMaps,
         headPhoneIcons,
+        hideEyeIcons,
         homeBold3,
         homeFill4,
         infoIcons,
@@ -202,6 +209,7 @@ class $AssetsIconsGen {
         mapsIcons,
         menuIcon,
         notificationIcons,
+        openEyeIcons,
         pass,
         passIcon,
         peopleIcon,

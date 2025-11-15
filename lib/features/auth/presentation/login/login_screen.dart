@@ -92,8 +92,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           padding: EdgeInsets.all(12.sp),
                           child: SvgPicture.asset(
                             provider.isPassVisible
-                                ? Assets.icons.eyeClose
-                                : Assets.icons.eyeClose,
+                                ? Assets.icons.hideEyeIcons
+                                : Assets.icons.openEyeIcons,
                           ),
                         ),
                       ),
@@ -121,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
-                UIHelper.verticalSpace(140.h),
+                UIHelper.verticalSpace(100.h),
                 CustomButton(
                   onTap: () {
                     try {

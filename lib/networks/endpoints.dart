@@ -29,9 +29,10 @@ final class EndPoints {
   static String resendForgetOtp() => "/resend-otp";
   static String resetPassword() => "account/password-reset/set-new-password/";
   static String userProfile() => "profiles/profile/";
-  static String editProfile() => "/update-profile";
+  static String editProfile() => "profiles/profile/";
+  static String changePassword() => "account/change-password/";
   static String logout() => "/account/logout/";
-  static String deleteAccount() => "/delete-profile";
+  static String deleteAccount() => "profiles/account/delete/";
   static String getPrivacy() => "/privacy-policy";
   static String getTerms() => "/terms-and-condition";
   static String getFaq() => "/faqs";
