@@ -12,7 +12,7 @@ import 'package:claradonaldson_app/features/booking_card_details/presentation/wi
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
-import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_trip_widget.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';

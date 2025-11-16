@@ -6,10 +6,16 @@ import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
+import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
+import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
+import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:rxdart/rxdart.dart';
 
 SignupRx signupRx = SignupRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
@@ -45,4 +51,20 @@ ChangePassRx changePassRx = ChangePassRx(
 DeleteAccountRx deleteAccountRx = DeleteAccountRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+AddTripRx addTripRx = AddTripRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetTripDetailsRx getTripDetailsRx = GetTripDetailsRx(
+  empty: TripDetailsResponse(),
+  dataFetcher: BehaviorSubject<TripDetailsResponse>(),
+);
+AddBookingRx addBookingRx = AddBookingRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetTripRx getTripRx = GetTripRx(
+  empty: GetTripResponse(),
+  dataFetcher: BehaviorSubject<GetTripResponse>(),
 );

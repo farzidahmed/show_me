@@ -34,6 +34,7 @@ class CustomDestinationCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width: 320.w,
         decoration: BoxDecoration(
           color: AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),
