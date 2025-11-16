@@ -8,8 +8,11 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -107,6 +110,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(14.r),
                         topRight: Radius.circular(14.r),
+                        bottomLeft: Radius.circular(14.r),
+                        bottomRight: Radius.circular(14.r),
                       ),
                       child: Image.file(
                         File(value.path),
@@ -127,6 +132,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
             UIHelper.verticalSpace(8.h),
             CustomFormField(
+              textInputAction: TextInputAction.next,
+
               hintText: "Summer in Paris",
               controller: _tripNameController,
             ),
@@ -140,8 +147,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
             UIHelper.verticalSpace(8.h),
             CustomFormField(
+              textInputAction: TextInputAction.next,
+
               hintText: "Paris, France",
-              controller: _descriptionController,
+              controller: _destinationController,
             ),
             UIHelper.verticalSpace(20.h),
             Row(
@@ -159,6 +168,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
                       UIHelper.verticalSpace(8.h),
                       CustomFormField(
+                        textInputAction: TextInputAction.next,
+
                         controller: _startDateController,
                         hintText: "Paris, France",
                         prefixIcon: GestureDetector(
@@ -174,7 +185,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               setState(() {
                                 selectedDate = picked;
                                 // Format the date if needed
-                                _startDateController.text = formatDate(
+                                _startDateController.text = formatDateYear(
                                   selectedDate,
                                 );
                                 // "${picked.year}-${picked.month}-${picked.day}";
@@ -200,6 +211,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
                       UIHelper.verticalSpace(8.h),
                       CustomFormField(
+                        textInputAction: TextInputAction.next,
+
                         controller: _endDateController,
                         hintText: "Paris, France",
                         prefixIcon: GestureDetector(
@@ -215,7 +228,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               setState(() {
                                 selectedDate = picked;
                                 // Format the date if needed
-                                _endDateController.text = formatDate(
+                                _endDateController.text = formatDateYear(
                                   selectedDate,
                                 );
                                 // "${picked.year}-${picked.month}-${picked.day}";
@@ -240,6 +253,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             CustomFormField(
+              textInputAction: TextInputAction.done,
               controller: _descriptionController,
               hintText: "Add notes about your trip...",
               maxline: 3,
@@ -258,7 +272,32 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(onTap: () {}, btnName: 'Create Trip'),
+                  child: CustomButton(
+                    onTap: () {
+                      addTripRx
+                          .addTrip(
+                            tripName: _tripNameController.text,
+                            destination: _destinationController.text,
+                            startDate: _startDateController.text,
+                            endDate: _endDateController.text,
+                            description: _descriptionController.text,
+                            image:
+                                imagePath.value == null
+                                    ? null
+                                    : File(imagePath.value!.path),
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast(
+                                "Trip Added Successfully",
+                              );
+                              NavigationService.goBack;
+                            }
+                          });
+                    },
+                    btnName: 'Create Trip',
+                  ),
                 ),
               ],
             ),

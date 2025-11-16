@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_booking_date_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -9,8 +10,10 @@ import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   const TripDetailsScreen({super.key});
@@ -34,6 +37,12 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   int isSelectedDate = 0;
 
   @override
+  void initState() {
+    getTripDetailsRx.getTripDetails();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
@@ -49,12 +58,33 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomTripDetailsHeadWidget(
-              img:
-                  "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
-              tile: "Santorini, Greece",
-              onTap: () {
-                showEditTripDialog(context: context);
+            StreamBuilder(
+              stream: getTripDetailsRx.getTripDetailsStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return Shimmer.fromColors(
+                    baseColor: Colors.grey.shade300,
+                    highlightColor: Colors.grey.shade100,
+                    child: CustomTripDetailsHeadWidget(
+                      img:
+                          "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
+                      tile: "Loading...",
+                      onTap: () {},
+                    ),
+                  );
+                } else if (snapShot.hasData) {
+                  TripDetailsResponse tripDetails = snapShot.data;
+                  return CustomTripDetailsHeadWidget(
+                    img: tripDetails.data?.image ?? "",
+                    //   "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
+                    tile: tripDetails.data?.tripName ?? "",
+                    onTap: () {
+                      showEditTripDialog(context: context);
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
             ),
             UIHelper.verticalSpace(16.h),
@@ -182,7 +212,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       floatingActionButton: GestureDetector(
         onTap: () {
           //  showPickImageBottomSheet(context, imagePath);
-          showEditTripDialog(context: context);
+          //  showEditTripDialog(context: context);
+          showAddbookingDialog(context: context);
         },
         child: Container(
           height: 48.h,

@@ -6,8 +6,11 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,26 +24,29 @@ class CustomAddBookingWidget extends StatefulWidget {
 }
 
 class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
-  final _tripNameController = TextEditingController();
+  final _bookingName = TextEditingController();
 
-  final _destinationController = TextEditingController();
+  final _dateController = TextEditingController();
 
-  final _startDateController = TextEditingController();
+  final _startTimeController = TextEditingController();
 
-  final _endDateController = TextEditingController();
+  final _endTimeController = TextEditingController();
 
   final _confirmationController = TextEditingController();
+  final _destinationController = TextEditingController();
+  final _notesController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
   TimeOfDay selectedTime = TimeOfDay.now();
 
   @override
   void dispose() {
-    _tripNameController.dispose();
-    _destinationController.dispose();
-    _startDateController.dispose();
-    _endDateController.dispose();
+    _bookingName.dispose();
+    _startTimeController.dispose();
+    _endTimeController.dispose();
     _confirmationController.dispose();
+    _notesController.dispose();
+    _destinationController.dispose();
     super.dispose();
   }
 
@@ -80,7 +86,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
             UIHelper.verticalSpace(8.h),
             CustomFormField(
               hintText: "Flight to Athens",
-              controller: _tripNameController,
+              controller: _bookingName,
             ),
             UIHelper.verticalSpace(20.h),
             Text(
@@ -92,8 +98,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
             UIHelper.verticalSpace(8.h),
             CustomFormField(
-              controller: _startDateController,
-              hintText: "Paris, France",
+              controller: _dateController,
+              hintText: "Select Date",
               prefixIcon: GestureDetector(
                 onTap: () async {
                   final DateTime? picked = await showDatePicker(
@@ -107,7 +113,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                     setState(() {
                       selectedDate = picked;
                       // Format the date if needed
-                      _startDateController.text = formatDate(selectedDate);
+                      _dateController.text = formatDateYear(selectedDate);
                       // "${picked.year}-${picked.month}-${picked.day}";
                     });
                     log("Date $selectedDate");
@@ -126,7 +132,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
             UIHelper.verticalSpace(8.h),
             CustomFormField(
               hintText: "Paris, France",
-              controller: _confirmationController,
+              controller: _destinationController,
             ),
             UIHelper.verticalSpace(20.h),
             Row(
@@ -144,7 +150,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
                       UIHelper.verticalSpace(8.h),
                       CustomFormField(
-                        controller: _startDateController,
+                        controller: _startTimeController,
                         hintText: "Paris, France",
                         prefixIcon: GestureDetector(
                           onTap: () async {
@@ -158,9 +164,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                               setState(() {
                                 selectedTime = picked;
                                 // Format the date if needed
-                                _startDateController.text = formatedTime(
-                                  selectedTime,
-                                );
+                                _startTimeController
+                                    .text = formatTimeOfDay24Hour(selectedTime);
                                 // "${picked.year}-${picked.month}-${picked.day}";
                               });
                               log("Date $selectedTime");
@@ -184,7 +189,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
                       UIHelper.verticalSpace(8.h),
                       CustomFormField(
-                        controller: _endDateController,
+                        controller: _endTimeController,
                         hintText: "Paris, France",
                         prefixIcon: GestureDetector(
                           onTap: () async {
@@ -198,7 +203,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                               setState(() {
                                 selectedTime = picked;
                                 // Format the date if needed
-                                _endDateController.text = formatedTime(
+                                _endTimeController.text = formatedTime(
                                   selectedTime,
                                 );
                                 // "${picked.year}-${picked.month}-${picked.day}";
@@ -221,10 +226,23 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(20.h),
+            UIHelper.verticalSpace(8.h),
             CustomFormField(
               controller: _confirmationController,
               hintText: "ABC123",
+            ),
+            UIHelper.verticalSpace(20.h),
+            Text(
+              "Travel Notes (optional)",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c1A1A1A,
+              ),
+            ),
+            UIHelper.verticalSpace(8.h),
+            CustomFormField(
+              maxline: 3,
+              controller: _notesController,
+              hintText: "notes here",
             ),
             UIHelper.verticalSpace(20.h),
             Row(
@@ -240,7 +258,30 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(onTap: () {}, btnName: 'Create Booking'),
+                  child: CustomButton(
+                    onTap: () {
+                      addBookingRx
+                          .addBooking(
+                            bookingName: _bookingName.text,
+                            date: _dateController.text,
+                            destination: _destinationController.text,
+                            startTime: _startTimeController.text,
+                            endTime: _endTimeController.text,
+                            confirmationNumber: _confirmationController.text,
+                            travelNotes: _notesController.text,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast(
+                                'Booking Added Successfully',
+                              );
+                              NavigationService.goBack;
+                            }
+                          });
+                    },
+                    btnName: 'Create Booking',
+                  ),
                 ),
               ],
             ),

@@ -36,4 +36,10 @@ final class EndPoints {
   static String getPrivacy() => "/privacy-policy";
   static String getTerms() => "/terms-and-condition";
   static String getFaq() => "/faqs";
+
+  // trip
+  static String addTrip() => "home/trips/create/";
+  static String tripDetails() => "home/trips/3/";
+  static String addBooking() => "home/trips/2/bookings/create/";
+  static String getTrip(String status) => "home/trips/?status=$status";
 }
