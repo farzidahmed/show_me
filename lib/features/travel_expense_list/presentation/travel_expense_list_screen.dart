@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/reimburse_screen.dart';
@@ -83,7 +85,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                       subtitle: "Paid by You",
                       iconPath: Assets.icons.planIcon,
                       onTap: () {
-                        print("Card tapped");
+                        log("Card tapped");
                       },
                       onEdit: () {
                         showEditExpense(context: context);

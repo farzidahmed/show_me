@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/widget/custom_reimburse_card_widget.dart';
@@ -39,7 +41,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
           amount: "\$150.00",
           buttonText: "Reimburse",
           onPressed: () {
-            print("Reimburse button tapped!");
+            log("Reimburse button tapped!");
           },
         ),
         UIHelper.verticalSpace(58.h),

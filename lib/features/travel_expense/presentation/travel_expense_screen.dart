@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_travel_expenseTile_widget.dart';
@@ -44,7 +46,7 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                     peopleIconPath: Assets.icons.peopleIcon,
                     editIconPath: Assets.icons.editIcon4,
                     onEdit: () {
-                      print("Edit tapped!");
+                      log("Edit tapped!");
                     },
                     onTap: () {
                       NavigationService.navigateTo(

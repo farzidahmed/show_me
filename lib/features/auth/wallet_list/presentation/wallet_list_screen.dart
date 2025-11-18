@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -56,7 +58,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                     showEditDocumentes(context: context);
                   },
                   onDelete: () {
-                    print("Delete pressed");
+                    log("Delete pressed");
                   },
                 );
               },

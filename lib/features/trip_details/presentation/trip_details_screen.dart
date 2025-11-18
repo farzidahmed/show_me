@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_booking_date_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
@@ -16,7 +17,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
 class TripDetailsScreen extends StatefulWidget {
-  const TripDetailsScreen({super.key});
+  final int id;
+  const TripDetailsScreen({super.key, required this.id});
 
   @override
   State<TripDetailsScreen> createState() => _TripDetailsScreenState();
@@ -39,6 +41,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   @override
   void initState() {
     getTripDetailsRx.getTripDetails();
+    getBookingRx.getBooking(id: 2);
     super.initState();
   }
 
@@ -79,7 +82,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     //   "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
                     tile: tripDetails.data?.tripName ?? "",
                     onTap: () {
-                      showEditTripDialog(context: context);
+                      showEditTripDialog(
+                        context: context,
+                        id: tripDetails.data?.id ?? 0,
+                      );
                     },
                   );
                 } else {
@@ -188,22 +194,36 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             ),
 
             UIHelper.verticalSpace(16.h),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: 3,
-              itemBuilder: (context, index) {
-                return CustomBookingCardTileWidget(
-                  title: "Flight to Athens",
-                  time: "6:30 AM - 2:15 PM",
-                  confirmation: "Confirmation: ABC123",
-                  iconPath: Assets.icons.planIcon,
-                  onTap: () {
-                    NavigationService.navigateTo(
-                      Routes.bookingCardDetailsScreen,
-                    );
-                  },
-                );
+            StreamBuilder(
+              stream: getBookingRx.getBookingStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return SizedBox.shrink();
+                } else if (snapShot.hasData) {
+                  BookingResponse response = snapShot.data;
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: response.data?.length,
+                    itemBuilder: (context, index) {
+                      final data = response.data?[index];
+                      return CustomBookingCardTileWidget(
+                        title: data?.bookingName ?? "",
+                        time:
+                            "${data?.startTime ?? ""} - ${data?.endTime ?? ""}",
+                        confirmation: data?.confirmationNumber ?? "",
+                        iconPath: Assets.icons.planIcon,
+                        onTap: () {
+                          NavigationService.navigateTo(
+                            Routes.bookingCardDetailsScreen,
+                          );
+                        },
+                      );
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
             ),
           ],

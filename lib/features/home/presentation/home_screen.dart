@@ -108,8 +108,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               }
                               if (trip?.status == "upcoming") {
                                 String formatDate(String? dateString) {
-                                  if (dateString == null || dateString.isEmpty)
+                                  if (dateString == null ||
+                                      dateString.isEmpty) {
                                     return "";
+                                  }
 
                                   try {
                                     DateTime date = DateTime.parse(dateString);
@@ -180,8 +182,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             }
                             if (currentTrip?.status == "current") {
                               String formatDate(String? dateString) {
-                                if (dateString == null || dateString.isEmpty)
+                                if (dateString == null || dateString.isEmpty) {
                                   return "";
+                                }
 
                                 try {
                                   DateTime date = DateTime.parse(dateString);
@@ -194,6 +197,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               }
 
                               return CustomTripCardWidget(
+                                onTap: () {
+                                  NavigationService.navigateToWithArgs(
+                                    Routes.tripDetailsScreen,
+                                    {'id': currentTrip?.id ?? ""},
+                                  );
+                                },
                                 title: currentTrip?.tripName ?? "",
                                 location: currentTrip?.destination ?? "",
                                 dateRange:
@@ -238,8 +247,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             }
                             if (currentTrip?.status == "past") {
                               String formatDate(String? dateString) {
-                                if (dateString == null || dateString.isEmpty)
+                                if (dateString == null || dateString.isEmpty) {
                                   return "";
+                                }
 
                                 try {
                                   DateTime date = DateTime.parse(dateString);
