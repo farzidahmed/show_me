@@ -14,7 +14,7 @@ class CustomExpanse extends StatelessWidget {
   final VoidCallback? onEdit;
 
   const CustomExpanse({
-    Key? key,
+    super.key,
     required this.title,
     required this.amount,
     required this.subtitle,
@@ -22,7 +22,7 @@ class CustomExpanse extends StatelessWidget {
 
     this.onTap,
     this.onEdit,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

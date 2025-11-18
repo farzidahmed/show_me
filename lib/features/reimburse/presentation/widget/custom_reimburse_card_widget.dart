@@ -14,14 +14,14 @@ class ReimburseCard extends StatelessWidget {
   final VoidCallback? onPressed;
 
   const ReimburseCard({
-    Key? key,
+    super.key,
     required this.imageUrl,
     required this.textPrefix,
     required this.personName,
     required this.amount,
     this.buttonText = "Reimburse",
     this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

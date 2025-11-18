@@ -14,7 +14,11 @@ import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_trip_edit/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_update_booking/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -52,10 +56,7 @@ DeleteAccountRx deleteAccountRx = DeleteAccountRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );
-AddTripRx addTripRx = AddTripRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
-);
+AddTripRx addTripRx = AddTripRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
 GetTripDetailsRx getTripDetailsRx = GetTripDetailsRx(
   empty: TripDetailsResponse(),
   dataFetcher: BehaviorSubject<TripDetailsResponse>(),
@@ -67,4 +68,16 @@ AddBookingRx addBookingRx = AddBookingRx(
 GetTripRx getTripRx = GetTripRx(
   empty: GetTripResponse(),
   dataFetcher: BehaviorSubject<GetTripResponse>(),
+);
+GetBookingRx getBookingRx = GetBookingRx(
+  empty: BookingResponse(),
+  dataFetcher: BehaviorSubject<BookingResponse>(),
+);
+EditTripRx editTripRx = EditTripRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+UpdateBookingRx updateBookingRx = UpdateBookingRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );

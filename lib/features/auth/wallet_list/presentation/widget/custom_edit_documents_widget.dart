@@ -54,6 +54,7 @@ class _CustomEditDocumentesWidgetState extends State<CustomEditDocumentesWidget>
       // here like this to show warning to user
       // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(
+        // ignore: use_build_context_synchronously
         context,
       ).showSnackBar(const SnackBar(content: Text('Please select file')));
     }

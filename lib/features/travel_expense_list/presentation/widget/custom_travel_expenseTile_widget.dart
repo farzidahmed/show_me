@@ -1,4 +1,3 @@
-
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,8 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
     required this.participants,
     required this.peopleIconPath,
     required this.editIconPath,
-    this.onEdit, this.onTap,
+    this.onEdit,
+    this.onTap,
   });
 
   @override
@@ -28,7 +28,7 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap:onTap ,
+      onTap: onTap,
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 20.w),
         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
@@ -61,7 +61,11 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
                   SizedBox(height: 4.h),
                   Row(
                     children: [
-                      SvgPicture.asset(peopleIconPath, height: 16.h, width: 16.w),
+                      SvgPicture.asset(
+                        peopleIconPath,
+                        height: 16.h,
+                        width: 16.w,
+                      ),
                       SizedBox(width: 4.w),
                       Expanded(
                         child: Text(
