@@ -13,6 +13,8 @@ import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.da
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
+import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
@@ -80,4 +82,8 @@ EditTripRx editTripRx = EditTripRx(
 UpdateBookingRx updateBookingRx = UpdateBookingRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+GetExpenseRx getExpenseRx = GetExpenseRx(
+  empty: GetExpenseListResponse(),
+  dataFetcher: BehaviorSubject<GetExpenseListResponse>(),
 );

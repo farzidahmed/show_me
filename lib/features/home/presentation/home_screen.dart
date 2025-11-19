@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -40,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    log("response");
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(

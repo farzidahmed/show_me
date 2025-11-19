@@ -12,6 +12,7 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
   final String editIconPath;
   final VoidCallback? onEdit;
   final VoidCallback? onTap;
+  final bool? isEdit;
   const CustomTravelExpenseTIleWidget({
     super.key,
     required this.title,
@@ -21,6 +22,7 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
     required this.editIconPath,
     this.onEdit,
     this.onTap,
+    this.isEdit,
   });
 
   @override
@@ -80,10 +82,15 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
                 ],
               ),
             ),
-            GestureDetector(
-              onTap: onEdit,
-              child: SvgPicture.asset(editIconPath, height: 20.h, width: 20.w),
-            ),
+            if (isEdit == true)
+              GestureDetector(
+                onTap: onEdit,
+                child: SvgPicture.asset(
+                  editIconPath,
+                  height: 20.h,
+                  width: 20.w,
+                ),
+              ),
           ],
         ),
       ),

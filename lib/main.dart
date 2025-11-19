@@ -99,7 +99,7 @@ class UtillScreenMobile extends StatelessWidget {
       builder: (_, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Priche',
+          title: 'Show me',
           theme: ThemeData(
             primarySwatch: CustomTheme.kToDark,
             primaryColor: AppColor.primaryCOlor,
