@@ -13,7 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BookingCardDetailsScreen extends StatefulWidget {
-  const BookingCardDetailsScreen({super.key});
+  final String titile;
+  const BookingCardDetailsScreen({super.key, required this.titile});
 
   @override
   State<BookingCardDetailsScreen> createState() =>
@@ -38,7 +39,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             ),
             Expanded(
               child: Text(
-                "Flight to Athens",
+                widget.titile,
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
             ),

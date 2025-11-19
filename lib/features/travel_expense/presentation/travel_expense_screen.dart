@@ -2,12 +2,15 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_travel_expenseTile_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 class TravelExpenseScreen extends StatefulWidget {
   const TravelExpenseScreen({super.key});
@@ -17,6 +20,12 @@ class TravelExpenseScreen extends StatefulWidget {
 }
 
 class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
+  @override
+  void initState() {
+    getExpenseRx.getExpense();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,30 +42,62 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: ListView.builder(
-              itemCount: 3,
-              itemBuilder: (context, index) {
+          StreamBuilder(
+            stream: getExpenseRx.getTripDetailsStream,
+            builder: (context, snapShot) {
+              if (snapShot.connectionState == ConnectionState.waiting) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: 16.h),
-                  child: CustomTravelExpenseTIleWidget(
-                    title: "Greek Islands",
-                    dateRange: "Jul 15 - 22, 2025",
-                    participants: "You, Dominic, Clara",
-                    peopleIconPath: Assets.icons.peopleIcon,
-                    editIconPath: Assets.icons.editIcon4,
-                    onEdit: () {
-                      log("Edit tapped!");
-                    },
-                    onTap: () {
-                      NavigationService.navigateTo(
-                        Routes.travelExpenseListScreen,
+                  padding: EdgeInsets.only(top: 200.h),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              } else if (snapShot.hasData) {
+                GetExpenseListResponse response = snapShot.data;
+                return Expanded(
+                  child: ListView.builder(
+                    itemCount: response.data?.length,
+                    itemBuilder: (context, index) {
+                      final data = response.data?[index];
+                      String formatDate(String? dateString) {
+                        if (dateString == null || dateString.isEmpty) {
+                          return "";
+                        }
+
+                        try {
+                          DateTime date = DateTime.parse(dateString);
+                          return DateFormat(
+                            'MMM dd, yyyy',
+                          ).format(date); // Jul 15, 2025
+                        } catch (e) {
+                          return dateString; // Parse na hole original string return korbe
+                        }
+                      }
+
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 16.h),
+                        child: CustomTravelExpenseTIleWidget(
+                          title: data?.tripName ?? "",
+                          dateRange:
+                              "${formatDate(data?.startDate.toString() ?? "")} - ${formatDate(data?.endDate.toString())}",
+                          participants: "You, Dominic, Clara",
+                          peopleIconPath: Assets.icons.peopleIcon,
+                           editIconPath: Assets.icons.editIcon4,
+                          onEdit: () {
+                            log("Edit tapped!");
+                          },
+                          onTap: () {
+                            NavigationService.navigateTo(
+                              Routes.travelExpenseListScreen,
+                            );
+                          },
+                        ),
                       );
                     },
                   ),
                 );
-              },
-            ),
+              } else {
+                return SizedBox.shrink();
+              }
+            },
           ),
         ],
       ),

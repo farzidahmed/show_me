@@ -214,8 +214,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                         confirmation: data?.confirmationNumber ?? "",
                         iconPath: Assets.icons.planIcon,
                         onTap: () {
-                          NavigationService.navigateTo(
+                          NavigationService.navigateToWithArgs(
                             Routes.bookingCardDetailsScreen,
+                            {'titile': data?.bookingName ?? ""},
                           );
                         },
                       );
