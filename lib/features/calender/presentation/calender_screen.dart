@@ -19,6 +19,9 @@ class CalenderScreen extends StatefulWidget {
 class _CalenderScreenState extends State<CalenderScreen> {
   DateTime focusedDay = DateTime.now();
   DateTime? selectedDay;
+  DateTime? _selectedDay;
+  DateTime? _rangeStartDay;
+  DateTime? _rangeEndDay;
 
   final Map<DateTime, List<String>> events = {
     DateTime(2024, 7, 15): ["Santorini Trip"],
@@ -32,6 +35,24 @@ class _CalenderScreenState extends State<CalenderScreen> {
   List<String> _eventsForDay(DateTime day) {
     final key = DateTime(day.year, day.month, day.day);
     return events[key] ?? [];
+  }
+
+  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+    if (!isSameDay(_selectedDay, selectedDay)) {
+      setState(() {
+        _selectedDay = selectedDay;
+        this.focusedDay = focusedDay;
+      });
+    }
+  }
+
+  void _onRangeSelecte(DateTime? start, DateTime? end, DateTime focous) {
+    setState(() {
+      _selectedDay = null;
+      focusedDay = focous;
+      _rangeStartDay = start;
+      _rangeEndDay = end;
+    });
   }
 
   @override
@@ -66,34 +87,35 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 firstDay: DateTime.utc(2020, 1, 1),
                 lastDay: DateTime.utc(2030, 12, 31),
                 focusedDay: focusedDay,
-                selectedDayPredicate: (day) => isSameDay(day, selectedDay),
+                selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
                 eventLoader: _eventsForDay,
                 startingDayOfWeek: StartingDayOfWeek.monday,
                 calendarFormat: CalendarFormat.month,
-
-                onDaySelected: (selected, focused) {
-                  setState(() {
-                    selectedDay = selected;
-                    focusedDay = focused;
-                  });
-                },
+                rangeStartDay: _rangeStartDay,
+                rangeEndDay: _rangeEndDay,
+                onRangeSelected: _onRangeSelecte,
+                rangeSelectionMode: RangeSelectionMode.toggledOn,
+                onDaySelected: _onDaySelected,
 
                 headerStyle: HeaderStyle(
                   titleCentered: true,
                   formatButtonVisible: false,
+
                   titleTextStyle: TextStyle(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w600,
                     color: AppColor.c1A1A1A,
                   ),
-                  leftChevronIcon: Icon(
-                    Icons.chevron_left,
-                    color: AppColor.c1A1A1A,
-                  ),
-                  rightChevronIcon: Icon(
-                    Icons.chevron_right,
-                    color: AppColor.c1A1A1A,
-                  ),
+                  leftChevronVisible: true,
+                  rightChevronVisible: true,
+                  // leftChevronIcon: Icon(
+                  //   Icons.chevron_left,
+                  //   color: AppColor.c1A1A1A,
+                  // ),
+                  // rightChevronIcon: Icon(
+                  //   Icons.chevron_right,
+                  //   color: AppColor.c1A1A1A,
+                  // ),
                 ),
 
                 daysOfWeekStyle: DaysOfWeekStyle(
@@ -110,40 +132,57 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 ),
 
                 calendarStyle: CalendarStyle(
-                  todayDecoration: const BoxDecoration(
+                  todayDecoration: BoxDecoration(
                     color: Colors.transparent,
                     shape: BoxShape.circle,
                   ),
                   selectedDecoration: BoxDecoration(
-                    color: AppColor.c2C57AA,
-                    shape: BoxShape.circle,
+                    color:
+                        Colors
+                            .transparent, // transparent so marker shows full width
+                    shape: BoxShape.rectangle,
                   ),
-                  markerDecoration: BoxDecoration(
-                    color: Colors.blue.shade50,
-                    borderRadius: BorderRadius.circular(6),
+                  selectedTextStyle: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
                   ),
-                  markerMargin: const EdgeInsets.only(top: 4),
-                  markersAlignment: Alignment.bottomCenter,
                 ),
-
                 calendarBuilders: CalendarBuilders(
                   markerBuilder: (context, date, events) {
                     if (events.isEmpty) return null;
-                    return Container(
-                      margin: const EdgeInsets.only(top: 4),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.blue.shade50,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        events.first.toString(),
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          color: Colors.blue.shade800,
+                    final isSelected = isSameDay(date, _selectedDay);
+                    return Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        width:
+                            isSelected
+                                ? double.infinity
+                                : null, // full width if selected
+                        padding: EdgeInsets.symmetric(
+                          vertical: 4,
+                          horizontal: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color:
+                              isSelected
+                                  ? Colors.blue.shade50
+                                  : Colors.blue.shade100,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          events.first.toString(),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 10,
+                            color:
+                                isSelected
+                                    ? Colors.blue.shade800
+                                    : Colors.blue.shade800,
+                            fontWeight:
+                                isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                          ),
                         ),
                       ),
                     );

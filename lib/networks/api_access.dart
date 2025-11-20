@@ -15,9 +15,12 @@ import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_invite_member/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_trip_edit/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_update_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
@@ -86,4 +89,12 @@ UpdateBookingRx updateBookingRx = UpdateBookingRx(
 GetExpenseRx getExpenseRx = GetExpenseRx(
   empty: GetExpenseListResponse(),
   dataFetcher: BehaviorSubject<GetExpenseListResponse>(),
+);
+InviteMemberRx inviteMemberRx = InviteMemberRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+ExpenseRx expenseRx = ExpenseRx(
+  empty: ExpenseResponse(),
+  dataFetcher: BehaviorSubject<ExpenseResponse>(),
 );

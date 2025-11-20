@@ -38,6 +38,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
   final _endDateController = TextEditingController();
 
   final _descriptionController = TextEditingController();
+  final _inviteMemberController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
 
@@ -48,6 +49,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
     _startDateController.dispose();
     _endDateController.dispose();
     _descriptionController.dispose();
+    _inviteMemberController.dispose();
     super.dispose();
   }
 
@@ -61,18 +63,18 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
           return SizedBox.shrink();
         } else if (snapShot.hasData) {
           TripDetailsResponse response = snapShot.data;
-          String formatDate(String? dateString) {
-            if (dateString == null || dateString.isEmpty) {
-              return "";
-            }
+          // String formatDate(String? dateString) {
+          //   if (dateString == null || dateString.isEmpty) {
+          //     return "";
+          //   }
 
-            try {
-              DateTime date = DateTime.parse(dateString);
-              return DateFormat('MMM dd, yyyy').format(date);
-            } catch (e) {
-              return dateString;
-            }
-          }
+          //   try {
+          //     DateTime date = DateTime.parse(dateString);
+          //     return DateFormat('MMM dd, yyyy').format(date);
+          //   } catch (e) {
+          //     return dateString;
+          //   }
+          // }
 
           _tripNameController.text = response.data?.tripName ?? "";
           _destinationController.text = response.data?.description ?? "";
@@ -294,22 +296,52 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
 
                   UIHelper.verticalSpace(8.h),
                   CustomFormField(
+                    textInputAction: TextInputAction.done,
+                    onFieldSubmitted: (_) {
+                      inviteMemberRx
+                          .inviteMember(
+                            email: _inviteMemberController.text,
+                            id: widget.id,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast("Invite friend");
+                            }
+                          });
+                    },
                     hintText: "Email",
-                    controller: _descriptionController,
-                    suffixIcon: Container(
-                      margin: EdgeInsets.all(4.sp),
-                      padding: EdgeInsets.symmetric(
-                        vertical: 12.h,
-                        horizontal: 16.w,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColor.c2C3E50,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Text(
-                        "Invite",
-                        style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.cFFFFFF),
+                    controller: _inviteMemberController,
+                    suffixIcon: GestureDetector(
+                      onTap: () {
+                        log("invite members");
+                        inviteMemberRx
+                            .inviteMember(
+                              email: _inviteMemberController.text,
+                              id: widget.id,
+                            )
+                            .waitingForSucess()
+                            .then((success) {
+                              if (success) {
+                                ToastUtil.showLongToast("Invite friend");
+                              }
+                            });
+                      },
+                      child: Container(
+                        margin: EdgeInsets.all(4.sp),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 12.h,
+                          horizontal: 16.w,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColor.c2C3E50,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Text(
+                          "Invite",
+                          style: TextFontStyle.headline16w500C9A9A9AsfPro
+                              .copyWith(color: AppColor.cFFFFFF),
+                        ),
                       ),
                     ),
                   ),
