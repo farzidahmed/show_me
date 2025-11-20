@@ -85,8 +85,8 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                             log("Edit tapped!");
                           },
                           onTap: () {
-                            NavigationService.navigateTo(
-                              Routes.travelExpenseListScreen,
+                            NavigationService.navigateToWithArgs(
+                              Routes.travelExpenseListScreen,{"id":data?.id??""}
                             );
                           },
                         ),

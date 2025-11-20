@@ -3,18 +3,21 @@ import 'dart:developer';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/reimburse_screen.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_expense_tile_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_toggle_row_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class TravelExpenseListScreen extends StatefulWidget {
-  const TravelExpenseListScreen({super.key});
+  final int id;
+  const TravelExpenseListScreen({super.key, required this.id});
 
   @override
   State<TravelExpenseListScreen> createState() =>
@@ -23,6 +26,12 @@ class TravelExpenseListScreen extends StatefulWidget {
 
 class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
   int selectedIndex = 0;
+
+  @override
+  void initState() {
+    expenseRx.expense(id: widget.id);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,29 +78,56 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
 
             UIHelper.verticalSpace(28.h),
             selectedIndex == 0
-                ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Monday, July 15",
-                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
-                    ),
-                    UIHelper.verticalSpace(16.h),
-                    CustomExpanse(
-                      title: "Aegean Airlines Flight",
-                      amount: "\$450.00",
-                      subtitle: "Paid by You",
-                      iconPath: Assets.icons.planIcon,
-                      onTap: () {
-                        log("Card tapped");
-                      },
-                      onEdit: () {
-                        showEditExpense(context: context);
-                      },
-                    ),
-                  ],
+                ? StreamBuilder(
+                  stream: expenseRx.getTripDetailsStream,
+                  builder: (context, snapShot) {
+                    if (snapShot.connectionState == ConnectionState.waiting) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (snapShot.hasData) {
+                      ExpenseResponse response = snapShot.data;
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: response.data?.length,
+                        itemBuilder: (context, index) {
+                          final date = response.data?[index];
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                date?.date ?? "",
+                                style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                    .copyWith(color: AppColor.c1A1A1A),
+                              ),
+                              UIHelper.verticalSpace(16.h),
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: date?.expenses?.length,
+                                itemBuilder: (context, index) {
+                                  final expense = date?.expenses?[index];
+                                  return CustomExpanse(
+                                    title: expense?.title ?? "",
+                                    amount: "\$${expense?.amount ?? ""}",
+                                    subtitle: expense?.paidBy ?? "",
+                                    iconPath: Assets.icons.planIcon,
+                                    onTap: () {
+                                      log("Card tapped");
+                                    },
+                                    onEdit: () {
+                                      showEditExpense(context: context);
+                                    },
+                                  );
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    } else {
+                      return SizedBox.shrink();
+                    }
+                  },
                 )
                 : ReimburseScreen(),
           ],

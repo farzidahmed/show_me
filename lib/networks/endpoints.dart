@@ -48,4 +48,11 @@ final class EndPoints {
 
   //Expense
   static String expenselist() => "home/trips/";
+
+  // invite member
+    static String inviteMember(int id) => "home/trip/$id/invite/";
+
+  // expense 
+   static String expense(int id) => "expenses/trip/$id/expenses/";
+
 }

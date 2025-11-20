@@ -172,13 +172,14 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => AddToListScreen());
       case Routes.travelExpenseListScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: TravelExpenseListScreen(),
+              widget: TravelExpenseListScreen(id: args ['id'],),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => TravelExpenseListScreen(),
+              builder: (context) => TravelExpenseListScreen(id: args ['id']),
             );
       case Routes.profileScreen:
         return Platform.isAndroid
