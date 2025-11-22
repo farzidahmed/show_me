@@ -5,6 +5,7 @@ import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_destination_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_home_headling_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_trip_card_widget.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/home_emty_message.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -27,6 +28,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     getTripRx.getTrip(status: "current");
+    getTripRx.getTrip(status: "upcoming");
+
+    // Current
+
+    // Past
+      getTripRx.getTrip(status: "past");
     super.initState();
   }
 
@@ -81,148 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
               UIHelper.verticalSpace(20.h),
 
               // ---------- STREAM BUILDER ----------
-              StreamBuilder(
-                stream: getTripRx.getTripStream,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return SizedBox.shrink();
-                  }
-
-                  if (!snapshot.hasData) {
-                    return SizedBox.shrink();
-                  }
-
-                  GetTripResponse response = snapshot.data;
-
-                  // Filter lists
-                  final upcomingTrips =
-                      response.data
-                          ?.where((e) => e.status == "upcoming")
-                          .toList() ??
-                      [];
-                  final currentTrips =
-                      response.data
-                          ?.where((e) => e.status == "current")
-                          .toList() ??
-                      [];
-                  final pastTrips =
-                      response.data
-                          ?.where((e) => e.status == "past")
-                          .toList() ??
-                      [];
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // ------------------- UPCOMING -------------------
-                      if (upcomingTrips.isNotEmpty) ...[
-                        Text(
-                          "Upcoming Trips",
-                          style: TextFontStyle.headline20w600c1A1A1AsfPro,
-                        ),
-                        UIHelper.verticalSpace(12.h),
-
-                        SizedBox(
-                          height: 325.h,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            physics: BouncingScrollPhysics(),
-                            itemCount: upcomingTrips.length,
-                            itemBuilder: (context, index) {
-                              final trip = upcomingTrips[index];
-
-                              return Padding(
-                                padding: EdgeInsets.only(right: 12.w),
-                                child: CustomDestinationCard(
-                                  title: trip.tripName ?? "",
-                                  location: trip.destination ?? "",
-                                  dateRange:
-                                      "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
-                                  imageUrl: trip.image ?? "",
-                                  statusLabel: trip.status ?? "",
-                                  participantImages: [
-                                    "https://randomuser.me/api/portraits/women/1.jpg",
-                                    "https://randomuser.me/api/portraits/men/2.jpg",
-                                    "https://randomuser.me/api/portraits/women/3.jpg",
-                                  ],
-                                  onTap: () {
-                                    NavigationService.navigateToWithArgs(
-                                      Routes.tripDetailsScreen,
-                                      {"id": trip.id},
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                        UIHelper.verticalSpace(32.h),
-                      ],
-
-                      // ------------------- CURRENT -------------------
-                      if (currentTrips.isNotEmpty) ...[
-                        Text(
-                          "Current Trips",
-                          style: TextFontStyle.headline20w600c1A1A1AsfPro,
-                        ),
-                        UIHelper.verticalSpace(16.h),
-
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: currentTrips.length,
-                          itemBuilder: (context, index) {
-                            final trip = currentTrips[index];
-
-                            return CustomTripCardWidget(
-                              onTap: () {
-                                NavigationService.navigateToWithArgs(
-                                  Routes.tripDetailsScreen,
-                                  {'id': trip.id},
-                                );
-                              },
-                              title: trip.tripName ?? "",
-                              location: trip.destination ?? "",
-                              dateRange:
-                                  "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
-                              imageUrl: trip.image ?? "",
-                              statusLabel: trip.status ?? "",
-                            );
-                          },
-                        ),
-                        UIHelper.verticalSpace(32.h),
-                      ],
-
-                      // ------------------- PAST -------------------
-                      if (pastTrips.isNotEmpty) ...[
-                        Text(
-                          "Past Trips",
-                          style: TextFontStyle.headline20w600c1A1A1AsfPro,
-                        ),
-                        UIHelper.verticalSpace(16.h),
-
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: pastTrips.length,
-                          itemBuilder: (context, index) {
-                            final trip = pastTrips[index];
-
-                            return CustomTripCardWidget(
-                              title: trip.tripName ?? "",
-                              location: trip.destination ?? "",
-                              dateRange:
-                                  "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
-                              imageUrl: trip.image ?? "",
-                              statusLabel: trip.status ?? "",
-                            );
-                          },
-                        ),
-                      ],
-                    ],
-                  );
-                },
-              ),
+              _buildStramBuilderWidget(),
             ],
           ),
         ),
@@ -244,6 +110,156 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
         ),
       ),
+    );
+  }
+
+  //>>>>>>>>>>>>>>> all method<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+  Widget _buildStramBuilderWidget() {
+    return StreamBuilder(
+      stream: getTripRx.getTripStream,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return SizedBox.shrink();
+        }
+
+        if (!snapshot.hasData) {
+          return SizedBox.shrink();
+        }
+
+        GetTripResponse response = snapshot.data;
+
+        if (response.data == null || response.data!.isEmpty) {
+          return HomeEmtyMessageWidget();
+        }
+
+        // Filter lists
+        final upcomingTrips =
+            response.data?.where((e) => e.status == "upcoming").toList() ?? [];
+        final currentTrips =
+            response.data?.where((e) => e.status == "current").toList() ?? [];
+        final pastTrips =
+            response.data?.where((e) => e.status == "past").toList() ?? [];
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ------------------- CURRENT -------------------
+            if (currentTrips.isNotEmpty) ...[
+              Text(
+                "Current Trips",
+                style: TextFontStyle.headline20w600c1A1A1AsfPro,
+              ),
+              UIHelper.verticalSpace(16.h),
+
+              _buildCurrentTrip(currentTrips),
+              UIHelper.verticalSpace(24.h),
+            ],
+            // ------------------- UPCOMING -------------------
+            if (upcomingTrips.isNotEmpty) ...[
+              Text(
+                "Upcoming Trips",
+                style: TextFontStyle.headline20w600c1A1A1AsfPro,
+              ),
+              UIHelper.verticalSpace(12.h),
+
+              _buildUpcomingMethod(upcomingTrips),
+              UIHelper.verticalSpace(32.h),
+            ],
+
+            // ------------------- PAST -------------------
+            if (pastTrips.isNotEmpty) ...[
+              Text(
+                "Past Trips",
+                style: TextFontStyle.headline20w600c1A1A1AsfPro,
+              ),
+              UIHelper.verticalSpace(16.h),
+
+              _buildPastTripMethod(pastTrips),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildCurrentTrip(List<Datum> currentTrips) {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      itemCount: currentTrips.length,
+      itemBuilder: (context, index) {
+        final trip = currentTrips[index];
+
+        return CustomTripCardWidget(
+          onTap: () {
+            NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
+              'id': trip.id,
+            });
+          },
+          title: trip.tripName ?? "",
+          location: trip.destination ?? "",
+          dateRange:
+              "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
+          imageUrl: trip.image ?? "",
+          statusLabel: trip.status ?? "",
+        );
+      },
+    );
+  }
+
+  Widget _buildUpcomingMethod(List<Datum> upcomingTrips) {
+    return SizedBox(
+      height: 325.h,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        physics: BouncingScrollPhysics(),
+        itemCount: upcomingTrips.length,
+        itemBuilder: (context, index) {
+          final trip = upcomingTrips[index];
+
+          return Padding(
+            padding: EdgeInsets.only(right: 12.w),
+            child: CustomDestinationCard(
+              title: trip.tripName ?? "",
+              location: trip.destination ?? "",
+              dateRange:
+                  "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
+              imageUrl: trip.image ?? "",
+              statusLabel: trip.status ?? "",
+              participantImages: [
+                "https://randomuser.me/api/portraits/women/1.jpg",
+                "https://randomuser.me/api/portraits/men/2.jpg",
+                "https://randomuser.me/api/portraits/women/3.jpg",
+              ],
+              onTap: () {
+                NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
+                  "id": trip.id,
+                });
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildPastTripMethod(List<Datum> pastTrips) {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      itemCount: pastTrips.length,
+      itemBuilder: (context, index) {
+        final trip = pastTrips[index];
+
+        return CustomTripCardWidget(
+          title: trip.tripName ?? "",
+          location: trip.destination ?? "",
+          dateRange:
+              "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
+          imageUrl: trip.image ?? "",
+          statusLabel: trip.status ?? "",
+        );
+      },
     );
   }
 }

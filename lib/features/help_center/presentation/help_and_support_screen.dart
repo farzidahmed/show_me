@@ -127,7 +127,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
             UIHelper.verticalSpace(4.h),
             GestureDetector(
               onTap: () {
-                _sendEmail();
+                launchUrl(Uri.parse("mailto:support@showme.app"));
               },
               child: Text(
                 "Send Email",
@@ -166,18 +166,5 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
         ),
       ),
     );
-  }
-
-  void _sendEmail() async {
-    final Uri emailUri = Uri(
-      scheme: 'mailto',
-      path: 'support@showme.app',
-      query: 'subject=Support Request', // optional
-    );
-    if (await canLaunchUrl(emailUri)) {
-      await launchUrl(emailUri);
-    } else {
-      debugPrint('Could not launch $emailUri');
-    }
   }
 }

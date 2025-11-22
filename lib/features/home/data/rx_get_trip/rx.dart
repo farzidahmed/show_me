@@ -18,11 +18,27 @@ final class GetTripRx extends RxResponseInt<GetTripResponse> {
 
   ValueStream get getTripStream => dataFetcher.stream;
   final api = GetTripApi.instance;
+  List<Datum> allTrips = [];
 
   Future<bool> getTrip({required String status}) async {
     try {
       final data = await api.getTrip(status: status);
-      handleSuccessWithReturn(data);
+
+      // পুরানো ওই status-এর ডেটা ক্লিয়ার করবো
+      allTrips.removeWhere((trip) => trip.status == status);
+
+      // নতুন ডেটা add করবো
+      allTrips.addAll(data.data ?? []);
+
+      // এবার Stream-এ পূর্ণ trip-list পাঠাবো
+      final mergedResponse = GetTripResponse(
+        success: true,
+        message: data.message,
+        data: allTrips,
+      );
+
+      /// final data = await api.getTrip(status: status);
+      handleSuccessWithReturn(mergedResponse);
       return true;
     } catch (error) {
       return handleErrorWithReturn(error);
