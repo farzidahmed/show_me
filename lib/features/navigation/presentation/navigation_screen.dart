@@ -31,6 +31,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   @override
   void initState() {
     getProfileRx.getProfile();
+    getExpenseRx.getExpense();
     super.initState();
   }
 

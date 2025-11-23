@@ -44,6 +44,9 @@ class Datum {
     String? status;
     DateTime? createdAt;
     DateTime? updatedAt;
+    int? totalTodos;
+    int? completedTodos;
+    String? dateRange;
 
     Datum({
         this.id,
@@ -57,6 +60,9 @@ class Datum {
         this.status,
         this.createdAt,
         this.updatedAt,
+        this.totalTodos,
+        this.completedTodos,
+        this.dateRange,
     });
 
     factory Datum.fromRawJson(String str) => Datum.fromJson(json.decode(str));
@@ -75,6 +81,9 @@ class Datum {
         status: json["status"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+        totalTodos: json["total_todos"],
+        completedTodos: json["completed_todos"],
+        dateRange: json["date_range"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -89,5 +98,8 @@ class Datum {
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+        "total_todos": totalTodos,
+        "completed_todos": completedTodos,
+        "date_range": dateRange,
     };
 }

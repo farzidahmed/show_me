@@ -55,4 +55,8 @@ final class EndPoints {
   // expense 
    static String expense(int id) => "expenses/trip/$id/expenses/";
 
+   //todos 
+     static String todosList(int id,String status) => "trips/$id/todos/?filter=$status";
+     static String toggleTOdo(int id,) => "todos/$id/toggle-complete/";
+
 }
