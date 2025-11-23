@@ -1,3 +1,7 @@
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_get_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_toggle_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_login/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
@@ -97,4 +101,12 @@ InviteMemberRx inviteMemberRx = InviteMemberRx(
 ExpenseRx expenseRx = ExpenseRx(
   empty: ExpenseResponse(),
   dataFetcher: BehaviorSubject<ExpenseResponse>(),
+);
+GetTodosListRx getTodosListRx = GetTodosListRx(
+  empty: TodosResponse(),
+  dataFetcher: BehaviorSubject<TodosResponse>(),
+);
+ToggleTodoRx toggleTodoRx = ToggleTodoRx(
+  empty: ToggleTodoResponse(),
+  dataFetcher: BehaviorSubject<ToggleTodoResponse>(),
 );

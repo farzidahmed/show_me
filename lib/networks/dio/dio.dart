@@ -72,6 +72,10 @@ Future<Response> putHttp(String path, [dynamic data]) => DioSingleton
     .instance
     .dio
     .put(path, data: data, cancelToken: DioSingleton.cancelToken);
+Future<Response> patchHttp(String path, [dynamic data]) => DioSingleton
+    .instance
+    .dio
+    .patch(path, data: data, cancelToken: DioSingleton.cancelToken);
 
 Future<Response> getHttp(String path, [dynamic data]) =>
     DioSingleton.instance.dio.get(path, cancelToken: DioSingleton.cancelToken);

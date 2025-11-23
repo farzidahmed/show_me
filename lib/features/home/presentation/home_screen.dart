@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // Current
 
     // Past
-      getTripRx.getTrip(status: "past");
+    getTripRx.getTrip(status: "past");
     super.initState();
   }
 
@@ -53,6 +53,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text("ShowMe", style: TextFontStyle.headline28w600c2C3E50sfPro),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
@@ -63,13 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
               UIHelper.verticalSpace(4.h),
 
               // ---------- HEADER ----------
-              Center(
-                child: Text(
-                  "ShowMe",
-                  style: TextFontStyle.headline28w600c2C3E50sfPro,
-                ),
-              ),
-              UIHelper.verticalSpace(20.h),
+              // Center(
+              //   child: Text(
+              //     "ShowMe",
+              //     style: TextFontStyle.headline28w600c2C3E50sfPro,
+              //   ),
+              // ),
+              // UIHelper.verticalSpace(20.h),
               CustomHomeHeadlingWidget(),
 
               UIHelper.verticalSpace(16.h),

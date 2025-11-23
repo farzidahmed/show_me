@@ -1,17 +1,21 @@
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
-import 'package:claradonaldson_app/common/custom_container_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
-import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_filter_row_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_tag_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
 
 class AddToListScreen extends StatefulWidget {
   const AddToListScreen({super.key});
@@ -24,6 +28,13 @@ class _AddToListScreenState extends State<AddToListScreen> {
   int seletedIndex = 0;
   final Set<int> _selectedIndexes = {};
   final Set<int> _selectedMineIndexes = {};
+  @override
+  void initState() {
+    getTodosListRx.getTOdos(id: 1, status: "all");
+    getTodosListRx.getTOdos(id: 1, status: "mine");
+    getTodosListRx.getTOdos(id: 1, status: "complete");
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +57,14 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   onSelected: (index) {
                     setState(() {
                       seletedIndex = index;
+
+                      if (index == 0) {
+                        getTodosListRx.getTOdos(id: 1, status: "all");
+                      } else if (index == 1) {
+                        getTodosListRx.getTOdos(id: 1, status: "mine");
+                      } else if (index == 2) {
+                        getTodosListRx.getTOdos(id: 1, status: "completed");
+                      }
                     });
                   },
                 ),
@@ -78,91 +97,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
             UIHelper.verticalSpace(12.h),
             seletedIndex == 0
-                ? ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    final bool isSelected = _selectedIndexes.contains(index);
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: CustomAddToDoListTileWidget(
-                        titile: 'Buy souvenirs in Oia',
-                        date: 'Jul 15, 2025',
-                        name: 'Saima',
-                        icons:
-                            isSelected
-                                ? Assets.icons.selectedRation
-                                : Assets.icons.unselectedRatio,
-                        isIcons: true,
-                        onTap: () {
-                          setState(() {
-                            // toggle selection
-                            if (isSelected) {
-                              _selectedIndexes.remove(index);
-                            } else {
-                              _selectedIndexes.add(index);
-                            }
-                          });
-                        },
-                      ),
-                    );
-                  },
-                )
+                ? _buildAllMethod()
                 : seletedIndex == 1
-                ? ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    final bool isSelectedMine = _selectedMineIndexes.contains(
-                      index,
-                    );
-
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: CustomAddToDoListTileWidget(
-                        titile: 'Buy souvenirs in Oia',
-                        date: 'Jul 15, 2025',
-                        name: 'Saima',
-                        isIcons: true,
-                        icons:
-                            isSelectedMine
-                                ? Assets.icons.selectedRation
-                                : Assets.icons.unselectedRatio,
-                        onTap: () {
-                          setState(() {
-                            if (isSelectedMine) {
-                              _selectedMineIndexes.remove(index);
-                            } else {
-                              _selectedMineIndexes.add(index);
-                            }
-                          });
-                        },
-                      ),
-                    );
-                  },
-                )
-                : ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 10,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: CustomAddToDoListTileWidget(
-                        titile: 'Buy souvenirs in Oia',
-                        date: 'Jul 15, 2025',
-                        name: 'Saima',
-                        icons: Assets.icons.selectedRation,
-
-                        isIcons: true,
-
-                        onTap: () {},
-                      ),
-                    );
-                  },
-                ),
+                ? _buildMineMethod()
+                : _buildCompletedMethod(),
           ],
         ),
       ),
@@ -184,65 +122,151 @@ class _AddToListScreenState extends State<AddToListScreen> {
       ),
     );
   }
-}
 
-class CustomAddToDoListTileWidget extends StatelessWidget {
-  final String titile;
-  final String date;
-  final String name;
-  final String icons;
-  final bool? isIcons;
-  final VoidCallback onTap;
-  const CustomAddToDoListTileWidget({
-    super.key,
-    required this.titile,
-    required this.date,
-    required this.name,
-    required this.icons,
-    this.isIcons,
-    required this.onTap,
-  });
+  //>>>>>>>>>>>>>>>>>>>Completed<<<<<<<<<<<<<<<<<<<<<<<<
+  Widget _buildCompletedMethod() {
+    return StreamBuilder(
+      stream: getTodosListRx.getTripDetailsStream,
+      builder: (context, snapShot) {
+        if (snapShot.connectionState == ConnectionState.waiting) {
+          return Center(child: Lottie.asset(Assets.lottie.loading));
+        } else if (snapShot.hasData) {
+          TodosResponse response = snapShot.data;
+          return ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: response.data?.length,
+            itemBuilder: (context, index) {
+              final complete = response.data?[index];
+              final bool isSelected = _selectedIndexes.contains(index);
+              return Padding(
+                padding: EdgeInsets.only(bottom: 10.h),
+                child: CustomAddToDoListTileWidget(
+                  titile: complete?.title ?? '',
+                  date: complete?.dueDate ?? "",
+                  name: complete?.assignedToUsername.toString() ?? "",
+                  icons: Assets.icons.selectedRation,
 
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: CustomContainerWidget(
-        child: Row(
-          spacing: 12.w,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            isIcons == true
-                ? SvgPicture.asset(icons, width: 16.w)
-                : const SizedBox.shrink(),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titile,
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
-                  ),
-                  Text(
-                    date,
-                    style: TextFontStyle.headline14w400c6C757DsfPro.copyWith(
-                      color: AppColor.c6C757D,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Text(
-              name,
-              style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                color: AppColor.c0D9488,
-              ),
-            ),
-          ],
-        ),
-      ),
+                  isIcons: true,
+                  onTap: () {},
+                  iconTap: () {},
+                ),
+              );
+            },
+          );
+        } else {
+          return SizedBox.shrink();
+        }
+      },
+    );
+  }
+
+  //>>>>>>>>>>>>>>>>>>>mine<<<<<<<<<<<<<<<<<<<<<<<<
+  Widget _buildMineMethod() {
+    return StreamBuilder(
+      stream: getTodosListRx.getTripDetailsStream,
+      builder: (context, snapShot) {
+        if (snapShot.connectionState == ConnectionState.waiting) {
+          return Center(child: Lottie.asset(Assets.lottie.loading));
+        } else if (snapShot.hasData) {
+          TodosResponse response = snapShot.data;
+          return ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: response.data?.length,
+            itemBuilder: (context, index) {
+              final mineTodo = response.data?[index];
+              final bool isSelected = _selectedIndexes.contains(index);
+              return Padding(
+                padding: EdgeInsets.only(bottom: 10.h),
+                child: CustomAddToDoListTileWidget(
+                  titile: mineTodo?.title ?? '',
+                  date: mineTodo?.dueDate ?? "",
+                  name: mineTodo?.assignedToUsername.toString() ?? "",
+                  icons:
+                      isSelected
+                          ? Assets.icons.selectedRation
+                          : Assets.icons.unselectedRatio,
+                  isIcons: true,
+                  onTap: () {
+                    setState(() {
+                      // toggle selection
+                      if (isSelected) {
+                        _selectedIndexes.remove(index);
+                      } else {
+                        _selectedIndexes.add(index);
+                      }
+                    });
+                  },
+                  iconTap: () {},
+                ),
+              );
+            },
+          );
+        } else {
+          return SizedBox.shrink();
+        }
+      },
+    );
+  }
+
+  //>>>>>>>>>>>>>>>>>>>all<<<<<<<<<<<<<<<<<<<<<<<<
+  Widget _buildAllMethod() {
+    return StreamBuilder(
+      stream: getTodosListRx.getTripDetailsStream,
+      builder: (context, snapShot) {
+        if (snapShot.connectionState == ConnectionState.waiting) {
+          return Center(child: Lottie.asset(Assets.lottie.loading));
+        } else if (snapShot.hasData) {
+          TodosResponse response = snapShot.data;
+          return ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: response.data?.length,
+            itemBuilder: (context, index) {
+              final allList = response.data?[index];
+              bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
+
+              return Padding(
+                padding: EdgeInsets.only(bottom: 10.h),
+                child: CustomAddToDoListTileWidget(
+                  titile: allList?.title ?? '',
+                  date: allList?.dueDate ?? "",
+                  name: allList?.assignedToUsername.toString() ?? "",
+                  icons:
+                      isSelected
+                          ? Assets.icons.selectedRation
+                          : Assets.icons.unselectedRatio,
+                  isIcons: true,
+                  onTap: () {
+                    toggleTodoRx
+                        .toggleTodo(id: allList?.id ?? 0)
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showLongToast(
+                              "Todo is complete successfully",
+                            );
+                            getTodosListRx.getTOdos(id: 1, status: 'complete');
+                            setState(() {
+                              if (_selectedIndexes.contains(allList?.id)) {
+                                _selectedIndexes.remove(allList?.id);
+                              } else {
+                                _selectedIndexes.add(allList!.id!);
+                              }
+                            });
+                          }
+                        });
+                  },
+                  iconTap: () {},
+                ),
+              );
+            },
+          );
+        } else {
+          return SizedBox.shrink();
+        }
+      },
     );
   }
 }

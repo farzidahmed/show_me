@@ -1,11 +1,14 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/to_do_list/presentation/widget/custom_to_list_tile_widget.dart';
+import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lottie/lottie.dart';
 
 class ToDoListScreen extends StatefulWidget {
   const ToDoListScreen({super.key});
@@ -15,6 +18,12 @@ class ToDoListScreen extends StatefulWidget {
 }
 
 class _ToDoListScreenState extends State<ToDoListScreen> {
+  @override
+  void initState() {
+    getExpenseRx.getExpense();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,26 +41,42 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
         padding: EdgeInsets.symmetric(horizontal: 20.h),
         child: Column(
           children: [
-            Expanded(
-              child: ListView.builder(
-                itemCount: 5,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: 16.h),
-                    child: CustomToDoListTileWidget(
-                      tripTitle: "Greek Islands",
-                      dateRange: "Jul 15 - 22, 2025",
-                      travelers: "You, Dominic, Clara",
-                      progressText: "1 of 6",
-                      iconPath: Assets.icons.doneIcon2,
-                      isCompleted: true,
-                      onTap: () {
-                        NavigationService.navigateTo(Routes.addToListScreen);
+            StreamBuilder(
+              stream: getExpenseRx.getTripDetailsStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return Center(child: Lottie.asset(Assets.lottie.loading));
+                } else if (snapShot.hasData) {
+                  GetExpenseListResponse response = snapShot.data;
+
+                  return Expanded(
+                    child: ListView.builder(
+                      itemCount: response.data?.length,
+                      itemBuilder: (context, index) {
+                        final trip = response.data?[index];
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 16.h),
+                          child: CustomToDoListTileWidget(
+                            tripTitle: trip?.tripName ?? "",
+                            dateRange: trip?.dateRange ?? "",
+                            travelers: "You, Dominic, Clara",
+                            progressText: "1 of 6",
+                            iconPath: Assets.icons.doneIcon2,
+                            isCompleted: true,
+                            onTap: () {
+                              NavigationService.navigateTo(
+                                Routes.addToListScreen,
+                              );
+                            },
+                          ),
+                        );
                       },
                     ),
                   );
-                },
-              ),
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
           ],
         ),

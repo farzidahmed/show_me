@@ -1,6 +1,6 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/add_to_do_list/presentation/add_to_list_screen.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -61,7 +61,7 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
                       setState(() {
                         selectedIndex = index;
                       });
-                    },
+                    }, iconTap: () {  },
                   ),
                 );
               },
