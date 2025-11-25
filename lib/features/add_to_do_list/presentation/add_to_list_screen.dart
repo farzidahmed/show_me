@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_filter_row_widget.dart';
@@ -18,7 +21,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 
 class AddToListScreen extends StatefulWidget {
-  const AddToListScreen({super.key});
+  final int id;
+  const AddToListScreen({super.key, required this.id});
 
   @override
   State<AddToListScreen> createState() => _AddToListScreenState();
@@ -27,17 +31,19 @@ class AddToListScreen extends StatefulWidget {
 class _AddToListScreenState extends State<AddToListScreen> {
   int seletedIndex = 0;
   final Set<int> _selectedIndexes = {};
-  final Set<int> _selectedMineIndexes = {};
+  //  final Set<int> _selectedMineIndexes = {};
   @override
   void initState() {
-    getTodosListRx.getTOdos(id: 1, status: "all");
-    getTodosListRx.getTOdos(id: 1, status: "mine");
-    getTodosListRx.getTOdos(id: 1, status: "complete");
+    getTodosListRx.getTOdos(id: widget.id, status: "all");
+    getTodosListRx.getTOdos(id: widget.id, status: "mine");
+    getTodosListRx.getTOdos(id: widget.id, status: "complete");
+
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    log("id is >>>>>>>>${widget.id}");
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -59,11 +65,14 @@ class _AddToListScreenState extends State<AddToListScreen> {
                       seletedIndex = index;
 
                       if (index == 0) {
-                        getTodosListRx.getTOdos(id: 1, status: "all");
+                        getTodosListRx.getTOdos(id: widget.id, status: "all");
                       } else if (index == 1) {
-                        getTodosListRx.getTOdos(id: 1, status: "mine");
+                        getTodosListRx.getTOdos(id: widget.id, status: "mine");
                       } else if (index == 2) {
-                        getTodosListRx.getTOdos(id: 1, status: "completed");
+                        getTodosListRx.getTOdos(
+                          id: widget.id,
+                          status: "completed",
+                        );
                       }
                     });
                   },
@@ -107,7 +116,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
       floatingActionButton: GestureDetector(
         onTap: () {
           //  showPickImageBottomSheet(context, imagePath);
-          showAddToListDialog(context: context);
+          showAddToListDialog(context: context, id: widget.id);
         },
         child: Container(
           height: 48.h,
@@ -132,13 +141,24 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
+          if (response.data == null || response.data!.isEmpty) {
+            return Padding(
+              padding: EdgeInsets.only(top: 200.h),
+              child: Center(
+                child: Text(
+                  "Todo not found",
+                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemCount: response.data?.length,
             itemBuilder: (context, index) {
               final complete = response.data?[index];
-              final bool isSelected = _selectedIndexes.contains(index);
+              //   final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
                 padding: EdgeInsets.only(bottom: 10.h),
                 child: CustomAddToDoListTileWidget(
@@ -170,13 +190,29 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
+          if (response.data == null || response.data!.isEmpty) {
+            return Padding(
+              padding: EdgeInsets.only(top: 200.h),
+              child: Center(
+                child: Text(
+                  "Todo not found",
+                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemCount: response.data?.length,
             itemBuilder: (context, index) {
               final mineTodo = response.data?[index];
-              final bool isSelected = _selectedIndexes.contains(index);
+              //   final mineTodo = response.data?[index];
+
+              bool apiCompleted = mineTodo?.isCompleted == true;
+              bool isSelected =
+                  apiCompleted || _selectedIndexes.contains(mineTodo?.id);
+              // final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
                 padding: EdgeInsets.only(bottom: 10.h),
                 child: CustomAddToDoListTileWidget(
@@ -219,13 +255,30 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
+
+          if (response.data == null || response.data!.isEmpty) {
+            return Padding(
+              padding: EdgeInsets.only(top: 200.h),
+              child: Center(
+                child: Text(
+                  "Todo not found",
+                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemCount: response.data?.length,
             itemBuilder: (context, index) {
               final allList = response.data?[index];
-              bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
+
+              bool apiCompleted = allList?.isCompleted == true;
+              bool isSelected =
+                  apiCompleted || _selectedIndexes.contains(allList?.id);
+
+              //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
 
               return Padding(
                 padding: EdgeInsets.only(bottom: 10.h),
@@ -247,7 +300,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
                             ToastUtil.showLongToast(
                               "Todo is complete successfully",
                             );
-                            getTodosListRx.getTOdos(id: 1, status: 'complete');
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: 'complete',
+                            );
                             setState(() {
                               if (_selectedIndexes.contains(allList?.id)) {
                                 _selectedIndexes.remove(allList?.id);

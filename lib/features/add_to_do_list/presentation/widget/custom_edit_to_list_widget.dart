@@ -1,12 +1,15 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lottie/lottie.dart';
 
 class CustomEditToListWidget extends StatefulWidget {
   const CustomEditToListWidget({super.key});
@@ -17,6 +20,7 @@ class CustomEditToListWidget extends StatefulWidget {
 
 class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
   int? selectedIndex;
+  int? selectedTodoId;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -39,34 +43,61 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
             ],
           ),
           UIHelper.verticalSpace(28.h),
-          Expanded(
-            child: ListView.builder(
-              itemCount: 3,
-              itemBuilder: (context, index) {
-                final bool isSelected = selectedIndex == index;
-                return Padding(
-                  padding: EdgeInsets.only(bottom: 10.h),
-                  child: CustomAddToDoListTileWidget(
-                    titile: 'Buy souvenirs in Oia',
-                    date: 'Jul 15, 2025',
-                    name: 'Saima',
-                    icons:
-                        isSelected
-                            ? Assets.icons.selectedRation
-                            : Assets.icons.unselectedRatio,
+          StreamBuilder(
+            stream: getTodosListRx.getTripDetailsStream,
+            builder: (context, snapShot) {
+              if (snapShot.connectionState == ConnectionState.waiting) {
+                return Center(child: Lottie.asset(Assets.lottie.loading));
+              } else if (snapShot.hasData) {
+                TodosResponse response = snapShot.data;
 
-                    isIcons: true,
+                if (response.data == null || response.data!.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.only(top: 200.h),
+                    child: Center(
+                      child: Text(
+                        "Todo not found",
+                        style: TextFontStyle.headline24w600cA0A4B8sfPro,
+                      ),
+                    ),
+                  );
+                }
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: response.data?.length,
+                  itemBuilder: (context, index) {
+                    final allList = response.data?[index];
 
-                    onTap: () {
-                      setState(() {
-                        selectedIndex = index;
-                      });
-                    }, iconTap: () {  },
-                  ),
+                    //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
+
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: CustomAddToDoListTileWidget(
+                        titile: allList?.title ?? '',
+                        date: allList?.dueDate ?? "",
+                        name: allList?.assignedToUsername.toString() ?? "",
+                        icons:
+                            (selectedTodoId == allList?.id)
+                                ? Assets.icons.selectedRation
+                                : Assets.icons.unselectedRatio,
+                        isIcons: true,
+                        onTap: () {
+                          setState(() {
+                            selectedTodoId = allList?.id; // store selected id
+                          });
+                        },
+                        iconTap: () {},
+                      ),
+                    );
+                  },
                 );
-              },
-            ),
+              } else {
+                return SizedBox.shrink();
+              }
+            },
           ),
+
           Align(
             alignment: Alignment.bottomRight,
             child: SizedBox(
@@ -74,7 +105,8 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
               child: CustomButton(
                 onTap: () {
                   NavigationService.goBack;
-                  showEditTodoDialog(context: context);
+                  showEditTodoDialog(context: context, id: selectedTodoId ?? 0);
+                  //  NavigationService.navigateToWithArgs(Routes.e, map)
                 },
                 btnName: "Edit",
               ),

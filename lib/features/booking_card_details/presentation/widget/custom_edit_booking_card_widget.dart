@@ -4,7 +4,6 @@ import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -62,7 +61,7 @@ class _CustomEditBookingCardWidgetState
         if (snapShot.connectionState == ConnectionState.waiting) {
           return SizedBox.shrink();
         } else if (snapShot.hasData) {
-          BookingResponse response = snapShot.data;
+          // BookingResponse response = snapShot.data;
 
           return SizedBox(
             width: double.infinity,

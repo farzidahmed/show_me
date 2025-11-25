@@ -58,5 +58,7 @@ final class EndPoints {
    //todos 
      static String todosList(int id,String status) => "trips/$id/todos/?filter=$status";
      static String toggleTOdo(int id,) => "todos/$id/toggle-complete/";
+     static String member(int id,) => "home/trip/$id/members/";
+     static String addTodo(int id,) => "trips/$id/todos/";
 
 }
