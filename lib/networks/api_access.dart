@@ -1,5 +1,8 @@
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_add_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_fatch_person/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_get_to_do/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_toggle_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
@@ -109,4 +112,12 @@ GetTodosListRx getTodosListRx = GetTodosListRx(
 ToggleTodoRx toggleTodoRx = ToggleTodoRx(
   empty: ToggleTodoResponse(),
   dataFetcher: BehaviorSubject<ToggleTodoResponse>(),
+);
+AddTodoRx addTodoRx = AddTodoRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetFatchPersonRx getFatchPersonRx = GetFatchPersonRx(
+  empty: PersonResponse(),
+  dataFetcher: BehaviorSubject<PersonResponse>(),
 );

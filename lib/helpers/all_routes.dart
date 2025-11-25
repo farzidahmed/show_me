@@ -165,21 +165,22 @@ final class RouteGenerator {
                   (context) => BookingCardDetailsScreen(titile: args['titile']),
             );
       case Routes.addToListScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: AddToListScreen(),
+              widget: AddToListScreen(id: args['id'],),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => AddToListScreen());
+            : CupertinoPageRoute(builder: (context) => AddToListScreen(id: args['id'],));
       case Routes.travelExpenseListScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: TravelExpenseListScreen(id: args ['id'],),
+              widget: TravelExpenseListScreen(id: args['id']),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => TravelExpenseListScreen(id: args ['id']),
+              builder: (context) => TravelExpenseListScreen(id: args['id']),
             );
       case Routes.profileScreen:
         return Platform.isAndroid

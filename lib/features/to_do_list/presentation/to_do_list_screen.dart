@@ -51,6 +51,7 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
 
                   return Expanded(
                     child: ListView.builder(
+                      physics: BouncingScrollPhysics(),
                       itemCount: response.data?.length,
                       itemBuilder: (context, index) {
                         final trip = response.data?[index];
@@ -64,8 +65,9 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                             iconPath: Assets.icons.doneIcon2,
                             isCompleted: true,
                             onTap: () {
-                              NavigationService.navigateTo(
+                              NavigationService.navigateToWithArgs(
                                 Routes.addToListScreen,
+                                {'id': trip?.id ?? ""},
                               );
                             },
                           ),

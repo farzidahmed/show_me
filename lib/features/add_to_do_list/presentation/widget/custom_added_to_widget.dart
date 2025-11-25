@@ -5,15 +5,20 @@ import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
 class CustomAddedToWidget extends StatefulWidget {
-  const CustomAddedToWidget({super.key});
+  final int id;
+  const CustomAddedToWidget({super.key, required this.id});
 
   @override
   State<CustomAddedToWidget> createState() => _CustomAddedToWidgetState();
@@ -33,6 +38,12 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
     dateController.dispose();
     _descriptionController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    getFatchPersonRx.getFatchPerson(id: widget.id);
+    super.initState();
   }
 
   final List<String> persons = ["Domini", "saima", "clara", "farzid"];
@@ -101,7 +112,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                     setState(() {
                       selectedDate = picked;
                       // Format the date if needed
-                      dateController.text = formatDate(selectedDate);
+                      dateController.text = formatDateYear(selectedDate);
                       // "${picked.year}-${picked.month}-${picked.day}";
                     });
                     log("Date $selectedDate");
@@ -118,18 +129,39 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               ),
             ),
             UIHelper.verticalSpace(8.h),
-            CustomDropdown(
-              selectedValue: person,
-              hintText: 'Select',
-              items: persons,
-              onChanged: (value) {
-                setState(() {
-                  person = value; // <-- update state here
-                });
+            StreamBuilder(
+              stream: getFatchPersonRx.getFatchPersonStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return SizedBox.shrink();
+                } else if (snapShot.hasData) {
+                  PersonResponse response = snapShot.data;
+
+                  if (response.data == null || response.data!.isEmpty) {
+                    return Text("No person found");
+                  }
+                  final List<String> fullNameList =
+                      response.data
+                          ?.map<String>((item) => item.fullName.toString())
+                          .toList() ??
+                      [];
+                  return CustomDropdown(
+                    selectedValue: person,
+                    hintText: 'Select',
+                    items: fullNameList,
+                    onChanged: (value) {
+                      setState(() {
+                        person = value;
+                      });
+                    },
+                    isBorder: false,
+                    backgroundColor: AppColor.cFFFFFF,
+                    dropDownColor: AppColor.cFFFFFF,
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
-              isBorder: false,
-              backgroundColor: AppColor.cFFFFFF,
-              dropDownColor: AppColor.cFFFFFF,
             ),
             UIHelper.verticalSpace(20.h),
             Text(
@@ -159,7 +191,38 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(onTap: () {}, btnName: 'Create To-Do'),
+                  child: CustomButton(
+                    onTap: () {
+                      addTodoRx
+                          .addTodo(
+                            title: titileController.text,
+                            dueDate: dateController.text,
+                            notes: _descriptionController.text,
+                            asseignedId: getFatchPersonRx.asseignId ?? "",
+                            id: widget.id,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast("To do created");
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "all",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "mine",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "complete",
+                              );
+                              NavigationService.goBack;
+                            }
+                          });
+                    },
+                    btnName: 'Create To-Do',
+                  ),
                 ),
               ],
             ),

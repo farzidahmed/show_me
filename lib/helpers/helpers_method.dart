@@ -386,7 +386,7 @@ void showCustomDialog({
   );
 }
 
-void showAddToListDialog({required BuildContext context}) {
+void showAddToListDialog({required BuildContext context,required int id}) {
   showDialog(
     context: context,
 
@@ -403,12 +403,12 @@ void showAddToListDialog({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomAddedToWidget(),
+          content: CustomAddedToWidget(id:id ,),
         ),
   );
 }
 
-void showEditTodoDialog({required BuildContext context}) {
+void showEditTodoDialog({required BuildContext context,required int id }) {
   showDialog(
     context: context,
 
@@ -425,7 +425,7 @@ void showEditTodoDialog({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomEditTodoWidget(),
+          content: CustomEditTodoWidget(id: id,),
         ),
   );
 }
