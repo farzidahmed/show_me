@@ -1,14 +1,16 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +29,7 @@ class CustomAddDocumentsWidget extends StatefulWidget {
 class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   final _tripNameController = TextEditingController();
 
-  final _destinationController = TextEditingController();
+  final _descriptionController = TextEditingController();
   final _numberController = TextEditingController();
 
   final _startDateController = TextEditingController();
@@ -35,6 +37,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   final _endDateController = TextEditingController();
 
   final _confirmationController = TextEditingController();
+  final _locationController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
   DateTime endDate = DateTime.now();
@@ -63,11 +66,12 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   @override
   void dispose() {
     _tripNameController.dispose();
-    _destinationController.dispose();
+    _descriptionController.dispose();
     _startDateController.dispose();
     _endDateController.dispose();
     _confirmationController.dispose();
     _numberController.dispose();
+    _locationController.dispose();
     super.dispose();
   }
 
@@ -123,6 +127,19 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
               controller: _numberController,
               hintText: "123456789",
             ),
+            UIHelper.verticalSpace(20.h),
+            Text(
+              "Location (Optional)",
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.c1A1A1A,
+              ),
+            ),
+
+            UIHelper.verticalSpace(8.h),
+            CustomFormField(
+              controller: _locationController,
+              hintText: "location",
+            ),
 
             UIHelper.verticalSpace(20.h),
             Row(
@@ -155,7 +172,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                               setState(() {
                                 selectedDate = picked;
                                 // Format the date if needed
-                                _endDateController.text = formatDate(
+                                _startDateController.text = formatDateYear(
                                   selectedDate,
                                 );
                                 // "${picked.year}-${picked.month}-${picked.day}";
@@ -196,7 +213,9 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                               setState(() {
                                 endDate = picked;
                                 // Format the date if needed
-                                _endDateController.text = formatDate(endDate);
+                                _endDateController.text = formatDateYear(
+                                  endDate,
+                                );
                                 // "${picked.year}-${picked.month}-${picked.day}";
                               });
                               log("Date $endDate");
@@ -293,14 +312,14 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             UIHelper.verticalSpace(20.h),
             CustomFormField(
               maxline: 3,
-              controller: _confirmationController,
+              controller: _descriptionController,
               hintText: "Add any additional notes...",
             ),
             UIHelper.verticalSpace(20.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(width: 50.h),
+                SizedBox(width: 30.h),
                 Expanded(
                   child: Text(
                     "Cancel",
@@ -310,7 +329,47 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(onTap: () {}, btnName: 'Create Booking'),
+                  child: GestureDetector(
+                    onTap: () {
+                      addDocumentsRx
+                          .addDocumemts(
+                            title: _tripNameController.text,
+                            number: _numberController.text,
+                            issueDate: _startDateController.text,
+                            expiryDate: _endDateController.text,
+                            notes: _descriptionController.text,
+                            location: _locationController.text,
+                            file:
+                                imagePath.value != null
+                                    ? File(imagePath.value!.path)
+                                    : null,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              NavigationService.goBack;
+                              ToastUtil.showLongToast(
+                                "Documents added successfully",
+                              );
+                            }
+                          });
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 18.h,
+                        horizontal: 20.w,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.c2C3E50,
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                      child: Text(
+                        "Add Document",
+                        style: TextFontStyle.headline12w400c6C757DsfPro
+                            .copyWith(color: AppColor.cFFFFFF),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),

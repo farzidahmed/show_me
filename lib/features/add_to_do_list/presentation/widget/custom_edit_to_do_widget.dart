@@ -7,12 +7,15 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 class CustomEditTodoWidget extends StatefulWidget {
   final int id;
@@ -38,6 +41,8 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
     super.dispose();
   }
 
+  bool isDataLoaded = false;
+
   List<String> persons = ["Domini", "saima", "clara", "farzid"];
 
   String? person;
@@ -47,6 +52,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
     super.initState();
   }
 
+  final DateFormat formatter = DateFormat('dd MMMM, yyyy');
   @override
   Widget build(BuildContext context) {
     log("todo id>>>>${widget.id}");
@@ -61,10 +67,18 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
             (element) => element.id == widget.id,
             orElse: () => response.data!.first,
           );
-          titileController.text = todoItem?.title ?? "";
-          dateController.text = todoItem?.dueDate ?? "";
-          _descriptionController.text = todoItem?.notes ?? "";
-          person = todoItem?.assignedToUsername;
+          if (!isDataLoaded) {
+            titileController.text = todoItem?.title ?? "";
+            dateController.text = todoItem?.dueDate ?? "";
+            _descriptionController.text = todoItem?.notes ?? "";
+            person = todoItem?.assignedToUsername;
+
+            if (todoItem?.dueDate != null && todoItem!.dueDate!.isNotEmpty) {
+              selectedDate = formatter.parse(todoItem.dueDate!.trim());
+            }
+
+            isDataLoaded = true;
+          }
 
           return SizedBox(
             width: double.infinity,
@@ -115,24 +129,32 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                     controller: dateController,
                     suffixIcon: GestureDetector(
                       onTap: () async {
+                        final DateTime firstDate = DateTime.now();
+
+                        // ✅ Ensure initialDate is never before firstDate
+                        final DateTime safeInitialDate =
+                            selectedDate.isBefore(firstDate)
+                                ? firstDate
+                                : selectedDate;
+
                         final DateTime? picked = await showDatePicker(
                           context: context,
-                          initialDate: selectedDate,
-                          firstDate: DateTime.now(),
+                          initialDate: safeInitialDate,
+                          firstDate: firstDate,
                           lastDate: DateTime(2100),
-                          // barrierColor: Colors.transparent,
                         );
+
                         if (picked != null) {
                           setState(() {
                             selectedDate = picked;
-                            // Format the date if needed
-                            dateController.text = formatDate(selectedDate);
-                            // "${picked.year}-${picked.month}-${picked.day}";
+                            dateController.text = formatDateYear(selectedDate);
                           });
+
                           log("Date $selectedDate");
+                          log("Controller text: ${dateController.text}");
                         }
                       },
-                      child: Icon(Icons.calendar_today_sharp),
+                      child: const Icon(Icons.calendar_today_sharp),
                     ),
                   ),
                   UIHelper.verticalSpace(20.h),
@@ -211,7 +233,35 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                       //   child: CustomButton(onTap: () {}, btnName: 'Save Changes'),
                       // ),
                       GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          editTodosRx
+                              .editTodos(
+                                title: titileController.text,
+                                dueDdate: dateController.text,
+                                assignedTo: getFatchPersonRx.asseignId ?? "",
+                                notes: _descriptionController.text,
+                                id: widget.id,
+                              )
+                              .waitingForSucess()
+                              .then((sucess) {
+                                if (sucess) {
+                                  NavigationService.goBack;
+                                  ToastUtil.showLongToast("To-Dos updated");
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "all",
+                                  );
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "mine",
+                                  );
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "complete",
+                                  );
+                                }
+                              });
+                        },
                         child: Container(
                           padding: EdgeInsets.symmetric(
                             vertical: 18.h,

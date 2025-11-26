@@ -22,7 +22,8 @@ import 'package:lottie/lottie.dart';
 
 class AddToListScreen extends StatefulWidget {
   final int id;
-  const AddToListScreen({super.key, required this.id});
+  final String tile;
+  const AddToListScreen({super.key, required this.id, required this.tile});
 
   @override
   State<AddToListScreen> createState() => _AddToListScreenState();
@@ -47,7 +48,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: CustomAppBarWidget(titile: "Greek Islands Tasks"),
+        title: CustomAppBarWidget(titile: widget.tile),
       ),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
@@ -146,7 +147,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               padding: EdgeInsets.only(top: 200.h),
               child: Center(
                 child: Text(
-                  "Todo not found",
+                  "To-Do not found",
                   style: TextFontStyle.headline24w600cA0A4B8sfPro,
                 ),
               ),
@@ -195,7 +196,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               padding: EdgeInsets.only(top: 200.h),
               child: Center(
                 child: Text(
-                  "Todo not found",
+                  "To-Do not found",
                   style: TextFontStyle.headline24w600cA0A4B8sfPro,
                 ),
               ),
@@ -261,7 +262,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               padding: EdgeInsets.only(top: 200.h),
               child: Center(
                 child: Text(
-                  "Todo not found",
+                  "To-Do not found",
                   style: TextFontStyle.headline24w600cA0A4B8sfPro,
                 ),
               ),

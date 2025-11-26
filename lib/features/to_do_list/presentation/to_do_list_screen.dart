@@ -67,7 +67,10 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                             onTap: () {
                               NavigationService.navigateToWithArgs(
                                 Routes.addToListScreen,
-                                {'id': trip?.id ?? ""},
+                                {
+                                  'id': trip?.id ?? "",
+                                  'tile': trip?.tripName ?? "",
+                                },
                               );
                             },
                           ),
