@@ -60,5 +60,10 @@ final class EndPoints {
      static String toggleTOdo(int id,) => "todos/$id/toggle-complete/";
      static String member(int id,) => "home/trip/$id/members/";
      static String addTodo(int id,) => "trips/$id/todos/";
+     static String editTodo(int id,) => "todos/$id/";
+
+     //wallet
+  static String addDocuments() => "wallet/";
+  static String getDocuments() => "wallet/";
 
 }

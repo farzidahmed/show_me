@@ -1,4 +1,5 @@
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_add_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_edit_todo/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_fatch_person/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_get_to_do/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_toggle_to_do/rx.dart';
@@ -11,6 +12,9 @@ import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify/rx.dart';
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
+import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_add_document/rx.dart';
+import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_get_documents/rx.dart';
+import 'package:claradonaldson_app/features/auth/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
@@ -120,4 +124,16 @@ AddTodoRx addTodoRx = AddTodoRx(
 GetFatchPersonRx getFatchPersonRx = GetFatchPersonRx(
   empty: PersonResponse(),
   dataFetcher: BehaviorSubject<PersonResponse>(),
+);
+EditTodosRx editTodosRx = EditTodosRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+AddDocumentsRx addDocumentsRx = AddDocumentsRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetdocumentsRx getdocumentsRx = GetdocumentsRx(
+  empty: DocumentsResponse(),
+  dataFetcher: BehaviorSubject<DocumentsResponse>(),
 );

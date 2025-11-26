@@ -31,6 +31,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
   final _descriptionController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
+  bool isDataLoaded = false;
 
   @override
   void dispose() {

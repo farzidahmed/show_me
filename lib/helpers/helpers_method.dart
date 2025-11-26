@@ -9,10 +9,10 @@ import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/c
 import 'package:claradonaldson_app/features/auth/wallet_list/presentation/widget/custom_add_documents_widget.dart';
 import 'package:claradonaldson_app/features/auth/wallet_list/presentation/widget/custom_edit_documents_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
@@ -265,7 +265,7 @@ void showAddbookingDialog({required BuildContext context}) {
   );
 }
 
-void showEditTripDialog({required BuildContext context,required int id}) {
+void showEditTripDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -282,7 +282,7 @@ void showEditTripDialog({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomEditTripWidget(id: id,),
+          content: CustomEditTripWidget(id: id),
         ),
   );
 }
@@ -386,7 +386,7 @@ void showCustomDialog({
   );
 }
 
-void showAddToListDialog({required BuildContext context,required int id}) {
+void showAddToListDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -403,30 +403,36 @@ void showAddToListDialog({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomAddedToWidget(id:id ,),
+          content: CustomAddedToWidget(id: id),
         ),
   );
 }
 
-void showEditTodoDialog({required BuildContext context,required int id }) {
+void showEditTodoDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
-
     barrierDismissible: true,
-
-    builder:
-        (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomEditTodoWidget(id: id,),
-        ),
+    builder: (context) {
+      return StatefulBuilder(
+        builder: (context, setState) {
+          return AlertDialog(
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 24.w,
+              vertical: 24.h,
+            ),
+            insetPadding: EdgeInsets.symmetric(
+              horizontal: 24.w,
+              vertical: 24.h,
+            ),
+            backgroundColor: AppColor.cF9FAFB,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            content: CustomEditTodoWidget(id: id),
+          );
+        },
+      );
+    },
   );
 }
 
