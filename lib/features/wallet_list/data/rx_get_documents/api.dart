@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:claradonaldson_app/features/auth/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/networks/dio/dio.dart';
 import 'package:claradonaldson_app/networks/endpoints.dart';
 import 'package:claradonaldson_app/networks/exception_handler/data_source.dart';

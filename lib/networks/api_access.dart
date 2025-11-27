@@ -12,9 +12,6 @@ import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify/rx.dart';
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_add_document/rx.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_get_documents/rx.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
@@ -36,6 +33,12 @@ import 'package:claradonaldson_app/features/trip_details/data/rx_trip_edit/rx.da
 import 'package:claradonaldson_app/features/trip_details/data/rx_update_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_add_document/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_search_ducoments/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:rxdart/rxdart.dart';
 
 SignupRx signupRx = SignupRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
@@ -117,10 +120,7 @@ ToggleTodoRx toggleTodoRx = ToggleTodoRx(
   empty: ToggleTodoResponse(),
   dataFetcher: BehaviorSubject<ToggleTodoResponse>(),
 );
-AddTodoRx addTodoRx = AddTodoRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
-);
+AddTodoRx addTodoRx = AddTodoRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
 GetFatchPersonRx getFatchPersonRx = GetFatchPersonRx(
   empty: PersonResponse(),
   dataFetcher: BehaviorSubject<PersonResponse>(),
@@ -136,4 +136,12 @@ AddDocumentsRx addDocumentsRx = AddDocumentsRx(
 GetdocumentsRx getdocumentsRx = GetdocumentsRx(
   empty: DocumentsResponse(),
   dataFetcher: BehaviorSubject<DocumentsResponse>(),
+);
+DeletedDocumentsRx deletedDocumentsRx = DeletedDocumentsRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetSearchDocumentsRx getSearchDocumentsRx = GetSearchDocumentsRx(
+  empty: SearchDocumentsResponse(),
+  dataFetcher: BehaviorSubject<SearchDocumentsResponse>(),
 );

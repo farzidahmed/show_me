@@ -50,20 +50,23 @@ final class EndPoints {
   static String expenselist() => "home/trips/";
 
   // invite member
-    static String inviteMember(int id) => "home/trip/$id/invite/";
+  static String inviteMember(int id) => "home/trip/$id/invite/";
 
-  // expense 
-   static String expense(int id) => "expenses/trip/$id/expenses/";
+  // expense
+  static String expense(int id) => "expenses/trip/$id/expenses/";
 
-   //todos 
-     static String todosList(int id,String status) => "trips/$id/todos/?filter=$status";
-     static String toggleTOdo(int id,) => "todos/$id/toggle-complete/";
-     static String member(int id,) => "home/trip/$id/members/";
-     static String addTodo(int id,) => "trips/$id/todos/";
-     static String editTodo(int id,) => "todos/$id/";
+  //todos
+  static String todosList(int id, String status) =>
+      "trips/$id/todos/?filter=$status";
+  static String toggleTOdo(int id) => "todos/$id/toggle-complete/";
+  static String member(int id) => "home/trip/$id/members/";
+  static String addTodo(int id) => "trips/$id/todos/";
+  static String editTodo(int id) => "todos/$id/";
 
-     //wallet
+  //wallet
   static String addDocuments() => "wallet/";
   static String getDocuments() => "wallet/";
-
+  static String deleteDocuments(int id) => "wallet/$id/";
+  static String searchDocments(String searchQuery) =>
+      "wallet/search/?q=$searchQuery";
 }

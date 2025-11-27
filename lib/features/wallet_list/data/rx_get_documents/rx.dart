@@ -1,8 +1,8 @@
 import 'dart:developer';
 
 import 'package:claradonaldson_app/constants/app_constants.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_get_documents/api.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/api.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -11,7 +11,7 @@ import 'package:claradonaldson_app/networks/stream_cleaner.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/streams.dart';
 
-import '../../../../../../networks/rx_base.dart';
+import '../../../../../networks/rx_base.dart';
 
 final class GetdocumentsRx extends RxResponseInt<DocumentsResponse> {
   GetdocumentsRx({required super.empty, required super.dataFetcher});
