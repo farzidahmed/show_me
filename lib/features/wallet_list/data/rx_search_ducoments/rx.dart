@@ -1,8 +1,8 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:claradonaldson_app/constants/app_constants.dart';
-import 'package:claradonaldson_app/features/auth/wallet_list/data/rx_add_document/api.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_search_ducoments/api.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -13,30 +13,16 @@ import 'package:rxdart/streams.dart';
 
 import '../../../../../networks/rx_base.dart';
 
-final class AddDocumentsRx extends RxResponseInt<Map> {
-  AddDocumentsRx({required super.empty, required super.dataFetcher});
+final class GetSearchDocumentsRx
+    extends RxResponseInt<SearchDocumentsResponse> {
+  GetSearchDocumentsRx({required super.empty, required super.dataFetcher});
 
-  ValueStream get getCartStream => dataFetcher.stream;
-  final api = AddDocumentsApi.instance;
+  ValueStream get getTripDetailsStream => dataFetcher.stream;
+  final api = GetSearchDocumentsApi.instance;
 
-  Future<bool> addDocumemts({
-    required String title,
-    required String number,
-    required String issueDate,
-    required String expiryDate,
-    required String notes,
-    required String location,
-    File? file,
-  }) async {
+  Future<bool> searchDocuments({required String searchQuery}) async {
     try {
-      final data = await api.addDocuments(
-        title: title,
-        number: number,
-        issueDate: issueDate,
-        expiryDate: expiryDate,
-        notes: notes,
-        location: location,
-      );
+      final data = await api.getSearchDocuments(searchQuery: searchQuery);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -52,12 +38,11 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
       } else {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
+        ToastUtil.showSuccessMessage(error.response!.data["message"]);
       }
     }
     log(error.toString());
     dataFetcher.sink.addError(error);
-    // throw error;
     return false;
   }
 }
