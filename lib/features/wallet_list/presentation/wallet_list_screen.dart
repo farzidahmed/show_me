@@ -47,6 +47,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
     }
   }
 
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,15 +65,64 @@ class _WalletListScreenState extends State<WalletListScreen> {
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           children: [
-            Container(
-              width: 48.w,
-              height: 48.h,
-              decoration: BoxDecoration(
-                color: Color(0xFF4A5568),
-                shape: BoxShape.circle,
+            SizedBox(
+              height: 60.h,
+              child: ListView.builder(
+                physics: BouncingScrollPhysics(),
+                itemCount: 3,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) {
+                  final bool isSelected = selectedIndex == index;
+
+                  return Padding(
+                    padding: EdgeInsets.only(right: 12.w),
+                    child: Row(
+                      children: [
+                        if (index == 0) // ✅ Only first index will show Add icon
+                          GestureDetector(
+                            onTap: () {
+                              showMember(context: context);
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.only(right: 12.w),
+                              child: Container(
+                                padding: EdgeInsets.all(15.sp),
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFF3C4D5E),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.add,
+                                  color: Colors.white,
+                                  size: 28,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                        CustomSeletedPersonWidget(
+                          title: 'Domini',
+                          bg: isSelected ? AppColor.c2C3E50 : AppColor.cFFFFFF,
+                          borderColor:
+                              isSelected
+                                  ? AppColor.cE2E5F0
+                                  : Colors.transparent,
+                          textStyleColor:
+                              isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
+                          charecter: 'D',
+                          onTap: () {
+                            setState(() {
+                              selectedIndex = index;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
-              child: Icon(Icons.add, color: Colors.white, size: 28),
             ),
+            UIHelper.verticalSpace(12.h),
             CustomFormField(
               controller: _searchController,
               hintText: "Search documents",
@@ -260,6 +310,64 @@ class _WalletListScreenState extends State<WalletListScreen> {
           return const SizedBox.shrink();
         }
       },
+    );
+  }
+}
+
+class CustomSeletedPersonWidget extends StatelessWidget {
+  final String title;
+  final String charecter;
+  final Color bg;
+  final Color borderColor;
+  final Color textStyleColor;
+  final VoidCallback onTap;
+  const CustomSeletedPersonWidget({
+    super.key,
+    required this.title,
+    required this.bg,
+    required this.borderColor,
+    required this.textStyleColor,
+    required this.charecter,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(8.sp),
+        decoration: BoxDecoration(
+          border: Border.all(color: borderColor),
+          color: bg,
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Row(
+          spacing: 12.w,
+          children: [
+            Container(
+              padding: EdgeInsets.all(11.h),
+              decoration: BoxDecoration(
+                color: AppColor.c0D9488,
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                charecter,
+                style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                  color: AppColor.cFFFFFF,
+                ),
+              ),
+            ),
+
+            Text(
+              title,
+              style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                color: textStyleColor,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

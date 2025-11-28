@@ -1,19 +1,20 @@
 import 'dart:io';
 
 import 'package:claradonaldson_app/common/custom_button.dart';
+import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_added_to_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_do_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_list_widget.dart';
-import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_documents_widget.dart';
-import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_edit_documents_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
+import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_documents_widget.dart';
+import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_edit_documents_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -554,6 +555,63 @@ void shwoSeletedDialog({required BuildContext context}) {
                 fontWeight: FontWeight.w400,
                 color: AppColor.c6C757D,
               ),
+            ),
+          ),
+        ),
+  );
+}
+
+void showMember({required BuildContext context}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => Dialog(
+          alignment: Alignment.centerRight,
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(20.sp),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Align(
+                  alignment: AlignmentGeometry.topRight,
+                  child: Icon(Icons.close),
+                ),
+                UIHelper.verticalSpace(12.h),
+                CustomFormField(hintText: "Adding member"),
+                UIHelper.verticalSpace(20.h),
+                Container(
+                  padding: EdgeInsets.all(17.sp),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    color: AppColor.cFFFFFF,
+                    border: Border.all(color: AppColor.cE2E5F0),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "dominic",
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c6C757D),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          color:AppColor. cDFE3E8,
+                          shape: BoxShape.circle
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
