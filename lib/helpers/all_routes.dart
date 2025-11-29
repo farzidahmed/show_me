@@ -157,12 +157,12 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: BookingCardDetailsScreen(titile: args['titile']),
+              widget: BookingCardDetailsScreen(titile: args['titile'], id: args ['id'],),
               settings: settings,
             )
             : CupertinoPageRoute(
               builder:
-                  (context) => BookingCardDetailsScreen(titile: args['titile']),
+                  (context) => BookingCardDetailsScreen(titile: args['titile'], id: args ['id'],),
             );
       case Routes.addToListScreen:
         final args = settings.arguments as Map;

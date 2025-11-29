@@ -42,6 +42,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   void initState() {
     getTripDetailsRx.getTripDetails();
     getBookingRx.getBooking(id: 2);
+    getMemberListRx.getMember(id: widget.id);
     super.initState();
   }
 
@@ -113,37 +114,84 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     style: TextFontStyle.headline18w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpace(12.h),
-                  Row(
-                    spacing: 8.w,
-                    children: [
-                      SizedBox(
-                        width: (participantImages.length * 24).w,
-                        height: 32.h,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: List.generate(participantImages.length, (
-                            index,
-                          ) {
-                            return Positioned(
-                              left: index * 24.w,
-                              child: CircleAvatar(
-                                radius: 16.r,
-                                backgroundImage: NetworkImage(
-                                  participantImages[index],
-                                ),
-                              ),
-                            );
-                          }),
-                        ),
-                      ),
-                      UIHelper.horizontalSpace(8.w),
-                      Text(
-                        "You, Dominic, Clara",
-                        style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                    ],
-                  ),
+                  // StreamBuilder(
+                  //   stream: getMemberListRx.getBookingStream,
+                  //   builder: (context, snapshot) {
+                  //     if (snapshot.connectionState == ConnectionState.waiting) {
+                  //       return Center(child: CircularProgressIndicator());
+                  //     } else if (snapshot.hasData) {
+                  //       final members =snapshot.data;
+
+                  //       final participantImages =
+                  //           members
+                  //               .where(
+                  //                 (member) =>
+                  //                     member.image != null &&
+                  //                     member.image!.isNotEmpty,
+                  //               )
+                  //               .map((member) => member.image!)
+                  //               .toList();
+
+                  //       // Extract names - FIXED
+                  //       final participantNames =
+                  //           members
+                  //               .map((member) {
+                  //                 if (member.permission == "owner") {
+                  //                   return "You";
+                  //                 }
+                  //                 return member.fullName ?? "";
+                  //               })
+                  //               .where((name) => name.isNotEmpty)
+                  //               .toList();
+
+                  //       return Column(
+                  //         children: [
+                  //           Row(
+                  //             spacing: 8.w,
+                  //             children: [
+                  //               // Stacked circular avatars
+                  //               SizedBox(
+                  //                 width: (participantImages.length * 24).w,
+                  //                 height: 32.h,
+                  //                 child: Stack(
+                  //                   clipBehavior: Clip.none,
+                  //                   children: List.generate(
+                  //                     participantImages.length,
+                  //                     (index) {
+                  //                       return Positioned(
+                  //                         left: index * 24.w,
+                  //                         child: CircleAvatar(
+                  //                           radius: 16.r,
+                  //                           backgroundImage: NetworkImage(
+                  //                             participantImages[index],
+                  //                           ),
+                  //                           backgroundColor: Colors.grey[300],
+                  //                         ),
+                  //                       );
+                  //                     },
+                  //                   ),
+                  //                 ),
+                  //               ),
+                  //               UIHelper.horizontalSpace(8.w),
+                  //               // Dynamic names
+                  //               Expanded(
+                  //                 child: Text(
+                  //                   participantNames ?? "",
+                  //                   style: TextFontStyle
+                  //                       .headline16w400c52595FsfPro
+                  //                       .copyWith(color: AppColor.c6C757D),
+                  //                   overflow: TextOverflow.ellipsis,
+                  //                 ),
+                  //               ),
+                  //             ],
+                  //           ),
+                  //         ],
+                  //       );
+                  //     } else {
+                  //       return SizedBox.shrink();
+                  //     }
+                  //   },
+                  // ),
                 ],
               ),
             ),
@@ -216,7 +264,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                         onTap: () {
                           NavigationService.navigateToWithArgs(
                             Routes.bookingCardDetailsScreen,
-                            {'titile': data?.bookingName ?? ""},
+                            {
+                              'titile': data?.bookingName ?? "",
+                              'id': data?.id ?? '',
+                            },
                           );
                         },
                       );

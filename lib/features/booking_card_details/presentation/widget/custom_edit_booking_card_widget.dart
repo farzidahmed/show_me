@@ -4,9 +4,12 @@ import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +18,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class CustomEditBookingCardWidget extends StatefulWidget {
-  const CustomEditBookingCardWidget({super.key});
+  final int id;
+  const CustomEditBookingCardWidget({super.key, required this.id});
 
   @override
   State<CustomEditBookingCardWidget> createState() =>
@@ -56,13 +60,21 @@ class _CustomEditBookingCardWidgetState
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
-      stream: getBookingRx.getBookingStream,
+      stream: getBookingDetailsRx.getTripDetailsStream,
       builder: (context, snapShot) {
         if (snapShot.connectionState == ConnectionState.waiting) {
           return SizedBox.shrink();
         } else if (snapShot.hasData) {
           // BookingResponse response = snapShot.data;
+          GetBookingDetailsResponse response = snapShot.data;
 
+          _bookingNameController.text = response.data?.bookingName ?? "";
+          _dateController.text = response.data?.date.toString() ?? "";
+          _startTimeController.text = response.data?.startTime ?? "";
+          _endTimeController.text = response.data?.endTime ?? "";
+          _locationController.text = response.data?.destination ?? "";
+          _numberController.text = response.data?.confirmationNumber ?? "";
+          _descriptionController.text = response.data?.travelNotes ?? "";
           return SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
@@ -278,7 +290,31 @@ class _CustomEditBookingCardWidgetState
                       ),
                       Expanded(
                         child: CustomButton(
-                          onTap: () {},
+                          onTap: () {
+                            editBookingRx
+                                .editBookingTrip(
+                                  bookingName: _bookingNameController.text,
+                                  date: _dateController.text,
+                                  destination: _destinationController.text,
+                                  startTime: _startTimeController.text,
+                                  endTime: _endTimeController.text,
+                                  confirmationNumber: _numberController.text,
+                                  travelNotes: _descriptionController.text,
+                                  id: widget.id,
+                                )
+                                .waitingForSucess()
+                                .then((succes) {
+                                  if (succes) {
+                                    ToastUtil.showLongToast(
+                                      "Booking updated successfully",
+                                    );
+                                    getBookingDetailsRx.getBooking(
+                                      id: widget.id,
+                                    );
+                                    getBookingRx.getBooking(id: widget.id);
+                                  }
+                                });
+                          },
                           btnName: 'Save Changes',
                         ),
                       ),

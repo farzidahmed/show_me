@@ -12,6 +12,7 @@ import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify/rx.dart';
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
+import 'package:claradonaldson_app/features/booking_card_details/data/rx_edit_booking/rx.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
@@ -27,11 +28,15 @@ import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense/
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking_details/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_invite_member/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_trip_edit/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_trip_member/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_update_booking/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
+import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_add_document/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/rx.dart';
@@ -144,4 +149,16 @@ DeletedDocumentsRx deletedDocumentsRx = DeletedDocumentsRx(
 GetSearchDocumentsRx getSearchDocumentsRx = GetSearchDocumentsRx(
   empty: SearchDocumentsResponse(),
   dataFetcher: BehaviorSubject<SearchDocumentsResponse>(),
+);
+GetMemberListRx getMemberListRx = GetMemberListRx(
+  empty: MemberListResponse(),
+  dataFetcher: BehaviorSubject<MemberListResponse>(),
+);
+GetBookingDetailsRx getBookingDetailsRx = GetBookingDetailsRx(
+  empty: GetBookingDetailsResponse(),
+  dataFetcher: BehaviorSubject<GetBookingDetailsResponse>(),
+);
+EditBookingRx editBookingRx = EditBookingRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );

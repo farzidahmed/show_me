@@ -55,13 +55,19 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                       itemCount: response.data?.length,
                       itemBuilder: (context, index) {
                         final trip = response.data?[index];
+                        String travelers =
+                            trip?.members
+                                ?.map((member) => member.fullName ?? "")
+                                .where((name) => name.isNotEmpty)
+                                .join(", ") ??
+                            "No travelers";
                         return Padding(
                           padding: EdgeInsets.only(bottom: 16.h),
                           child: CustomToDoListTileWidget(
                             tripTitle: trip?.tripName ?? "",
                             dateRange: trip?.dateRange ?? "",
-                            travelers: "You, Dominic, Clara",
-                            progressText: "1 of 6",
+                            travelers: travelers,
+                            progressText: trip?.display ?? "",
                             iconPath: Assets.icons.doneIcon2,
                             isCompleted: true,
                             onTap: () {

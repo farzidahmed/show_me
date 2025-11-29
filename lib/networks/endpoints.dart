@@ -45,12 +45,14 @@ final class EndPoints {
   static String getBooking(int id) => "home/trips/$id/bookings/";
   static String editTrip(int id) => "home/trips/$id/update/";
   static String update(int id) => "home/bookings/$id/update/";
+  static String getBookingDetails(int id) => "home/bookings/$id/";
 
   //Expense
   static String expenselist() => "home/trips/";
 
   // invite member
   static String inviteMember(int id) => "home/trip/$id/invite/";
+  static String memberList(int id) => "home/trip/$id/members/";
 
   // expense
   static String expense(int id) => "expenses/trip/$id/expenses/";
