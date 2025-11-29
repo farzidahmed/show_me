@@ -2,19 +2,27 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_flight_card_widget.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_passport_card_widget.dart';
+import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BookingCardDetailsScreen extends StatefulWidget {
+  final int id;
   final String titile;
-  const BookingCardDetailsScreen({super.key, required this.titile});
+  const BookingCardDetailsScreen({
+    super.key,
+    required this.titile,
+    required this.id,
+  });
 
   @override
   State<BookingCardDetailsScreen> createState() =>
@@ -22,6 +30,13 @@ class BookingCardDetailsScreen extends StatefulWidget {
 }
 
 class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
+  @override
+  void initState() {
+    getBookingDetailsRx.getBooking(id: widget.id);
+    getdocumentsRx.getDocuments();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,7 +60,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             ),
             GestureDetector(
               onTap: () {
-                showEditBookingDialog(context: context);
+                showEditBookingDialog(context: context, id: widget.id);
               },
               child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
             ),
@@ -59,13 +74,26 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomFlightCard(
-              airlineName: "Aegean Airlines",
-              flightNumber: "A3 402",
-              date: "Monday, July 15",
-              timeRange: "6:30 AM - 2:15 PM",
-              airportName: "Athens International Airport (ATH)",
-              confirmationCode: "ABC123",
+            StreamBuilder(
+              stream: getBookingDetailsRx.getTripDetailsStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return SizedBox.shrink();
+                } else if (snapShot.hasData) {
+                  GetBookingDetailsResponse response = snapShot.data;
+                  return CustomFlightCard(
+                    airlineName: response.data?.bookingName ?? "",
+                    flightNumber: "A3 402",
+                    date: response.data?.dateFormatted ?? "",
+                    timeRange:
+                        "${response.data?.startTime ?? ""} - ${response.data?.endTime ?? ""}",
+                    airportName: "Athens International Airport (ATH)",
+                    confirmationCode: response.data?.confirmationNumber ?? "",
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
             UIHelper.verticalSpace(24.h),
             Text(
@@ -96,47 +124,75 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
               ),
             ),
             UIHelper.verticalSpace(8.h),
-            PassportCardWidget(
-              country: "United States",
-              number: "123456789",
-              expiryDate: "May 15, 2028",
-              status: "",
-              iconPath: Assets.icons.pass,
+            StreamBuilder(
+              stream: getdocumentsRx.getTripDetailsStream,
+              builder: (context, snapShot) {
+                if (snapShot.connectionState == ConnectionState.waiting) {
+                  return SizedBox.shrink();
+                } else if (snapShot.hasData) {
+                  DocumentsResponse docs = snapShot.data;
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: docs.data?.length,
+                    itemBuilder: (context, index) {
+                      final documents = docs.data?[index];
+                      return Padding(
+                        padding: EdgeInsets.only(top: 12.h),
+                        child: PassportCardWidget(
+                          country: documents?.title ?? "",
+                          number: documents?.number ?? "",
+                          expiryDate: "May 15, 2028",
+                          status: "",
+                          iconPath: Assets.icons.pass,
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
             UIHelper.verticalSpace(8.h),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14.r),
-              child: DottedBorder(
-                options: RectDottedBorderOptions(
-                  dashPattern: [5, 3],
-                  strokeWidth: 1.5,
+            GestureDetector(
+              onTap: () {
+                showAddDocuments(context: context);
+              },
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14.r),
+                child: DottedBorder(
+                  options: RectDottedBorderOptions(
+                    dashPattern: [5, 3],
+                    strokeWidth: 1.5,
 
-                  color: AppColor.cE2E5F0,
-                ),
-                child: Container(
-                  padding: EdgeInsets.all(16.sp),
-                  decoration: BoxDecoration(
-                    color: AppColor.cFFFFFF,
-                    borderRadius: BorderRadius.circular(14.r),
+                    color: AppColor.cE2E5F0,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Add Document",
-                        style: TextFontStyle.headline16w200cA0A4B8sfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-
-                      Container(
-                        padding: EdgeInsets.all(15.sp),
-                        decoration: BoxDecoration(
-                          color: AppColor.cEEF1F5,
-                          shape: BoxShape.circle,
+                  child: Container(
+                    padding: EdgeInsets.all(16.sp),
+                    decoration: BoxDecoration(
+                      color: AppColor.cFFFFFF,
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Add Document",
+                          style: TextFontStyle.headline16w200cA0A4B8sfPro
+                              .copyWith(color: AppColor.c6C757D),
                         ),
-                        child: Icon(Icons.add, size: 18.h),
-                      ),
-                    ],
+
+                        Container(
+                          padding: EdgeInsets.all(15.sp),
+                          decoration: BoxDecoration(
+                            color: AppColor.cEEF1F5,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(Icons.add, size: 18.h),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

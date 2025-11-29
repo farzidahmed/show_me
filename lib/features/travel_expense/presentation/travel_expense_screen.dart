@@ -54,6 +54,7 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                 GetExpenseListResponse response = snapShot.data;
                 return Expanded(
                   child: ListView.builder(
+                    physics: BouncingScrollPhysics(),
                     itemCount: response.data?.length,
                     itemBuilder: (context, index) {
                       final data = response.data?[index];
@@ -72,21 +73,28 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                         }
                       }
 
+                      String travelers =
+                          data?.members
+                              ?.map((member) => member.fullName ?? "")
+                              .where((name) => name.isNotEmpty)
+                              .join(", ") ??
+                          "No travelers";
                       return Padding(
                         padding: EdgeInsets.only(bottom: 16.h),
                         child: CustomTravelExpenseTIleWidget(
                           title: data?.tripName ?? "",
                           dateRange:
                               "${formatDate(data?.startDate.toString() ?? "")} - ${formatDate(data?.endDate.toString())}",
-                          participants: "You, Dominic, Clara",
+                          participants: travelers,
                           peopleIconPath: Assets.icons.peopleIcon,
-                           editIconPath: Assets.icons.editIcon4,
+                          editIconPath: Assets.icons.editIcon4,
                           onEdit: () {
                             log("Edit tapped!");
                           },
                           onTap: () {
                             NavigationService.navigateToWithArgs(
-                              Routes.travelExpenseListScreen,{"id":data?.id??""}
+                              Routes.travelExpenseListScreen,
+                              {"id": data?.id ?? ""},
                             );
                           },
                         ),

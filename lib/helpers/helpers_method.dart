@@ -288,7 +288,7 @@ void showEditTripDialog({required BuildContext context, required int id}) {
   );
 }
 
-void showEditBookingDialog({required BuildContext context}) {
+void showEditBookingDialog({required BuildContext context,required int id}) {
   showDialog(
     context: context,
 
@@ -305,7 +305,7 @@ void showEditBookingDialog({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomEditBookingCardWidget(),
+          content: CustomEditBookingCardWidget(id: id,),
         ),
   );
 }
@@ -596,6 +596,7 @@ void showMember({required BuildContext context}) {
                     border: Border.all(color: AppColor.cE2E5F0),
                   ),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         "dominic",
@@ -603,12 +604,50 @@ void showMember({required BuildContext context}) {
                             .copyWith(color: AppColor.c6C757D),
                       ),
                       Container(
+                        padding: EdgeInsets.all(4.sp),
                         decoration: BoxDecoration(
-                          color:AppColor. cDFE3E8,
-                          shape: BoxShape.circle
+                          color: AppColor.cDFE3E8,
+                          shape: BoxShape.circle,
                         ),
-                      )
+                        child: Icon(Icons.close),
+                      ),
                     ],
+                  ),
+                ),
+                UIHelper.verticalSpace(12.r),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    padding: EdgeInsets.all(12.sp),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r),
+                      color: AppColor.cFFFFFF,
+                      border: Border.all(color: AppColor.cE2E5F0),
+                    ),
+                    child: Icon(Icons.add, color: AppColor.c2C3E50),
+                  ),
+                ),
+
+                UIHelper.verticalSpace(20.h),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Container(
+                    width: 174.w,
+                    alignment: Alignment.centerRight,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 32.w,
+                      vertical: 18.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColor.c2C3E50,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Text(
+                      "Save Members",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.cFFFFFF,
+                      ),
+                    ),
                   ),
                 ),
               ],
