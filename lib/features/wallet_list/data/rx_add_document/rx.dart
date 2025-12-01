@@ -36,6 +36,7 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
         expiryDate: expiryDate,
         notes: notes,
         location: location,
+        file: file,
       );
       handleSuccessWithReturn(data);
       return true;

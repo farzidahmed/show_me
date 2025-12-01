@@ -347,6 +347,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
+                              getdocumentsRx.getDocuments();
                               NavigationService.goBack;
                               ToastUtil.showLongToast(
                                 "Documents added successfully",
