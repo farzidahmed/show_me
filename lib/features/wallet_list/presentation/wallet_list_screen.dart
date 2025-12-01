@@ -51,6 +51,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColor.cF9FAFB,
       appBar: AppBar(
         centerTitle: true,
         automaticallyImplyLeading: false,
@@ -105,8 +106,8 @@ class _WalletListScreenState extends State<WalletListScreen> {
                           bg: isSelected ? AppColor.c2C3E50 : AppColor.cFFFFFF,
                           borderColor:
                               isSelected
-                                  ? AppColor.cE2E5F0
-                                  : Colors.transparent,
+                                  ? Colors.transparent
+                                  : AppColor.cE2E5F0,
                           textStyleColor:
                               isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
                           charecter: 'D',

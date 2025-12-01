@@ -288,7 +288,7 @@ void showEditTripDialog({required BuildContext context, required int id}) {
   );
 }
 
-void showEditBookingDialog({required BuildContext context,required int id}) {
+void showEditBookingDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -305,7 +305,7 @@ void showEditBookingDialog({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomEditBookingCardWidget(id: id,),
+          content: CustomEditBookingCardWidget(id: id),
         ),
   );
 }
@@ -564,88 +564,213 @@ void shwoSeletedDialog({required BuildContext context}) {
 void showMember({required BuildContext context}) {
   showDialog(
     context: context,
-
     barrierDismissible: true,
+    builder: (context) {
+      List<String> members = ["dominic"]; // dynamic list
+
+      return StatefulBuilder(
+        builder: (context, setState) {
+          return Dialog(
+            alignment: Alignment.centerRight,
+            insetPadding: EdgeInsets.symmetric(
+              horizontal: 24.w,
+              vertical: 24.h,
+            ),
+            backgroundColor: AppColor.cF9FAFB,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(20.sp),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // CLOSE ICON
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Icon(Icons.close),
+                    ),
+                  ),
+
+                  UIHelper.verticalSpace(12.h),
+
+                  CustomFormField(hintText: "Adding member"),
+
+                  UIHelper.verticalSpace(20.h),
+
+                  // ✅ DYNAMIC MEMBER LIST
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: members.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 12.h),
+                        child: Container(
+                          padding: EdgeInsets.all(17.sp),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.r),
+                            color: AppColor.cFFFFFF,
+                            border: Border.all(color: AppColor.cE2E5F0),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                members[index],
+                                style: TextFontStyle.headline16w400c52595FsfPro
+                                    .copyWith(color: AppColor.c6C757D),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    members.removeAt(index);
+                                  });
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(4.sp),
+                                  decoration: BoxDecoration(
+                                    color: AppColor.cDFE3E8,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(Icons.close),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
+                  UIHelper.verticalSpace(12.h),
+
+                  // ✅ ADD BUTTON
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        members.add("New Member ${members.length + 1}");
+                      });
+                    },
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: EdgeInsets.all(12.sp),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.r),
+                          color: AppColor.cFFFFFF,
+                          border: Border.all(color: AppColor.cE2E5F0),
+                        ),
+                        child: Icon(Icons.add, color: AppColor.c2C3E50),
+                      ),
+                    ),
+                  ),
+
+                  UIHelper.verticalSpace(20.h),
+
+                  // SAVE BUTTON
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Container(
+                      width: 174.w,
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 32.w,
+                        vertical: 18.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.c2C3E50,
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Text(
+                        "Save Members",
+                        style: TextFontStyle.headline16w500C9A9A9AsfPro
+                            .copyWith(color: AppColor.cFFFFFF),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    },
+  );
+}
+
+
+
+void showMemberDialog({
+  required BuildContext context,
+  required String titile,
+  required String subTitile,
+  required String confirmButtonName,
+  required String cancleButtonName,
+  required String img,
+  VoidCallback? noTap,
+  required VoidCallback yesTap,
+}) {
+  showDialog(
+    context: context,
 
     builder:
         (context) => Dialog(
-          alignment: Alignment.centerRight,
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
+          backgroundColor: Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(20.sp),
+          insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Container(
+            width: double.infinity,
+
+            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.all(16.sp),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFFFF),
+              border: Border.all(color: Colors.white.withAlpha(41), width: 1.5),
+              borderRadius: BorderRadius.circular(20.r),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Align(
-                  alignment: AlignmentGeometry.topRight,
-                  child: Icon(Icons.close),
-                ),
+                SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
                 UIHelper.verticalSpace(12.h),
-                CustomFormField(hintText: "Adding member"),
-                UIHelper.verticalSpace(20.h),
-                Container(
-                  padding: EdgeInsets.all(17.sp),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    color: AppColor.cFFFFFF,
-                    border: Border.all(color: AppColor.cE2E5F0),
+                Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
+                UIHelper.verticalSpace(8.h),
+                Text(
+                  subTitile,
+                  style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+                    color: AppColor.c6C757D,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "dominic",
+                ),
+                UIHelper.verticalSpace(24.h),
+                // CustomButton(
+                //   onTap: yesTap,
+                //   btnName: confirmButtonName,
+                //   borderRadius: 100.r,
+                
+                // ),
+                
+                UIHelper.verticalSpace(12.h),
+                InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: noTap,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(vertical: 14.h),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      border: Border.all(color: AppColor.c667798),
+                      borderRadius: BorderRadius.circular(100.r),
+                    ),
+                    child: Center(
+                      child: Text(
+                        cancleButtonName,
                         style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                      Container(
-                        padding: EdgeInsets.all(4.sp),
-                        decoration: BoxDecoration(
-                          color: AppColor.cDFE3E8,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(Icons.close),
-                      ),
-                    ],
-                  ),
-                ),
-                UIHelper.verticalSpace(12.r),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    padding: EdgeInsets.all(12.sp),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.r),
-                      color: AppColor.cFFFFFF,
-                      border: Border.all(color: AppColor.cE2E5F0),
-                    ),
-                    child: Icon(Icons.add, color: AppColor.c2C3E50),
-                  ),
-                ),
-
-                UIHelper.verticalSpace(20.h),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    width: 174.w,
-                    alignment: Alignment.centerRight,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 32.w,
-                      vertical: 18.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColor.c2C3E50,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Text(
-                      "Save Members",
-                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                        color: AppColor.cFFFFFF,
+                            .copyWith(color: AppColor.c2C3E50),
                       ),
                     ),
                   ),
@@ -656,3 +781,4 @@ void showMember({required BuildContext context}) {
         ),
   );
 }
+
