@@ -40,9 +40,13 @@ import 'package:claradonaldson_app/features/trip_details/model/member_list_respo
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_add_document/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_remove/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_edit_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_get_members/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_search_ducoments/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/members_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -159,6 +163,18 @@ GetBookingDetailsRx getBookingDetailsRx = GetBookingDetailsRx(
   dataFetcher: BehaviorSubject<GetBookingDetailsResponse>(),
 );
 EditBookingRx editBookingRx = EditBookingRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+EditDocumentsRx editDocumentsRx = EditDocumentsRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+GetMembersRx getMembersRx = GetMembersRx(
+  empty: MembersResponse(),
+  dataFetcher: BehaviorSubject<MembersResponse>(),
+);
+DeleteMembersRx  deleteMembersRx= DeleteMembersRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );

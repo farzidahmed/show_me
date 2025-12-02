@@ -513,7 +513,7 @@ void showAddDocuments({required BuildContext context}) {
   );
 }
 
-void showEditDocumentes({required BuildContext context}) {
+void showEditDocumentes({required BuildContext context,required int id}) {
   showDialog(
     context: context,
 
@@ -527,7 +527,7 @@ void showEditDocumentes({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditDocumentesWidget(),
+          child: CustomEditDocumentesWidget(id: id,),
         ),
   );
 }
@@ -701,8 +701,6 @@ void showMember({required BuildContext context}) {
   );
 }
 
-
-
 void showMemberDialog({
   required BuildContext context,
   required String titile,
@@ -722,12 +720,12 @@ void showMemberDialog({
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Container(
             width: double.infinity,
 
             // margin: EdgeInsets.symmetric(horizontal: 16.w),
-            padding: EdgeInsets.all(16.sp),
+            padding: EdgeInsets.all(24.sp),
             decoration: BoxDecoration(
               color: const Color(0xFFFFFFFF),
               border: Border.all(color: Colors.white.withAlpha(41), width: 1.5),
@@ -736,44 +734,85 @@ void showMemberDialog({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
-                UIHelper.verticalSpace(12.h),
-                Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
-                UIHelper.verticalSpace(8.h),
+                // SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
+                // UIHelper.verticalSpace(12.h),
                 Text(
-                  subTitile,
-                  style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
-                    color: AppColor.c6C757D,
+                  titile,
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c000000,
                   ),
                 ),
-                UIHelper.verticalSpace(24.h),
-                // CustomButton(
-                //   onTap: yesTap,
-                //   btnName: confirmButtonName,
-                //   borderRadius: 100.r,
-                
+                // UIHelper.verticalSpace(8.h),
+                // Text(
+                //   subTitile,
+                //   style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+                //     color: AppColor.c6C757D,
+                //   ),
                 // ),
-                
-                UIHelper.verticalSpace(12.h),
-                InkWell(
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  onTap: noTap,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 14.h),
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      border: Border.all(color: AppColor.c667798),
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
-                    child: Center(
-                      child: Text(
-                        cancleButtonName,
-                        style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c2C3E50),
+                UIHelper.verticalSpace(20.h),
+
+                // InkWell(
+                //   splashColor: Colors.transparent,
+                //   highlightColor: Colors.transparent,
+                //   onTap: noTap,
+                //   child: Container(
+                //     padding: EdgeInsets.symmetric(vertical: 14.h),
+                //     decoration: BoxDecoration(
+                //       color: Colors.transparent,
+                //       border: Border.all(color: AppColor.c667798),
+                //       borderRadius: BorderRadius.circular(100.r),
+                //     ),
+                //     child: Center(
+                //       child:
+                //     ),
+                //   ),
+                // ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: noTap,
+                        child: Text(
+                          cancleButtonName,
+                          style: TextFontStyle.headline16w200cA0A4B8sfPro
+                              .copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.c2C3E50,
+                              ),
+                        ),
                       ),
                     ),
-                  ),
+                    UIHelper.verticalSpace(12.h),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: yesTap,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 18.h,
+                            horizontal: 42.w,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColor.cEF4444,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0x28000000),
+                                blurRadius: 4,
+                                offset: Offset(0, 4),
+                                spreadRadius: 0,
+                              ),
+                            ],
+                            borderRadius: BorderRadius.circular(14.h),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Delete",
+                              style: TextFontStyle.headline16w500cFFFFFFsfPro,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -781,4 +820,3 @@ void showMemberDialog({
         ),
   );
 }
-
