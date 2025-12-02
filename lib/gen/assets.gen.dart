@@ -233,6 +233,10 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/expense_img.png
+  AssetGenImage get expenseImg =>
+      const AssetGenImage('assets/images/expense_img.png');
+
   /// File path: assets/images/google_maps (2).png
   AssetGenImage get googleMaps2 =>
       const AssetGenImage('assets/images/google_maps (2).png');
@@ -254,7 +258,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values =>
-      [googleMaps2, noImg2, splashBg, splashImg7, topBg];
+      [expenseImg, googleMaps2, noImg2, splashBg, splashImg7, topBg];
 }
 
 class $AssetsLottieGen {

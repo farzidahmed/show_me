@@ -35,6 +35,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    log("trip id>>>>>>>${widget.id}");
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -85,6 +86,13 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                       return Center(child: CircularProgressIndicator());
                     } else if (snapShot.hasData) {
                       ExpenseResponse response = snapShot.data;
+
+                      if (response.data == null || response.data!.isEmpty) {
+                        return Padding(
+                          padding: EdgeInsets.only(top: 200.h),
+                          child: Image.asset(Assets.images.expenseImg.path),
+                        );
+                      }
                       return ListView.builder(
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
