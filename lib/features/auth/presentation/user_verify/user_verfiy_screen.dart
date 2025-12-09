@@ -47,7 +47,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
 
                 Center(
                   child: Text(
-                    "Enter Your Email",
+                    "Enter Your Otp",
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -9,7 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomHomeHeadlingWidget extends StatelessWidget {
-  const CustomHomeHeadlingWidget({super.key});
+  final Data profileData;
+  const CustomHomeHeadlingWidget({super.key, required this.profileData});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +23,8 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
           child: CustomNetworkImage(
             width: 48.h,
             height: 48.h,
-            urls:
-                "https://icon2.cleanpng.com/20240328/zfv/transparent-indian-woman-meditation-yoga-spirituality-relaxati-woman-in-white-sari-meditating-peacefully6605b8d815cf29.35211639.webp",
+            urls: profileData.avatar ?? "",
+            // "https://icon2.cleanpng.com/20240328/zfv/transparent-indian-woman-meditation-yoga-spirituality-relaxati-woman-in-white-sari-meditating-peacefully6605b8d815cf29.35211639.webp",
           ),
         ),
         Expanded(
@@ -31,7 +33,7 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Hi, Saima!",
+                "Hi, ${profileData.fullName ?? ""}",
                 style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                   color: AppColor.c454545,
                 ),

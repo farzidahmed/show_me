@@ -28,7 +28,12 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             Center(child: SvgPicture.asset(Assets.icons.confirmIcon)),
             UIHelper.verticalSpace(24.h),
             Text(
-              "Hello Farzid",
+              "Hello There!",
+              style: TextFontStyle.headline18w600c1A1A1AsfPro,
+            ),
+            UIHelper.verticalSpace(4.h),
+            Text(
+              "Wellcome to ShowMeApp",
               style: TextFontStyle.headline18w600c1A1A1AsfPro,
             ),
             UIHelper.verticalSpace(4.h),
