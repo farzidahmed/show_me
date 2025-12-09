@@ -6,6 +6,7 @@ import 'package:claradonaldson_app/features/home/presentation/widget/custom_dest
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_home_headling_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_trip_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/home_emty_message.dart';
+import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -74,7 +75,21 @@ class _HomeScreenState extends State<HomeScreen> {
               //   ),
               // ),
               // UIHelper.verticalSpace(20.h),
-              CustomHomeHeadlingWidget(),
+              StreamBuilder(
+                stream: getProfileRx.getProfileStream,
+                builder: (context, snapShot) {
+                  if (snapShot.connectionState == ConnectionState.waiting) {
+                    return SizedBox.shrink();
+                  } else if (snapShot.hasData) {
+                    ProfileResponse response = snapShot.data;
+                    return CustomHomeHeadlingWidget(
+                      profileData: response.data!,
+                    );
+                  } else {
+                    return SizedBox.shrink();
+                  }
+                },
+              ),
 
               UIHelper.verticalSpace(16.h),
 
