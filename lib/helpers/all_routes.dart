@@ -10,7 +10,6 @@ import 'package:claradonaldson_app/features/auth/presentation/otp_verify/otp_ver
 import 'package:claradonaldson_app/features/auth/presentation/reset_password/reset_password_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
-import 'package:claradonaldson_app/features/wallet_list/presentation/wallet_list_screen.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
 import 'package:claradonaldson_app/features/change_password/presentation/change_password_screen.dart';
 import 'package:claradonaldson_app/features/chatting/presentation/chatting_screen.dart';
@@ -26,6 +25,7 @@ import 'package:claradonaldson_app/features/profile/presentation/profile_screen.
 import 'package:claradonaldson_app/features/terms_and_condition/presentation/terms_and_condition_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/travel_expense_list_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
+import 'package:claradonaldson_app/features/wallet_list/presentation/wallet_list_screen.dart';
 import 'package:flutter/cupertino.dart';
 
 final class Routes {
@@ -157,30 +157,47 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: BookingCardDetailsScreen(titile: args['titile'], id: args ['id'],),
+              widget: BookingCardDetailsScreen(
+                titile: args['titile'],
+                id: args['id'],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
               builder:
-                  (context) => BookingCardDetailsScreen(titile: args['titile'], id: args ['id'],),
+                  (context) => BookingCardDetailsScreen(
+                    titile: args['titile'],
+                    id: args['id'],
+                  ),
             );
       case Routes.addToListScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: AddToListScreen(id: args['id'], tile: args ['tile'],),
+              widget: AddToListScreen(id: args['id'], tile: args['tile']),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => AddToListScreen(id: args['id'],tile: args ['tile'],));
+            : CupertinoPageRoute(
+              builder:
+                  (context) =>
+                      AddToListScreen(id: args['id'], tile: args['tile']),
+            );
       case Routes.travelExpenseListScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: TravelExpenseListScreen(id: args['id']),
+              widget: TravelExpenseListScreen(
+                id: args['id'],
+                appBarTitle: args['appBarTitle'],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => TravelExpenseListScreen(id: args['id']),
+              builder:
+                  (context) => TravelExpenseListScreen(
+                    id: args['id'],
+                    appBarTitle: args['appBarTitle'],
+                  ),
             );
       case Routes.profileScreen:
         return Platform.isAndroid

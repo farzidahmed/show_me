@@ -456,7 +456,7 @@ void showEditTodoList({required BuildContext context}) {
   );
 }
 
-void showAddExpense({required BuildContext context}) {
+void showAddExpense({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -470,12 +470,12 @@ void showAddExpense({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomAddExpense(),
+          child: CustomAddExpense(id: id),
         ),
   );
 }
 
-void showEditExpense({required BuildContext context}) {
+void showEditExpense({required BuildContext context, required int tripId,required int expenseId}) {
   showDialog(
     context: context,
 
@@ -489,7 +489,7 @@ void showEditExpense({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditExpense(),
+          child: CustomEditExpense(tripId: tripId, expenseId: expenseId),
         ),
   );
 }
@@ -513,7 +513,7 @@ void showAddDocuments({required BuildContext context}) {
   );
 }
 
-void showEditDocumentes({required BuildContext context,required int id}) {
+void showEditDocumentes({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -527,7 +527,7 @@ void showEditDocumentes({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditDocumentesWidget(id: id,),
+          child: CustomEditDocumentesWidget(id: id),
         ),
   );
 }
@@ -550,7 +550,7 @@ void shwoSeletedDialog({required BuildContext context}) {
           child: Padding(
             padding: EdgeInsets.all(20.sp),
             child: Text(
-              "Expense simplification is available only when all expenses are in the same currency. • If multiple currencies are used, simplification will apply separately within each currency group. • For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together. • Once all expenses are converted into a single currency, all expenses can be simplified together.",
+              "Expense simplification is available only when all expenses are in the same currency.• If multiple currencies are used, simplification will apply separately within each currency group.• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.• Once all expenses are converted into a single currency, all expenses can be simplified together.",
               style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
                 fontWeight: FontWeight.w400,
                 color: AppColor.c6C757D,
@@ -595,11 +595,8 @@ void showMember({required BuildContext context}) {
                   ),
 
                   UIHelper.verticalSpace(12.h),
-
                   CustomFormField(hintText: "Adding member"),
-
                   UIHelper.verticalSpace(20.h),
-
                   // ✅ DYNAMIC MEMBER LIST
                   ListView.builder(
                     shrinkWrap: true,

@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/sign_up_provider.dart';
@@ -31,6 +32,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _formKey = GlobalKey<FormState>();
 
   bool isChecked = false;
+  bool isLoading = false;
 
   @override
   void dispose() {
@@ -77,24 +79,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(16.h),
-
-                // Phone Number
-                CustomFormField(
-                  inputType: TextInputType.number,
-                  controller: _phoneController,
-                  fillColor: AppColor.cFFFFFF,
-                  hintText: "Phone number",
-                  textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Phone number is required';
-                    }
-                    return null;
-                  },
-                ),
-                UIHelper.verticalSpace(16.h),
-
-                // Email
                 CustomFormField(
                   controller: _emailController,
                   fillColor: AppColor.cFFFFFF,
@@ -111,6 +95,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     return null;
                   },
                 ),
+                UIHelper.verticalSpace(16.h),
+                // Phone Number
+                CustomFormField(
+                  inputType: TextInputType.number,
+                  controller: _phoneController,
+                  fillColor: AppColor.cFFFFFF,
+                  hintText: "Phone number",
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Phone number is required';
+                    }
+                    return null;
+                  },
+                ),
+
+                // Email
                 UIHelper.verticalSpace(20.h),
 
                 // Password
@@ -189,7 +190,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               TextSpan(
                                 recognizer:
                                     TapGestureRecognizer()..onTap = () {},
-                                text: "Privacy Policy",
+                                text: " Privacy Policy.",
                                 style: TextFontStyle.headline14w400c3D4040sfPro
                                     .copyWith(
                                       decoration: TextDecoration.underline,
@@ -225,19 +226,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               }
                             });
                       }
+                    } else {
+                      ToastUtil.showLongToast(
+                        "Please accept terms & conditions",
+                      );
                     }
                   },
                   btnName: "Sign up",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),
-                CustomWhiteButtonWIdget(onTap: () {}),
+                CustomWhiteButtonWIdget(onTap: () {}, text: '"Or Sign with"'),
                 UIHelper.verticalSpace(60.h),
 
                 Center(
                   child: RichText(
                     text: TextSpan(
-                      text: "Don’t have an account?",
+                      text: "Already have an account?",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c6C757D,
                       ),
@@ -248,7 +253,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ..onTap = () {
                                   NavigationService.goBack();
                                 },
-                          text: "  Log in",
+                          text: " Log in",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c60AEE1),
                         ),

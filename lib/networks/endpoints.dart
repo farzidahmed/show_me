@@ -56,6 +56,8 @@ final class EndPoints {
 
   // expense
   static String expense(int id) => "expenses/trip/$id/expenses/";
+  static String addExpense(int id) => "expenses/trip/$id/expenses/create/";
+  static String editExpense(int tripId,int expenseId) => "expenses/trip/$tripId/expense/$expenseId/update/";
 
   //todos
   static String todosList(int id, String status) =>

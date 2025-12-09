@@ -1,4 +1,3 @@
-
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -8,7 +7,8 @@ import 'package:flutter_svg/svg.dart';
 
 class CustomWhiteButtonWIdget extends StatelessWidget {
   final VoidCallback onTap;
-  const CustomWhiteButtonWIdget({super.key, required this.onTap});
+  final String text;
+  const CustomWhiteButtonWIdget({super.key, required this.onTap, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,7 @@ class CustomWhiteButtonWIdget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Or Log in with",
+            text  ,
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c6C757D,
               ),

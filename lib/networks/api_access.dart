@@ -22,6 +22,8 @@ import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.da
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
+import 'package:claradonaldson_app/features/travel_expense/data/rx_add_expense/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense/data/rx_edit_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense/rx.dart';
@@ -174,7 +176,15 @@ GetMembersRx getMembersRx = GetMembersRx(
   empty: MembersResponse(),
   dataFetcher: BehaviorSubject<MembersResponse>(),
 );
-DeleteMembersRx  deleteMembersRx= DeleteMembersRx(
+DeleteMembersRx deleteMembersRx = DeleteMembersRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+AddExpenseRx addExpenseRx = AddExpenseRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+EditExpenseRx editExpenseRx = EditExpenseRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );

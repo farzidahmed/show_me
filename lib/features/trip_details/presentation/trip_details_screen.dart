@@ -3,6 +3,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_booking_date_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
+import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
@@ -114,84 +115,107 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     style: TextFontStyle.headline18w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpace(12.h),
-                  // StreamBuilder(
-                  //   stream: getMemberListRx.getBookingStream,
-                  //   builder: (context, snapshot) {
-                  //     if (snapshot.connectionState == ConnectionState.waiting) {
-                  //       return Center(child: CircularProgressIndicator());
-                  //     } else if (snapshot.hasData) {
-                  //       final members =snapshot.data;
+                  StreamBuilder(
+                    stream: getMemberListRx.getBookingStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (snapshot.hasData) {
+                        // FIXED: MemberListResponse থেকে data list বের করুন
+                        final MemberListResponse response = snapshot.data;
+                        final members =
+                            response.data ?? []; // এখানে actual list পাবেন
 
-                  //       final participantImages =
-                  //           members
-                  //               .where(
-                  //                 (member) =>
-                  //                     member.image != null &&
-                  //                     member.image!.isNotEmpty,
-                  //               )
-                  //               .map((member) => member.image!)
-                  //               .toList();
+                        // Filter করুন যাদের image আছে
+                        final participantImages =
+                            members
+                                .where(
+                                  (member) =>
+                                      member.image != null &&
+                                      member.image!.isNotEmpty,
+                                )
+                                .map((member) => member.image!)
+                                .toList();
 
-                  //       // Extract names - FIXED
-                  //       final participantNames =
-                  //           members
-                  //               .map((member) {
-                  //                 if (member.permission == "owner") {
-                  //                   return "You";
-                  //                 }
-                  //                 return member.fullName ?? "";
-                  //               })
-                  //               .where((name) => name.isNotEmpty)
-                  //               .toList();
+                        // Names extract করুন
+                        final participantNames =
+                            members
+                                .map((member) {
+                                  if (member.permission == "owner") {
+                                    return "You";
+                                  }
+                                  return member.fullName ?? "";
+                                })
+                                .where((name) => name.isNotEmpty)
+                                .toList();
 
-                  //       return Column(
-                  //         children: [
-                  //           Row(
-                  //             spacing: 8.w,
-                  //             children: [
-                  //               // Stacked circular avatars
-                  //               SizedBox(
-                  //                 width: (participantImages.length * 24).w,
-                  //                 height: 32.h,
-                  //                 child: Stack(
-                  //                   clipBehavior: Clip.none,
-                  //                   children: List.generate(
-                  //                     participantImages.length,
-                  //                     (index) {
-                  //                       return Positioned(
-                  //                         left: index * 24.w,
-                  //                         child: CircleAvatar(
-                  //                           radius: 16.r,
-                  //                           backgroundImage: NetworkImage(
-                  //                             participantImages[index],
-                  //                           ),
-                  //                           backgroundColor: Colors.grey[300],
-                  //                         ),
-                  //                       );
-                  //                     },
-                  //                   ),
-                  //                 ),
-                  //               ),
-                  //               UIHelper.horizontalSpace(8.w),
-                  //               // Dynamic names
-                  //               Expanded(
-                  //                 child: Text(
-                  //                   participantNames ?? "",
-                  //                   style: TextFontStyle
-                  //                       .headline16w400c52595FsfPro
-                  //                       .copyWith(color: AppColor.c6C757D),
-                  //                   overflow: TextOverflow.ellipsis,
-                  //                 ),
-                  //               ),
-                  //             ],
-                  //           ),
-                  //         ],
-                  //       );
-                  //     } else {
-                  //       return SizedBox.shrink();
-                  //     }
-                  //   },
-                  // ),
+                        // Names কে comma separated string এ convert করুন
+                        final namesText = participantNames.join(", ");
+
+                        return Column(
+                          children: [
+                            Row(
+                              spacing: 8.w,
+                              children: [
+                                // Stacked circular avatars
+                                if (participantImages.isNotEmpty)
+                                  SizedBox(
+                                    width: (participantImages.length * 24).w,
+                                    height: 32.h,
+                                    child: Stack(
+                                      clipBehavior: Clip.none,
+                                      children: List.generate(
+                                        participantImages.length > 5
+                                            ? 5
+                                            : participantImages
+                                                .length, // Max 5 images
+                                        (index) {
+                                          return Positioned(
+                                            left: index * 24.w,
+                                            child: CircleAvatar(
+                                              radius: 16.r,
+                                              backgroundImage: NetworkImage(
+                                                participantImages[index],
+                                              ),
+                                              backgroundColor: Colors.grey[300],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ),
+
+                                if (participantImages.isEmpty)
+                                  CircleAvatar(
+                                    radius: 16.r,
+                                    backgroundColor: Colors.grey[300],
+                                    child: Icon(Icons.person, size: 20.sp),
+                                  ),
+
+                                UIHelper.horizontalSpace(8.w),
+
+                                // Dynamic names
+                                Expanded(
+                                  child: Text(
+                                    namesText.isNotEmpty
+                                        ? namesText
+                                        : "No participants",
+                                    style: TextFontStyle
+                                        .headline16w400c52595FsfPro
+                                        .copyWith(color: AppColor.c6C757D),
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
+                  ),
                 ],
               ),
             ),
