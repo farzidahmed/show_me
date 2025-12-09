@@ -146,12 +146,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       ToastUtil.showLongToast("Api failed");
                     }
                   },
-                  btnName: "Log in",
+                  btnName: "Log In",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),
 
-                CustomWhiteButtonWIdget(onTap: () {}),
+                CustomWhiteButtonWIdget(onTap: () {}, text: 'Or Log In with'),
 
                 UIHelper.verticalSpace(60.h),
                 Center(

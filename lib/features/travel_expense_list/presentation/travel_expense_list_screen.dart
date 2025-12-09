@@ -17,7 +17,12 @@ import 'package:flutter_svg/svg.dart';
 
 class TravelExpenseListScreen extends StatefulWidget {
   final int id;
-  const TravelExpenseListScreen({super.key, required this.id});
+  final String appBarTitle;
+  const TravelExpenseListScreen({
+    super.key,
+    required this.id,
+    required this.appBarTitle,
+  });
 
   @override
   State<TravelExpenseListScreen> createState() =>
@@ -30,6 +35,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
   @override
   void initState() {
     expenseRx.expense(id: widget.id);
+    getMemberListRx.getMember(id: widget.id);
     super.initState();
   }
 
@@ -52,7 +58,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
             Expanded(
               child: Center(
                 child: Text(
-                  "Summer in Santorini ",
+                  widget.appBarTitle,
                   style: TextFontStyle.headline20w600c1A1A1AsfPro,
                 ),
               ),
@@ -60,7 +66,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
           ],
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,6 +109,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              UIHelper.verticalSpace(16.h),
                               Text(
                                 date?.date ?? "",
                                 style: TextFontStyle.headline16w500C9A9A9AsfPro
@@ -114,17 +122,24 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                 itemCount: date?.expenses?.length,
                                 itemBuilder: (context, index) {
                                   final expense = date?.expenses?[index];
-                                  return CustomExpanse(
-                                    title: expense?.title ?? "",
-                                    amount: "\$${expense?.amount ?? ""}",
-                                    subtitle: expense?.paidBy ?? "",
-                                    iconPath: Assets.icons.planIcon,
-                                    onTap: () {
-                                      log("Card tapped");
-                                    },
-                                    onEdit: () {
-                                      showEditExpense(context: context);
-                                    },
+                                  return Padding(
+                                    padding: EdgeInsets.only(top: 12.h),
+                                    child: CustomExpanse(
+                                      title: expense?.title ?? "",
+                                      amount: "\$${expense?.amount ?? ""}",
+                                      subtitle: expense?.paidBy ?? "",
+                                      iconPath: Assets.icons.planIcon,
+                                      onTap: () {
+                                        log("Card tapped");
+                                      },
+                                      onEdit: () {
+                                        showEditExpense(
+                                          context: context,
+                                          tripId: widget.id,
+                                          expenseId: expense?.id ?? 0,
+                                        );
+                                      },
+                                    ),
                                   );
                                 },
                               ),
@@ -147,7 +162,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
               ? GestureDetector(
                 onTap: () {
                   //  showPickImageBottomSheet(context, imagePath);
-                  showAddExpense(context: context);
+                  showAddExpense(context: context, id: widget.id);
                 },
                 child: Container(
                   height: 48.h,

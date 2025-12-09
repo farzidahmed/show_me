@@ -5,25 +5,37 @@ import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomAddExpense extends StatefulWidget {
-  const CustomAddExpense({super.key});
+  final int id;
+  const CustomAddExpense({super.key, required this.id});
 
   @override
   State<CustomAddExpense> createState() => _CustomAddExpenseState();
 }
 
 class _CustomAddExpenseState extends State<CustomAddExpense> {
-  final titile = TextEditingController();
+  final titleController = TextEditingController();
+  final amountController = TextEditingController();
+  final descriptionController = TextEditingController();
   final _startDateController = TextEditingController();
-  final List<String> currencys = ["Usd", "Bdt", "clara", "farzid"];
+
+  String? selectedPersonId;
+  List<String> selectedMemberIds = [];
+  MemberListResponse? memberResponse;
+
+  final List<String> currencys = ["USD", "BDT"];
 
   String? currency;
   final List<String> persons = ["Saima", "Dominic", "clara", "farzid"];
@@ -36,13 +48,31 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
   @override
   void initState() {
     super.initState();
+    getMemberListRx.getMember(id: widget.id);
     selected = List.generate(names.length, (_) => false);
+  }
+
+  List<String> get selectedSplitList {
+    List<String> result = [];
+
+    if (memberResponse?.data != null) {
+      for (int i = 0; i < memberResponse!.data!.length; i++) {
+        if (selected[i]) {
+          result.add(memberResponse!.data![i].userId ?? "");
+        }
+      }
+    }
+
+    return result;
   }
 
   bool selectAll = false;
   DateTime selectedDate = DateTime.now();
   @override
   void dispose() {
+    titleController.dispose();
+    amountController.dispose();
+    descriptionController.dispose();
     _startDateController.dispose();
     super.dispose();
   }
@@ -80,7 +110,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           UIHelper.verticalSpace(8.h),
           CustomFormField(
             hintText: "Summer in Paris",
-            controller: titile,
+            controller: titleController,
             fillColor: AppColor.cFFFFFF,
           ),
           UIHelper.verticalSpace(20.h),
@@ -102,6 +132,9 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             children: [
               Expanded(
                 child: CustomFormField(
+                  inputType: TextInputType.number,
+                  textInputAction: TextInputAction.next,
+                  controller: amountController,
                   fieldHeight: 56.h,
                   hintText: "Amount",
                   fillColor: AppColor.cFFFFFF,
@@ -159,7 +192,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   setState(() {
                     selectedDate = picked;
                     // Format the date if needed
-                    _startDateController.text = formatDate(selectedDate);
+                    _startDateController.text = formatDateYear(selectedDate);
                     // "${picked.year}-${picked.month}-${picked.day}";
                   });
                   log("Date $selectedDate");
@@ -178,12 +211,16 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           UIHelper.verticalSpace(8.h),
           CustomDropdown(
             height: 46.h,
-            selectedValue: person,
+            selectedValue: selectedPersonId, // এখানে change
             hintText: 'Select',
-            items: persons,
+            items:
+                memberResponse?.data?.map((m) => m.userId ?? "").toList() ?? [],
+            displayItems:
+                memberResponse?.data?.map((m) => m.fullName ?? "").toList(),
+
             onChanged: (value) {
               setState(() {
-                person = value;
+                selectedPersonId = value;
               });
             },
             isBorder: false,
@@ -217,35 +254,56 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             ],
           ),
           UIHelper.verticalSpace(10.h),
-          ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            //  padding: EdgeInsets.all(16.w),
-            itemCount: names.length,
-            itemBuilder: (context, index) {
-              return Row(
-                children: [
-                  Checkbox(
-                    value: selected[index],
-                    onChanged: (bool? newValue) {
-                      setState(() {
-                        selected[index] = newValue ?? false;
-                      });
-                    },
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                  ),
-                  Text(
-                    names[index],
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ],
-              );
+          StreamBuilder(
+            stream: getMemberListRx.getBookingStream,
+            builder: (context, snapShot) {
+              if (snapShot.connectionState == ConnectionState.waiting) {
+                return SizedBox.shrink();
+              } else if (snapShot.hasData) {
+                memberResponse = snapShot.data; // response টা save করুন
+
+                // selected list এর size adjust করুন
+                if (selected.length != memberResponse!.data!.length) {
+                  selected = List.generate(
+                    memberResponse!.data!.length,
+                    (_) => false,
+                  );
+                }
+
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: memberResponse!.data?.length,
+                  itemBuilder: (context, index) {
+                    final member = memberResponse!.data![index];
+                    return Row(
+                      children: [
+                        Checkbox(
+                          value: selected[index],
+                          onChanged: (bool? newValue) {
+                            setState(() {
+                              selected[index] = newValue ?? false;
+                            });
+                          },
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
+                        ),
+                        Text(
+                          member.fullName ?? "",
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                );
+              } else {
+                return SizedBox.shrink();
+              }
             },
           ),
           UIHelper.verticalSpace(20.h),
@@ -257,6 +315,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(8.h),
           CustomFormField(
+            controller: descriptionController,
             maxline: 3,
             fieldHeight: 56.h,
             hintText: "Add notes about your trip...",
@@ -275,7 +334,33 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   ),
                 ),
               ),
-              Expanded(child: CustomButton(onTap: () {}, btnName: ' Expense')),
+              Expanded(
+                child: CustomButton(
+                  onTap: () {
+                    addExpenseRx
+                        .addExpense(
+                          title: titleController.text,
+                          ammount: amountController.text,
+                          currency: currency ?? "",
+                          date: _startDateController.text,
+                          paidBY: selectedPersonId ?? "",
+                          description: descriptionController.text,
+                          id: widget.id,
+                          splite: selectedSplitList,
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            NavigationService.goBack;
+                            ToastUtil.showLongToast(
+                              "Expense added successfully",
+                            );
+                          }
+                        });
+                  },
+                  btnName: ' Expense',
+                ),
+              ),
             ],
           ),
         ],

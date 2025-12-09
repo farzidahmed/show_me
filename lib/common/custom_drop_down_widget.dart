@@ -7,7 +7,8 @@ import 'package:flutter_svg/svg.dart';
 
 class CustomDropdown extends StatelessWidget {
   final String hintText;
-  final List<String> items;
+  final List<String> items; // এটা actual values (userId)
+  final List<String>? displayItems; // এটা display text (fullName) - NEW
   final String? selectedValue;
   final Function(String?) onChanged;
   final Color? backgroundColor;
@@ -20,6 +21,7 @@ class CustomDropdown extends StatelessWidget {
     super.key,
     required this.hintText,
     required this.items,
+    this.displayItems, // NEW parameter
     this.selectedValue,
     required this.onChanged,
     this.backgroundColor,
@@ -33,7 +35,6 @@ class CustomDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: height ?? 50.h,
-      //  padding: EdgeInsets.symmetric(horizontal: 12.w),
       decoration: BoxDecoration(
         color: backgroundColor ?? Colors.transparent,
         borderRadius: BorderRadius.circular(4.r),
@@ -57,7 +58,6 @@ class CustomDropdown extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
           ),
-
           dropdownStyleData: DropdownStyleData(
             maxHeight: 200.h,
             decoration: BoxDecoration(
@@ -68,22 +68,22 @@ class CustomDropdown extends StatelessWidget {
           menuItemStyleData: MenuItemStyleData(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
           ),
-          items:
-              items
-                  .map(
-                    (item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: TextStyle(
-                          color: AppColor.c6C757D,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ),
-                  )
-                  .toList(),
+          items: List.generate(
+            items.length,
+            (index) => DropdownMenuItem<String>(
+              value: items[index], // actual value (userId)
+              child: Text(
+                displayItems != null && displayItems!.length > index
+                    ? displayItems![index] // display text (fullName)
+                    : items[index], // fallback to value if no displayItems
+                style: TextStyle(
+                  color: AppColor.c6C757D,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ),
+          ),
           onChanged: onChanged,
         ),
       ),

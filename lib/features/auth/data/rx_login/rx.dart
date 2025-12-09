@@ -52,12 +52,13 @@ final class LoginRx extends RxResponseInt<LoginResponse> {
   @override
   handleErrorWithReturn(error) {
     if (error is DioException) {
-      if (error.response!.statusCode == 400) {
-        ToastUtil.showLongToast(error.response?.data['message']);
+      if (error.response!.statusCode == 400 ||
+          error.response!.statusCode == 404) {
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else if (error.response!.data['code'] == 403) {
-        ToastUtil.showLongToast(error.response?.data['message']);
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
-        ToastUtil.showLongToast(error.response?.data['message']);
+        ToastUtil.showLongToast(error.response!.data['message']);
       }
     }
     // log(error.toString());

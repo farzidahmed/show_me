@@ -94,7 +94,10 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                           onTap: () {
                             NavigationService.navigateToWithArgs(
                               Routes.travelExpenseListScreen,
-                              {"id": data?.id ?? ""},
+                              {
+                                "id": data?.id ?? "",
+                                "appBarTitle": data?.tripName ?? "",
+                              },
                             );
                           },
                         ),

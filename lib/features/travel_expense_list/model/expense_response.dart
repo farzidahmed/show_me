@@ -64,8 +64,9 @@ class Expense {
     String? currency;
     DateTime? date;
     String? paidBy;
-    List<dynamic>? splits;
+    List<Split>? splits;
     String? description;
+    bool? isReimbursement;
     DateTime? createdAt;
     DateTime? updatedAt;
 
@@ -79,6 +80,7 @@ class Expense {
         this.paidBy,
         this.splits,
         this.description,
+        this.isReimbursement,
         this.createdAt,
         this.updatedAt,
     });
@@ -95,8 +97,9 @@ class Expense {
         currency: json["currency"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         paidBy: json["paid_by"],
-        splits: json["splits"] == null ? [] : List<dynamic>.from(json["splits"]!.map((x) => x)),
+        splits: json["splits"] == null ? [] : List<Split>.from(json["splits"]!.map((x) => Split.fromJson(x))),
         description: json["description"],
+        isReimbursement: json["is_reimbursement"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     );
@@ -109,9 +112,42 @@ class Expense {
         "currency": currency,
         "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "paid_by": paidBy,
-        "splits": splits == null ? [] : List<dynamic>.from(splits!.map((x) => x)),
+        "splits": splits == null ? [] : List<dynamic>.from(splits!.map((x) => x.toJson())),
         "description": description,
+        "is_reimbursement": isReimbursement,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+    };
+}
+
+class Split {
+    int? id;
+    String? user;
+    String? userName;
+    String? amount;
+
+    Split({
+        this.id,
+        this.user,
+        this.userName,
+        this.amount,
+    });
+
+    factory Split.fromRawJson(String str) => Split.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Split.fromJson(Map<String, dynamic> json) => Split(
+        id: json["id"],
+        user: json["user"],
+        userName: json["user_name"],
+        amount: json["amount"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "user": user,
+        "user_name": userName,
+        "amount": amount,
     };
 }
