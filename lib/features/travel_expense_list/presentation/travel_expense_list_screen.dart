@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/reimburse_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_balance_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_expense_tile_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_toggle_row_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -152,7 +153,9 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                     }
                   },
                 )
-                : ReimburseScreen(),
+                : selectedIndex == 1
+                ? ReimburseScreen()
+                : CustomBalanceWidget(),
           ],
         ),
       ),
