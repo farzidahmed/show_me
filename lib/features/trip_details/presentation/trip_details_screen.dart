@@ -41,8 +41,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
 
   @override
   void initState() {
-    getTripDetailsRx.getTripDetails();
-    getBookingRx.getBooking(id: 2);
+    getTripDetailsRx.getTripDetails(id: widget.id);
+    getBookingRx.getBooking(id: widget.id);
     getMemberListRx.getMember(id: widget.id);
     super.initState();
   }
@@ -54,7 +54,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       appBar: AppBar(
         backgroundColor: AppColor.cF9FAFB,
         automaticallyImplyLeading: false,
-        title: CustomAppBarWidget(titile: 'Summer in Santorini'),
+        title: CustomAppBarWidget(titile: 'Trip Details'),
       ),
 
       body: SingleChildScrollView(

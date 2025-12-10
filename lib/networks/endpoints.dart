@@ -39,7 +39,7 @@ final class EndPoints {
 
   // trip
   static String addTrip() => "home/trips/create/";
-  static String tripDetails() => "home/trips/3/";
+  static String tripDetails(int id) => "home/trips/$id/";
   static String addBooking() => "home/trips/2/bookings/create/";
   static String getTrip(String status) => "home/trips/?status=$status";
   static String getBooking(int id) => "home/trips/$id/bookings/";

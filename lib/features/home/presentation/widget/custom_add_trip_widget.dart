@@ -289,6 +289,13 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
+                              getTripRx.getTrip(status: "current");
+                              getTripRx.getTrip(status: "upcoming");
+
+                              // Current
+
+                              // Past
+                              getTripRx.getTrip(status: "past");
                               ToastUtil.showLongToast(
                                 "Trip Added Successfully",
                               );

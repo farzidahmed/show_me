@@ -374,7 +374,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   if (success) {
                                     NavigationService.goBack;
                                     ToastUtil.showLongToast("Trip updated");
-                                    getTripDetailsRx.getTripDetails();
+                                    getTripDetailsRx.getTripDetails(
+                                      id: widget.id,
+                                    );
                                     // getTripRx.getTrip(status: status)
                                   }
                                 });

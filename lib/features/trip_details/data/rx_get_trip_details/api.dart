@@ -13,9 +13,9 @@ final class GetTripDetailsApi {
 
   static GetTripDetailsApi get instance => _singleton;
 
-  Future<TripDetailsResponse> getTripDetails() async {
+  Future<TripDetailsResponse> getTripDetails({required int id}) async {
     try {
-      Response response = await getHttp(EndPoints.tripDetails());
+      Response response = await getHttp(EndPoints.tripDetails(id));
       if (response.statusCode == 200) {
         final data = TripDetailsResponse.fromRawJson(
           json.encode(response.data),
