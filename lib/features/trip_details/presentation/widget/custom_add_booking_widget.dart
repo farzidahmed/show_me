@@ -17,7 +17,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class CustomAddBookingWidget extends StatefulWidget {
-  const CustomAddBookingWidget({super.key});
+  final int id;
+  const CustomAddBookingWidget({super.key, required this.id});
 
   @override
   State<CustomAddBookingWidget> createState() => _CustomAddBookingWidgetState();
@@ -203,7 +204,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                               setState(() {
                                 selectedTime = picked;
                                 // Format the date if needed
-                                _endTimeController.text = formatedTime(
+                                _endTimeController.text = formatTimeOfDay24Hour(
                                   selectedTime,
                                 );
                                 // "${picked.year}-${picked.month}-${picked.day}";
@@ -276,6 +277,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                               ToastUtil.showLongToast(
                                 'Booking Added Successfully',
                               );
+                              getBookingRx.getBooking(id: widget.id);
                               NavigationService.goBack;
                             }
                           });

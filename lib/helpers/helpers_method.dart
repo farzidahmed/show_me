@@ -244,7 +244,7 @@ void showAddtripDialog({required BuildContext context}) {
   );
 }
 
-void showAddbookingDialog({required BuildContext context}) {
+void showAddbookingDialog({required BuildContext context,required int id}) {
   showDialog(
     context: context,
 
@@ -261,7 +261,7 @@ void showAddbookingDialog({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomAddBookingWidget(),
+          content: CustomAddBookingWidget(id: id,),
         ),
   );
 }
