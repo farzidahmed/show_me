@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
+import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -126,24 +127,11 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             onTap: () {
                               showPickImageBottomSheet(context, imagePath);
                             },
-                            child: Container(
+                            child: CustomNetworkImage(
+                              height: 200.r,
                               width: double.infinity,
-                              padding: EdgeInsets.symmetric(vertical: 47.h),
-                              decoration: BoxDecoration(
-                                color: AppColor.cFFFFFF,
-                                borderRadius: BorderRadius.circular(14.r),
-                                border: Border.all(color: AppColor.cE2E5F0),
-                              ),
-                              child: Container(
-                                padding: EdgeInsets.all(10.sp),
-                                decoration: BoxDecoration(
-                                  color: AppColor.cEEF1F5,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: SvgPicture.asset(
-                                  Assets.icons.albumsIcon2,
-                                ),
-                              ),
+                              borderRadius: 12.r,
+                              urls: response.data?.image ?? "",
                             ),
                           )
                           : ClipRRect(
@@ -368,12 +356,17 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   endDate: _endDateController.text,
                                   description: _descriptionController.text,
                                   id: widget.id,
+                                  image:
+                                      imagePath.value != null
+                                          ? File(imagePath.value!.path)
+                                          : null,
                                 )
                                 .waitingForSucess()
                                 .then((success) {
                                   if (success) {
                                     NavigationService.goBack;
                                     ToastUtil.showLongToast("Trip updated");
+                                  
                                     getTripDetailsRx.getTripDetails(
                                       id: widget.id,
                                     );

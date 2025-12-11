@@ -121,12 +121,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return Center(child: CircularProgressIndicator());
                       } else if (snapshot.hasData) {
-                        // FIXED: MemberListResponse থেকে data list বের করুন
                         final MemberListResponse response = snapshot.data;
-                        final members =
-                            response.data ?? []; // এখানে actual list পাবেন
+                        final members = response.data ?? [];
 
-                        // Filter করুন যাদের image আছে
                         final participantImages =
                             members
                                 .where(
@@ -137,7 +134,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 .map((member) => member.image!)
                                 .toList();
 
-                        // Names extract করুন
                         final participantNames =
                             members
                                 .map((member) {
@@ -149,7 +145,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 .where((name) => name.isNotEmpty)
                                 .toList();
 
-                        // Names কে comma separated string এ convert করুন
                         final namesText = participantNames.join(", ");
 
                         return Column(
@@ -157,7 +152,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             Row(
                               spacing: 8.w,
                               children: [
-                                // Stacked circular avatars
                                 if (participantImages.isNotEmpty)
                                   SizedBox(
                                     width: (participantImages.length * 24).w,
@@ -273,6 +267,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   return SizedBox.shrink();
                 } else if (snapShot.hasData) {
                   BookingResponse response = snapShot.data;
+
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -309,7 +304,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         onTap: () {
           //  showPickImageBottomSheet(context, imagePath);
           //  showEditTripDialog(context: context);
-          showAddbookingDialog(context: context);
+          showAddbookingDialog(context: context, id: widget.id);
         },
         child: Container(
           height: 48.h,
