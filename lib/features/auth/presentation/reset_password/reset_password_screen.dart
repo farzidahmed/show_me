@@ -4,8 +4,11 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/reset_pass_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,21 +17,26 @@ import 'package:provider/provider.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
-  const ResetPasswordScreen({super.key, required this.email});
+  final String otp;
+  const ResetPasswordScreen({
+    super.key,
+    required this.email,
+    required this.otp,
+  });
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
 }
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _passWordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    _passWordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -58,6 +66,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Consumer<ResetPassProvider>(
                   builder: (context, provider, child) {
                     return CustomFormField(
+                      controller: _passWordController,
                       isPass: true,
                       isObsecure: provider.resetPass,
                       fillColor: AppColor.cFFFFFF,
@@ -79,8 +88,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Password is required';
-                        } else if (value.length < 8) {
-                          return 'Password must be at least 8 characters';
+                        } else if (value.length < 6) {
+                          return 'Password must be at least 6 characters';
                         }
                         return null;
                       },
@@ -91,6 +100,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Consumer<ResetPassProvider>(
                   builder: (context, provider, child) {
                     return CustomFormField(
+                      controller: _confirmPasswordController,
                       isPass: true,
                       isObsecure: provider.resetConfirmPass,
                       fillColor: AppColor.cFFFFFF,
@@ -112,9 +122,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Password is required';
-                        } else if (value.length < 8) {
-                          return 'Password must be at least 8 characters';
-                        } else if (value == _passwordController.text) {
+                        } else if (value.length < 6) {
+                          return 'Password must be at least 6 characters';
+                        } else if (value != _passWordController.text) {
                           return 'Passwords do not match';
                         }
                         return null;
@@ -126,9 +136,24 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                 CustomButton(
                   onTap: () {
-                    NavigationService.navigateToReplacementUntil(
-                      Routes.loginScreen,
-                    );
+                    resetPasswordRx
+                        .resetPassword(
+                          email: widget.email,
+                          otp: widget.otp,
+                          password: _passWordController.text,
+                          confirmPassword: _confirmPasswordController.text,
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showShortToast(
+                              "Reset password succesfully",
+                            );
+                            NavigationService.navigateToReplacementUntil(
+                              Routes.loginScreen,
+                            );
+                          }
+                        });
                   },
                   btnName: "Continue",
                   borderRadius: 100.r,

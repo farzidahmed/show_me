@@ -1,10 +1,12 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_booking_date_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_Date_selected_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -31,13 +33,17 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     'https://randomuser.me/api/portraits/men/32.jpg',
     'https://randomuser.me/api/portraits/women/68.jpg',
   ];
-  List<Map<String, String>> dates = List.generate(10, (index) {
+  final List<Map<String, dynamic>> dates = List.generate(7, (index) {
+    final date = DateTime.now().add(Duration(days: index));
+
     return {
-      'day': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index % 7],
-      'date': (10 + index).toString(),
+      'day':
+          ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.weekday % 7],
+      'date': date.day.toString(),
     };
   });
   int isSelectedDate = 0;
+  DateTime selectedDate = DateTime.now();
 
   @override
   void initState() {
@@ -47,8 +53,25 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     super.initState();
   }
 
+  bool isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
+
+  DateTime? parseBookingDate(String? dateString) {
+    if (dateString == null || dateString.isEmpty) return null;
+    try {
+      return DateTime.parse(dateString);
+    } catch (e) {
+      log("Error parsing date: $e");
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    log("trip id is ???????${widget.id}");
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
       appBar: AppBar(
@@ -217,35 +240,81 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             UIHelper.verticalSpace(28.h),
             Text("Bookings", style: TextFontStyle.headline18w500c1A1A1AsfPro),
             UIHelper.verticalSpace(16.h),
+            // SizedBox(
+            //   height: 62.h,
+            //   child: ListView.builder(
+            //     scrollDirection: Axis.horizontal,
+            //     itemCount: dates.length,
+            //     itemBuilder: (context, index) {
+            //       var item = dates[index];
+            //       return CustomBookingDateWidget(
+            //         onTap: () {
+            //           setState(() {
+            //             isSelectedDate = index;
+            //           });
+            //         },
+            //         day: item['day']!,
+            //         date: item['date']!,
+            //         borderColor:
+            //             isSelectedDate == index
+            //                 ? Colors.transparent
+            //                 : AppColor.cDFE2F0,
+            //         bgColor:
+            //             isSelectedDate == index
+            //                 ? AppColor.c2C3E50
+            //                 : AppColor.cFFFFFF,
+            //         textStyle:
+            //             isSelectedDate == index
+            //                 ? TextFontStyle.headline14w400c52595FsfPro.copyWith(
+            //                   color: AppColor.cFFFFFF,
+            //                 )
+            //                 : TextFontStyle.headline14w400c52595FsfPro,
+            //       );
+            //     },
+            //   ),
+            // ),
             SizedBox(
-              height: 62.h,
+              height: 75.h,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: dates.length,
                 itemBuilder: (context, index) {
-                  var item = dates[index];
-                  return CustomBookingDateWidget(
-                    onTap: () {
-                      setState(() {
-                        isSelectedDate = index;
-                      });
-                    },
-                    day: item['day']!,
-                    date: item['date']!,
-                    borderColor:
-                        isSelectedDate == index
-                            ? Colors.transparent
-                            : AppColor.cDFE2F0,
-                    bgColor:
-                        isSelectedDate == index
-                            ? AppColor.c2C3E50
-                            : AppColor.cFFFFFF,
-                    textStyle:
-                        isSelectedDate == index
-                            ? TextFontStyle.headline14w400c52595FsfPro.copyWith(
-                              color: AppColor.cFFFFFF,
-                            )
-                            : TextFontStyle.headline14w400c52595FsfPro,
+                  final dateItem = dates[index];
+                  final isSelected = index == isSelectedDate;
+
+                  return Padding(
+                    padding: EdgeInsets.only(right: 11.w),
+                    child: GestureDetector(
+                      onTap: () {
+                        final newDate = DateTime.now().add(
+                          Duration(days: index),
+                        );
+
+                        setState(() {
+                          isSelectedDate = index;
+                          selectedDate = newDate;
+                        });
+
+                        // Uncomment and implement your data fetching
+                        // fetchData(newDate);
+                      },
+                      child: CustomDateSelected(
+                        day: dateItem['day']!,
+                        date: dateItem['date']!,
+                        backgroundColor:
+                            isSelected ? AppColor.c2C3E50 : AppColor.cFFFFFF,
+                        textStyle:
+                            isSelectedDate == index
+                                ? TextFontStyle.headline14w400c52595FsfPro
+                                    .copyWith(color: AppColor.cFFFFFF)
+                                : TextFontStyle.headline14w400c52595FsfPro,
+                        dayStytle:
+                            isSelected
+                                ? TextFontStyle.headline14w400c52595FsfPro
+                                    .copyWith(color: AppColor.cFFFFFF)
+                                : TextFontStyle.headline14w400c52595FsfPro,
+                      ),
+                    ),
                   );
                 },
               ),
@@ -267,7 +336,30 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                   return SizedBox.shrink();
                 } else if (snapShot.hasData) {
                   BookingResponse response = snapShot.data;
+                  final filteredBookings =
+                      response.data!.where((booking) {
+                        // Assuming your booking model has a 'date' or 'bookingDate' field
+                        // Adjust the field name based on your actual model
+                        final bookingDate = booking.date;
 
+                        if (bookingDate == null) return false;
+
+                        return isSameDay(bookingDate, selectedDate);
+                      }).toList();
+
+                  if (filteredBookings.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(20.h),
+                        child: Text(
+                          "No bookings for ${dates[isSelectedDate]['day']}, ${dates[isSelectedDate]['month']} ${dates[isSelectedDate]['date']}",
+                          style: TextFontStyle.headline16w400c52595FsfPro
+                              .copyWith(color: AppColor.c6C757D),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    );
+                  }
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),

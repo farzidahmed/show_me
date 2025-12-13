@@ -66,6 +66,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
         ),
       ),
       body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           children: [

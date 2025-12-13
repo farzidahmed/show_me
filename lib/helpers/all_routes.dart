@@ -132,11 +132,11 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(email: args['email']),
+              widget: ResetPasswordScreen(email: args['email'], otp: args['otp'],),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => ResetPasswordScreen(email: args['email']),
+              builder: (context) => ResetPasswordScreen(email: args['email'], otp: args['otp'],),
             );
       case Routes.homeScreen:
         return Platform.isAndroid

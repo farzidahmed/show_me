@@ -35,6 +35,7 @@ final class InviteMemberRx extends RxResponseInt<Map> {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
+        ToastUtil.showErrorMessage(error.response!.data["message"]);
       } else {
         ToastUtil.showErrorMessage(error.response!.data["message"]);
       }

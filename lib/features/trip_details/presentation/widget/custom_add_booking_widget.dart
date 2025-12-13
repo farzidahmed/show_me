@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -249,7 +248,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(width: 50.h),
+                SizedBox(width: 30.h),
                 Expanded(
                   child: Text(
                     "Cancel",
@@ -258,8 +257,9 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                     ),
                   ),
                 ),
+
                 Expanded(
-                  child: CustomButton(
+                  child: GestureDetector(
                     onTap: () {
                       addBookingRx
                           .addBooking(
@@ -270,19 +270,35 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             endTime: _endTimeController.text,
                             confirmationNumber: _confirmationController.text,
                             travelNotes: _notesController.text,
+                            id: widget.id,
                           )
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
+                              getBookingRx.getBooking(id: widget.id);
                               ToastUtil.showLongToast(
                                 'Booking Added Successfully',
                               );
-                              getBookingRx.getBooking(id: widget.id);
+
                               NavigationService.goBack;
                             }
                           });
                     },
-                    btnName: 'Create Booking',
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 18.h,
+                        horizontal: 20.w,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.c2C3E50,
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                      child: Text(
+                        "Create Booking",
+                        style: TextFontStyle.headline12w400c6C757DsfPro
+                            .copyWith(color: AppColor.cFFFFFF),
+                      ),
+                    ),
                   ),
                 ),
               ],

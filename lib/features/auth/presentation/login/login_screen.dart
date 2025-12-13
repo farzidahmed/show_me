@@ -171,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     Routes.signupScreen,
                                   );
                                 },
-                          text: "  Sign up",
+                          text: "Sign up",
                           style: TextFontStyle.headline16w500C9A9A9AsfPro
                               .copyWith(color: AppColor.c60AEE1),
                         ),

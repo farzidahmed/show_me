@@ -24,6 +24,7 @@ final class AddBookingRx extends RxResponseInt<Map> {
     required String endTime,
     required String confirmationNumber,
     required String travelNotes,
+    required int id,
   }) async {
     try {
       final data = await api.addBooking(
@@ -33,7 +34,7 @@ final class AddBookingRx extends RxResponseInt<Map> {
         startTime: startTime,
         endTime: endTime,
         confirmationNumber: confirmationNumber,
-        travelNotes: travelNotes,
+        travelNotes: travelNotes, id: id,
       );
       handleSuccessWithReturn(data);
       // otp = data['data']['otp'].toString();
