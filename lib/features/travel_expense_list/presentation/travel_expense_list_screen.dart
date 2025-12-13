@@ -154,8 +154,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                   },
                 )
                 : selectedIndex == 1
-                ? ReimburseScreen()
-                : CustomBalanceWidget(),
+                ? CustomBalanceWidget()
+                : ReimburseScreen(),
           ],
         ),
       ),

@@ -19,6 +19,7 @@ final class AddBookingApi {
     required String endTime,
     required String confirmationNumber,
     required String travelNotes,
+    required int id,
   }) async {
     try {
       Map data = {
@@ -31,7 +32,7 @@ final class AddBookingApi {
         "travel_notes": travelNotes,
       };
 
-      Response response = await postHttp(EndPoints.addBooking(), data);
+      Response response = await postHttp(EndPoints.addBooking(id), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(json.encode(response.data));

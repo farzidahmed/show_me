@@ -8,6 +8,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response
 import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_login/rx.dart';
+import 'package:claradonaldson_app/features/auth/data/rx_reset_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify/rx.dart';
@@ -17,7 +18,9 @@ import 'package:claradonaldson_app/features/change_password/data/rx_change_passw
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
+import 'package:claradonaldson_app/features/home/data/rx_search_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
+import 'package:claradonaldson_app/features/home/model/search_trip_response.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
@@ -66,6 +69,10 @@ ForgetPassRx forgetPassRx = ForgetPassRx(
   dataFetcher: BehaviorSubject<Map>(),
 );
 VerifyForgetPassOtpRx verifyForgetPassOtpRx = VerifyForgetPassOtpRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+ResetPasswordRx resetPasswordRx = ResetPasswordRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );
@@ -187,4 +194,8 @@ AddExpenseRx addExpenseRx = AddExpenseRx(
 EditExpenseRx editExpenseRx = EditExpenseRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+GetSearchTripRx getSearchTripRx = GetSearchTripRx(
+  empty: SearchTripResponse(),
+  dataFetcher: BehaviorSubject<SearchTripResponse>(),
 );

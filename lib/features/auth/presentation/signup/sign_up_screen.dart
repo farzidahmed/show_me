@@ -99,6 +99,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 // Phone Number
                 CustomFormField(
                   inputType: TextInputType.number,
+
                   controller: _phoneController,
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Phone number",
@@ -236,9 +237,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),
-                CustomWhiteButtonWIdget(onTap: () {}, text: '"Or Sign with"'),
+                CustomWhiteButtonWIdget(onTap: () {}, text: "Or Sign Up with"),
                 UIHelper.verticalSpace(60.h),
-
+              
                 Center(
                   child: RichText(
                     text: TextSpan(

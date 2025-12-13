@@ -23,7 +23,7 @@ final class VerifyForgetPassOtpRx extends RxResponseInt<Map> {
     try {
       final data = await api.verifyOtp(email: email, otp: otp);
       handleSuccessWithReturn(data);
-      resetToken = data['token'];
+     // resetToken = data['token'];
       log("Token  is ============> $resetToken");
       return true;
     } catch (error) {

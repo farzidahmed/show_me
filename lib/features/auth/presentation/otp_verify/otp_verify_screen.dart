@@ -47,7 +47,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
                 Center(
                   child: Text(
-                    "Enter Your Email",
+                    "Enter Your Otp",
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
@@ -137,7 +137,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 Text(
-                  "We’ll send you a code to confirm your email",
+                  "Please enter the otp to verify your email",
                   style: TextFontStyle.headline14w400c3D4040sfPro,
                 ),
 
@@ -154,7 +154,10 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           if (success) {
                             NavigationService.navigateToWithArgs(
                               Routes.resetPasswordScreen,
-                              {'email': widget.email},
+                              {
+                                'email': widget.email,
+                                'otp': _otpverifyController.text,
+                              },
                             );
                           }
                         });

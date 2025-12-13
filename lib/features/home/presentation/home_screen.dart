@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
+import 'package:claradonaldson_app/features/home/model/search_trip_response.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_destination_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_home_headling_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_trip_card_widget.dart';
@@ -35,7 +36,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // Past
     getTripRx.getTrip(status: "past");
+
     super.initState();
+  }
+
+  void _onSearchChanged(String query) {
+    setState(() {
+      _isSearching = query.isNotEmpty;
+    });
+
+    if (query.isNotEmpty) {
+      getSearchTripRx.searchTrip(searchQuery: query);
+    }
   }
 
   // ---------------- FORMAT DATE ----------------
@@ -49,6 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return dateString;
     }
   }
+
+  bool _isSearching = false;
 
   @override
   Widget build(BuildContext context) {
@@ -102,12 +116,73 @@ class _HomeScreenState extends State<HomeScreen> {
                 hintText: "Search trips",
                 fillColor: AppColor.cFFFFFF,
                 borderRadius: 14.r,
+                onChanged: _onSearchChanged,
               ),
 
               UIHelper.verticalSpace(20.h),
 
               // ---------- STREAM BUILDER ----------
-              _buildStramBuilderWidget(),
+              _isSearching
+                  ? StreamBuilder(
+                    stream: getSearchTripRx.getTripDetailsStream,
+                    builder: (context, snapShot) {
+                      if (snapShot.connectionState == ConnectionState.waiting) {
+                        return SizedBox.shrink();
+                      } else if (snapShot.hasData) {
+                        SearchTripResponse response = snapShot.data;
+                        if (response.data == null || response.data!.isEmpty) {
+                          return Center(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 40.h),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.search_off,
+                                    size: 64.sp,
+                                    color: AppColor.c6C757D.withOpacity(0.5),
+                                  ),
+                                  UIHelper.verticalSpace(16.h),
+                                  Text(
+                                    "No trip found",
+                                    style: TextFontStyle
+                                        .headline14w400c3D4040sfPro
+                                        .copyWith(color: AppColor.c6C757D),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+                        return ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: response.data?.length,
+                          itemBuilder: (context, index) {
+                            //  final trip = currentTrips[index];
+                            final trip = response.data?[index];
+
+                            return CustomTripCardWidget(
+                              onTap: () {
+                                NavigationService.navigateToWithArgs(
+                                  Routes.tripDetailsScreen,
+                                  {'id': trip?.id ?? 0},
+                                );
+                              },
+                              title: trip?.tripName ?? "",
+                              location: trip?.destination ?? "",
+                              dateRange: trip?.dateRange ?? "",
+                              imageUrl: trip?.image ?? "",
+                              statusLabel: trip?.status ?? "",
+                            );
+                          },
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
+                  )
+                  : buildStramBuilderWidget(),
             ],
           ),
         ),
@@ -133,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   //>>>>>>>>>>>>>>> all method<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-  Widget _buildStramBuilderWidget() {
+  Widget buildStramBuilderWidget() {
     return StreamBuilder(
       stream: getTripRx.getTripStream,
       builder: (context, snapshot) {
@@ -170,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               UIHelper.verticalSpace(16.h),
 
-              _buildCurrentTrip(currentTrips),
+              buildCurrentTrip(currentTrips),
               UIHelper.verticalSpace(24.h),
             ],
             // ------------------- UPCOMING -------------------
@@ -181,7 +256,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               UIHelper.verticalSpace(12.h),
 
-              _buildUpcomingMethod(upcomingTrips),
+              buildUpcomingMethod(upcomingTrips),
               UIHelper.verticalSpace(32.h),
             ],
 
@@ -193,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               UIHelper.verticalSpace(16.h),
 
-              _buildPastTripMethod(pastTrips),
+              buildPastTripMethod(pastTrips),
             ],
           ],
         );
@@ -201,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCurrentTrip(List<Datum> currentTrips) {
+  Widget buildCurrentTrip(List<Datum> currentTrips) {
     return ListView.builder(
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
@@ -226,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildUpcomingMethod(List<Datum> upcomingTrips) {
+  Widget buildUpcomingMethod(List<Datum> upcomingTrips) {
     return SizedBox(
       height: 325.h,
       child: ListView.builder(
@@ -262,7 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildPastTripMethod(List<Datum> pastTrips) {
+  Widget buildPastTripMethod(List<Datum> pastTrips) {
     return ListView.builder(
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),

@@ -321,10 +321,15 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
               children: [
                 SizedBox(width: 30.h),
                 Expanded(
-                  child: Text(
-                    "Cancel",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c2C3E50,
+                  child: GestureDetector(
+                    onTap: () {
+                      NavigationService.goBack;
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c2C3E50,
+                      ),
                     ),
                   ),
                 ),
