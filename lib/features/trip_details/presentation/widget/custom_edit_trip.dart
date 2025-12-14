@@ -54,6 +54,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
     super.dispose();
   }
 
+  String selectedPermission = "view";
   @override
   Widget build(BuildContext context) {
     log("Edit trip id is ${widget.id}");
@@ -127,11 +128,13 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             onTap: () {
                               showPickImageBottomSheet(context, imagePath);
                             },
-                            child: CustomNetworkImage(
-                              height: 200.r,
-                              width: double.infinity,
-                              borderRadius: 12.r,
-                              urls: response.data?.image ?? "",
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: CustomNetworkImage(
+                                height: 200.r,
+                                borderRadius: 12.r,
+                                urls: response.data?.image ?? "",
+                              ),
                             ),
                           )
                           : ClipRRect(
@@ -334,6 +337,133 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
                   UIHelper.verticalSpace(10.h),
+                  Container(
+                    margin: EdgeInsets.only(top: 12.h),
+                    padding: EdgeInsets.symmetric(horizontal: 12.w),
+                    // padding: EdgeInsets.all(17.sp),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r),
+                      color: AppColor.cFFFFFF,
+                      border: Border.all(color: AppColor.cE2E5F0),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        /// User name / email
+                        Expanded(
+                          child: Text(
+                            "saima123@gmail.com",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
+                        ),
+
+                        /// Permission dropdown
+                        DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: selectedPermission,
+                            icon: Icon(
+                              Icons.keyboard_arrow_down_rounded,
+                              color: AppColor.c6C757D,
+                            ),
+                            onChanged: (String? value) {
+                              if (value == null) return;
+                              setState(() {
+                                selectedPermission = value;
+                              });
+                            },
+                            items: const [
+                              DropdownMenuItem(
+                                value: "view",
+                                child: Text("Can View"),
+                              ),
+                              DropdownMenuItem(
+                                value: "edit",
+                                child: Text("Can Edit"),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // StreamBuilder(
+                  //   stream: getMemberListRx.getBookingStream,
+                  //   builder: (context, snapShot) {
+                  //     if (snapShot.connectionState == ConnectionState.waiting) {
+                  //       return SizedBox.shrink();
+                  //     } else if (snapShot.hasData) {
+                  //       MemberListResponse response = snapShot.data;
+                  //       return ListView.builder(
+                  //         shrinkWrap: true,
+                  //         physics: NeverScrollableScrollPhysics(),
+                  //         itemCount: 2,
+                  //         itemBuilder: (context, index) {
+                  //           return Container(
+                  //             margin: EdgeInsets.only(top: 12.h),
+                  //             padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  //             // padding: EdgeInsets.all(17.sp),
+                  //             decoration: BoxDecoration(
+                  //               borderRadius: BorderRadius.circular(12.r),
+                  //               color: AppColor.cFFFFFF,
+                  //               border: Border.all(color: AppColor.cE2E5F0),
+                  //             ),
+                  //             child: Row(
+                  //               mainAxisAlignment:
+                  //                   MainAxisAlignment.spaceBetween,
+                  //               children: [
+                  //                 /// User name / email
+                  //                 Expanded(
+                  //                   child: Text(
+                  //                     "saima123@gmail.com",
+                  //                     maxLines: 1,
+                  //                     overflow: TextOverflow.ellipsis,
+                  //                     style: TextFontStyle
+                  //                         .headline16w400c52595FsfPro
+                  //                         .copyWith(color: AppColor.c6C757D),
+                  //                   ),
+                  //                 ),
+
+                  //                 /// Permission dropdown
+                  //                 DropdownButtonHideUnderline(
+                  //                   child: DropdownButton<String>(
+                  //                     value: selectedPermission,
+                  //                     icon: Icon(
+                  //                       Icons.keyboard_arrow_down_rounded,
+                  //                       color: AppColor.c6C757D,
+                  //                     ),
+                  //                     onChanged: (String? value) {
+                  //                       if (value == null) return;
+                  //                       setState(() {
+                  //                         selectedPermission = value;
+                  //                       });
+                  //                     },
+                  //                     items: const [
+                  //                       DropdownMenuItem(
+                  //                         value: "view",
+                  //                         child: Text("Can View"),
+                  //                       ),
+                  //                       DropdownMenuItem(
+                  //                         value: "edit",
+                  //                         child: Text("Can Edit"),
+                  //                       ),
+                  //                     ],
+                  //                   ),
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           );
+                  //         },
+                  //       );
+                  //     } else {
+                  //       return SizedBox.shrink();
+                  //     }
+                  //   },
+                  // ),
+                  UIHelper.verticalSpace(10.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -366,7 +496,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   if (success) {
                                     NavigationService.goBack;
                                     ToastUtil.showLongToast("Trip updated");
-                                  
+
                                     getTripDetailsRx.getTripDetails(
                                       id: widget.id,
                                     );

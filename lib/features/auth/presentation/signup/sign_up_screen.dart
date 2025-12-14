@@ -177,7 +177,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             children: [
                               TextSpan(
                                 recognizer:
-                                    TapGestureRecognizer()..onTap = () {},
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        NavigationService.navigateTo(
+                                          Routes.termdAndConditionScreen,
+                                        );
+                                      },
                                 text: "Terms & Conditions",
                                 style: TextFontStyle.headline14w400c3D4040sfPro
                                     .copyWith(
@@ -190,7 +195,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ),
                               TextSpan(
                                 recognizer:
-                                    TapGestureRecognizer()..onTap = () {},
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        NavigationService.navigateTo(
+                                          Routes.privecyPolicyScreen,
+                                        );
+                                      },
                                 text: " Privacy Policy.",
                                 style: TextFontStyle.headline14w400c3D4040sfPro
                                     .copyWith(
@@ -239,7 +249,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 UIHelper.verticalSpace(16.h),
                 CustomWhiteButtonWIdget(onTap: () {}, text: "Or Sign Up with"),
                 UIHelper.verticalSpace(60.h),
-              
+
                 Center(
                   child: RichText(
                     text: TextSpan(
