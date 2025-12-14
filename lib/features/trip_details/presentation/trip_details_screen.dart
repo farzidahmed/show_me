@@ -240,39 +240,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             UIHelper.verticalSpace(28.h),
             Text("Bookings", style: TextFontStyle.headline18w500c1A1A1AsfPro),
             UIHelper.verticalSpace(16.h),
-            // SizedBox(
-            //   height: 62.h,
-            //   child: ListView.builder(
-            //     scrollDirection: Axis.horizontal,
-            //     itemCount: dates.length,
-            //     itemBuilder: (context, index) {
-            //       var item = dates[index];
-            //       return CustomBookingDateWidget(
-            //         onTap: () {
-            //           setState(() {
-            //             isSelectedDate = index;
-            //           });
-            //         },
-            //         day: item['day']!,
-            //         date: item['date']!,
-            //         borderColor:
-            //             isSelectedDate == index
-            //                 ? Colors.transparent
-            //                 : AppColor.cDFE2F0,
-            //         bgColor:
-            //             isSelectedDate == index
-            //                 ? AppColor.c2C3E50
-            //                 : AppColor.cFFFFFF,
-            //         textStyle:
-            //             isSelectedDate == index
-            //                 ? TextFontStyle.headline14w400c52595FsfPro.copyWith(
-            //                   color: AppColor.cFFFFFF,
-            //                 )
-            //                 : TextFontStyle.headline14w400c52595FsfPro,
-            //       );
-            //     },
-            //   ),
-            // ),
+         
             SizedBox(
               height: 75.h,
               child: ListView.builder(

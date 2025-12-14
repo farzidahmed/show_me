@@ -30,7 +30,11 @@ import 'package:claradonaldson_app/features/travel_expense/data/rx_edit_expense/
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense_balance/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/data/rx_reimburs_balance/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/model/expense_balance_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/model/reimburse_response.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_add_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking_details/rx.dart';
@@ -198,4 +202,12 @@ EditExpenseRx editExpenseRx = EditExpenseRx(
 GetSearchTripRx getSearchTripRx = GetSearchTripRx(
   empty: SearchTripResponse(),
   dataFetcher: BehaviorSubject<SearchTripResponse>(),
+);
+ExpenseBalanceRx expenseBalanceRx = ExpenseBalanceRx(
+  empty: ExpenseBalanceResponse(),
+  dataFetcher: BehaviorSubject<ExpenseBalanceResponse>(),
+);
+ReimburseBalanceRx reimburseBalanceRx = ReimburseBalanceRx(
+  empty: ReimburseBalanceResponse(),
+  dataFetcher: BehaviorSubject<ReimburseBalanceResponse>(),
 );
