@@ -63,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   bool _isSearching = false;
+  bool _hasTripData = false;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: AppColor.cF9FAFB,
       appBar: AppBar(
         centerTitle: true,
-        title: Text("ShowMe", style: TextFontStyle.headline28w600c2C3E50sfPro),
+        title: Text("Show Me", style: TextFontStyle.headline28w600c2C3E50sfPro),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -189,21 +190,24 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       // ---------------- FAB BUTTON ----------------
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          showAddtripDialog(context: context);
-        },
-        child: Container(
-          height: 48.h,
-          width: 48.w,
-          padding: EdgeInsets.all(10.sp),
-          decoration: BoxDecoration(
-            color: AppColor.c3C4D5E,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
-        ),
-      ),
+      floatingActionButton:
+          _hasTripData
+              ? GestureDetector(
+                onTap: () {
+                  showAddtripDialog(context: context);
+                },
+                child: Container(
+                  height: 48.h,
+                  width: 48.w,
+                  padding: EdgeInsets.all(10.sp),
+                  decoration: BoxDecoration(
+                    color: AppColor.c3C4D5E,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
+                ),
+              )
+              : null,
     );
   }
 
@@ -221,7 +225,21 @@ class _HomeScreenState extends State<HomeScreen> {
         }
 
         GetTripResponse response = snapshot.data;
+        //   GetTripResponse response = snapshot.data;
 
+        final hasData = response.data != null && response.data!.isNotEmpty;
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (_hasTripData != hasData) {
+            setState(() {
+              _hasTripData = hasData;
+            });
+          }
+        });
+
+        if (!hasData) {
+          return HomeEmtyMessageWidget();
+        }
         if (response.data == null || response.data!.isEmpty) {
           return HomeEmtyMessageWidget();
         }

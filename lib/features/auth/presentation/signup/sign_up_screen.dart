@@ -232,7 +232,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               if (success) {
                                 NavigationService.navigateToWithArgs(
                                   Routes.userVerifyScreen,
-                                  {'email': _emailController.text},
+                                  {'email': _emailController.text,'name':_nameController.text},
                                 );
                               }
                             });
