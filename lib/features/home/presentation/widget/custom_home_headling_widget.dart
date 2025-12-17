@@ -39,7 +39,7 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                "Welcome back",
+                "Welcome ",
                 style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
                   color: AppColor.c6C757D,
                 ),

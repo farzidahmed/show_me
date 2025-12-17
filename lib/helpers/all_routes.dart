@@ -102,21 +102,24 @@ final class RouteGenerator {
               builder: (context) => const ForgetPasswordScreen(),
             );
       case Routes.confirmScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: const ConfirmScreen(),
+              widget: ConfirmScreen(nameText: args["nameText"]),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => const ConfirmScreen());
+            : CupertinoPageRoute(
+              builder: (context) => ConfirmScreen(nameText: args["nameText"]),
+            );
       case Routes.userVerifyScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: UserVerifyScreen(email: args['email']),
+              widget: UserVerifyScreen(email: args['email'],name: args["name"],),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => UserVerifyScreen(email: args['email']),
+              builder: (context) => UserVerifyScreen(email: args['email'],name: args["name"]),
             );
       case Routes.otpVerifyScreen:
         final args = settings.arguments as Map;
@@ -132,11 +135,18 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(email: args['email'], otp: args['otp'],),
+              widget: ResetPasswordScreen(
+                email: args['email'],
+                otp: args['otp'],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => ResetPasswordScreen(email: args['email'], otp: args['otp'],),
+              builder:
+                  (context) => ResetPasswordScreen(
+                    email: args['email'],
+                    otp: args['otp'],
+                  ),
             );
       case Routes.homeScreen:
         return Platform.isAndroid

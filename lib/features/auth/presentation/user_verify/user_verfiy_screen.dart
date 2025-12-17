@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -12,7 +14,8 @@ import 'package:pinput/pinput.dart';
 
 class UserVerifyScreen extends StatefulWidget {
   final String email;
-  const UserVerifyScreen({super.key, required this.email});
+  final String name;
+  const UserVerifyScreen({super.key, required this.email, required this.name});
 
   @override
   State<UserVerifyScreen> createState() => _UserVerifyScreenState();
@@ -32,6 +35,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    log("Name controller ${widget.name}");
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(
@@ -47,7 +51,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
 
                 Center(
                   child: Text(
-                    "Enter Your Otp",
+                    "Enter Your Code",
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
@@ -152,8 +156,9 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                           )
                           .waitingForSucess()
                           .then((success) {
-                            NavigationService.navigateToReplacementUntil(
+                            NavigationService.navigateToWithArgs(
                               Routes.confirmScreen,
+                              {"nameText": widget.name},
                             );
                           });
                     }

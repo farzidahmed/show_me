@@ -9,7 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ConfirmScreen extends StatefulWidget {
-  const ConfirmScreen({super.key});
+  final String nameText;
+  const ConfirmScreen({super.key, required this.nameText});
 
   @override
   State<ConfirmScreen> createState() => _ConfirmScreenState();
@@ -28,7 +29,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             Center(child: SvgPicture.asset(Assets.icons.confirmIcon)),
             UIHelper.verticalSpace(24.h),
             Text(
-              "Hello There!",
+              "Hello ${widget.nameText}!",
               style: TextFontStyle.headline18w600c1A1A1AsfPro,
             ),
             UIHelper.verticalSpace(4.h),
