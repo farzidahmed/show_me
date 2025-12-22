@@ -52,6 +52,14 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                 );
               } else if (snapShot.hasData) {
                 GetExpenseListResponse response = snapShot.data;
+                if (response.data == null || response.data!.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsetsGeometry.only(top: 200.r),
+                    child: Center(
+                      child: Image.asset(Assets.images.expense.path),
+                    ),
+                  );
+                }
                 return Expanded(
                   child: ListView.builder(
                     physics: BouncingScrollPhysics(),

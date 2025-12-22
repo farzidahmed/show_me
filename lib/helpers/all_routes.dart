@@ -115,11 +115,18 @@ final class RouteGenerator {
         final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: UserVerifyScreen(email: args['email'],name: args["name"],),
+              widget: UserVerifyScreen(
+                email: args['email'],
+                name: args["name"],
+              ),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder: (context) => UserVerifyScreen(email: args['email'],name: args["name"]),
+              builder:
+                  (context) => UserVerifyScreen(
+                    email: args['email'],
+                    name: args["name"],
+                  ),
             );
       case Routes.otpVerifyScreen:
         final args = settings.arguments as Map;
@@ -265,12 +272,15 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => ChangePassword());
       case Routes.groupChatScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: GroupChatScreen(),
+              widget: GroupChatScreen(tripId: args['tripId']),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => GroupChatScreen());
+            : CupertinoPageRoute(
+              builder: (context) => GroupChatScreen(tripId: args['tripId']),
+            );
       case Routes.walletListScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

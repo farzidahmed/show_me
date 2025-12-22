@@ -16,6 +16,8 @@ import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
 import 'package:claradonaldson_app/features/booking_card_details/data/rx_edit_booking/rx.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
+import 'package:claradonaldson_app/features/group_chat/data/rx_chat_retrip_api/rx.dart';
+import 'package:claradonaldson_app/features/group_chat/model/chat_retrive_api.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_search_trip/rx.dart';
@@ -210,4 +212,8 @@ ExpenseBalanceRx expenseBalanceRx = ExpenseBalanceRx(
 ReimburseBalanceRx reimburseBalanceRx = ReimburseBalanceRx(
   empty: ReimburseBalanceResponse(),
   dataFetcher: BehaviorSubject<ReimburseBalanceResponse>(),
+);
+GetChatRetriveRx getChatRetriveRx = GetChatRetriveRx(
+  empty: ChatRetriveResponse(),
+  dataFetcher: BehaviorSubject<ChatRetriveResponse>(),
 );

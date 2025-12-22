@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-
 class CustomToDoListTileWidget extends StatelessWidget {
   final String tripTitle;
   final String dateRange;
@@ -23,13 +22,14 @@ class CustomToDoListTileWidget extends StatelessWidget {
     required this.travelers,
     required this.progressText,
     required this.iconPath,
-    this.isCompleted = false, required this.onTap,
+    this.isCompleted = false,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap:onTap ,
+      onTap: onTap,
       child: CustomContainerWidget(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,21 +42,24 @@ class CustomToDoListTileWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     tripTitle,
-                    style: TextFontStyle.headline16w400c52595FsfPro
-                        .copyWith(color: AppColor.c1A1A1A),
+                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
                   ),
                 ),
                 SvgPicture.asset(
                   iconPath,
                   width: 20.w,
-                  colorFilter: isCompleted
-                      ? null
-                      : ColorFilter.mode(AppColor.c6C757D, BlendMode.srcIn),
+                  colorFilter:
+                      isCompleted
+                          ? null
+                          : ColorFilter.mode(AppColor.c6C757D, BlendMode.srcIn),
                 ),
                 Text(
                   progressText,
-                  style: TextFontStyle.headline16w400c52595FsfPro
-                      .copyWith(color: AppColor.c6C757D),
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c6C757D,
+                  ),
                 ),
               ],
             ),
@@ -70,10 +73,13 @@ class CustomToDoListTileWidget extends StatelessWidget {
               spacing: 4.h,
               children: [
                 SvgPicture.asset(Assets.icons.peopleIcon),
-                Text(
-                  travelers,
-                  style: TextFontStyle.headline14w400c3D4040sfPro
-                      .copyWith(color: AppColor.c6C757D),
+                Expanded(
+                  child: Text(
+                    travelers,
+                    style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                      color: AppColor.c6C757D,
+                    ),
+                  ),
                 ),
               ],
             ),
