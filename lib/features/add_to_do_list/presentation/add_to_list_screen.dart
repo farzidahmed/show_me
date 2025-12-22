@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
-import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_filter_row_widget.dart';
@@ -88,7 +87,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   borderColor: AppColor.cE2E5F0,
 
                   onTap: () {
-                    NavigationService.navigateTo(Routes.groupChatScreen);
+                    NavigationService.navigateToWithArgs(
+                      Routes.groupChatScreen,
+                      {"tripId": widget.id},
+                    );
                   },
                 ),
               ],
@@ -144,13 +146,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
-              padding: EdgeInsets.only(top: 200.h),
-              child: Center(
-                child: Text(
-                  "To-Do not found",
-                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
-                ),
-              ),
+              padding: EdgeInsetsGeometry.only(top: 200.r),
+              child: Center(child: Image.asset(Assets.images.todo.path)),
             );
           }
           return ListView.builder(
@@ -193,13 +190,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
-              padding: EdgeInsets.only(top: 200.h),
-              child: Center(
-                child: Text(
-                  "To-Do not found",
-                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
-                ),
-              ),
+              padding: EdgeInsetsGeometry.only(top: 200.r),
+              child: Center(child: Image.asset(Assets.images.todo.path)),
             );
           }
           return ListView.builder(
@@ -256,18 +248,13 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
-
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
-              padding: EdgeInsets.only(top: 200.h),
-              child: Center(
-                child: Text(
-                  "To-Do not found",
-                  style: TextFontStyle.headline24w600cA0A4B8sfPro,
-                ),
-              ),
+              padding: EdgeInsetsGeometry.only(top: 200.r),
+              child: Center(child: Image.asset(Assets.images.todo.path)),
             );
           }
+
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),

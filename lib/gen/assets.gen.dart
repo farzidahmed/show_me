@@ -233,6 +233,16 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/booking.png
+  AssetGenImage get booking => const AssetGenImage('assets/images/booking.png');
+
+  /// File path: assets/images/expense.png
+  AssetGenImage get expense => const AssetGenImage('assets/images/expense.png');
+
+  /// File path: assets/images/expense2.png
+  AssetGenImage get expense2 =>
+      const AssetGenImage('assets/images/expense2.png');
+
   /// File path: assets/images/expense_img.png
   AssetGenImage get expenseImg =>
       const AssetGenImage('assets/images/expense_img.png');
@@ -253,12 +263,29 @@ class $AssetsImagesGen {
   AssetGenImage get splashImg7 =>
       const AssetGenImage('assets/images/splash_img (7).png');
 
+  /// File path: assets/images/todo.png
+  AssetGenImage get todo => const AssetGenImage('assets/images/todo.png');
+
   /// File path: assets/images/top_bg.png
   AssetGenImage get topBg => const AssetGenImage('assets/images/top_bg.png');
 
+  /// File path: assets/images/trip.png
+  AssetGenImage get trip => const AssetGenImage('assets/images/trip.png');
+
   /// List of all assets
-  List<AssetGenImage> get values =>
-      [expenseImg, googleMaps2, noImg2, splashBg, splashImg7, topBg];
+  List<AssetGenImage> get values => [
+        booking,
+        expense,
+        expense2,
+        expenseImg,
+        googleMaps2,
+        noImg2,
+        splashBg,
+        splashImg7,
+        todo,
+        topBg,
+        trip
+      ];
 }
 
 class $AssetsLottieGen {
