@@ -21,6 +21,7 @@ const String kKeyFCMToken = "kKeyFCMToken";
 const String kKeyIsFirstTime = "kKeyIsFirstTime";
 const String KKeyUserCurrentLat = 'KKeyUserCurrentLat';
 const String KKeyUserCurrentLng = 'KKeyUserCurrentLng';
+const String KKeyUserId = 'KKeyUserId';
 
 const String kKeyEnglish = 'en';
 const String kKeyFrench = 'fr';

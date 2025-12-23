@@ -30,12 +30,19 @@ class _LoadingState extends State<Loading> {
   loadInitialData() async {
     await setInitValue();
 
-    bool data = appData.read(kKeyIsLoggedIn) ?? false;
-    if (data) {
-      String token = appData.read(kKeyAccessToken);
-      log("Token is ===========> $token");
-      log("FCM Token is ===========> ${appData.read(kKeyFCMToken)}");
-      DioSingleton.instance.update(token);
+    bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
+
+    if (isLoggedIn) {
+      final tokenData = appData.read(kKeyAccessToken);
+
+      log("RAW TOKEN DATA => $tokenData");
+      log("TOKEN TYPE => ${tokenData.runtimeType}");
+
+      if (tokenData is String && tokenData.isNotEmpty) {
+        DioSingleton.instance.update(tokenData);
+      } else {
+        log("Invalid token format, skipping Dio update");
+      }
     }
 
     setState(() {

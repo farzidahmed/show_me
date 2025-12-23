@@ -38,6 +38,7 @@ final class LoginRx extends RxResponseInt<LoginResponse> {
   handleSuccessWithReturn(LoginResponse data) {
     errorMessage = null;
     appData.write(kKeyAccessToken, data.data?.access ?? "");
+    appData.write(KKeyUserId, data.data?.user?.email ?? "");
     appData.write(kKeyIsLoggedIn, true);
     // log("user id??????????????????????${data.data?.id}");
     // appData.write(kkIsUserId, data.data?.id);
