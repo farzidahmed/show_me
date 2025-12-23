@@ -39,6 +39,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
   final _endDateController = TextEditingController();
 
   final _descriptionController = TextEditingController();
+  // final _destinationController = TextEditingController();
   final _inviteMemberController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
@@ -88,7 +89,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
               response.data?.endDate != null
                   ? DateFormat('yyyy-MM-dd').format(response.data!.endDate!)
                   : "";
-          _descriptionController.text = response.data?.description ?? "";
+          _destinationController.text = response.data?.destination ?? "";
           return SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
@@ -175,7 +176,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   UIHelper.verticalSpace(8.h),
                   CustomFormField(
                     hintText: "Paris, France",
-                    controller: _descriptionController,
+                    controller: _destinationController,
                   ),
                   UIHelper.verticalSpace(20.h),
                   Row(
@@ -469,10 +470,15 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     children: [
                       SizedBox(width: 50.h),
                       Expanded(
-                        child: Text(
-                          "Cancel",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.c2C3E50),
+                        child: GestureDetector(
+                          onTap: () {
+                            NavigationService.goBack;
+                          },
+                          child: Text(
+                            "Cancel",
+                            style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                .copyWith(color: AppColor.c2C3E50),
+                          ),
                         ),
                       ),
                       Expanded(

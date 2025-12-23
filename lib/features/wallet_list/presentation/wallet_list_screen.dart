@@ -31,7 +31,9 @@ class _WalletListScreenState extends State<WalletListScreen> {
   @override
   void initState() {
     super.initState();
-    getdocumentsRx.getDocuments(); // Normal list load
+    getdocumentsRx.getDocuments();
+
+    getMembersRx.getMembers(); // Normal list load
   }
 
   @override

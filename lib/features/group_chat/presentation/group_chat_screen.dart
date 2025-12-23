@@ -1,11 +1,15 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/socket_service.dart';
+import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/group_chat/model/chat_retrive_api.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
@@ -15,65 +19,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class GroupChatScreen extends StatefulWidget {
   final int tripId;
-  const GroupChatScreen({super.key, required this.tripId});
+  // final String myEmail;
+
+  const GroupChatScreen({
+    super.key,
+    required this.tripId,
+    //required this.myEmail,
+  });
 
   @override
   State<GroupChatScreen> createState() => _GroupChatScreenState();
 }
 
 class _GroupChatScreenState extends State<GroupChatScreen> {
-  List<Map<String, dynamic>> messages = [];
-  StreamSubscription? _messagesSubscription;
+  final userId = appData.read(KKeyUserId);
+  List<Datum> messages = [];
   bool isLoading = true;
-
-  void _initChat() {
-    // Connect socket
-    try {
-      SocketService.connect(widget.tripId);
-    } catch (e) {
-      log('Socket connect error: $e');
-    }
-
-    // Listen to chat messages stream
-    _messagesSubscription = getChatRetriveRx.getFatchPersonStream.listen((
-      data,
-    ) {
-      if (data == null) return;
-      _updateMessages(data);
-    }, onError: (err) => log('Stream error: $err'));
-
-    // Fetch messages initially
-    _fetchMessages();
-  }
-
-  void _updateMessages(dynamic data) {
-    setState(() {
-      // Assuming data structure - adjust according to your actual API response
-      if (data is Map && data.containsKey('messages')) {
-        messages = List<Map<String, dynamic>>.from(data['messages']);
-      } else if (data is List) {
-        messages = List<Map<String, dynamic>>.from(data);
-      }
-      isLoading = false;
-    });
-    log('Messages updated: ${messages.length} messages');
-  }
-
-  Future<void> _fetchMessages() async {
-    try {
-      setState(() => isLoading = true);
-      await getChatRetriveRx.getChatRetrive(id: widget.tripId);
-
-      // Get the data from the stream after fetching
-      final data = getChatRetriveRx.getFatchPersonStream.valueOrNull;
-      if (data != null) {
-        _updateMessages(data);
-      }
-    } catch (e) {
-      log("Fetch messages error: $e");
-      setState(() => isLoading = false);
-    }
-  }
+  final TextEditingController textController = TextEditingController();
+  final ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
@@ -81,16 +44,109 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     _initChat();
   }
 
+  void _initChat() {
+    // WebSocket connect
+    SocketService.connect(widget.tripId, (data) {
+      _handleIncomingMessage(data);
+    });
+
+    // Fetch initial chat messages
+    _fetchMessages();
+  }
+
+  void _handleIncomingMessage(dynamic data) {
+    try {
+      final jsonData = data is String ? json.decode(data) : data;
+
+      if (jsonData is Map) {
+        if (jsonData['type'] == 'history' && jsonData['messages'] != null) {
+          final list =
+              (jsonData['messages'] as List)
+                  .map((e) => Datum.fromJson(e))
+                  .toList();
+          setState(() {
+            messages = list;
+            isLoading = false;
+          });
+          _scrollToBottom();
+        } else if (jsonData['type'] == 'chat_message' &&
+            jsonData['message'] != null) {
+          final msg = Datum.fromJson(jsonData['message']);
+
+          /// if (msg.sender == userId) return;
+
+          setState(() {
+            messages.add(msg);
+          });
+          _scrollToBottom();
+        }
+      }
+    } catch (e) {
+      log('❌ Failed to parse message: $e');
+    }
+  }
+
+  Future<void> _fetchMessages() async {
+    try {
+      setState(() => isLoading = true);
+      await getChatRetriveRx.getChatRetrive(id: widget.tripId);
+
+      final data = getChatRetriveRx.getFatchPersonStream.valueOrNull;
+      if (data != null && data is List) {
+        setState(() {
+          messages = List<Datum>.from(data);
+          isLoading = false;
+        });
+      } else {
+        setState(() => isLoading = false);
+      }
+    } catch (e) {
+      log('Fetch messages error: $e');
+      setState(() => isLoading = false);
+    }
+  }
+
+  void _scrollToBottom() {
+    Future.delayed(const Duration(milliseconds: 100), () {
+      if (scrollController.hasClients) {
+        scrollController.animateTo(
+          scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  void _sendMessage() {
+    final text = textController.text.trim();
+    if (text.isEmpty) return;
+
+    final msg = {
+      "type": "chat_message",
+      "message": text,
+      "trip_id": widget.tripId,
+    };
+    SocketService.sendMessage(msg);
+
+    // ❌ এখানে locally add করবেন না
+    // শুধু server থেকে আসা message show করুন
+
+    textController.clear();
+    _scrollToBottom();
+  }
+
   @override
   void dispose() {
-    _messagesSubscription?.cancel();
     SocketService.disconnect();
+    textController.dispose();
+    scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    log("Trip id>>>>>>>>>>${widget.tripId}");
+    log("user id>>>>>>>>>$userId");
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColor.cF9FAFB,
@@ -99,7 +155,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         title: Row(
           children: [
             GestureDetector(
-              onTap: () => NavigationService.goBack,
+              onTap: () => NavigationService.goBack(),
               child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
             ),
             SizedBox(width: 12.w),
@@ -110,11 +166,11 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            /// Messages list
+            // Messages list
             Expanded(
               child:
                   isLoading
-                      ? Center(child: CircularProgressIndicator())
+                      ? const Center(child: CircularProgressIndicator())
                       : messages.isEmpty
                       ? Center(
                         child: Text(
@@ -123,12 +179,17 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                         ),
                       )
                       : ListView.builder(
+                        controller: scrollController,
                         padding: EdgeInsets.all(16.w),
                         itemCount: messages.length,
                         itemBuilder: (context, index) {
                           final msg = messages[index];
-                          final bool isSent = msg["isSent"] ?? false;
-
+                          final bool isSent = msg.sender == userId;
+                          log(
+                            'Message sender: ${msg.sender} (${msg.sender.runtimeType})',
+                          );
+                          log('My userId: $userId (${userId.runtimeType})');
+                          log('isSent: $isSent');
                           return Row(
                             mainAxisAlignment:
                                 isSent
@@ -169,7 +230,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                       ),
                                     ),
                                     child: Text(
-                                      msg["text"] ?? "",
+                                      msg.content ?? "",
                                       style:
                                           isSent
                                               ? TextFontStyle
@@ -193,16 +254,27 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                       ),
             ),
 
-            /// Input field (moves above keyboard automatically)
+            // Input field
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-              child: CustomFormField(
-                hintText: 'Ask a question...',
-                fillColor: AppColor.cFFFFFF,
-                suffixIcon: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: SvgPicture.asset(Assets.icons.sendIcons, width: 40.w),
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CustomFormField(
+                      controller: textController,
+                      hintText: 'Ask a question...',
+                      fillColor: AppColor.cFFFFFF,
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  GestureDetector(
+                    onTap: _sendMessage,
+                    child: SvgPicture.asset(
+                      Assets.icons.sendIcons,
+                      width: 40.w,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
