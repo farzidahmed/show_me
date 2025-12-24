@@ -76,6 +76,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               _phoneController.text = response.data?.phoneNumber ?? '';
               _areaController.text = response.data?.address ?? '';
               return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ProfileImagePicker(
                     imageNotifier: imagePath,
@@ -85,6 +86,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     },
                   ),
                   UIHelper.verticalSpace(32.h),
+                  // Text("name"),
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _nameController,
@@ -109,15 +111,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
-                  UIHelper.verticalSpace(12.h),
-                  CustomFormField(
-                    fillColor: AppColor.cFFFFFF,
-                    controller: _areaController,
-                    hintText: "Enter you area",
-                    hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
-                        .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
-                  ),
 
+                  // UIHelper.verticalSpace(12.h),
+                  // CustomFormField(
+                  //   fillColor: AppColor.cFFFFFF,
+                  //   controller: _areaController,
+                  //   hintText: "Enter you area",
+                  //   hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
+                  //       .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
+                  // ),
                   UIHelper.verticalSpace(40.h),
                   CustomButton(
                     onTap: () {

@@ -7,9 +7,7 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
-import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
-import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -113,6 +111,7 @@ class _CustomEditDocumentesWidgetState
 
             _isDataLoaded = true;
           }
+
           return SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
@@ -275,11 +274,39 @@ class _CustomEditDocumentesWidgetState
 
                   GestureDetector(
                     onTap: () {
-                      getFile();
+                      getFile(); // replace/edit
                     },
                     child:
-                        _file == null
-                            ? ClipRRect(
+                        _apiFileUrl != null
+                            ? Container(
+                              width: double.infinity,
+                              padding: EdgeInsets.all(15.sp),
+                              decoration: BoxDecoration(
+                                color: AppColor.cEEF1F5,
+                                borderRadius: BorderRadius.circular(10.r),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.insert_drive_file, size: 20.h),
+                                  UIHelper.horizontalSpace(8.w),
+                                  Expanded(
+                                    child: Text(
+                                      _apiFileUrl!.split('/').last,
+                                      style:
+                                          TextFontStyle
+                                              .headline14w400c3D4040sfPro,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.edit,
+                                    size: 18.h,
+                                    color: AppColor.c2C3E50,
+                                  ),
+                                ],
+                              ),
+                            )
+                            : ClipRRect(
                               borderRadius: BorderRadius.circular(14.r),
                               child: DottedBorder(
                                 options: RectDottedBorderOptions(
@@ -326,36 +353,6 @@ class _CustomEditDocumentesWidgetState
                                   ),
                                 ),
                               ),
-                            )
-                            : Container(
-                              width: double.infinity,
-                              padding: EdgeInsets.all(15.sp),
-                              decoration: BoxDecoration(
-                                color: AppColor.cEEF1F5,
-                                borderRadius: BorderRadius.circular(10.r),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.insert_drive_file, size: 20.h),
-                                  UIHelper.horizontalSpace(8.w),
-                                  Expanded(
-                                    child: Text(
-                                      _file!.path
-                                          .split("/")
-                                          .last, // ✅ File name show
-                                      style:
-                                          TextFontStyle
-                                              .headline14w400c3D4040sfPro,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Icon(
-                                    Icons.edit,
-                                    size: 18.h,
-                                    color: AppColor.c2C3E50,
-                                  ),
-                                ],
-                              ),
                             ),
                   ),
                   UIHelper.verticalSpace(20.h),
@@ -377,34 +374,42 @@ class _CustomEditDocumentesWidgetState
                     children: [
                       SizedBox(width: 50.h),
                       Expanded(
-                        child: Text(
-                          "Cancel",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.c2C3E50),
+                        child: GestureDetector(
+                          onTap: () {
+                            NavigationService.goBack;
+                          },
+                          child: Text(
+                            "Cancel",
+                            style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                .copyWith(color: AppColor.c2C3E50),
+                          ),
                         ),
                       ),
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            editDocumentsRx
-                                .editDocuments(
-                                  title: _titileController.text,
-                                  number: _numberController.text,
-                                  issueDate: _startDateController.text,
-                                  expiryDate: _endDateController.text,
-                                  location: _lcoationController.text,
-                                  notes: _descriptionController.text,
-                                  id: widget.id,
-                                  file: _file,
-                                )
-                                .waitingForSucess()
-                                .then((success) {
-                                  if (success) {
-                                    ToastUtil.showLongToast("Edited Documents");
-                                    getdocumentsRx.getDocuments();
-                                    NavigationService.goBack;
-                                  }
-                                });
+                            // editDocumentsRx
+                            //     .editDocuments(
+                            //       title: _titileController.text,
+                            //       number: _numberController.text,
+                            //       issueDate: _startDateController.text,
+                            //       expiryDate: _endDateController.text,
+                            //       location: _lcoationController.text,
+                            //       notes: _descriptionController.text,
+                            //       id: widget.id,
+                            //       file: _file,
+                            //     )
+                            //     .waitingForSucess()
+                            //     .then((success) {
+                            //       if (success) {
+                            //         ToastUtil.showLongToast("Edited Documents");
+                            //         getdocumentsRx.getDocuments();
+                            //         NavigationService.goBack;
+                            //       }
+                            //     });
+                            log(
+                              "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${doc?.file}",
+                            );
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(

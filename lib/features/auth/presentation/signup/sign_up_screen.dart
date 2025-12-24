@@ -153,7 +153,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 // The rest of your UI (Checkbox, Buttons, RichText)
                 UIHelper.verticalSpace(20.h),
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Checkbox(
                       value: isChecked,
@@ -170,6 +171,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       child: GestureDetector(
                         onTap: () {},
                         child: RichText(
+                          textAlign: TextAlign.start,
                           text: TextSpan(
                             text:
                                 "By registering, I confirm that I accept ShowMe’s ",
@@ -232,7 +234,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               if (success) {
                                 NavigationService.navigateToWithArgs(
                                   Routes.userVerifyScreen,
-                                  {'email': _emailController.text,'name':_nameController.text},
+                                  {
+                                    'email': _emailController.text,
+                                    'name': _nameController.text,
+                                  },
                                 );
                               }
                             });
@@ -243,7 +248,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       );
                     }
                   },
-                  btnName: "Sign up",
+                  btnName: "Sign Up",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),
@@ -264,7 +269,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ..onTap = () {
                                   NavigationService.goBack();
                                 },
-                          text: " Log in",
+                          text: " Log In",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c60AEE1),
                         ),

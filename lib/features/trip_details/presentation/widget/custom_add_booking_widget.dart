@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 class CustomAddBookingWidget extends StatefulWidget {
   final int id;
@@ -97,29 +98,37 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
             ),
 
             UIHelper.verticalSpace(8.h),
-            CustomFormField(
-              controller: _dateController,
-              hintText: "Select Date",
-              prefixIcon: GestureDetector(
-                onTap: () async {
-                  final DateTime? picked = await showDatePicker(
-                    context: context,
-                    initialDate: selectedDate,
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime(2100),
-                    // barrierColor: Colors.transparent,
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      selectedDate = picked;
-                      // Format the date if needed
-                      _dateController.text = formatDateYear(selectedDate);
-                      // "${picked.year}-${picked.month}-${picked.day}";
-                    });
-                    log("Date $selectedDate");
-                  }
-                },
-                child: SvgPicture.asset(Assets.icons.dateIcon),
+            GestureDetector(
+              onTap: () {
+                showAppleStyleDatePicker(
+                  context: context,
+                  initialDate: DateTime.now(),
+                  minimumDate: DateTime(2020),
+                  maximumDate: DateTime(2030),
+                  onDatePicked: (date) {
+                    final formatted = DateFormat("yyyy-MM-dd").format(date);
+
+                    // ✅ show picked date in text field
+                    _dateController.text = formatted;
+
+                    log("Picked End Date: $formatted");
+                  },
+                );
+              },
+              child: AbsorbPointer(
+                child: CustomFormField(
+                  isRead: true,
+                  textInputAction: TextInputAction.next,
+                  controller: _dateController,
+                  hintText: "Selected Date",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return " Date is required";
+                    }
+                    return null;
+                  },
+                  prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                ),
               ),
             ),
             UIHelper.verticalSpace(20.h),
@@ -250,10 +259,15 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               children: [
                 SizedBox(width: 30.h),
                 Expanded(
-                  child: Text(
-                    "Cancel",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c2C3E50,
+                  child: GestureDetector(
+                    onTap: () {
+                      NavigationService.goBack;
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c2C3E50,
+                      ),
                     ),
                   ),
                 ),
