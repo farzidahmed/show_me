@@ -23,6 +23,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 import '../constants/app_constants.dart';
 import 'di.dart';
@@ -244,7 +245,7 @@ void showAddtripDialog({required BuildContext context}) {
   );
 }
 
-void showAddbookingDialog({required BuildContext context,required int id}) {
+void showAddbookingDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
 
@@ -261,7 +262,7 @@ void showAddbookingDialog({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          content: CustomAddBookingWidget(id: id,),
+          content: CustomAddBookingWidget(id: id),
         ),
   );
 }
@@ -475,7 +476,11 @@ void showAddExpense({required BuildContext context, required int id}) {
   );
 }
 
-void showEditExpense({required BuildContext context, required int tripId,required int expenseId}) {
+void showEditExpense({
+  required BuildContext context,
+  required int tripId,
+  required int expenseId,
+}) {
   showDialog(
     context: context,
 
@@ -816,4 +821,134 @@ void showMemberDialog({
           ),
         ),
   );
+}
+
+Future<void> showAppleStyleDatePicker({
+  required BuildContext context,
+  required DateTime initialDate,
+  required DateTime minimumDate,
+  required DateTime maximumDate,
+  required Function(DateTime) onDatePicked,
+}) async {
+  await showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) {
+      return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min, // ⭐ important
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.45,
+                child: AppleStyleCalendar(
+                  initialDate: initialDate,
+                  minDate: minimumDate,
+                  maxDate: maximumDate,
+                  onDatePicked: (date) {
+                    onDatePicked(date);
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class AppleStyleCalendar extends StatefulWidget {
+  final DateTime initialDate;
+  final DateTime minDate;
+  final DateTime maxDate;
+  final Function(DateTime) onDatePicked;
+
+  const AppleStyleCalendar({
+    super.key,
+    required this.initialDate,
+    required this.minDate,
+    required this.maxDate,
+    required this.onDatePicked,
+  });
+
+  @override
+  State<AppleStyleCalendar> createState() => _AppleStyleCalendarState();
+}
+
+class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
+  late DateTime _focusedDay;
+  DateTime? _selectedDay;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusedDay = widget.initialDate;
+    _selectedDay = widget.initialDate;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          /// Header (July, 2024 ⌄)
+          // Align(
+          //   alignment: Alignment.centerLeft,
+          //   child: Text(
+          //     DateFormat.yMMMM().format(_focusedDay),
+          //     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          //   ),
+          // ),
+
+          // const SizedBox(height: 12),
+          Expanded(
+            child: TableCalendar(
+              firstDay: widget.minDate,
+              lastDay: widget.maxDate,
+              focusedDay: _focusedDay,
+              weekNumbersVisible: false,
+              headerVisible: true,
+
+              // daysOfWeekStyle: const DaysOfWeekStyle(
+              //   weekdayStyle: TextStyle(color: Colors.grey),
+              //   weekendStyle: TextStyle(color: Colors.grey),
+              // ),
+              calendarStyle: CalendarStyle(
+                tableBorder: TableBorder.all(color: Colors.transparent),
+                cellMargin: EdgeInsets.zero,
+                cellPadding: EdgeInsets.zero,
+
+                selectedDecoration: BoxDecoration(
+                  color: Color(0xFF2E3A46),
+                  shape: BoxShape.circle,
+                ),
+                selectedTextStyle: TextStyle(color: Colors.white),
+
+                todayDecoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.transparent,
+                ),
+              ),
+
+              selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+
+              onDaySelected: (selectedDay, focusedDay) {
+                setState(() {
+                  _selectedDay = selectedDay;
+                  _focusedDay = focusedDay;
+                });
+
+                widget.onDatePicked(selectedDay);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

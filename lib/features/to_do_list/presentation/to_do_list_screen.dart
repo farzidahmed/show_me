@@ -8,7 +8,6 @@ import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lottie/lottie.dart';
 
 class ToDoListScreen extends StatefulWidget {
   const ToDoListScreen({super.key});
@@ -45,7 +44,7 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
               stream: getExpenseRx.getTripDetailsStream,
               builder: (context, snapShot) {
                 if (snapShot.connectionState == ConnectionState.waiting) {
-                  return Center(child: Lottie.asset(Assets.lottie.loading));
+                  return Center(child: CircularProgressIndicator());
                 } else if (snapShot.hasData) {
                   GetExpenseListResponse response = snapShot.data;
 

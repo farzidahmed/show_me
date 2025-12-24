@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 class CustomAddDocumentsWidget extends StatefulWidget {
   const CustomAddDocumentsWidget({super.key});
@@ -156,31 +157,39 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                       ),
 
                       UIHelper.verticalSpace(8.h),
-                      CustomFormField(
-                        controller: _startDateController,
-                        hintText: "Paris, France",
-                        prefixIcon: GestureDetector(
-                          onTap: () async {
-                            final DateTime? picked = await showDatePicker(
-                              context: context,
-                              initialDate: selectedDate,
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime(2100),
-                              // barrierColor: Colors.transparent,
-                            );
-                            if (picked != null) {
-                              setState(() {
-                                selectedDate = picked;
-                                // Format the date if needed
-                                _startDateController.text = formatDateYear(
-                                  selectedDate,
-                                );
-                                // "${picked.year}-${picked.month}-${picked.day}";
-                              });
-                              log("Date $selectedDate");
-                            }
-                          },
-                          child: SvgPicture.asset(Assets.icons.dateIcon),
+                      GestureDetector(
+                        onTap: () {
+                          showAppleStyleDatePicker(
+                            context: context,
+                            initialDate: DateTime.now(),
+                            minimumDate: DateTime(2020),
+                            maximumDate: DateTime(2030),
+                            onDatePicked: (date) {
+                              final formatted = DateFormat(
+                                "yyyy-MM-dd",
+                              ).format(date);
+
+                              // ✅ show picked date in text field
+                              _startDateController.text = formatted;
+
+                              log("Picked End Date: $formatted");
+                            },
+                          );
+                        },
+                        child: AbsorbPointer(
+                          child: CustomFormField(
+                            isRead: true,
+                            textInputAction: TextInputAction.next,
+                            controller: _startDateController,
+                            hintText: "Start Date",
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Start date is required";
+                              }
+                              return null;
+                            },
+                            prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                          ),
                         ),
                       ),
                     ],
@@ -197,31 +206,39 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                       ),
 
                       UIHelper.verticalSpace(8.h),
-                      CustomFormField(
-                        controller: _endDateController,
-                        hintText: "Paris, France",
-                        prefixIcon: GestureDetector(
-                          onTap: () async {
-                            final DateTime? picked = await showDatePicker(
-                              context: context,
-                              initialDate: endDate,
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime(2100),
-                              // barrierColor: Colors.transparent,
-                            );
-                            if (picked != null) {
-                              setState(() {
-                                endDate = picked;
-                                // Format the date if needed
-                                _endDateController.text = formatDateYear(
-                                  endDate,
-                                );
-                                // "${picked.year}-${picked.month}-${picked.day}";
-                              });
-                              log("Date $endDate");
-                            }
-                          },
-                          child: SvgPicture.asset(Assets.icons.dateIcon),
+                      GestureDetector(
+                        onTap: () {
+                          showAppleStyleDatePicker(
+                            context: context,
+                            initialDate: DateTime.now(),
+                            minimumDate: DateTime(2020),
+                            maximumDate: DateTime(2030),
+                            onDatePicked: (date) {
+                              final formatted = DateFormat(
+                                "yyyy-MM-dd",
+                              ).format(date);
+
+                              // ✅ show picked date in text field
+                              _endDateController.text = formatted;
+
+                              log("Picked End Date: $formatted");
+                            },
+                          );
+                        },
+                        child: AbsorbPointer(
+                          child: CustomFormField(
+                            isRead: true,
+                            textInputAction: TextInputAction.next,
+                            controller: _endDateController,
+                            hintText: "End Date",
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "End date is required";
+                              }
+                              return null;
+                            },
+                            prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                          ),
                         ),
                       ),
                     ],
@@ -344,10 +361,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                             expiryDate: _endDateController.text,
                             notes: _descriptionController.text,
                             location: _locationController.text,
-                            file:
-                                imagePath.value != null
-                                    ? File(imagePath.value!.path)
-                                    : null,
+                            file: _file,
                           )
                           .waitingForSucess()
                           .then((success) {

@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 class CustomAddTripWidget extends StatefulWidget {
   const CustomAddTripWidget({super.key});
@@ -169,36 +170,41 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
                         UIHelper.verticalSpace(8.h),
-                        CustomFormField(
-                          textInputAction: TextInputAction.next,
-                          controller: _startDateController,
-                          hintText: "Start Date",
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "Start date is required";
-                            }
-                            return null;
-                          },
-                          prefixIcon: GestureDetector(
-                            onTap: () async {
-                              final DateTime? picked = await showDatePicker(
-                                context: context,
-                                initialDate: selectedDate,
-                                firstDate: DateTime.now(),
-                                lastDate: DateTime(2100),
-                              );
+                        GestureDetector(
+                          onTap: () {
+                            showAppleStyleDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              minimumDate: DateTime(2020),
+                              maximumDate: DateTime(2030),
+                              onDatePicked: (date) {
+                                final formatted = DateFormat(
+                                  "yyyy-MM-dd",
+                                ).format(date);
 
-                              if (picked != null) {
-                                setState(() {
-                                  selectedDate = picked;
-                                  _startDateController.text = formatDateYear(
-                                    selectedDate,
-                                  );
-                                });
-                                log("Date $selectedDate");
-                              }
-                            },
-                            child: SvgPicture.asset(Assets.icons.dateIcon),
+                                // ✅ show picked date in text field
+                                _startDateController.text = formatted;
+
+                                log("Picked End Date: $formatted");
+                              },
+                            );
+                          },
+                          child: AbsorbPointer(
+                            child: CustomFormField(
+                              isRead: true,
+                              textInputAction: TextInputAction.next,
+                              controller: _startDateController,
+                              hintText: "Start Date",
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "Start date is required";
+                                }
+                                return null;
+                              },
+                              prefixIcon: SvgPicture.asset(
+                                Assets.icons.dateIcon,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -214,36 +220,41 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
                         UIHelper.verticalSpace(8.h),
-                        CustomFormField(
-                          textInputAction: TextInputAction.next,
-                          controller: _endDateController,
-                          hintText: "End Date",
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return "End date is required";
-                            }
-                            return null;
-                          },
-                          prefixIcon: GestureDetector(
-                            onTap: () async {
-                              final DateTime? picked = await showDatePicker(
-                                context: context,
-                                initialDate: selectedDate,
-                                firstDate: DateTime.now(),
-                                lastDate: DateTime(2100),
-                              );
+                        GestureDetector(
+                          onTap: () {
+                            showAppleStyleDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              minimumDate: DateTime(2020),
+                              maximumDate: DateTime(2030),
+                              onDatePicked: (date) {
+                                final formatted = DateFormat(
+                                  "yyyy-MM-dd",
+                                ).format(date);
 
-                              if (picked != null) {
-                                setState(() {
-                                  selectedDate = picked;
-                                  _endDateController.text = formatDateYear(
-                                    selectedDate,
-                                  );
-                                });
-                                log("Date $selectedDate");
-                              }
-                            },
-                            child: SvgPicture.asset(Assets.icons.dateIcon),
+                                // ✅ show picked date in text field
+                                _endDateController.text = formatted;
+
+                                log("Picked End Date: $formatted");
+                              },
+                            );
+                          },
+                          child: AbsorbPointer(
+                            child: CustomFormField(
+                              isRead: true,
+                              textInputAction: TextInputAction.next,
+                              controller: _endDateController,
+                              hintText: "End Date",
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "End date is required";
+                                }
+                                return null;
+                              },
+                              prefixIcon: SvgPicture.asset(
+                                Assets.icons.dateIcon,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -321,10 +332,12 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           color: AppColor.c2C3E50,
                           borderRadius: BorderRadius.circular(14.r),
                         ),
-                        child: Text(
-                          "Create Trip",
-                          style: TextFontStyle.headline12w400c6C757DsfPro
-                              .copyWith(color: AppColor.cFFFFFF),
+                        child: Center(
+                          child: Text(
+                            "Create Trip",
+                            style: TextFontStyle.headline12w400c6C757DsfPro
+                                .copyWith(color: AppColor.cFFFFFF),
+                          ),
                         ),
                       ),
                     ),

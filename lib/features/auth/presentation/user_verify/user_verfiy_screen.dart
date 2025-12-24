@@ -141,7 +141,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                 ),
                 UIHelper.verticalSpace(8.h),
                 Text(
-                  "We’ll send you a code to confirm your email",
+                  "Enter confirmation code sent to your email address ${widget.email}",
                   style: TextFontStyle.headline14w400c3D4040sfPro,
                 ),
 

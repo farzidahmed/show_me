@@ -52,25 +52,25 @@ final class LoginRx extends RxResponseInt<LoginResponse> {
 
   @override
   handleErrorWithReturn(error) {
-    String message = "Something went wrong";
-
     if (error is DioException) {
-      final response = error.response;
-
-      if (response != null && response.data != null) {
-        if (response.data is Map) {
-          message =
-              response.data['message'] ??
-              response.data['detail'] ??
-              response.data['error'] ??
-              "Invalid email or password";
-        }
+      if (error.response!.statusCode == 400) {
+        errorMessage =
+            error.response?.data['message'] ??
+            "Please check your email and password";
+        ToastUtil.showLongToast(error.response!.data['message']);
+      } else if (error.response!.data['code'] == 403) {
+        errorMessage =
+            error.response?.data['message'] ??
+            "Please check your email and password";
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
-        message = "Network error. Please try again.";
+        errorMessage =
+            error.response?.data['message'] ??
+            "Please check your email and password";
+        ToastUtil.showLongToast(error.response!.data['message']);
       }
     }
-
-    ToastUtil.showLongToast(message);
+    // log(error.toString());
     dataFetcher.sink.addError(error);
     return false;
   }

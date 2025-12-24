@@ -16,6 +16,7 @@ import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 
 class CustomAddExpense extends StatefulWidget {
   final int id;
@@ -175,30 +176,38 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           //     color: AppColor.cA0A4B8,
           //   ),
           // ),
-          CustomFormField(
-            fillColor: AppColor.cFFFFFF,
-            controller: _startDateController,
-            hintText: "Paris, France",
-            prefixIcon: GestureDetector(
-              onTap: () async {
-                final DateTime? picked = await showDatePicker(
-                  context: context,
-                  initialDate: selectedDate,
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime(2100),
-                  // barrierColor: Colors.transparent,
-                );
-                if (picked != null) {
-                  setState(() {
-                    selectedDate = picked;
-                    // Format the date if needed
-                    _startDateController.text = formatDateYear(selectedDate);
-                    // "${picked.year}-${picked.month}-${picked.day}";
-                  });
-                  log("Date $selectedDate");
-                }
-              },
-              child: SvgPicture.asset(Assets.icons.dateIcon),
+          GestureDetector(
+            onTap: () {
+              showAppleStyleDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                minimumDate: DateTime(2020),
+                maximumDate: DateTime(2030),
+                onDatePicked: (date) {
+                  final formatted = DateFormat("yyyy-MM-dd").format(date);
+
+                  // ✅ show picked date in text field
+                  _startDateController.text = formatted;
+
+                  log("Picked End Date: $formatted");
+                },
+              );
+            },
+            child: AbsorbPointer(
+              child: CustomFormField(
+                fillColor: AppColor.cFFFFFF,
+                isRead: true,
+                textInputAction: TextInputAction.next,
+                controller: _startDateController,
+                hintText: "Select Date",
+                // validator: (value) {
+                //   if (value == null || value.isEmpty) {
+                //     return "Start date is required";
+                //   }
+                //   return null;
+                // },
+                prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+              ),
             ),
           ),
           UIHelper.verticalSpace(20.h),
@@ -327,10 +336,15 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             children: [
               SizedBox(width: 30.h),
               Expanded(
-                child: Text(
-                  "Cancel",
-                  style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                    color: AppColor.c2C3E50,
+                child: GestureDetector(
+                  onTap: () {
+                    NavigationService.goBack;
+                  },
+                  child: Text(
+                    "Cancel",
+                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                      color: AppColor.c2C3E50,
+                    ),
                   ),
                 ),
               ),

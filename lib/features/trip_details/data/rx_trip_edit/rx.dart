@@ -37,6 +37,7 @@ final class EditTripRx extends RxResponseInt<Map> {
         endDate: endDate,
         description: destination,
         id: id,
+        image: image,
       );
       handleSuccessWithReturn(data);
       return true;

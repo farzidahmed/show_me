@@ -29,6 +29,7 @@ final class AddDocumentsApi {
         "expiry_date": expiryDate,
         "location": location,
         "notes": notes,
+
       });
       if (file != null && await File(file.path).exists()) {
         data.files.add(
