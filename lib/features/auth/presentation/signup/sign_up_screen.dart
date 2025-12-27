@@ -222,25 +222,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   onTap: () {
                     if (isChecked) {
                       if (_formKey.currentState!.validate()) {
-                        signupRx
-                            .signup(
-                              name: _nameController.text,
-                              email: _emailController.text,
-                              phone: _phoneController.text.toString(),
-                              password: _passwordController.text,
-                            )
-                            .waitingForSucess()
-                            .then((success) {
-                              if (success) {
-                                NavigationService.navigateToWithArgs(
-                                  Routes.userVerifyScreen,
-                                  {
-                                    'email': _emailController.text,
-                                    'name': _nameController.text,
-                                  },
-                                );
-                              }
-                            });
+                        if (!isLoading) {
+                          signupRx
+                              .signup(
+                                name: _nameController.text,
+                                email: _emailController.text,
+                                phone: _phoneController.text.toString(),
+                                password: _passwordController.text,
+                              )
+                              .waitingForSucess()
+                              .then((success) {
+                                if (success) {
+                                  NavigationService.navigateToWithArgs(
+                                    Routes.userVerifyScreen,
+                                    {
+                                      'email': _emailController.text,
+                                      'name': _nameController.text,
+                                    },
+                                  );
+                                }
+                              });
+                        }
                       }
                     } else {
                       ToastUtil.showLongToast(
@@ -248,7 +250,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       );
                     }
                   },
-                  btnName: "Sign Up",
+                  btnName: isLoading ? "Sign Up...." : "Sign Up",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),

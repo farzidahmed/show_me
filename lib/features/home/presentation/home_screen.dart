@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
     getTripRx.getTrip(status: "current");
     getTripRx.getTrip(status: "upcoming");
 
-    // Current
+    // Currentd
 
     // Past
     getTripRx.getTrip(status: "past");
@@ -345,7 +345,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
               onTap: () {
                 NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
-                  "id": trip.id,
+                  'id': trip.id,
                 });
               },
             ),
@@ -364,6 +364,11 @@ class _HomeScreenState extends State<HomeScreen> {
         final trip = pastTrips[index];
 
         return CustomTripCardWidget(
+          onTap: () {
+            NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
+              'id': trip.id,
+            });
+          },
           title: trip.tripName ?? "",
           location: trip.destination ?? "",
           dateRange:
