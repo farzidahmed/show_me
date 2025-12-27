@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
@@ -44,15 +43,12 @@ class _CustomEditDocumentesWidgetState
   DateTime selectedDate = DateTime.now();
   DateTime endDate = DateTime.now();
   TimeOfDay selectedTime = TimeOfDay.now();
-  File? _file;
   bool _isDataLoaded = false;
   String? _apiFileUrl;
   getFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles();
 
     if (result != null) {
-      final file = File(result.files.single.path!);
-      _file = file;
       setState(() {});
     } else {
       // User canceled the picker

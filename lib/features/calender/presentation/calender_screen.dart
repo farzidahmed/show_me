@@ -96,7 +96,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 onRangeSelected: _onRangeSelecte,
                 rangeSelectionMode: RangeSelectionMode.toggledOn,
                 onDaySelected: _onDaySelected,
-
                 headerStyle: HeaderStyle(
                   titleCentered: true,
                   formatButtonVisible: false,
@@ -167,7 +166,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                               isSelected
                                   ? Colors.blue.shade50
                                   : Colors.blue.shade100,
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(6.r),
                         ),
                         child: Text(
                           events.first.toString(),

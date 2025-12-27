@@ -18,6 +18,7 @@ import 'package:claradonaldson_app/features/wallet_list/presentation/widget/cust
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -835,26 +836,17 @@ Future<void> showAppleStyleDatePicker({
     barrierDismissible: true,
     builder: (context) {
       return Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min, // ⭐ important
-            children: [
-              SizedBox(
-                height: MediaQuery.of(context).size.height * 0.45,
-                child: AppleStyleCalendar(
-                  initialDate: initialDate,
-                  minDate: minimumDate,
-                  maxDate: maximumDate,
-                  onDatePicked: (date) {
-                    onDatePicked(date);
-                    Navigator.pop(context);
-                  },
-                ),
-              ),
-            ],
-          ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: AppleStyleCalendar(
+          initialDate: initialDate,
+          minDate: minimumDate,
+          maxDate: maximumDate,
+          onDatePicked: (date) {
+            onDatePicked(date);
+            Navigator.pop(context);
+          },
         ),
       );
     },
@@ -895,6 +887,7 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           /// Header (July, 2024 ⌄)
           // Align(
@@ -906,49 +899,264 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
           // ),
 
           // const SizedBox(height: 12),
-          Expanded(
-            child: TableCalendar(
-              firstDay: widget.minDate,
-              lastDay: widget.maxDate,
-              focusedDay: _focusedDay,
-              weekNumbersVisible: false,
-              headerVisible: true,
+          TableCalendar(
+            firstDay: widget.minDate,
+            lastDay: widget.maxDate,
+            focusedDay: _focusedDay,
+            weekNumbersVisible: false,
+            headerVisible: true,
+            headerStyle: const HeaderStyle(
+              formatButtonVisible: false, // 👈 "2 weeks" remove
+              titleCentered: true,
+            ),
+            // daysOfWeekStyle: const DaysOfWeekStyle(
+            //   weekdayStyle: TextStyle(color: Colors.grey),
+            //   weekendStyle: TextStyle(color: Colors.grey),
+            // ),
+            calendarStyle: CalendarStyle(
+              tableBorder: TableBorder.all(color: Colors.transparent),
+              cellMargin: EdgeInsets.zero,
+              cellPadding: EdgeInsets.zero,
 
-              // daysOfWeekStyle: const DaysOfWeekStyle(
-              //   weekdayStyle: TextStyle(color: Colors.grey),
-              //   weekendStyle: TextStyle(color: Colors.grey),
-              // ),
-              calendarStyle: CalendarStyle(
-                tableBorder: TableBorder.all(color: Colors.transparent),
-                cellMargin: EdgeInsets.zero,
-                cellPadding: EdgeInsets.zero,
+              selectedDecoration: BoxDecoration(
+                color: Color(0xFF2E3A46),
+                shape: BoxShape.circle,
+              ),
+              selectedTextStyle: TextStyle(color: Colors.white),
 
-                selectedDecoration: BoxDecoration(
-                  color: Color(0xFF2E3A46),
-                  shape: BoxShape.circle,
-                ),
-                selectedTextStyle: TextStyle(color: Colors.white),
+              todayDecoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.transparent,
+              ),
+            ),
 
-                todayDecoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.transparent,
+            selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+
+            onDaySelected: (selectedDay, focusedDay) {
+              setState(() {
+                _selectedDay = selectedDay;
+                _focusedDay = focusedDay;
+              });
+
+              widget.onDatePicked(selectedDay);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// custom ios time picker
+
+Future<void> showAppleStyleTimePicker({
+  required BuildContext context,
+  required TimeOfDay initialTime,
+  required Function(TimeOfDay) onTimePicked,
+}) async {
+  await showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) {
+      return Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: AppleStyleTimePicker(
+          initialTime: initialTime,
+          onTimePicked: (time) {
+            onTimePicked(time);
+            Navigator.pop(context); // ✅ শুধু button press এ close হবে
+          },
+        ),
+      );
+    },
+  );
+}
+
+// 2️⃣ Apple Style Time Picker Widget
+class AppleStyleTimePicker extends StatefulWidget {
+  final TimeOfDay initialTime;
+  final Function(TimeOfDay) onTimePicked;
+
+  const AppleStyleTimePicker({
+    super.key,
+    required this.initialTime,
+    required this.onTimePicked,
+  });
+
+  @override
+  State<AppleStyleTimePicker> createState() => _AppleStyleTimePickerState();
+}
+
+class _AppleStyleTimePickerState extends State<AppleStyleTimePicker> {
+  late int _selectedHour;
+  late int _selectedMinute;
+  late int _selectedPeriod; // 0 = AM, 1 = PM
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedHour =
+        widget.initialTime.hourOfPeriod == 0
+            ? 12
+            : widget.initialTime.hourOfPeriod;
+    _selectedMinute = widget.initialTime.minute;
+    _selectedPeriod = widget.initialTime.period == DayPeriod.am ? 0 : 1;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(16.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Header
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Time',
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
+              ),
+              Text(
+                _formatTime(),
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.blue,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
+            ],
+          ),
 
-              selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+          SizedBox(height: 16.h),
 
-              onDaySelected: (selectedDay, focusedDay) {
-                setState(() {
-                  _selectedDay = selectedDay;
-                  _focusedDay = focusedDay;
-                });
+          // Time Picker
+          SizedBox(
+            height: 200.h,
+            child: Row(
+              children: [
+                // Hour Picker
+                Expanded(
+                  child: CupertinoPicker(
+                    backgroundColor: Colors.transparent,
+                    scrollController: FixedExtentScrollController(
+                      initialItem: _selectedHour - 1,
+                    ),
+                    itemExtent: 40.h,
+                    onSelectedItemChanged: (index) {
+                      setState(() {
+                        _selectedHour = index + 1;
+                      });
+                    },
+                    children: List.generate(
+                      12,
+                      (index) => Center(
+                        child: Text(
+                          '${index + 1}',
+                          style: TextStyle(fontSize: 20.sp),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
 
-                widget.onDatePicked(selectedDay);
+                // Minute Picker
+                Expanded(
+                  child: CupertinoPicker(
+                    backgroundColor: Colors.transparent,
+                    scrollController: FixedExtentScrollController(
+                      initialItem: _selectedMinute,
+                    ),
+                    itemExtent: 40.h,
+                    onSelectedItemChanged: (index) {
+                      setState(() {
+                        _selectedMinute = index;
+                      });
+                      // ✅ শুধু state update
+                    },
+                    children: List.generate(
+                      60,
+                      (index) => Center(
+                        child: Text(
+                          index.toString().padLeft(2, '0'),
+                          style: TextStyle(fontSize: 20.sp),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // AM/PM Picker
+                Expanded(
+                  child: CupertinoPicker(
+                    backgroundColor: Colors.transparent,
+                    scrollController: FixedExtentScrollController(
+                      initialItem: _selectedPeriod,
+                    ),
+                    itemExtent: 40.h,
+                    onSelectedItemChanged: (index) {
+                      setState(() {
+                        _selectedPeriod = index;
+                      });
+                    },
+                    children: [
+                      Center(
+                        child: Text('AM', style: TextStyle(fontSize: 20.sp)),
+                      ),
+                      Center(
+                        child: Text('PM', style: TextStyle(fontSize: 20.sp)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 16.h),
+
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                int hour24 = _selectedHour == 12 ? 0 : _selectedHour;
+                if (_selectedPeriod == 1) {
+                  hour24 += 12;
+                }
+                widget.onTimePicked(
+                  TimeOfDay(hour: hour24, minute: _selectedMinute),
+                );
               },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                padding: EdgeInsets.symmetric(vertical: 12.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+              ),
+              child: Text(
+                'Done',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
         ],
       ),
     );
+  }
+
+  String _formatTime() {
+    return '$_selectedHour:${_selectedMinute.toString().padLeft(2, '0')} ${_selectedPeriod == 0 ? 'AM' : 'PM'}';
   }
 }

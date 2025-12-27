@@ -280,7 +280,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SizedBox(width: 50.h),
+                  //    SizedBox(width: 50.h),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
