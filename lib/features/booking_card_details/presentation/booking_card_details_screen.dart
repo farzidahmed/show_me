@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_flight_card_widget.dart';
@@ -14,6 +16,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 
 class BookingCardDetailsScreen extends StatefulWidget {
   final int id;
@@ -39,6 +42,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    log("booking id is ${widget.id}");
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -60,6 +64,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             ),
             GestureDetector(
               onTap: () {
+                log("Edit booking>>>>>>>>>>>>>>>${widget.id}");
                 showEditBookingDialog(context: context, id: widget.id);
               },
               child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
@@ -81,12 +86,19 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   return SizedBox.shrink();
                 } else if (snapShot.hasData) {
                   GetBookingDetailsResponse response = snapShot.data;
+                  String formatTime(String time) {
+                    if (time.isEmpty) return "";
+
+                    final parsedTime = DateFormat("HH:mm:ss").parse(time);
+                    return DateFormat("HH:mm").format(parsedTime);
+                  }
+
                   return CustomFlightCard(
                     airlineName: response.data?.bookingName ?? "",
                     flightNumber: "A3 402",
                     date: response.data?.dateFormatted ?? "",
                     timeRange:
-                        "${response.data?.startTime ?? ""} - ${response.data?.endTime ?? ""}",
+                        "${formatTime(response.data?.startTime ?? "")} - ${formatTime(response.data?.endTime ?? "")}",
                     airportName: "Athens International Airport (ATH)",
                     confirmationCode: response.data?.confirmationNumber ?? "",
                   );

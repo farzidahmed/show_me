@@ -168,18 +168,20 @@ class _ChangePasswordState extends State<ChangePassword> {
               UIHelper.verticalSpace(36.h),
               CustomButton(
                 onTap: () {
-                  changePassRx
-                      .changePass(
-                        oldPass: _oldPasswordController.text,
-                        newPass: _passwordController.text,
-                        confirmPass: _confirmPasswordController.text,
-                      )
-                      .waitingForSucess()
-                      .then((success) {
-                        if (success) {
-                          NavigationService.goBack;
-                        }
-                      });
+                  if (_formKey.currentState!.validate()) {
+                    changePassRx
+                        .changePass(
+                          oldPass: _oldPasswordController.text.trim(),
+                          newPass: _passwordController.text.trim(),
+                          confirmPass: _confirmPasswordController.text.trim(),
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            NavigationService.goBack();
+                          }
+                        });
+                  }
                 },
                 btnName: "Save",
               ),

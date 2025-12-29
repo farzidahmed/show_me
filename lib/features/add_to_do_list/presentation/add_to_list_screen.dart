@@ -270,39 +270,66 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
               return Padding(
                 padding: EdgeInsets.only(bottom: 10.h),
-                child: CustomAddToDoListTileWidget(
-                  titile: allList?.title ?? '',
-                  date: allList?.dueDate ?? "",
-                  name: allList?.assignedToUsername.toString() ?? "",
-                  icons:
-                      isSelected
-                          ? Assets.icons.selectedRation
-                          : Assets.icons.unselectedRatio,
-                  isIcons: true,
-                  onTap: () {
-                    toggleTodoRx
-                        .toggleTodo(id: allList?.id ?? 0)
+                child: Dismissible(
+                  key: ValueKey(response.data?[index]),
+                  onDismissed: (direction) {
+                    deleteTodoRx
+                        .deleteTodo(id: allList?.id ?? 0)
                         .waitingForSucess()
-                        .then((success) {
-                          if (success) {
-                            ToastUtil.showLongToast(
-                              "Todo is complete successfully",
+                        .then((sucess) {
+                          if (sucess) {
+                            ToastUtil.showSuccessMessage(
+                              "To-Do remove successfully",
                             );
                             getTodosListRx.getTOdos(
                               id: widget.id,
-                              status: 'complete',
+                              status: "all",
                             );
-                            setState(() {
-                              if (_selectedIndexes.contains(allList?.id)) {
-                                _selectedIndexes.remove(allList?.id);
-                              } else {
-                                _selectedIndexes.add(allList!.id!);
-                              }
-                            });
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: "mine",
+                            );
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: "complete",
+                            );
                           }
                         });
                   },
-                  iconTap: () {},
+                  child: CustomAddToDoListTileWidget(
+                    titile: allList?.title ?? '',
+                    date: allList?.dueDate ?? "",
+                    name: allList?.assignedToUsername.toString() ?? "",
+                    icons:
+                        isSelected
+                            ? Assets.icons.selectedRation
+                            : Assets.icons.unselectedRatio,
+                    isIcons: true,
+                    onTap: () {
+                      toggleTodoRx
+                          .toggleTodo(id: allList?.id ?? 0)
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast(
+                                "Todo is complete successfully",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: 'complete',
+                              );
+                              setState(() {
+                                if (_selectedIndexes.contains(allList?.id)) {
+                                  _selectedIndexes.remove(allList?.id);
+                                } else {
+                                  _selectedIndexes.add(allList!.id!);
+                                }
+                              });
+                            }
+                          });
+                    },
+                    iconTap: () {},
+                  ),
                 ),
               );
             },

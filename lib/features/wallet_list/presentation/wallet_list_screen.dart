@@ -72,106 +72,107 @@ class _WalletListScreenState extends State<WalletListScreen> {
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           children: [
-            StreamBuilder(
-              stream: getMembersRx.getMembersStream,
-              builder: (context, snapShot) {
-                if (snapShot.connectionState == ConnectionState.waiting) {
-                  return SizedBox.shrink();
-                } else if (snapShot.hasData) {
-                  MembersResponse response = snapShot.data;
-                  return SizedBox(
-                    height: 60.h,
-                    child: ListView.builder(
-                      physics: BouncingScrollPhysics(),
-                      itemCount: response.data?.length,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder: (context, index) {
-                        final bool isSelected = selectedIndex == index;
-                        final data = response.data?[index];
-                        return Padding(
-                          padding: EdgeInsets.only(right: 12.w),
-                          child: Row(
-                            children: [
-                              if (index ==
-                                  0) // ✅ Only first index will show Add icon
-                                GestureDetector(
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    showMember(context: context);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 12.w),
+                    child: Container(
+                      padding: EdgeInsets.all(15.sp),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF3C4D5E),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.add,
+                        color: Colors.white,
+                        size: 28,
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: StreamBuilder(
+                    stream: getMembersRx.getMembersStream,
+                    builder: (context, snapShot) {
+                      if (snapShot.connectionState == ConnectionState.waiting) {
+                        return SizedBox.shrink();
+                      } else if (snapShot.hasData) {
+                        MembersResponse response = snapShot.data;
+                        return SizedBox(
+                          height: 60.h,
+                          child: ListView.builder(
+                            physics: BouncingScrollPhysics(),
+                            //   shrinkWrap: true,
+                            scrollDirection: Axis.horizontal,
+                            itemCount: response.data?.length,
+                            itemBuilder: (context, index) {
+                              final bool isSelected = selectedIndex == index;
+                              final data = response.data?[index];
+                              return Padding(
+                                padding: EdgeInsets.only(right: 12.w),
+                                child: CustomSeletedPersonWidget(
+                                  title: data?.fullName ?? "",
+                                  bg:
+                                      isSelected
+                                          ? AppColor.c2C3E50
+                                          : AppColor.cFFFFFF,
+                                  borderColor:
+                                      isSelected
+                                          ? Colors.transparent
+                                          : AppColor.cE2E5F0,
+                                  textStyleColor:
+                                      isSelected
+                                          ? AppColor.cFFFFFF
+                                          : AppColor.c1A1A1A,
+                                  charecter: data?.firstNameInitial ?? "",
                                   onTap: () {
-                                    showMember(context: context);
+                                    setState(() {
+                                      selectedIndex = index;
+                                    });
                                   },
-                                  child: Padding(
-                                    padding: EdgeInsets.only(right: 12.w),
-                                    child: Container(
-                                      padding: EdgeInsets.all(15.sp),
-                                      decoration: const BoxDecoration(
-                                        color: Color(0xFF3C4D5E),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.add,
-                                        color: Colors.white,
-                                        size: 28,
-                                      ),
-                                    ),
-                                  ),
+                                  onLongPress: () {
+                                    showMemberDialog(
+                                      context: context,
+                                      titile:
+                                          'Are you sure you want to remove Clara from this wallet?',
+                                      subTitile: '',
+                                      confirmButtonName: '',
+                                      cancleButtonName: 'Cancel',
+                                      img: '',
+                                      noTap: () {
+                                        NavigationService.goBack;
+                                      },
+                                      yesTap: () {
+                                        deleteMembersRx
+                                            .deleteMembers(id: data?.id ?? "")
+                                            .waitingForSucess()
+                                            .then((success) {
+                                              if (success) {
+                                                ToastUtil.showLongToast(
+                                                  "Remove Members",
+                                                );
+                                                getMembersRx.getMembers();
+                                              }
+                                            });
+                                      },
+                                    );
+                                  },
                                 ),
-
-                              CustomSeletedPersonWidget(
-                                title: data?.fullName ?? "",
-                                bg:
-                                    isSelected
-                                        ? AppColor.c2C3E50
-                                        : AppColor.cFFFFFF,
-                                borderColor:
-                                    isSelected
-                                        ? Colors.transparent
-                                        : AppColor.cE2E5F0,
-                                textStyleColor:
-                                    isSelected
-                                        ? AppColor.cFFFFFF
-                                        : AppColor.c1A1A1A,
-                                charecter: data?.firstNameInitial ?? "",
-                                onTap: () {
-                                  setState(() {
-                                    selectedIndex = index;
-                                  });
-                                },
-                                onLongPress: () {
-                                  showMemberDialog(
-                                    context: context,
-                                    titile:
-                                        'Are you sure you want to remove Clara from this wallet?',
-                                    subTitile: '',
-                                    confirmButtonName: '',
-                                    cancleButtonName: 'Cancel',
-                                    img: '',
-                                    noTap: () {
-                                      NavigationService.goBack;
-                                    },
-                                    yesTap: () {
-                                      deleteMembersRx
-                                          .deleteMembers(id: data?.id ?? "")
-                                          .waitingForSucess()
-                                          .then((success) {
-                                            if (success) {
-                                              ToastUtil.showLongToast(
-                                                "Remove Members",
-                                              );
-                                            }
-                                          });
-                                    },
-                                  );
-                                },
-                              ),
-                            ],
+                              );
+                            },
                           ),
                         );
-                      },
-                    ),
-                  );
-                } else {
-                  return SizedBox.shrink();
-                }
-              },
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
+                  ),
+                ),
+              ],
             ),
             UIHelper.verticalSpace(12.h),
             _buidSearchFiledMethod(),

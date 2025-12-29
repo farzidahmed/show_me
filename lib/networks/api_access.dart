@@ -1,4 +1,5 @@
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_add_to_do/rx.dart';
+import 'package:claradonaldson_app/features/add_to_do_list/data/rx_delete_trip/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_edit_todo/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_fatch_person/rx.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_get_to_do/rx.dart';
@@ -19,6 +20,7 @@ import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx
 import 'package:claradonaldson_app/features/group_chat/data/rx_chat_retrip_api/rx.dart';
 import 'package:claradonaldson_app/features/group_chat/model/chat_retrive_api.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
+import 'package:claradonaldson_app/features/home/data/rx_delete_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_search_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
@@ -50,13 +52,16 @@ import 'package:claradonaldson_app/features/trip_details/model/booking_response.
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_add_document/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_add_member/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_remove/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_edit_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_get_members/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_search_ducoments/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_search_memeber/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/member_search_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/members_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:rxdart/rxdart.dart';
@@ -216,4 +221,20 @@ ReimburseBalanceRx reimburseBalanceRx = ReimburseBalanceRx(
 GetChatRetriveRx getChatRetriveRx = GetChatRetriveRx(
   empty: ChatRetriveResponse(),
   dataFetcher: BehaviorSubject<ChatRetriveResponse>(),
+);
+GetSearchMemeberRx getSearchMemeberRx = GetSearchMemeberRx(
+  empty: MemberSearchResponse(),
+  dataFetcher: BehaviorSubject<MemberSearchResponse>(),
+);
+AddPersonRx addPersonRx = AddPersonRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+DeleteTripRx deleleteTripRx = DeleteTripRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+DeleteTodoRx deleteTodoRx = DeleteTodoRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );

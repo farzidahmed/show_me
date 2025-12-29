@@ -31,7 +31,7 @@ final class EditBookingRx extends RxResponseInt<Map> {
     try {
       final data = await api.editBookingTrip(
         bookingName: bookingName,
-        date:date,
+        date: date,
         destination: destination,
         startTime: startTime,
         endTime: endTime,
@@ -53,6 +53,9 @@ final class EditBookingRx extends RxResponseInt<Map> {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
+      } else if (error.response!.statusCode == 400 ||
+          error.response!.statusCode == 404) {
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
         ToastUtil.showErrorMessage(error.response!.data["message"]);
       }

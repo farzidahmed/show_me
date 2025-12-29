@@ -6,6 +6,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -14,6 +15,7 @@ import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -123,38 +125,40 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                     ),
                   ),
                   UIHelper.verticalSpace(8.h),
-                  CustomFormField(
-                    fillColor: AppColor.cFFFFFF,
-                    hintText: "Date",
-                    controller: dateController,
-                    suffixIcon: GestureDetector(
-                      onTap: () async {
-                        final DateTime firstDate = DateTime.now();
+                  GestureDetector(
+                    onTap: () {
+                      showAppleStyleDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        minimumDate: DateTime(2020),
+                        maximumDate: DateTime(2030),
+                        onDatePicked: (date) {
+                          final formatted = DateFormat(
+                            "yyyy-MM-dd",
+                          ).format(date);
 
-                        // ✅ Ensure initialDate is never before firstDate
-                        final DateTime safeInitialDate =
-                            selectedDate.isBefore(firstDate)
-                                ? firstDate
-                                : selectedDate;
+                          // ✅ show picked date in text field
+                          dateController.text = formatted;
 
-                        final DateTime? picked = await showDatePicker(
-                          context: context,
-                          initialDate: safeInitialDate,
-                          firstDate: firstDate,
-                          lastDate: DateTime(2100),
-                        );
-
-                        if (picked != null) {
-                          setState(() {
-                            selectedDate = picked;
-                            dateController.text = formatDateYear(selectedDate);
-                          });
-
-                          log("Date $selectedDate");
-                          log("Controller text: ${dateController.text}");
-                        }
-                      },
-                      child: const Icon(Icons.calendar_today_sharp),
+                          log("Picked End Date: $formatted");
+                        },
+                      );
+                    },
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        fillColor: AppColor.cFFFFFF,
+                        isRead: true,
+                        textInputAction: TextInputAction.next,
+                        controller: dateController,
+                        hintText: "Start Date",
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Start date is required";
+                          }
+                          return null;
+                        },
+                        prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                      ),
                     ),
                   ),
                   UIHelper.verticalSpace(20.h),
@@ -221,12 +225,17 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                     spacing: 14.w,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      SizedBox(width: 50.h),
+                      SizedBox(width: 30.h),
                       Expanded(
-                        child: Text(
-                          "Cancel",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.c2C3E50),
+                        child: GestureDetector(
+                          onTap: () {
+                            NavigationService.goBack;
+                          },
+                          child: Text(
+                            "Cancel",
+                            style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                .copyWith(color: AppColor.c2C3E50),
+                          ),
                         ),
                       ),
                       // Expanded(

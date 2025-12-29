@@ -92,6 +92,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               CustomFormField(
                 hintText: "Flight to Athens",
                 controller: _bookingName,
+                textInputAction: TextInputAction.next,
               ),
               UIHelper.verticalSpace(20.h),
               Text(
@@ -144,6 +145,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(8.h),
               CustomFormField(
+                textInputAction: TextInputAction.next,
                 hintText: "Paris, France",
                 controller: _destinationController,
               ),
@@ -181,6 +183,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              textInputAction: TextInputAction.next,
                               isRead: true,
                               controller: _startTimeController,
                               hintText: "Select Time",
@@ -224,6 +227,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           child: AbsorbPointer(
                             child: CustomFormField(
                               isRead: true,
+                              textInputAction: TextInputAction.next,
                               controller: _endTimeController,
                               hintText: "Select Time",
                               prefixIcon: SvgPicture.asset(
@@ -246,6 +250,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(8.h),
               CustomFormField(
+                textInputAction: TextInputAction.next,
                 controller: _confirmationController,
                 hintText: "ABC123",
               ),
@@ -258,6 +263,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(8.h),
               CustomFormField(
+                textInputAction: TextInputAction.next,
                 maxline: 3,
                 controller: _notesController,
                 hintText: "notes here",
@@ -298,6 +304,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             .then((success) {
                               if (success) {
                                 getBookingRx.getBooking(id: widget.id);
+                    
                                 ToastUtil.showLongToast(
                                   'Booking Added Successfully',
                                 );

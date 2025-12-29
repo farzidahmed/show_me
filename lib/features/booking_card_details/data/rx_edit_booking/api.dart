@@ -32,7 +32,7 @@ final class EditBookingApi {
         "travel_notes": travelNotes,
       });
 
-      Response response = await putHttp(EndPoints.editTrip(id), data);
+      Response response = await putHttp(EndPoints.editBooking(id), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(json.encode(response.data));

@@ -2,6 +2,7 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_selected_tap_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomToggleRow extends StatelessWidget {
   final List<String> options;
@@ -36,7 +37,7 @@ class CustomToggleRow extends StatelessWidget {
       children: List.generate(
         options.length,
         (index) => Padding(
-          padding: EdgeInsets.only(right: 8.0),
+          padding: EdgeInsets.only(right: 8.w),
           child: CustomSelectedTapWidget(
             bg: selectedIndex == index ? selectedBgColor : unselectedBgColor,
             borderColor:
