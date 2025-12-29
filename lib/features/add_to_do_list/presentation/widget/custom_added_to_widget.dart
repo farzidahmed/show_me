@@ -1,11 +1,12 @@
 import 'dart:developer';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
+import 'package:claradonaldson_app/common/custom_dialog_button_widget.dart';
 import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -14,7 +15,9 @@ import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 class CustomAddedToWidget extends StatefulWidget {
   final int id;
@@ -96,30 +99,38 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               ),
             ),
             UIHelper.verticalSpace(8.h),
-            CustomFormField(
-              fillColor: AppColor.cFFFFFF,
-              hintText: "Date",
-              controller: dateController,
-              suffixIcon: GestureDetector(
-                onTap: () async {
-                  final DateTime? picked = await showDatePicker(
-                    context: context,
-                    initialDate: selectedDate,
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime(2100),
-                    // barrierColor: Colors.transparent,
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      selectedDate = picked;
-                      // Format the date if needed
-                      dateController.text = formatDateYear(selectedDate);
-                      // "${picked.year}-${picked.month}-${picked.day}";
-                    });
-                    log("Date $selectedDate");
-                  }
-                },
-                child: Icon(Icons.calendar_today_sharp),
+            GestureDetector(
+              onTap: () {
+                showAppleStyleDatePicker(
+                  context: context,
+                  initialDate: DateTime.now(),
+                  minimumDate: DateTime(2020),
+                  maximumDate: DateTime(2030),
+                  onDatePicked: (date) {
+                    final formatted = DateFormat("yyyy-MM-dd").format(date);
+
+                    // ✅ show picked date in text field
+                    dateController.text = formatted;
+
+                    log("Picked End Date: $formatted");
+                  },
+                );
+              },
+              child: AbsorbPointer(
+                child: CustomFormField(
+                  fillColor: AppColor.cFFFFFF,
+                  isRead: true,
+                  textInputAction: TextInputAction.next,
+                  controller: dateController,
+                  hintText: "Start Date",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Start date is required";
+                    }
+                    return null;
+                  },
+                  prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                ),
               ),
             ),
             UIHelper.verticalSpace(20.h),
@@ -192,7 +203,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   ),
                 ),
                 Expanded(
-                  child: CustomButton(
+                  child: CustomDialogButtonWidget(
                     onTap: () {
                       addTodoRx
                           .addTodo(
@@ -222,7 +233,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                             }
                           });
                     },
-                    btnName: 'Create To-Do',
+                    name: 'Create To-Do',
                   ),
                 ),
               ],

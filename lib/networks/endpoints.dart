@@ -44,6 +44,7 @@ final class EndPoints {
   static String getTrip(String status) => "home/trips/?status=$status";
   static String getBooking(int id) => "home/trips/$id/bookings/";
   static String editTrip(int id) => "home/trips/$id/update/";
+  static String editBooking(int id) => "home/bookings/$id/update/";
   static String update(int id) => "home/bookings/$id/update/";
   static String getBookingDetails(int id) => "home/bookings/$id/";
   static String getSearchTrip(String searchqury) =>
@@ -78,12 +79,17 @@ final class EndPoints {
   static String editDocuments(int id) => "wallet/$id/";
   static String getDocuments() => "wallet/";
   static String getMemnbers() => "wallet/members/";
+  static String addMember() => "wallet/add-member/";
   static String deleteDocuments(int id) => "wallet/$id/";
   static String deleteMembers(String id) => "wallet/members/$id/";
   static String searchDocments(String searchQuery) =>
       "wallet/search/?q=$searchQuery";
+  static String searchMember(String searchQuery) =>
+      "wallet/users/search/?q=$searchQuery";
 
   //
 
   static String chatRetrive(int id) => "chat/trips/$id/messages/";
+  static String deleteTrip(int id) => "home/trips/$id/delete/";
+  static String deleteTodo(int id) => "todos/$id/";
 }

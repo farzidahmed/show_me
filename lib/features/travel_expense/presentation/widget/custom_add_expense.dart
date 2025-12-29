@@ -365,7 +365,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                         .waitingForSucess()
                         .then((success) {
                           if (success) {
-                            getExpenseRx.getExpense();
+                            expenseRx.expense(id: widget.id);
                             NavigationService.goBack;
                             ToastUtil.showLongToast(
                               "Expense added successfully",

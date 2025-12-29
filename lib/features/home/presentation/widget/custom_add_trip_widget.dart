@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:claradonaldson_app/common/custom_dialog_button_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
@@ -294,7 +295,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                     ),
                   ),
                   Expanded(
-                    child: GestureDetector(
+                    child: CustomDialogButtonWidget(
                       onTap: () {
                         if (_formKey.currentState!.validate()) {
                           addTripRx
@@ -323,23 +324,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               });
                         }
                       },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 18.h,
-                          horizontal: 20.w,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColor.c2C3E50,
-                          borderRadius: BorderRadius.circular(14.r),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Create Trip",
-                            style: TextFontStyle.headline12w400c6C757DsfPro
-                                .copyWith(color: AppColor.cFFFFFF),
-                          ),
-                        ),
-                      ),
+                      name: "Create Trip",
                     ),
                   ),
                 ],

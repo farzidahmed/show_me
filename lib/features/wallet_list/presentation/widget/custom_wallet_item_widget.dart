@@ -153,10 +153,12 @@ class CustomWalletItemWidget extends StatelessWidget {
                     children: [
                       SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
                       SizedBox(width: 4.w),
-                      Text(
-                        "Expires $expiryDate",
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D),
+                      Expanded(
+                        child: Text(
+                          "Expires $expiryDate",
+                          style: TextFontStyle.headline14w400c3D4040sfPro
+                              .copyWith(color: AppColor.c6C757D),
+                        ),
                       ),
                     ],
                   ),

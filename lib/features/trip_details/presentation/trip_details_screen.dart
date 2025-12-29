@@ -17,6 +17,7 @@ import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
 
 class TripDetailsScreen extends StatefulWidget {
@@ -240,7 +241,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             UIHelper.verticalSpace(28.h),
             Text("Bookings", style: TextFontStyle.headline18w500c1A1A1AsfPro),
             UIHelper.verticalSpace(16.h),
-         
+
             SizedBox(
               height: 75.h,
               child: ListView.builder(
@@ -290,7 +291,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
 
             UIHelper.verticalSpace(14.h),
             Text(
-              "${dates[isSelectedDate]['day']}, July ${dates[isSelectedDate]['date']}",
+              "${dates[isSelectedDate]['day']}, December ${dates[isSelectedDate]['date']}",
               style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -319,12 +320,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     return Center(
                       child: Padding(
                         padding: EdgeInsets.all(20.h),
-                        child: Text(
-                          "No bookings for ${dates[isSelectedDate]['day']}, ${dates[isSelectedDate]['month']} ${dates[isSelectedDate]['date']}",
-                          style: TextFontStyle.headline16w400c52595FsfPro
-                              .copyWith(color: AppColor.c6C757D),
-                          textAlign: TextAlign.center,
-                        ),
+                        child: Image.asset(Assets.images.noBooking.path),
                       ),
                     );
                   }
@@ -334,10 +330,22 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     itemCount: response.data?.length,
                     itemBuilder: (context, index) {
                       final data = response.data?[index];
+                      String formatTime(String time) {
+                        if (time.isEmpty) return "";
+
+                        final parsedTime = DateFormat("HH:mm:ss").parse(time);
+                        return DateFormat("HH:mm").format(parsedTime);
+                      }
+
+                      if (response.data == null || response.data!.isEmpty) {
+                        return Image.asset(Assets.images.noBooking.path);
+                      }
+
                       return CustomBookingCardTileWidget(
                         title: data?.bookingName ?? "",
                         time:
-                            "${data?.startTime ?? ""} - ${data?.endTime ?? ""}",
+                            "${formatTime(data?.startTime ?? "")} - ${formatTime(data?.endTime ?? "")}",
+
                         confirmation: data?.confirmationNumber ?? "",
                         iconPath: Assets.icons.planIcon,
                         onTap: () {

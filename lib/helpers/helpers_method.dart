@@ -1,7 +1,7 @@
 import 'dart:io';
 
+import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_folder_member_widget.dart';
 import 'package:claradonaldson_app/common/custom_button.dart';
-import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_added_to_widget.dart';
@@ -588,114 +588,7 @@ void showMember({required BuildContext context}) {
             ),
             child: Padding(
               padding: EdgeInsets.all(20.sp),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // CLOSE ICON
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Icon(Icons.close),
-                    ),
-                  ),
-
-                  UIHelper.verticalSpace(12.h),
-                  CustomFormField(hintText: "Adding member"),
-                  UIHelper.verticalSpace(20.h),
-                  // ✅ DYNAMIC MEMBER LIST
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: members.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
-                        child: Container(
-                          padding: EdgeInsets.all(17.sp),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            color: AppColor.cFFFFFF,
-                            border: Border.all(color: AppColor.cE2E5F0),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                members[index],
-                                style: TextFontStyle.headline16w400c52595FsfPro
-                                    .copyWith(color: AppColor.c6C757D),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    members.removeAt(index);
-                                  });
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.all(4.sp),
-                                  decoration: BoxDecoration(
-                                    color: AppColor.cDFE3E8,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(Icons.close),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  UIHelper.verticalSpace(12.h),
-
-                  // ✅ ADD BUTTON
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        members.add("New Member ${members.length + 1}");
-                      });
-                    },
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Container(
-                        padding: EdgeInsets.all(12.sp),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12.r),
-                          color: AppColor.cFFFFFF,
-                          border: Border.all(color: AppColor.cE2E5F0),
-                        ),
-                        child: Icon(Icons.add, color: AppColor.c2C3E50),
-                      ),
-                    ),
-                  ),
-
-                  UIHelper.verticalSpace(20.h),
-
-                  // SAVE BUTTON
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Container(
-                      width: 174.w,
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 32.w,
-                        vertical: 18.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColor.c2C3E50,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Text(
-                        "Save Members",
-                        style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.cFFFFFF),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              child: CustomAddFolderMemeberWidget(members: members),
             ),
           );
         },
@@ -739,10 +632,13 @@ void showMemberDialog({
               children: [
                 // SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
                 // UIHelper.verticalSpace(12.h),
-                Text(
-                  titile,
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c000000,
+                Center(
+                  child: Text(
+                    textAlign: TextAlign.center,
+                    titile,
+                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                      color: AppColor.c000000,
+                    ),
                   ),
                 ),
                 // UIHelper.verticalSpace(8.h),

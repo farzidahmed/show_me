@@ -4,7 +4,9 @@ import 'package:claradonaldson_app/features/to_do_list/presentation/widget/custo
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,6 +50,15 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                 } else if (snapShot.hasData) {
                   GetExpenseListResponse response = snapShot.data;
 
+                  if (response.data == null || response.data!.isEmpty) {
+                    return Padding(
+                      padding: EdgeInsets.only(top: 200.h),
+                      child: Center(
+                        child: Image.asset(Assets.images.todo.path),
+                      ),
+                    );
+                  }
+
                   return Expanded(
                     child: ListView.builder(
                       physics: BouncingScrollPhysics(),
@@ -62,22 +73,38 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                             "No travelers";
                         return Padding(
                           padding: EdgeInsets.only(bottom: 16.h),
-                          child: CustomToDoListTileWidget(
-                            tripTitle: trip?.tripName ?? "",
-                            dateRange: trip?.dateRange ?? "",
-                            travelers: travelers,
-                            progressText: trip?.display ?? "",
-                            iconPath: Assets.icons.doneIcon2,
-                            isCompleted: true,
-                            onTap: () {
-                              NavigationService.navigateToWithArgs(
-                                Routes.addToListScreen,
-                                {
-                                  'id': trip?.id ?? "",
-                                  'tile': trip?.tripName ?? "",
-                                },
-                              );
+                          child: Dismissible(
+                            key: ValueKey(response.data?[index]),
+                            onDismissed: (DismissDirection direction) {
+                              deleleteTripRx
+                                  .deleteTrip(id: trip?.id ?? 0)
+                                  .waitingForSucess()
+                                  .then((success) {
+                                    if (success) {
+                                      ToastUtil.showSuccessMessage(
+                                        "Remove Trip",
+                                      );
+                                      getExpenseRx.getExpense();
+                                    }
+                                  });
                             },
+                            child: CustomToDoListTileWidget(
+                              tripTitle: trip?.tripName ?? "",
+                              dateRange: trip?.dateRange ?? "",
+                              travelers: travelers,
+                              progressText: trip?.display ?? "",
+                              iconPath: Assets.icons.doneIcon2,
+                              isCompleted: true,
+                              onTap: () {
+                                NavigationService.navigateToWithArgs(
+                                  Routes.addToListScreen,
+                                  {
+                                    'id': trip?.id ?? "",
+                                    'tile': trip?.tripName ?? "",
+                                  },
+                                );
+                              },
+                            ),
                           ),
                         );
                       },

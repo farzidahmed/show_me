@@ -51,6 +51,8 @@ final class AddTripRx extends RxResponseInt<Map> {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
+      } else if (error.response!.statusCode == 400) {
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
         ToastUtil.showErrorMessage(error.response!.data["message"]);
       }

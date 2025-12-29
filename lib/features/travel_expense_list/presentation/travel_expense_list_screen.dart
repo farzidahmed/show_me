@@ -132,7 +132,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                     child: CustomExpanse(
                                       title: expense?.title ?? "",
                                       amount: "\$${expense?.amount ?? ""}",
-                                      subtitle: expense?.paidBy ?? "",
+                                      subtitle: expense?.paidByName ?? "",
                                       iconPath: Assets.icons.planIcon,
                                       onTap: () {
                                         log("Card tapped");
