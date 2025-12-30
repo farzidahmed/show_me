@@ -90,6 +90,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ? DateFormat('yyyy-MM-dd').format(response.data!.endDate!)
                   : "";
           _destinationController.text = response.data?.destination ?? "";
+          _descriptionController.text = response.data?.description ?? "";
           return SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(

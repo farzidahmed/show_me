@@ -6,8 +6,10 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinput/pinput.dart';
@@ -55,7 +57,14 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
-                UIHelper.verticalSpace(80.h),
+
+                UIHelper.verticalSpace(24.h),
+                Text(
+                  textAlign: TextAlign.center,
+                  "Enter confirmation code sent to your email address ${widget.email}",
+                  style: TextFontStyle.headline14w400c3D4040sfPro,
+                ),
+                UIHelper.verticalSpace(50.h),
                 Pinput(
                   isCursorAnimationEnabled: true,
                   controller: _otpverifyController,
@@ -139,12 +148,41 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     ),
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
-                Text(
-                  "Enter confirmation code sent to your email address ${widget.email}",
-                  style: TextFontStyle.headline14w400c3D4040sfPro,
+                UIHelper.verticalSpace(20.h),
+                RichText(
+                  text: TextSpan(
+                    text: "Didn’t receive it? Try again  ",
+                    style: TextFontStyle.headline14w400c3D4040sfPro,
+                    children: [
+                      TextSpan(
+                        text: "Resend",
+                        recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () {
+                                // NavigationService.navigateTo(
+                                //   Routes.signupScreen,
+                                // );
+                                resendRx
+                                    .resendOtp(
+                                      email: widget.email,
+                                      otpType: 'email_verify',
+                                    )
+                                    .waitingForSucess()
+                                    .then((success) {
+                                      if (success) {
+                                        ToastUtil.showSuccessMessage(
+                                          "Resend Otp",
+                                        );
+                                        log("Api call hobe");
+                                      }
+                                    });
+                              },
+                        style: TextFontStyle.headline14w400c3D4040sfPro
+                            .copyWith(decoration: TextDecoration.underline),
+                      ),
+                    ],
+                  ),
                 ),
-
                 UIHelper.verticalSpace(104.h),
                 CustomButton(
                   onTap: () {

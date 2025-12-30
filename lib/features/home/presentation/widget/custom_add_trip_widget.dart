@@ -107,13 +107,18 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           ),
                         ),
                       )
-                      : ClipRRect(
-                        borderRadius: BorderRadius.circular(14.r),
-                        child: Image.file(
-                          File(value.path),
-                          width: 300.w,
-                          height: 150.h,
-                          fit: BoxFit.cover,
+                      : GestureDetector(
+                        onTap: () {
+                          showPickImageBottomSheet(context, imagePath);
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(14.r),
+                          child: Image.file(
+                            File(value.path),
+                            width: 300.w,
+                            height: 150.h,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       );
                 },

@@ -9,6 +9,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response
 import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_login/rx.dart';
+import 'package:claradonaldson_app/features/auth/data/rx_resend_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_reset_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
@@ -235,6 +236,10 @@ DeleteTripRx deleleteTripRx = DeleteTripRx(
   dataFetcher: BehaviorSubject<Map>(),
 );
 DeleteTodoRx deleteTodoRx = DeleteTodoRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+ResendRx resendRx = ResendRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );

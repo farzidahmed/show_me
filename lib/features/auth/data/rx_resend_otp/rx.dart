@@ -1,0 +1,51 @@
+// ignore_for_file: use_build_context_synchronously
+
+import 'dart:developer';
+
+import 'package:claradonaldson_app/features/auth/data/rx_resend_otp/api.dart';
+import 'package:dio/dio.dart';
+import 'package:rxdart/rxdart.dart';
+
+import '../../../../../../helpers/toast.dart';
+import '../../../../../../networks/rx_base.dart';
+
+final class ResendRx extends RxResponseInt<Map> {
+  String? errorMessage;
+  String? resetToken;
+  final api = ResendOtpApi.instance;
+
+  ResendRx({required super.empty, required super.dataFetcher});
+
+  ValueStream get getFileData => dataFetcher.stream;
+
+  Future<bool> resendOtp({
+    required String email,
+    required String otpType,
+  }) async {
+    try {
+      final data = await api.resendOtp(email: email, otpType: otpType);
+      handleSuccessWithReturn(data);
+      resetToken = data['token'];
+      log("Token  is ============> $resetToken");
+      return true;
+    } catch (error) {
+      return handleErrorWithReturn(error);
+    }
+  }
+
+  @override
+  handleErrorWithReturn(error) {
+    if (error is DioException) {
+      if (error.response!.statusCode == 400) {
+        ToastUtil.showErrorMessage(error.response!.data["message"]);
+      } else if (error.response!.data['code'] == 403) {
+        errorMessage = error.response!.data['message'];
+      } else {
+        ToastUtil.showErrorMessage(error.response!.data['message']);
+      }
+    }
+    // log(error.toString());
+    dataFetcher.sink.addError(error);
+    return false;
+  }
+}

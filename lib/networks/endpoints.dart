@@ -25,7 +25,7 @@ final class EndPoints {
   static String verifyOtp() => "account/verify-otp/";
   static String forgetPass() => "account/password-reset/request/";
   static String verifyForgetPass() => "account/password-reset/verify-otp/";
-  static String resendOtp() => "/api/register";
+  static String resendOtp() => "account/resend-otp/";
   static String resendForgetOtp() => "/resend-otp";
   static String resetPassword() => "account/password-reset/set-new-password/";
   static String userProfile() => "profiles/profile/";

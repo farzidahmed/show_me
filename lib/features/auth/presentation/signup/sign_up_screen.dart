@@ -90,7 +90,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     } else if (!RegExp(
                       r'^[^@]+@[^@]+\.[^@]+',
                     ).hasMatch(value)) {
-                      return "The email address you entered isn't connected to an account.";
+                      return "Please enter a valid email";
                     }
                     return null;
                   },
