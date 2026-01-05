@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "783867220928",
+    "project_id": "showme-adf8f",
+    "storage_bucket": "showme-adf8f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:783867220928:android:3e2552a5e6ccc95a752e25",
+        "android_client_info": {
+          "package_name": "com.showMe.app_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGLWFASyrScM_fkzW9CeLDSIc5CQJ9kuE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,4 +1,4 @@
-package com.example.claradonaldson_app
+package com.showMe.app_app
 
 import io.flutter.embedding.android.FlutterActivity
 
