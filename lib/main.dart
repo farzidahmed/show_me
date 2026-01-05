@@ -3,8 +3,12 @@ import 'dart:io';
 
 import 'package:auto_animated/auto_animated.dart';
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/firebase_options.dart';
+import 'package:claradonaldson_app/helpers/notification_service.dart';
 import 'package:claradonaldson_app/loading.dart';
 import 'package:device_preview/device_preview.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
@@ -21,20 +25,18 @@ import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
 import 'networks/dio/dio.dart';
 
-// Future<void> backgroundHandler(RemoteMessage message) async {}
+Future<void> backgroundHandler(RemoteMessage message) async {}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GetStorage.init();
   // LocationService.requestPermissions();
   diSetUp();
 
-  // FirebaseMessaging.onBackgroundMessage(backgroundHandler);
-  // NotificationService().initNotification();
+  FirebaseMessaging.onBackgroundMessage(backgroundHandler);
+  NotificationService().initNotification();
 
   // initInternetChecker();
   DioSingleton.instance.create();
