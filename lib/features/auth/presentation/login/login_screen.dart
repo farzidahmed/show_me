@@ -181,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _handleLogin() async {
     if (_formKey.currentState!.validate()) {
       setState(() {
-        _isLoading = true; 
+        _isLoading = true;
       });
 
       try {
@@ -197,12 +197,11 @@ class _LoginScreenState extends State<LoginScreen> {
           NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
         }
       } catch (e) {
-       
         debugPrint('Login error: $e');
       } finally {
         if (mounted) {
           setState(() {
-            _isLoading = false; 
+            _isLoading = false;
           });
         }
       }

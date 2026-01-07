@@ -168,7 +168,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           onTap: () {
                             showAppleStyleTimePicker(
                               context: context,
-                              initialTime: selectedTime ?? TimeOfDay.now(),
+                              initialTime: selectedTime,
                               onTimePicked: (time) {
                                 setState(() {
                                   selectedTime = time;
@@ -211,7 +211,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           onTap: () {
                             showAppleStyleTimePicker(
                               context: context,
-                              initialTime: selectedTime ?? TimeOfDay.now(),
+                              initialTime: selectedTime,
                               onTimePicked: (time) {
                                 setState(() {
                                   selectedTime = time;
@@ -304,7 +304,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             .then((success) {
                               if (success) {
                                 getBookingRx.getBooking(id: widget.id);
-                    
+
                                 ToastUtil.showLongToast(
                                   'Booking Added Successfully',
                                 );

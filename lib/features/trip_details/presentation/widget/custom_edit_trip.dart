@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -360,132 +361,92 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
                   UIHelper.verticalSpace(10.h),
-                  Container(
-                    margin: EdgeInsets.only(top: 12.h),
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
-                    // padding: EdgeInsets.all(17.sp),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.r),
-                      color: AppColor.cFFFFFF,
-                      border: Border.all(color: AppColor.cE2E5F0),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        /// User name / email
-                        Expanded(
-                          child: Text(
-                            "saima123@gmail.com",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextFontStyle.headline16w400c52595FsfPro
-                                .copyWith(color: AppColor.c6C757D),
-                          ),
-                        ),
 
-                        /// Permission dropdown
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            value: selectedPermission,
-                            icon: Icon(
-                              Icons.keyboard_arrow_down_rounded,
-                              color: AppColor.c6C757D,
-                            ),
-                            onChanged: (String? value) {
-                              if (value == null) return;
-                              setState(() {
-                                selectedPermission = value;
-                              });
-                            },
-                            items: const [
-                              DropdownMenuItem(
-                                value: "view",
-                                child: Text("Can View"),
+                  StreamBuilder(
+                    stream: getMemberListRx.getBookingStream,
+                    builder: (context, snapShot) {
+                      if (snapShot.connectionState == ConnectionState.waiting) {
+                        return SizedBox.shrink();
+                      } else if (snapShot.hasData) {
+                        MemberListResponse response = snapShot.data;
+                        return Column(
+                          children: List.generate(response.data?.length ?? 0, (
+                            index,
+                          ) {
+                            final data = response.data?[index];
+                            return Container(
+                              margin: EdgeInsets.only(top: 12.h),
+                              padding: EdgeInsets.symmetric(horizontal: 12.w),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12.r),
+                                color: AppColor.cFFFFFF,
+                                border: Border.all(color: AppColor.cE2E5F0),
                               ),
-                              DropdownMenuItem(
-                                value: "edit",
-                                child: Text("Can Edit"),
+                              child: Row(
+                                spacing: 3.w,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      data?.fullName ?? "",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextFontStyle
+                                          .headline16w400c52595FsfPro
+                                          .copyWith(color: AppColor.c6C757D),
+                                    ),
+                                  ),
+                                  DropdownButtonHideUnderline(
+                                    child: DropdownButton<String>(
+                                      value: selectedPermission,
+                                      icon: Icon(
+                                        Icons.keyboard_arrow_down_rounded,
+                                        color: AppColor.c6C757D,
+                                      ),
+                                      onChanged: (String? value) {
+                                        if (value == null) return;
+                                        accessMemberRx
+                                            .accessMember(
+                                              permission: value,
+                                              userId: data?.userId ?? "",
+                                              id: widget.id,
+                                            )
+                                            .waitingForSucess()
+                                            .then((success) {
+                                              if (success) {
+                                                setState(() {
+                                                  selectedPermission = value;
+                                                });
+                                              } else {
+                                                ToastUtil.showShortToast(
+                                                  "This user is not invited to the trip",
+                                                );
+                                              }
+                                            });
+                                      },
+                                      items: const [
+                                        DropdownMenuItem(
+                                          value: "view",
+                                          child: Text("Can View"),
+                                        ),
+                                        DropdownMenuItem(
+                                          value: "edit",
+                                          child: Text("Can Edit"),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                            );
+                          }),
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
                   ),
-
-                  // StreamBuilder(
-                  //   stream: getMemberListRx.getBookingStream,
-                  //   builder: (context, snapShot) {
-                  //     if (snapShot.connectionState == ConnectionState.waiting) {
-                  //       return SizedBox.shrink();
-                  //     } else if (snapShot.hasData) {
-                  //       MemberListResponse response = snapShot.data;
-                  //       return ListView.builder(
-                  //         shrinkWrap: true,
-                  //         physics: NeverScrollableScrollPhysics(),
-                  //         itemCount: 2,
-                  //         itemBuilder: (context, index) {
-                  //           return Container(
-                  //             margin: EdgeInsets.only(top: 12.h),
-                  //             padding: EdgeInsets.symmetric(horizontal: 12.w),
-                  //             // padding: EdgeInsets.all(17.sp),
-                  //             decoration: BoxDecoration(
-                  //               borderRadius: BorderRadius.circular(12.r),
-                  //               color: AppColor.cFFFFFF,
-                  //               border: Border.all(color: AppColor.cE2E5F0),
-                  //             ),
-                  //             child: Row(
-                  //               mainAxisAlignment:
-                  //                   MainAxisAlignment.spaceBetween,
-                  //               children: [
-                  //                 /// User name / email
-                  //                 Expanded(
-                  //                   child: Text(
-                  //                     "saima123@gmail.com",
-                  //                     maxLines: 1,
-                  //                     overflow: TextOverflow.ellipsis,
-                  //                     style: TextFontStyle
-                  //                         .headline16w400c52595FsfPro
-                  //                         .copyWith(color: AppColor.c6C757D),
-                  //                   ),
-                  //                 ),
-
-                  //                 /// Permission dropdown
-                  //                 DropdownButtonHideUnderline(
-                  //                   child: DropdownButton<String>(
-                  //                     value: selectedPermission,
-                  //                     icon: Icon(
-                  //                       Icons.keyboard_arrow_down_rounded,
-                  //                       color: AppColor.c6C757D,
-                  //                     ),
-                  //                     onChanged: (String? value) {
-                  //                       if (value == null) return;
-                  //                       setState(() {
-                  //                         selectedPermission = value;
-                  //                       });
-                  //                     },
-                  //                     items: const [
-                  //                       DropdownMenuItem(
-                  //                         value: "view",
-                  //                         child: Text("Can View"),
-                  //                       ),
-                  //                       DropdownMenuItem(
-                  //                         value: "edit",
-                  //                         child: Text("Can Edit"),
-                  //                       ),
-                  //                     ],
-                  //                   ),
-                  //                 ),
-                  //               ],
-                  //             ),
-                  //           );
-                  //         },
-                  //       );
-                  //     } else {
-                  //       return SizedBox.shrink();
-                  //     }
-                  //   },
-                  // ),
                   UIHelper.verticalSpace(10.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

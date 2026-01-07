@@ -9,6 +9,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response
 import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_login/rx.dart';
+import 'package:claradonaldson_app/features/auth/data/rx_notification_token/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_resend_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_reset_password/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
@@ -45,6 +46,7 @@ import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking/rx.
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_booking_details/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_get_trip_details/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_invite_member/rx.dart';
+import 'package:claradonaldson_app/features/trip_details/data/rx_member_access/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_trip_edit/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_trip_member/rx.dart';
 import 'package:claradonaldson_app/features/trip_details/data/rx_update_booking/rx.dart';
@@ -240,6 +242,14 @@ DeleteTodoRx deleteTodoRx = DeleteTodoRx(
   dataFetcher: BehaviorSubject<Map>(),
 );
 ResendRx resendRx = ResendRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+TokenRx tokenRx = TokenRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+AccessMemberRx accessMemberRx = AccessMemberRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );
