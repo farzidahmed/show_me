@@ -1,4 +1,3 @@
-import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:flutter/material.dart';
 
 class CustomDateSelected extends StatelessWidget {
@@ -29,15 +28,9 @@ class CustomDateSelected extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            day,
-            style: dayStytle ?? TextFontStyle.headline14w400c52595FsfPro,
-          ),
+          Text(day, style: dayStytle),
           SizedBox(height: 4),
-          Text(
-            date,
-            style: textStyle ?? TextFontStyle.headline14w400c52595FsfPro,
-          ),
+          Text(date, style: textStyle),
         ],
       ),
     );

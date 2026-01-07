@@ -65,6 +65,4 @@ final class ToastUtil {
       toastLength: Toast.LENGTH_LONG,
     );
   }
-
-  
 }

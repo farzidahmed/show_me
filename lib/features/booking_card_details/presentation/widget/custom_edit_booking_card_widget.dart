@@ -194,7 +194,7 @@ class _CustomEditBookingCardWidgetState
                                   showAppleStyleTimePicker(
                                     context: context,
                                     initialTime:
-                                        selectedTime ?? TimeOfDay.now(),
+                                        selectedTime,
                                     onTimePicked: (time) {
                                       setState(() {
                                         selectedTime = time;
@@ -238,7 +238,7 @@ class _CustomEditBookingCardWidgetState
                                   showAppleStyleTimePicker(
                                     context: context,
                                     initialTime:
-                                        selectedTime ?? TimeOfDay.now(),
+                                        selectedTime,
                                     onTimePicked: (time) {
                                       setState(() {
                                         selectedTime = time;

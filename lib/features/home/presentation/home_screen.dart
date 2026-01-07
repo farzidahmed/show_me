@@ -193,7 +193,10 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton:
           _hasTripData
               ? GestureDetector(
-                onTap: () {
+                onTap: () async {
+                  showLoadingDialog(context);
+                  await Future.delayed(Duration(milliseconds: 500));
+                  NavigationService.goBack;
                   showAddtripDialog(context: context);
                 },
                 child: Container(

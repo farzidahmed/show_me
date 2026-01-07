@@ -47,6 +47,7 @@ final class EndPoints {
   static String editBooking(int id) => "home/bookings/$id/update/";
   static String update(int id) => "home/bookings/$id/update/";
   static String getBookingDetails(int id) => "home/bookings/$id/";
+  static String accessMember(int id,String userId) => "home/trips/$id/members/$userId/permission/update/";
   static String getSearchTrip(String searchqury) =>
       "home/trips/search/?search=$searchqury";
 
@@ -92,4 +93,10 @@ final class EndPoints {
   static String chatRetrive(int id) => "chat/trips/$id/messages/";
   static String deleteTrip(int id) => "home/trips/$id/delete/";
   static String deleteTodo(int id) => "todos/$id/";
+
+  //notification
+
+  static String token() => "notifications/register-fcm-token/";
+
+
 }

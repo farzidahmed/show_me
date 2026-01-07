@@ -50,6 +50,8 @@ dependencies:
   flutter_local_notifications: 
   firebase_auth: ^5.7.0
   google_sign_in: ^7.2.0
+  web_socket_channel: ^3.0.3
+  internet_connection_checker: ^3.0.1
 dev_dependencies:
   dependency_validator: ^4.1.0
   build_runner:
@@ -109,7 +111,7 @@ flutter:
 
     - family: SfPro
       fonts:
-        - asset: assets/fonts/SfPro.ttf
+        - asset: assets/fonts/sfPro.ttf
   
   #   - family: Trajan Pro
   #     fonts:

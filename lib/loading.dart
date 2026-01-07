@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -22,6 +23,7 @@ class _LoadingState extends State<Loading> {
   @override
   void initState() {
     loadInitialData();
+    initiInternetChecker();
     super.initState();
   }
 

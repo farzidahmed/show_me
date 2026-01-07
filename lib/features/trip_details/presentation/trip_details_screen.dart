@@ -107,7 +107,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     img: tripDetails.data?.image ?? "",
                     //   "https://gp-aroya-cruise.oss-me-central-1.aliyuncs.com/destinations/santorini/_992x449_crop_center-center_82_line/Santorini-photo-01.jpg",
                     tile: tripDetails.data?.tripName ?? "",
-                    onTap: () {
+                    onTap: () async {
+                      showLoadingDialog(context);
+                      await Future.delayed(Duration(milliseconds: 500));
+                      NavigationService.goBack;
                       showEditTripDialog(
                         context: context,
                         id: tripDetails.data?.id ?? 0,
@@ -369,9 +372,12 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         ),
       ),
       floatingActionButton: GestureDetector(
-        onTap: () {
+        onTap: () async {
           //  showPickImageBottomSheet(context, imagePath);
           //  showEditTripDialog(context: context);
+          showLoadingDialog(context);
+          await Future.delayed(Duration(milliseconds: 500));
+          NavigationService.goBack;
           showAddbookingDialog(context: context, id: widget.id);
         },
         child: Container(
