@@ -8,6 +8,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/toggle_to_do_response.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_forget_password/rx.dart';
+import 'package:claradonaldson_app/features/auth/data/rx_google_login/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_login/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_notification_token/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_resend_otp/rx.dart';
@@ -16,7 +17,8 @@ import 'package:claradonaldson_app/features/auth/data/rx_sign_up/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/rx.dart';
 import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify/rx.dart';
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
-import 'package:claradonaldson_app/features/booking_card_details/data/rx_edit_booking/rx.dart';
+import 'package:claradonaldson_app/features/booking_details/data/rx_booking_add_document/rx.dart';
+import 'package:claradonaldson_app/features/booking_details/data/rx_edit_booking/rx.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/group_chat/data/rx_chat_retrip_api/rx.dart';
@@ -252,4 +254,12 @@ TokenRx tokenRx = TokenRx(
 AccessMemberRx accessMemberRx = AccessMemberRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+BookingAddDocumentsRx bookingAddDocumentsRx = BookingAddDocumentsRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+SocialLoginRx socialLoginRx = SocialLoginRx(
+  empty: LoginResponse(),
+  dataFetcher: BehaviorSubject<LoginResponse>(),
 );

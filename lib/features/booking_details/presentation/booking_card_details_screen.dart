@@ -2,8 +2,8 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_flight_card_widget.dart';
-import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_passport_card_widget.dart';
+import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_flight_card_widget.dart';
+import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_passport_card_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -169,7 +169,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             UIHelper.verticalSpace(8.h),
             GestureDetector(
               onTap: () {
-                showAddDocuments(context: context);
+                showAttachnmentDocuments(context: context, id: widget.id);
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14.r),

@@ -8,7 +8,8 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_added_to_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_do_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_edit_to_list_widget.dart';
-import 'package:claradonaldson_app/features/booking_card_details/presentation/widget/custom_edit_booking_card_widget.dart';
+import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_attachments_documentation.dart';
+import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_edit_booking_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_add_expense.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/widget/custom_edit_expense.dart';
@@ -789,5 +790,26 @@ void showLoadingDialog(BuildContext context) {
                 : CupertinoActivityIndicator(color: AppColor.c294957),
       );
     },
+  );
+}
+
+
+
+void showAttachnmentDocuments({required BuildContext context,required int id}) {
+  showDialog(
+    context: context,
+
+    barrierDismissible: true,
+
+    builder:
+        (context) => Dialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          backgroundColor: AppColor.cF9FAFB,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
+          ),
+          child: CustomAttachmentsDocumentation(id: id,),
+        ),
   );
 }

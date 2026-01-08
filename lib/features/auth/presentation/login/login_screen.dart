@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/social_login_helper.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/auth_provider.dart';
@@ -142,7 +143,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   UIHelper.verticalSpace(16.h),
 
-                  CustomWhiteButtonWIdget(onTap: () {}, text: 'Or Log In with'),
+                  CustomWhiteButtonWIdget(
+                    onTap: () {
+                      SocialLoginHelper.instance.signInWithGoogle(context);
+                    },
+                    text: 'Or Log In with',
+                  ),
 
                   UIHelper.verticalSpace(60.h),
                   Center(
