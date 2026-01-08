@@ -10,7 +10,7 @@ import 'package:claradonaldson_app/features/auth/presentation/otp_verify/otp_ver
 import 'package:claradonaldson_app/features/auth/presentation/reset_password/reset_password_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/signup/sign_up_screen.dart';
 import 'package:claradonaldson_app/features/auth/presentation/user_verify/user_verfiy_screen.dart';
-import 'package:claradonaldson_app/features/booking_card_details/presentation/booking_card_details_screen.dart';
+import 'package:claradonaldson_app/features/booking_details/presentation/booking_card_details_screen.dart';
 import 'package:claradonaldson_app/features/change_password/presentation/change_password_screen.dart';
 import 'package:claradonaldson_app/features/chatting/presentation/chatting_screen.dart';
 import 'package:claradonaldson_app/features/edit_profile/presentation/edit_profile_screen.dart';

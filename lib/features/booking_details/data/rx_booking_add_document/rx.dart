@@ -1,7 +1,8 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:claradonaldson_app/constants/app_constants.dart';
-import 'package:claradonaldson_app/features/booking_card_details/data/rx_edit_booking/api.dart';
+import 'package:claradonaldson_app/features/booking_details/data/rx_booking_add_document/api.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -10,34 +11,33 @@ import 'package:claradonaldson_app/networks/stream_cleaner.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/streams.dart';
 
-import '../../../../../networks/rx_base.dart';
+import '../../../../networks/rx_base.dart';
 
-final class EditBookingRx extends RxResponseInt<Map> {
-  EditBookingRx({required super.empty, required super.dataFetcher});
+final class BookingAddDocumentsRx extends RxResponseInt<Map> {
+  BookingAddDocumentsRx({required super.empty, required super.dataFetcher});
 
   ValueStream get getCartStream => dataFetcher.stream;
-  final api = EditBookingApi.instance;
+  final api = BookingAddDocumentsApi.instance;
 
-  Future<bool> editBookingTrip({
-    required String bookingName,
-    required String date,
-    required String destination,
-    required String startTime,
-    required String endTime,
-    required String confirmationNumber,
-    required String travelNotes,
+  Future<bool> bookingAddDocuments({
+    required String title,
+    required String number,
+    required String issueDate,
+    required String expiryDate,
+    required String notes,
+    required String location,
     required int id,
+    File? file,
   }) async {
     try {
-      final data = await api.editBookingTrip(
-        bookingName: bookingName,
-        date: date,
-        destination: destination,
-        startTime: startTime,
-        endTime: endTime,
-        confirmationNumber: confirmationNumber,
-        travelNotes: travelNotes,
-        id: id,
+      final data = await api.bookingAddDocuments(
+        title: title,
+        number: number,
+        issueDate: issueDate,
+        expiryDate: expiryDate,
+        notes: notes,
+        location: location,
+        file: file, id: id,
       );
       handleSuccessWithReturn(data);
       return true;
@@ -53,9 +53,6 @@ final class EditBookingRx extends RxResponseInt<Map> {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
-      } else if (error.response!.statusCode == 400 ||
-          error.response!.statusCode == 404) {
-        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
         ToastUtil.showErrorMessage(error.response!.data["message"]);
       }

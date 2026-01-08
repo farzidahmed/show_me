@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:auto_animated/auto_animated.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/firebase_options.dart';
-import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/notification_service.dart';
 import 'package:claradonaldson_app/loading.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -34,7 +33,7 @@ void main() async {
   // LocationService.requestPermissions();
 
   diSetUp();
-  
+
   FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   NotificationService().initNotification();
 

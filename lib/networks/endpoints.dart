@@ -50,6 +50,8 @@ final class EndPoints {
   static String accessMember(int id,String userId) => "home/trips/$id/members/$userId/permission/update/";
   static String getSearchTrip(String searchqury) =>
       "home/trips/search/?search=$searchqury";
+  static String bookingAttachtament(int id) =>
+      "home/bookings/$id/attachments/create/";
 
   //Expense
   static String expenselist() => "home/trips/";
@@ -97,6 +99,9 @@ final class EndPoints {
   //notification
 
   static String token() => "notifications/register-fcm-token/";
+  //social login
+  
+  static String socialLogin() => "notifications/register-fcm-token/";
 
 
 }
