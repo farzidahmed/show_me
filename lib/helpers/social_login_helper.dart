@@ -3,7 +3,6 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
@@ -18,7 +17,7 @@ class SocialLoginHelper {
   SocialLoginHelper._internal();
   static SocialLoginHelper get instance => _singleton;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final GoogleSignIn googleSignIn = GoogleSignIn();
+  late final GoogleSignIn googleSignIn = GoogleSignIn();
 
   // GOOGLE Login Function__________________
   Future<bool> signInWithGoogle(BuildContext context) async {
@@ -49,9 +48,12 @@ class SocialLoginHelper {
 
       final User? user = userCredential.user;
       if (user != null) {
-        final firebaseToken = await user.getIdToken();
-        NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
-        return await socialLoginRx.socialLogin(token: firebaseToken ?? "");
+        // final firebaseToken = await user.getIdToken();
+        log("Google access token: ${credential.accessToken}");
+     //   NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
+        return await socialLoginRx.socialLogin(
+          token: credential.accessToken ?? "",
+        );
       } else {
         return false;
       }
@@ -96,7 +98,9 @@ class SocialLoginHelper {
 
         //   NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
 
-        return await socialLoginRx.socialLogin(token: kKeyAccessToken);
+        return await socialLoginRx.socialLogin(
+          token: credential.accessToken ?? "",
+        );
       } else {
         return false;
       }
