@@ -14,7 +14,7 @@ final class SocialLoginApi {
 
   Future<LoginResponse> socialLogin({required String token}) async {
     try {
-      Map data = {"token": token};
+      Map data = {"id_token": token};
 
       Response response = await postHttp(EndPoints.socialLogin(), data);
 

@@ -101,7 +101,7 @@ final class EndPoints {
   static String token() => "notifications/register-fcm-token/";
   //social login
   
-  static String socialLogin() => "notifications/register-fcm-token/";
+  static String socialLogin() => "socialauth/google/";
 
 
 }

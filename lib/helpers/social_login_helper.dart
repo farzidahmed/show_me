@@ -3,6 +3,9 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:claradonaldson_app/constants/app_constants.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -45,10 +48,10 @@ class SocialLoginHelper {
       );
 
       final User? user = userCredential.user;
-
       if (user != null) {
-        log("Google Sign-In Successful: ${user.email}");
-        return true; // ✅ THIS WAS MISSING
+        final firebaseToken = await user.getIdToken();
+        NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
+        return await socialLoginRx.socialLogin(token: firebaseToken ?? "");
       } else {
         return false;
       }
@@ -87,14 +90,18 @@ class SocialLoginHelper {
       final User? user = userCredential.user;
 
       if (user != null) {
-        log("Google Sign-In Successful: ${user.displayName} ${user.email}");
+        // final firebaseToken = await user.getIdToken();
 
-        return await socialLoginRx.socialLogin(token: '');
+        // log("Access Token: ${appData.read(kKeyAccessToken)}");
+
+        //   NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
+
+        return await socialLoginRx.socialLogin(token: kKeyAccessToken);
       } else {
         return false;
       }
     } catch (error) {
-      ToastUtil.showLongToast("Google Sign-In Failed: ${error.toString()}");
+      ToastUtil.showShortToast("Google Sign-In Failed: ${error.toString()}");
       log("Google Sign-In Error: $error");
       return false;
     }
