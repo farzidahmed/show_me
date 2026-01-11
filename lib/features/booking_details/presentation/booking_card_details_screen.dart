@@ -5,9 +5,7 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_flight_card_widget.dart';
 import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_passport_card_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
-import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
@@ -17,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BookingCardDetailsScreen extends StatefulWidget {
   final int id;
@@ -38,6 +37,19 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
     getBookingDetailsRx.getBooking(id: widget.id);
     getdocumentsRx.getDocuments();
     super.initState();
+  }
+
+  launchURL(String url) async {
+    final String googleMapslocationUrl = url;
+
+    final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
+
+    if (await canLaunch(encodedURl)) {
+      await launch(encodedURl);
+    } else {
+      print('Could not launch $encodedURl');
+      throw 'Could not launch $encodedURl';
+    }
   }
 
   @override
@@ -76,161 +88,158 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            StreamBuilder(
-              stream: getBookingDetailsRx.getTripDetailsStream,
-              builder: (context, snapShot) {
-                if (snapShot.connectionState == ConnectionState.waiting) {
-                  return SizedBox.shrink();
-                } else if (snapShot.hasData) {
-                  GetBookingDetailsResponse response = snapShot.data;
-                  String formatTime(String time) {
-                    if (time.isEmpty) return "";
+        child: StreamBuilder(
+          stream: getBookingDetailsRx.getTripDetailsStream,
+          builder: (context, snapShot) {
+            if (snapShot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            } else if (snapShot.hasData) {
+              GetBookingDetailsResponse response = snapShot.data;
+              String formatTime(String time) {
+                if (time.isEmpty) return "";
 
-                    final parsedTime = DateFormat("HH:mm:ss").parse(time);
-                    return DateFormat("HH:mm").format(parsedTime);
-                  }
+                final parsedTime = DateFormat("HH:mm:ss").parse(time);
+                return DateFormat("HH:mm").format(parsedTime);
+              }
 
-                  return CustomFlightCard(
-                    airlineName: response.data?.bookingName ?? "",
-                    flightNumber: "A3 402",
-                    date: response.data?.dateFormatted ?? "",
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomFlightCard(
+                    date: response.data?.dateFormatted.toString() ?? "",
                     timeRange:
                         "${formatTime(response.data?.startTime ?? "")} - ${formatTime(response.data?.endTime ?? "")}",
-                    airportName: "Athens International Airport (ATH)",
+                    airportName: response.data?.destination ?? "",
                     confirmationCode: response.data?.confirmationNumber ?? "",
-                  );
-                } else {
-                  return SizedBox.shrink();
-                }
-              },
-            ),
-            UIHelper.verticalSpace(24.h),
-            Text(
-              "Location",
-              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14.r),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14.r),
-                child: Image.asset(
-                  Assets.images.googleMaps2.path,
-                  width: 335.w,
-                  height: 200.h,
-                ),
-              ),
-            ),
-            UIHelper.verticalSpace(24.h),
-            Text(
-              "Attachments",
-              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-            StreamBuilder(
-              stream: getdocumentsRx.getTripDetailsStream,
-              builder: (context, snapShot) {
-                if (snapShot.connectionState == ConnectionState.waiting) {
-                  return SizedBox.shrink();
-                } else if (snapShot.hasData) {
-                  DocumentsResponse docs = snapShot.data;
-                  return ListView.builder(
+                    bookingType: response.data?.bookingName ?? "",
+                  ),
+                  UIHelper.verticalSpace(24.h),
+                  Text(
+                    "Location",
+                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
+                  ),
+                  UIHelper.verticalSpace(8.h),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14.r),
+                      child: Image.asset(
+                        Assets.images.googleMaps2.path,
+                        width: 335.w,
+                        height: 200.h,
+                      ),
+                    ),
+                  ),
+                  UIHelper.verticalSpace(24.h),
+                  Text(
+                    "Attachments",
+                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
+                  ),
+                  UIHelper.verticalSpace(8.h),
+
+                  ListView.builder(
+                    itemCount: response.data?.attachments?.length,
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: docs.data?.length,
                     itemBuilder: (context, index) {
-                      final documents = docs.data?[index];
+                      final docs = response.data?.attachments?[index];
                       return Padding(
-                        padding: EdgeInsets.only(top: 12.h),
+                        padding: EdgeInsets.only(bottom: 12.h),
                         child: PassportCardWidget(
-                          country: documents?.title ?? "",
-                          number: documents?.number ?? "",
-                          expiryDate: "May 15, 2028",
+                          country: docs?.location ?? "",
+                          number: docs?.number ?? "",
+                          expiryDate:
+                              "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
                           status: "",
                           iconPath: Assets.icons.pass,
+                          tile: docs?.title ?? "",
                         ),
                       );
                     },
-                  );
-                } else {
-                  return SizedBox.shrink();
-                }
-              },
-            ),
-            UIHelper.verticalSpace(8.h),
-            GestureDetector(
-              onTap: () {
-                showAttachnmentDocuments(context: context, id: widget.id);
-              },
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14.r),
-                child: DottedBorder(
-                  options: RectDottedBorderOptions(
-                    dashPattern: [5, 3],
-                    strokeWidth: 1.5,
-
-                    color: AppColor.cE2E5F0,
                   ),
-                  child: Container(
-                    padding: EdgeInsets.all(16.sp),
-                    decoration: BoxDecoration(
-                      color: AppColor.cFFFFFF,
+
+                  UIHelper.verticalSpace(8.h),
+                  GestureDetector(
+                    onTap: () {
+                      showAttachnmentDocuments(context: context, id: widget.id);
+                    },
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(14.r),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Add Document",
-                          style: TextFontStyle.headline16w200cA0A4B8sfPro
-                              .copyWith(color: AppColor.c6C757D),
-                        ),
+                      child: DottedBorder(
+                        options: RectDottedBorderOptions(
+                          dashPattern: [5, 3],
+                          strokeWidth: 1.5,
 
-                        Container(
-                          padding: EdgeInsets.all(15.sp),
-                          decoration: BoxDecoration(
-                            color: AppColor.cEEF1F5,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(Icons.add, size: 18.h),
+                          color: AppColor.cE2E5F0,
                         ),
-                      ],
+                        child: Container(
+                          padding: EdgeInsets.all(16.sp),
+                          decoration: BoxDecoration(
+                            color: AppColor.cFFFFFF,
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Add Document",
+                                style: TextFontStyle.headline16w200cA0A4B8sfPro
+                                    .copyWith(color: AppColor.c6C757D),
+                              ),
+
+                              Container(
+                                padding: EdgeInsets.all(15.sp),
+                                decoration: BoxDecoration(
+                                  color: AppColor.cEEF1F5,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(Icons.add, size: 18.h),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
-            UIHelper.verticalSpace(40.h),
-            CustomCheckInButton(
-              text: 'Check In Online',
-              img: Assets.icons.checkIcons,
-              onTap: () {},
-            ),
-            UIHelper.verticalSpace(16.h),
-            CustomCheckInButton(
-              text: 'Visit Website',
-              img: Assets.icons.earthIcons,
-              onTap: () {},
-            ),
-            UIHelper.verticalSpace(16.h),
-            CustomCheckInButton(
-              text: 'Open in Maps',
-              img: Assets.icons.mapsIcons,
-              onTap: () {
-                NavigationService.navigateTo(Routes.mapScreen);
-              },
-            ),
-            UIHelper.verticalSpace(20.h),
-          ],
+                  UIHelper.verticalSpace(40.h),
+                  CustomCheckInButton(
+                    text: 'Check In Online',
+                    img: Assets.icons.checkIcons,
+                    onTap: () {},
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  CustomCheckInButton(
+                    text: 'Visit Website',
+                    img: Assets.icons.earthIcons,
+                    onTap: () {},
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  CustomCheckInButton(
+                    text: 'Open in Maps',
+                    img: Assets.icons.mapsIcons,
+                    onTap: () {
+                      launchURL(response.data?.actions?.openMap?.url ?? "");
+                      // launchUrl(
+                      //   Uri.parse(
+                      //     "mailto:${response.data?.actions?.openMap?.url}",
+                      //   ),
+                      // );
+                      //   NavigationService.navigateTo(Routes.mapScreen);
+                    },
+                  ),
+                  UIHelper.verticalSpace(20.h),
+                ],
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
         ),
       ),
     );

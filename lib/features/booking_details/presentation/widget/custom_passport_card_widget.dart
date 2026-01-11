@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-
 class PassportCardWidget extends StatelessWidget {
   final String country;
   final String number;
@@ -14,6 +13,7 @@ class PassportCardWidget extends StatelessWidget {
   final String status;
   final String iconPath;
   final Color? statusColor;
+  final String tile;
 
   const PassportCardWidget({
     super.key,
@@ -23,6 +23,7 @@ class PassportCardWidget extends StatelessWidget {
     required this.status,
     required this.iconPath,
     this.statusColor,
+    required this.tile,
   });
 
   @override
@@ -50,8 +51,9 @@ class PassportCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       "US Passport",
-                      style: TextFontStyle.headline16w500C9A9A9AsfPro
-                          .copyWith(color: AppColor.c1A1A1A),
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c1A1A1A,
+                      ),
                     ),
                     Text(
                       status,
@@ -64,8 +66,9 @@ class PassportCardWidget extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     text: 'Number: ',
-                    style: TextFontStyle.headline14w500c52595FsfPro
-                        .copyWith(color: AppColor.c6C757D),
+                    style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                      color: AppColor.c6C757D,
+                    ),
                     children: [
                       TextSpan(
                         text: number,
@@ -78,28 +81,25 @@ class PassportCardWidget extends StatelessWidget {
                 Row(
                   spacing: 4.w,
                   children: [
-                    SvgPicture.asset(
-                      Assets.icons.tablerMapPin,
-                      width: 16.w,
-                    ),
+                    SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
                     Text(
                       country,
-                      style: TextFontStyle.headline14w400c3D4040sfPro
-                          .copyWith(color: AppColor.c6C757D),
+                      style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
                     ),
                   ],
                 ),
                 Row(
                   spacing: 4.w,
                   children: [
-                    SvgPicture.asset(
-                      Assets.icons.tablerClock,
-                      width: 16.w,
-                    ),
-                    Text(
-                      "Expires $expiryDate",
-                      style: TextFontStyle.headline14w400c3D4040sfPro
-                          .copyWith(color: AppColor.c6C757D),
+                    SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
+                    Expanded(
+                      child: Text(
+                        "Expires $expiryDate",
+                        style: TextFontStyle.headline14w400c3D4040sfPro
+                            .copyWith(color: AppColor.c6C757D),
+                      ),
                     ),
                   ],
                 ),
