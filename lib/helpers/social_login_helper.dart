@@ -50,7 +50,7 @@ class SocialLoginHelper {
       if (user != null) {
         // final firebaseToken = await user.getIdToken();
         log("Google access token: ${credential.accessToken}");
-     //   NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
+        NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
         return await socialLoginRx.socialLogin(
           token: credential.accessToken ?? "",
         );

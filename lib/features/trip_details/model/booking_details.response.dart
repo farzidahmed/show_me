@@ -37,6 +37,7 @@ class Data {
     int? trip;
     String? tripName;
     String? bookingName;
+    dynamic bookingType;
     DateTime? date;
     String? dateFormatted;
     String? destination;
@@ -46,12 +47,20 @@ class Data {
     String? endTimeFormatted;
     String? confirmationNumber;
     String? travelNotes;
+    dynamic providerName;
+    dynamic providerWebsite;
+    dynamic bookingUrl;
+    dynamic checkInUrl;
+    List<Attachment>? attachments;
+    String? icon;
+    Actions? actions;
 
     Data({
         this.id,
         this.trip,
         this.tripName,
         this.bookingName,
+        this.bookingType,
         this.date,
         this.dateFormatted,
         this.destination,
@@ -61,6 +70,13 @@ class Data {
         this.endTimeFormatted,
         this.confirmationNumber,
         this.travelNotes,
+        this.providerName,
+        this.providerWebsite,
+        this.bookingUrl,
+        this.checkInUrl,
+        this.attachments,
+        this.icon,
+        this.actions,
     });
 
     factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
@@ -72,6 +88,7 @@ class Data {
         trip: json["trip"],
         tripName: json["trip_name"],
         bookingName: json["booking_name"],
+        bookingType: json["booking_type"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         dateFormatted: json["date_formatted"],
         destination: json["destination"],
@@ -81,6 +98,13 @@ class Data {
         endTimeFormatted: json["end_time_formatted"],
         confirmationNumber: json["confirmation_number"],
         travelNotes: json["travel_notes"],
+        providerName: json["provider_name"],
+        providerWebsite: json["provider_website"],
+        bookingUrl: json["booking_url"],
+        checkInUrl: json["check_in_url"],
+        attachments: json["attachments"] == null ? [] : List<Attachment>.from(json["attachments"]!.map((x) => Attachment.fromJson(x))),
+        icon: json["icon"],
+        actions: json["actions"] == null ? null : Actions.fromJson(json["actions"]),
     );
 
     Map<String, dynamic> toJson() => {
@@ -88,6 +112,7 @@ class Data {
         "trip": trip,
         "trip_name": tripName,
         "booking_name": bookingName,
+        "booking_type": bookingType,
         "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "date_formatted": dateFormatted,
         "destination": destination,
@@ -97,5 +122,112 @@ class Data {
         "end_time_formatted": endTimeFormatted,
         "confirmation_number": confirmationNumber,
         "travel_notes": travelNotes,
+        "provider_name": providerName,
+        "provider_website": providerWebsite,
+        "booking_url": bookingUrl,
+        "check_in_url": checkInUrl,
+        "attachments": attachments == null ? [] : List<dynamic>.from(attachments!.map((x) => x.toJson())),
+        "icon": icon,
+        "actions": actions?.toJson(),
+    };
+}
+
+class Actions {
+    OpenMap? openMap;
+
+    Actions({
+        this.openMap,
+    });
+
+    factory Actions.fromRawJson(String str) => Actions.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Actions.fromJson(Map<String, dynamic> json) => Actions(
+        openMap: json["open_map"] == null ? null : OpenMap.fromJson(json["open_map"]),
+    );
+
+    Map<String, dynamic> toJson() => {
+        "open_map": openMap?.toJson(),
+    };
+}
+
+class OpenMap {
+    bool? available;
+    String? url;
+    String? label;
+
+    OpenMap({
+        this.available,
+        this.url,
+        this.label,
+    });
+
+    factory OpenMap.fromRawJson(String str) => OpenMap.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory OpenMap.fromJson(Map<String, dynamic> json) => OpenMap(
+        available: json["available"],
+        url: json["url"],
+        label: json["label"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "available": available,
+        "url": url,
+        "label": label,
+    };
+}
+
+class Attachment {
+    int? id;
+    int? booking;
+    String? title;
+    String? number;
+    String? location;
+    String? issueDate;
+    String? expiryDate;
+    String? file;
+    String? notes;
+
+    Attachment({
+        this.id,
+        this.booking,
+        this.title,
+        this.number,
+        this.location,
+        this.issueDate,
+        this.expiryDate,
+        this.file,
+        this.notes,
+    });
+
+    factory Attachment.fromRawJson(String str) => Attachment.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Attachment.fromJson(Map<String, dynamic> json) => Attachment(
+        id: json["id"],
+        booking: json["booking"],
+        title: json["title"],
+        number: json["number"],
+        location: json["location"],
+        issueDate: json["Issue_date"],
+        expiryDate: json["expiry_date"],
+        file: json["file"],
+        notes: json["notes"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "booking": booking,
+        "title": title,
+        "number": number,
+        "location": location,
+        "Issue_date": issueDate,
+        "expiry_date": expiryDate,
+        "file": file,
+        "notes": notes,
     };
 }

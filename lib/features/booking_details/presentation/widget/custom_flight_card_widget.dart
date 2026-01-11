@@ -7,8 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomFlightCard extends StatelessWidget {
-  final String airlineName;
-  final String flightNumber;
+  final String bookingType;
   final String date;
   final String timeRange;
   final String airportName;
@@ -16,12 +15,11 @@ class CustomFlightCard extends StatelessWidget {
 
   const CustomFlightCard({
     super.key,
-    required this.airlineName,
-    required this.flightNumber,
+
     required this.date,
     required this.timeRange,
     required this.airportName,
-    required this.confirmationCode,
+    required this.confirmationCode, required this.bookingType,
   });
 
   @override
@@ -43,7 +41,7 @@ class CustomFlightCard extends StatelessWidget {
               SvgPicture.asset(Assets.icons.bimanIcon, width: 29.w),
               Flexible(
                 child: Text(
-                  "$airlineName Flight $flightNumber",
+                 bookingType,
                   style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
