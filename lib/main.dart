@@ -119,8 +119,6 @@ class UtillScreenMobile extends StatelessWidget {
             scaffoldBackgroundColor: AppColor.scaffoldColor,
           ),
 
-
-
           builder: (context, widget) {
             return MediaQuery(data: MediaQuery.of(context), child: widget!);
           },
