@@ -15,7 +15,7 @@ class CustomAddDocumentsContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showAddDocuments(context: context);
+        showAddDocuments(context: context,);
       },
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14.r),

@@ -27,6 +27,7 @@ class WalletListScreen extends StatefulWidget {
 class _WalletListScreenState extends State<WalletListScreen> {
   final TextEditingController _searchController = TextEditingController();
   bool _isSearching = false;
+  
 
   @override
   void initState() {

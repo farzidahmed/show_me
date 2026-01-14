@@ -34,24 +34,30 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     'https://randomuser.me/api/portraits/men/32.jpg',
     'https://randomuser.me/api/portraits/women/68.jpg',
   ];
-  final List<Map<String, dynamic>> dates = List.generate(7, (index) {
-    final date = DateTime.now().add(Duration(days: index));
+  // final List<Map<String, dynamic>> dates = List.generate(7, (index) {
+  //   final date = DateTime.now().add(Duration(days: index));
 
-    return {
-      'day':
-          ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.weekday % 7],
-      'date': date.day.toString(),
-    };
-  });
+  //   return {
+  //     'day':
+  //         ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.weekday % 7],
+  //     'date': date.day.toString(),
+  //   };
+  // });
+  List<Map<String, String>> dates = [];
   int isSelectedDate = 0;
   DateTime selectedDate = DateTime.now();
 
   @override
   void initState() {
+    super.initState();
+
+    // Trip details and booking fetch
     getTripDetailsRx.getTripDetails(id: widget.id);
     getBookingRx.getBooking(id: widget.id);
     getMemberListRx.getMember(id: widget.id);
-    super.initState();
+
+    // Current month er shob din generate kora
+    dates = getMonthDates();
   }
 
   bool isSameDay(DateTime date1, DateTime date2) {
@@ -258,8 +264,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     padding: EdgeInsets.only(right: 11.w),
                     child: GestureDetector(
                       onTap: () {
-                        final newDate = DateTime.now().add(
-                          Duration(days: index),
+                        final newDate = DateTime(
+                          DateTime.now().year,
+                          DateTime.now().month,
+                          int.parse(dateItem['date']!), // current selected date
                         );
 
                         setState(() {
@@ -392,5 +400,47 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         ),
       ),
     );
+  }
+
+  List<Map<String, String>> getMonthDates() {
+    final now = DateTime.now();
+    final firstDayOfMonth = DateTime(now.year, now.month, 1);
+    final lastDayOfMonth = DateTime(
+      now.year,
+      now.month + 1,
+      0,
+    ); // last day of current month
+
+    List<Map<String, String>> dates = [];
+
+    for (int i = 0; i < lastDayOfMonth.day; i++) {
+      final currentDate = firstDayOfMonth.add(Duration(days: i));
+      final dayName = getDayName(currentDate.weekday);
+
+      dates.add({'day': dayName, 'date': currentDate.day.toString()});
+    }
+
+    return dates;
+  }
+
+  String getDayName(int weekday) {
+    switch (weekday) {
+      case 1:
+        return 'Mon';
+      case 2:
+        return 'Tue';
+      case 3:
+        return 'Wed';
+      case 4:
+        return 'Thu';
+      case 5:
+        return 'Fri';
+      case 6:
+        return 'Sat';
+      case 7:
+        return 'Sun';
+      default:
+        return '';
+    }
   }
 }
