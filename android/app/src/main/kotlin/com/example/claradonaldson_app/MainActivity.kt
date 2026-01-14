@@ -1,4 +1,4 @@
-package com.showMe.app_app
+package com.showMe.application
 
 import io.flutter.embedding.android.FlutterActivity
 

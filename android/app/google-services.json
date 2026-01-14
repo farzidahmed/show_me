@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:209469112572:android:cf636470df28ff02ced779",
         "android_client_info": {
-          "package_name": "com.showMe.app_app"
+          "package_name": "com.showMe.application"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "209469112572-3mq3hbe27dds4sgfo7dshp1gnhg4gvno.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.showMe.app_app",
+            "package_name": "com.showMe.application",
             "certificate_hash": "072c3eeb1badc89818aee1438fba842ebba72642"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "209469112572-84hgb055iug326rd6o371f52rujlsmc5.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.showMe.appApp"
+                "bundle_id": "com.showMe.application"
               }
             }
           ]
