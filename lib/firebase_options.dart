@@ -63,9 +63,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '209469112572',
     projectId: 'showmeapp-91663',
     storageBucket: 'showmeapp-91663.firebasestorage.app',
-    androidClientId: '209469112572-3mq3hbe27dds4sgfo7dshp1gnhg4gvno.apps.googleusercontent.com',
-    iosClientId: '209469112572-84hgb055iug326rd6o371f52rujlsmc5.apps.googleusercontent.com',
-    iosBundleId: 'com.showMe.appApp',
+    androidClientId:
+        '209469112572-3mq3hbe27dds4sgfo7dshp1gnhg4gvno.apps.googleusercontent.com',
+    iosClientId:
+        '209469112572-84hgb055iug326rd6o371f52rujlsmc5.apps.googleusercontent.com',
+    iosBundleId: 'com.showMe.application',
   );
-
 }

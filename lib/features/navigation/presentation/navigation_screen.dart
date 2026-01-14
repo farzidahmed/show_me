@@ -1,4 +1,3 @@
-import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/calender/presentation/calender_screen.dart';
@@ -7,7 +6,6 @@ import 'package:claradonaldson_app/features/to_do_list/presentation/to_do_list_s
 import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/wallet_list_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
-import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,10 +30,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
   ];
   @override
   void initState() {
-    tokenRx.token(
-      deviceId: appData.read(kKeyDeviceID),
-      fcm: appData.read(kKeyFCMToken),
-    );
+    // tokenRx.token(
+    //   deviceId: appData.read(kKeyDeviceID),
+    //   fcm: appData.read(kKeyFCMToken),
+    // );
     getProfileRx.getProfile();
     getExpenseRx.getExpense();
     getdocumentsRx.getDocuments();
