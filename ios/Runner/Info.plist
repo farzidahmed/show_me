@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Claradonaldson App</string>
+	<string>ShowMe</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -43,6 +43,18 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to allow you to take profile and dress photos.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We use your location to continuously display nearby renters even when the app is running in the background.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>This app requires background location access to update your position and show nearby renters in real-time.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We use your location to show your current position and nearby renters on the map.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need access to your microphone for capturing videos with sound.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs access to your photo library</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>
