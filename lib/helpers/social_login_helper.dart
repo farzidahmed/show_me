@@ -47,16 +47,22 @@ class SocialLoginHelper {
       );
 
       final User? user = userCredential.user;
-      if (user != null) {
-        // final firebaseToken = await user.getIdToken();
-        log("Google access token: ${credential.accessToken}");
+
+      if (user == null) return false;
+
+      log("Google access token: ${credential.accessToken}");
+
+      /// ✅ API CALL
+      final isSuccess = await socialLoginRx.socialLogin(
+        token: credential.accessToken ?? "",
+      );
+
+      /// ✅ API success হলে navigation
+      if (isSuccess) {
         NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
-        return await socialLoginRx.socialLogin(
-          token: credential.accessToken ?? "",
-        );
-      } else {
-        return false;
       }
+
+      return isSuccess;
     } catch (error) {
       log("Google Sign-In Error: $error");
       return false;

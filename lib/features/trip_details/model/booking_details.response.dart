@@ -37,7 +37,7 @@ class Data {
     int? trip;
     String? tripName;
     String? bookingName;
-    dynamic bookingType;
+    String? bookingType;
     DateTime? date;
     String? dateFormatted;
     String? destination;
@@ -47,10 +47,10 @@ class Data {
     String? endTimeFormatted;
     String? confirmationNumber;
     String? travelNotes;
-    dynamic providerName;
-    dynamic providerWebsite;
-    dynamic bookingUrl;
-    dynamic checkInUrl;
+    String? providerName;
+    String? providerWebsite;
+    String? bookingUrl;
+    String? checkInUrl;
     List<Attachment>? attachments;
     String? icon;
     Actions? actions;
@@ -133,10 +133,16 @@ class Data {
 }
 
 class Actions {
-    OpenMap? openMap;
+    CheckIn? openMap;
+    CheckIn? checkIn;
+    CheckIn? viewBooking;
+    CheckIn? visitWebsite;
 
     Actions({
         this.openMap,
+        this.checkIn,
+        this.viewBooking,
+        this.visitWebsite,
     });
 
     factory Actions.fromRawJson(String str) => Actions.fromJson(json.decode(str));
@@ -144,30 +150,36 @@ class Actions {
     String toRawJson() => json.encode(toJson());
 
     factory Actions.fromJson(Map<String, dynamic> json) => Actions(
-        openMap: json["open_map"] == null ? null : OpenMap.fromJson(json["open_map"]),
+        openMap: json["open_map"] == null ? null : CheckIn.fromJson(json["open_map"]),
+        checkIn: json["check_in"] == null ? null : CheckIn.fromJson(json["check_in"]),
+        viewBooking: json["view_booking"] == null ? null : CheckIn.fromJson(json["view_booking"]),
+        visitWebsite: json["visit_website"] == null ? null : CheckIn.fromJson(json["visit_website"]),
     );
 
     Map<String, dynamic> toJson() => {
         "open_map": openMap?.toJson(),
+        "check_in": checkIn?.toJson(),
+        "view_booking": viewBooking?.toJson(),
+        "visit_website": visitWebsite?.toJson(),
     };
 }
 
-class OpenMap {
+class CheckIn {
     bool? available;
     String? url;
     String? label;
 
-    OpenMap({
+    CheckIn({
         this.available,
         this.url,
         this.label,
     });
 
-    factory OpenMap.fromRawJson(String str) => OpenMap.fromJson(json.decode(str));
+    factory CheckIn.fromRawJson(String str) => CheckIn.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory OpenMap.fromJson(Map<String, dynamic> json) => OpenMap(
+    factory CheckIn.fromJson(Map<String, dynamic> json) => CheckIn(
         available: json["available"],
         url: json["url"],
         label: json["label"],

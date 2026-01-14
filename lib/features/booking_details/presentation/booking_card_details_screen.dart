@@ -14,6 +14,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -49,6 +50,33 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
     } else {
       print('Could not launch $encodedURl');
       throw 'Could not launch $encodedURl';
+    }
+  }
+
+  LatLng getLatLngFromUrl(String url) {
+    try {
+      final uri = Uri.parse(url);
+      final q = uri.queryParameters['q'];
+      if (q == null) return LatLng(23.777176, 90.399452); // default Dhaka
+      final parts = q.split(',');
+      if (parts.length != 2) return LatLng(23.777176, 90.399452);
+      final lat = double.tryParse(parts[0]) ?? 23.777176;
+      final lng = double.tryParse(parts[1]) ?? 90.399452;
+      return LatLng(lat, lng);
+    } catch (e) {
+      log('Error parsing URL: $e');
+      return LatLng(23.777176, 90.399452); // default
+    }
+  }
+
+  Future<void> launchWebsite(String url) async {
+    final Uri uri = Uri.parse(url);
+
+    if (!await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication, // browser‑এ open হবে
+    )) {
+      throw 'Could not launch $url';
     }
   }
 
@@ -122,15 +150,24 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   ),
                   UIHelper.verticalSpace(8.h),
                   Container(
+                    height: 200.h,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(14.r),
-                      child: Image.asset(
-                        Assets.images.googleMaps2.path,
-                        width: 335.w,
-                        height: 200.h,
+                      child: GoogleMap(
+                        mapToolbarEnabled: true,
+                        initialCameraPosition: CameraPosition(
+                          target: getLatLngFromUrl(
+                            response.data?.actions?.openMap?.url ?? "",
+                          ),
+                          zoom: 14,
+                        ),
+                        mapType: MapType.normal,
+                        myLocationEnabled: true,
+                        myLocationButtonEnabled: true,
+                        zoomControlsEnabled: true,
                       ),
                     ),
                   ),
@@ -217,7 +254,11 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   CustomCheckInButton(
                     text: 'Visit Website',
                     img: Assets.icons.earthIcons,
-                    onTap: () {},
+                    onTap: () {
+                      launchWebsite(
+                        response.data?.actions?.visitWebsite?.url ?? "",
+                      );
+                    },
                   ),
                   UIHelper.verticalSpace(16.h),
                   CustomCheckInButton(
