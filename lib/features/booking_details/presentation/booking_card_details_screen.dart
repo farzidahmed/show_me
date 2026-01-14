@@ -248,7 +248,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   CustomCheckInButton(
                     text: 'Check In Online',
                     img: Assets.icons.checkIcons,
-                    onTap: () {},
+                    onTap: () {
+                      launchWebsite(response.data?.actions?.checkIn?.url ?? "");
+                    },
                   ),
                   UIHelper.verticalSpace(16.h),
                   CustomCheckInButton(
