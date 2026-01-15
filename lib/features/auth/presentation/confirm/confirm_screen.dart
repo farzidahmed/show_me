@@ -32,12 +32,12 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
               "Hello ${widget.nameText}!",
               style: TextFontStyle.headline18w600c1A1A1AsfPro,
             ),
-            UIHelper.verticalSpace(4.h),
-            Text(
-              "Wellcome to ShowMeApp",
-              style: TextFontStyle.headline18w600c1A1A1AsfPro,
-            ),
-            UIHelper.verticalSpace(4.h),
+            // UIHelper.verticalSpace(4.h),
+            // Text(
+            //   "Wellcome to ShowMeApp",
+            //   style: TextFontStyle.headline18w600c1A1A1AsfPro,
+            // ),
+            UIHelper.verticalSpace(8.h),
             Text(
               "You’re all set!",
               style: TextFontStyle.headline16w600C9A9A9AsfPro,
