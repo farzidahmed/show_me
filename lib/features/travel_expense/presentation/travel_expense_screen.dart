@@ -10,6 +10,7 @@ import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 
 class TravelExpenseScreen extends StatefulWidget {
@@ -56,7 +57,7 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                   return Padding(
                     padding: EdgeInsetsGeometry.only(top: 200.r),
                     child: Center(
-                      child: Image.asset(Assets.images.expense.path),
+                      child: SvgPicture.asset(Assets.icons.expensesSecond),
                     ),
                   );
                 }

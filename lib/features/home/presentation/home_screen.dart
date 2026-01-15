@@ -341,11 +341,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
               imageUrl: trip.image ?? "",
               statusLabel: trip.status ?? "",
-              participantImages: [
-                "https://randomuser.me/api/portraits/women/1.jpg",
-                "https://randomuser.me/api/portraits/men/2.jpg",
-                "https://randomuser.me/api/portraits/women/3.jpg",
-              ],
+              // participantImages:
+              //     trip.members
+              //         ?.where((m) => m.image != null && m.image!.isNotEmpty)
+              //         .map((m) => m.image!)
+              //         .toList() ??
+              //     [],
               onTap: () {
                 NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
                   'id': trip.id,

@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,8 +15,10 @@ class CustomDestinationCard extends StatelessWidget {
   final String imageUrl;
   final String? statusLabel;
   final Color? statusBgColor;
-  final List<String>? participantImages;
+  // final List<String>? participantImages;
   final VoidCallback? onTap;
+
+  final Datum? data;
 
   const CustomDestinationCard({
     super.key,
@@ -23,13 +28,22 @@ class CustomDestinationCard extends StatelessWidget {
     required this.imageUrl,
     this.statusLabel,
     this.statusBgColor,
-    this.participantImages,
+    //  this.participantImages,
     this.onTap,
+    this.data,
   });
 
   @override
   Widget build(BuildContext context) {
-    final images = participantImages ?? [];
+    // final images =
+    //     participantImages ??
+    //     data?.members
+    //         ?.where(
+    //           (member) => member.image != null && member.image!.isNotEmpty,
+    //         )
+    //         .map((member) => member.image!)
+    //         .toList() ??
+    //     [];
 
     return GestureDetector(
       onTap: onTap,
@@ -109,24 +123,37 @@ class CustomDestinationCard extends StatelessWidget {
                     dateRange,
                     style: TextFontStyle.headline14w400c6C757DsfPro,
                   ),
-                  if (images.isNotEmpty) ...[
-                    UIHelper.verticalSpace(10.h),
-                    SizedBox(
-                      height: 32.h,
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: List.generate(images.length, (index) {
-                          return Positioned(
-                            left: index * 24,
-                            child: CircleAvatar(
-                              radius: 16,
-                              backgroundImage: NetworkImage(images[index]),
+                  // if (images.isNotEmpty) ...[
+
+                  // ],
+                  UIHelper.verticalSpace(10.h),
+                  SizedBox(
+                    height: 32.h,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: List.generate(data?.members?.length ?? 0, (
+                        index,
+                      ) {
+                        final iamges = data?.members?[index].image;
+                        if (iamges != null && iamges.isNotEmpty) {
+                          log('Image exists for member $index: $iamges');
+                        } else {
+                          log('No image for member $index');
+                        }
+
+                        return Positioned(
+                          left: index * 24,
+                          child: ClipOval(
+                            //radius: 16,
+                            child: CustomNetworkImage(
+                              urls: iamges ?? "",
+                              borderRadius: 100.r,
                             ),
-                          );
-                        }),
-                      ),
+                          ),
+                        );
+                      }),
                     ),
-                  ],
+                  ),
                 ],
               ),
             ),

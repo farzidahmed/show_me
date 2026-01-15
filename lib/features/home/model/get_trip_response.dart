@@ -13,19 +13,6 @@ class GetTripResponse {
         this.data,
     });
 
-    GetTripResponse copyWith({
-        int? status,
-        bool? success,
-        String? message,
-        List<Datum>? data,
-    }) => 
-        GetTripResponse(
-            status: status ?? this.status,
-            success: success ?? this.success,
-            message: message ?? this.message,
-            data: data ?? this.data,
-        );
-
     factory GetTripResponse.fromRawJson(String str) => GetTripResponse.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
@@ -53,11 +40,15 @@ class Datum {
     String? destination;
     DateTime? startDate;
     DateTime? endDate;
+    String? dateRange;
     String? description;
     String? status;
     DateTime? createdAt;
     DateTime? updatedAt;
-    List<dynamic>? bookings;
+    int? totalTodos;
+    int? completedTodos;
+    String? display;
+    List<Member>? members;
 
     Datum({
         this.id,
@@ -67,41 +58,16 @@ class Datum {
         this.destination,
         this.startDate,
         this.endDate,
+        this.dateRange,
         this.description,
         this.status,
         this.createdAt,
         this.updatedAt,
-        this.bookings,
+        this.totalTodos,
+        this.completedTodos,
+        this.display,
+        this.members,
     });
-
-    Datum copyWith({
-        int? id,
-        String? user,
-        String? image,
-        String? tripName,
-        String? destination,
-        DateTime? startDate,
-        DateTime? endDate,
-        String? description,
-        String? status,
-        DateTime? createdAt,
-        DateTime? updatedAt,
-        List<dynamic>? bookings,
-    }) => 
-        Datum(
-            id: id ?? this.id,
-            user: user ?? this.user,
-            image: image ?? this.image,
-            tripName: tripName ?? this.tripName,
-            destination: destination ?? this.destination,
-            startDate: startDate ?? this.startDate,
-            endDate: endDate ?? this.endDate,
-            description: description ?? this.description,
-            status: status ?? this.status,
-            createdAt: createdAt ?? this.createdAt,
-            updatedAt: updatedAt ?? this.updatedAt,
-            bookings: bookings ?? this.bookings,
-        );
 
     factory Datum.fromRawJson(String str) => Datum.fromJson(json.decode(str));
 
@@ -115,11 +81,15 @@ class Datum {
         destination: json["destination"],
         startDate: json["start_date"] == null ? null : DateTime.parse(json["start_date"]),
         endDate: json["end_date"] == null ? null : DateTime.parse(json["end_date"]),
+        dateRange: json["date_range"],
         description: json["description"],
         status: json["status"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-        bookings: json["bookings"] == null ? [] : List<dynamic>.from(json["bookings"]!.map((x) => x)),
+        totalTodos: json["total_todos"],
+        completedTodos: json["completed_todos"],
+        display: json["display"],
+        members: json["members"] == null ? [] : List<Member>.from(json["members"]!.map((x) => Member.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
@@ -130,10 +100,46 @@ class Datum {
         "destination": destination,
         "start_date": "${startDate!.year.toString().padLeft(4, '0')}-${startDate!.month.toString().padLeft(2, '0')}-${startDate!.day.toString().padLeft(2, '0')}",
         "end_date": "${endDate!.year.toString().padLeft(4, '0')}-${endDate!.month.toString().padLeft(2, '0')}-${endDate!.day.toString().padLeft(2, '0')}",
+        "date_range": dateRange,
         "description": description,
         "status": status,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "bookings": bookings == null ? [] : List<dynamic>.from(bookings!.map((x) => x)),
+        "total_todos": totalTodos,
+        "completed_todos": completedTodos,
+        "display": display,
+        "members": members == null ? [] : List<dynamic>.from(members!.map((x) => x.toJson())),
+    };
+}
+
+class Member {
+    String? userId;
+    String? fullName;
+    String? image;
+    String? permission;
+
+    Member({
+        this.userId,
+        this.fullName,
+        this.image,
+        this.permission,
+    });
+
+    factory Member.fromRawJson(String str) => Member.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory Member.fromJson(Map<String, dynamic> json) => Member(
+        userId: json["user_id"],
+        fullName: json["full_name"],
+        image: json["image"],
+        permission: json["permission"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "user_id": userId,
+        "full_name": fullName,
+        "image": image,
+        "permission": permission,
     };
 }
