@@ -36,6 +36,7 @@ import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/rx.dart';
+import 'package:claradonaldson_app/features/terms_and_condition/model/terms_and_condition_response.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_add_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_edit_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
@@ -271,6 +272,6 @@ PrivecyPolicyRx privecyPolicyRx = PrivecyPolicyRx(
   dataFetcher: BehaviorSubject<PrivecyPolicyResponse>(),
 );
 TermsAndConditionRx termsAndConditionRx = TermsAndConditionRx(
-  empty: PrivecyPolicyResponse(),
-  dataFetcher: BehaviorSubject<PrivecyPolicyResponse>(),
+  empty: TermsAndCondition(),
+  dataFetcher: BehaviorSubject<TermsAndCondition>(),
 );

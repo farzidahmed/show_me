@@ -1,7 +1,7 @@
 import 'dart:developer';
 
-import 'package:claradonaldson_app/features/privecy_policy/model/privacy_policy_response.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/api.dart';
+import 'package:claradonaldson_app/features/terms_and_condition/model/terms_and_condition_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
@@ -11,7 +11,7 @@ import 'package:rxdart/streams.dart';
 
 import '../../../../../networks/rx_base.dart';
 
-final class TermsAndConditionRx extends RxResponseInt<PrivecyPolicyResponse> {
+final class TermsAndConditionRx extends RxResponseInt<TermsAndCondition> {
   TermsAndConditionRx({required super.empty, required super.dataFetcher});
 
   ValueStream get getTermsStream => dataFetcher.stream;

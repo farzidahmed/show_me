@@ -1,8 +1,9 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/privecy_policy/model/privacy_policy_response.dart';
+import 'package:claradonaldson_app/features/terms_and_condition/model/terms_and_condition_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,6 +19,12 @@ class TermdAndConditionScreen extends StatefulWidget {
 }
 
 class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
+  @override
+  void initState() {
+    termsAndConditionRx.termsAndCondition();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,41 +47,50 @@ class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
           ],
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child:StreamBuilder(
-          stream: termsAndConditionRx.getTermsStream,
-          builder: (context, snapShot) {
-            if (snapShot.connectionState == ConnectionState.waiting) {
-              return Center(child: CircularProgressIndicator());
-            } else if (snapShot.hasData) {
-              PrivecyPolicyResponse response = snapShot.data;
-              return HtmlWidget(
-                // response.data?[0].pageContent ?? 'No description',
-                response.data?.pageContent ?? "",
-                textStyle: TextFontStyle.headline12w400c6C757DsfPro,
-                customStylesBuilder: (element) {
-                  if (element.classes.contains('highlight')) {
-                    return {'color': 'blue'};
-                  }
-                  return null;
-                },
+      body: SafeArea(
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: StreamBuilder(
+            stream: termsAndConditionRx.getTermsStream,
+            builder: (context, snapShot) {
+              if (snapShot.connectionState == ConnectionState.waiting) {
+                return Center(child: CircularProgressIndicator());
+              } else if (snapShot.hasData) {
+                TermsAndCondition response = snapShot.data;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HtmlWidget(
+                      // response.data?[0].pageContent ?? 'No description',
+                      response.data?.content ?? "",
+                      textStyle: TextFontStyle.headline12w400c6C757DsfPro,
+                      customStylesBuilder: (element) {
+                        if (element.classes.contains('highlight')) {
+                          return {'color': 'blue'};
+                        }
+                        return null;
+                      },
 
-                customWidgetBuilder: (element) {
-                  if (element.attributes['foo'] == 'bar') {
-                    // Render a custom widget if needed
-                  }
-                  return null;
-                },
+                      customWidgetBuilder: (element) {
+                        if (element.attributes['foo'] == 'bar') {
+                          // Render a custom widget if needed
+                        }
+                        return null;
+                      },
 
-                renderMode: RenderMode.column,
-              );
-            } else {
-              return SizedBox.shrink();
-            }
-          },
-        )
+                      renderMode: RenderMode.column,
+                    ),
+                    UIHelper.verticalSpace(20.h),
+                  ],
+                );
+              } else {
+                return SizedBox.shrink();
+              }
+            },
+          ),
         ),
+      ),
     );
   }
 }
