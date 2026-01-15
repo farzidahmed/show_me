@@ -1,6 +1,7 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/custom_white_button_widget.dart';
+import 'package:claradonaldson_app/common/requir_text_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -63,8 +64,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
-                UIHelper.verticalSpace(144.h),
-
+                UIHelper.verticalSpace(100.h),
+                RequirTextWidget(text: "Full Name"),
+                UIHelper.verticalSpace(8.h),
                 // Full Name
                 CustomFormField(
                   controller: _nameController,
@@ -79,6 +81,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(16.h),
+                RequirTextWidget(text: "Email Address"),
+                UIHelper.verticalSpace(8.h),
                 CustomFormField(
                   controller: _emailController,
                   fillColor: AppColor.cFFFFFF,
@@ -96,6 +100,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 UIHelper.verticalSpace(16.h),
+                RequirTextWidget(text: "Phone Number"),
+                UIHelper.verticalSpace(8.h),
                 // Phone Number
                 CustomFormField(
                   inputType: TextInputType.number,
@@ -114,7 +120,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                 // Email
                 UIHelper.verticalSpace(20.h),
-
+                RequirTextWidget(text: "Password"),
+                UIHelper.verticalSpace(8.h),
                 // Password
                 Consumer<SignUpProvider>(
                   builder: (context, provider, child) {
