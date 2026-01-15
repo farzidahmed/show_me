@@ -42,9 +42,9 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>LSApplicationQueriesSchemes</key>
-<array>
-  <string>https</string>
-</array>
+	<array>
+  		<string>https</string>
+	</array>
 
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
@@ -60,6 +60,8 @@
 	<string>We need access to your microphone for capturing videos with sound.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to your photo library</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>This app needs calendar access to save events to your calendar</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>
