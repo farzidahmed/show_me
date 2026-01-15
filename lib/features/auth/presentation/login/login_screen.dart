@@ -1,6 +1,7 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/custom_white_button_widget.dart';
+import 'package:claradonaldson_app/common/requir_text_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -54,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 // mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  UIHelper.verticalSpace(24.h),
+                  UIHelper.verticalSpace(40.h),
 
                   Center(
                     child: Text(
@@ -62,11 +63,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextFontStyle.headline32w600CFFFFFFsfPro,
                     ),
                   ),
-                  UIHelper.verticalSpace(144.h),
+                  UIHelper.verticalSpace(130.h),
+                  RequirTextWidget(text: "Email Address"),
+                  UIHelper.verticalSpace(8.h),
                   CustomFormField(
                     controller: _emailController,
                     fillColor: AppColor.cFFFFFF,
-                    hintText: "Email address",
+                    hintText: "Email address ",
                     textInputAction: TextInputAction.next,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -80,6 +83,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                   UIHelper.verticalSpace(20.h),
+                  RequirTextWidget(text: "Password"),
+                  UIHelper.verticalSpace(8.h),
                   Consumer<AuthProvider>(
                     builder: (context, provider, child) {
                       return CustomFormField(
