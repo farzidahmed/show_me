@@ -29,10 +29,13 @@ import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_search_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/features/home/model/search_trip_response.dart';
+import 'package:claradonaldson_app/features/privecy_policy/data/rx_privacy_policy/rx.dart';
+import 'package:claradonaldson_app/features/privecy_policy/model/privacy_policy_response.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
+import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_add_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_edit_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
@@ -262,4 +265,12 @@ BookingAddDocumentsRx bookingAddDocumentsRx = BookingAddDocumentsRx(
 SocialLoginRx socialLoginRx = SocialLoginRx(
   empty: LoginResponse(),
   dataFetcher: BehaviorSubject<LoginResponse>(),
+);
+PrivecyPolicyRx privecyPolicyRx = PrivecyPolicyRx(
+  empty: PrivecyPolicyResponse(),
+  dataFetcher: BehaviorSubject<PrivecyPolicyResponse>(),
+);
+TermsAndConditionRx termsAndConditionRx = TermsAndConditionRx(
+  empty: PrivecyPolicyResponse(),
+  dataFetcher: BehaviorSubject<PrivecyPolicyResponse>(),
 );

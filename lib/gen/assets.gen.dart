@@ -25,6 +25,12 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/ExpensesSecond.svg
+  String get expensesSecond => 'assets/icons/ExpensesSecond.svg';
+
+  /// File path: assets/icons/ToDoSecond.svg
+  String get toDoSecond => 'assets/icons/ToDoSecond.svg';
+
   /// File path: assets/icons/albums_icon (2).svg
   String get albumsIcon2 => 'assets/icons/albums_icon (2).svg';
 
@@ -177,6 +183,8 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<String> get values => [
+        expensesSecond,
+        toDoSecond,
         albumsIcon2,
         arrowDown,
         arrowLeft,

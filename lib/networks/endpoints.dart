@@ -102,6 +102,8 @@ final class EndPoints {
   //social login
   
   static String socialLogin() => "socialauth/google/";
-
+  // privacy policy
+  static String privacyPolicy() => "core/privacy/";
+  static String termsAndCondition() => "core/terms/";
 
 }
