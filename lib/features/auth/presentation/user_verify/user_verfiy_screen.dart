@@ -75,6 +75,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     }
                     return null;
                   },
+
                   length: 6,
                   mainAxisAlignment: MainAxisAlignment.center,
                   hapticFeedbackType: HapticFeedbackType.lightImpact,
@@ -93,7 +94,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                         margin: EdgeInsets.only(bottom: 20.h),
                         width: 16.w,
                         height: 2.h,
-                        color: AppColor.cFFFFFF,
+                        color: AppColor.primaryCOlor,
                       ),
                     ],
                   ),
