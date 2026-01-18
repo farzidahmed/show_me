@@ -55,6 +55,7 @@ final class EndPoints {
 
   //Expense
   static String expenselist() => "home/trips/";
+  static String calender(String date) => "home/bookings/?date=$date";
 
   // invite member
   static String inviteMember(int id) => "home/trip/$id/invite/";

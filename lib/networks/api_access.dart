@@ -19,6 +19,8 @@ import 'package:claradonaldson_app/features/auth/data/user_verify/rx_user_verify
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
 import 'package:claradonaldson_app/features/booking_details/data/rx_booking_add_document/rx.dart';
 import 'package:claradonaldson_app/features/booking_details/data/rx_edit_booking/rx.dart';
+import 'package:claradonaldson_app/features/calender/data/rx_get_trip/rx.dart';
+import 'package:claradonaldson_app/features/calender/model/calender_response.dart';
 import 'package:claradonaldson_app/features/change_password/data/rx_change_password/rx.dart';
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/group_chat/data/rx_chat_retrip_api/rx.dart';
@@ -274,4 +276,8 @@ PrivecyPolicyRx privecyPolicyRx = PrivecyPolicyRx(
 TermsAndConditionRx termsAndConditionRx = TermsAndConditionRx(
   empty: TermsAndCondition(),
   dataFetcher: BehaviorSubject<TermsAndCondition>(),
+);
+CalenderListRx calenderListRx = CalenderListRx(
+  empty: CalenderResponse(),
+  dataFetcher: BehaviorSubject<CalenderResponse>(),
 );
