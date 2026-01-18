@@ -57,10 +57,13 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
               formatButtonVisible: false, // 👈 "2 weeks" remove
               titleCentered: true,
             ),
+            startingDayOfWeek: StartingDayOfWeek.monday,
             // daysOfWeekStyle: const DaysOfWeekStyle(
             //   weekdayStyle: TextStyle(color: Colors.grey),
             //   weekendStyle: TextStyle(color: Colors.grey),
             // ),
+
+            
             calendarStyle: CalendarStyle(
               tableBorder: TableBorder.all(color: Colors.transparent),
               cellMargin: EdgeInsets.zero,
