@@ -62,6 +62,8 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
             //   weekdayStyle: TextStyle(color: Colors.grey),
             //   weekendStyle: TextStyle(color: Colors.grey),
             // ),
+
+            
             calendarStyle: CalendarStyle(
               tableBorder: TableBorder.all(color: Colors.transparent),
               cellMargin: EdgeInsets.zero,
