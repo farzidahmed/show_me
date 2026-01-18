@@ -133,14 +133,44 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   UIHelper.verticalSpace(80.h),
                   CustomButton(
-                    onTap: () {
-                      // try {
+                    onTap: () async {
+                      if (!_formKey.currentState!.validate()) return;
 
-                      // } catch (e) {
-                      //   ToastUtil.showLongToast("Api failed");
-                      // }
-                      if (_formKey.currentState!.validate()) {
-                        _isLoading ? null : _handleLogin();
+                      setState(() {
+                        _isLoading = true;
+                      });
+
+
+                      try {
+                        final success =
+                            await loginRx
+                                .login(
+                                  email: _emailController.text,
+                                  password: _passwordController.text,
+                                )
+                                .waitingForSucess();
+
+                        if (success && mounted) {
+                          NavigationService.navigateToReplacementUntil(
+                            Routes.navigationScreen,
+                          );
+                        }
+                      } catch (e) {
+                        debugPrint('Login error: $e');
+
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Invalid email or password"),
+                            ),
+                          );
+                        }
+                      } finally {
+                        if (mounted) {
+                          setState(() {
+                            _isLoading = false;
+                          });
+                        }
                       }
                     },
                     btnName: _isLoading ? "Loading..." : "Log In",

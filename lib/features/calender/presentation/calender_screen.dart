@@ -1,10 +1,8 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
+import 'package:claradonaldson_app/features/calender/model/calender_response.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
-import 'package:claradonaldson_app/helpers/all_routes.dart';
-import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -20,47 +18,47 @@ class CalenderScreen extends StatefulWidget {
 
 class _CalenderScreenState extends State<CalenderScreen> {
   DateTime focusedDay = DateTime.now();
-  DateTime? selectedDay;
   DateTime? _selectedDay;
-  DateTime? _rangeStartDay;
-  DateTime? _rangeEndDay;
 
-  final Map<DateTime, List<String>> events = {
-    DateTime(2024, 7, 15): ["Santorini Trip"],
-    DateTime(2024, 7, 16): ["Santorini Trip"],
-    DateTime(2024, 7, 17): ["Santorini Trip"],
-    DateTime(2024, 7, 18): ["Santorini Trip"],
-    DateTime(2024, 7, 19): ["Santorini Trip"],
-    DateTime(2024, 7, 20): ["Santorini Trip"],
-  };
+  /// API bookings grouped by date
+  Map<DateTime, List<Datum>> _bookingEvents = {};
 
-  List<String> _eventsForDay(DateTime day) {
+  @override
+  void initState() {
+    super.initState();
+    calenderListRx.calender(date: "2026-01-18");
+  }
+
+  /// group API bookings by date
+  Map<DateTime, List<Datum>> _groupBookingsByDate(List<Datum> bookings) {
+    final Map<DateTime, List<Datum>> data = {};
+
+    for (final booking in bookings) {
+      if (booking.date == null) continue;
+
+      final key = DateTime(
+        booking.date!.year,
+        booking.date!.month,
+        booking.date!.day,
+      );
+
+      data.putIfAbsent(key, () => []);
+      data[key]!.add(booking);
+    }
+    return data;
+  }
+
+  /// bookings for selected day
+  List<Datum> _getBookingsForDay(DateTime day) {
     final key = DateTime(day.year, day.month, day.day);
-    return events[key] ?? [];
+    return _bookingEvents[key] ?? [];
   }
 
   void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
-    if (!isSameDay(_selectedDay, selectedDay)) {
-      setState(() {
-        _selectedDay = selectedDay;
-        this.focusedDay = focusedDay;
-      });
-    }
-  }
-
-  void _onRangeSelecte(DateTime? start, DateTime? end, DateTime focous) {
     setState(() {
-      _selectedDay = null;
-      focusedDay = focous;
-      _rangeStartDay = start;
-      _rangeEndDay = end;
+      _selectedDay = selectedDay;
+      this.focusedDay = focusedDay;
     });
-  }
-
-  bool _isWithinRange(DateTime day) {
-    if (_rangeStartDay == null || _rangeEndDay == null) return false;
-    return day.isAfter(_rangeStartDay!.subtract(const Duration(days: 1))) &&
-        day.isBefore(_rangeEndDay!.add(const Duration(days: 1)));
   }
 
   @override
@@ -81,120 +79,100 @@ class _CalenderScreenState extends State<CalenderScreen> {
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: StreamBuilder(
-          stream: getBookingRx.getBookingStream,
-          builder: (context, snapShot) {
-            if (snapShot.connectionState == ConnectionState.waiting) {
+          stream: calenderListRx.getTripDetailsStream,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(
                 child: CircularProgressIndicator(color: AppColor.c2C57AA),
               );
-            } else if (snapShot.hasData) {
-              BookingResponse response = snapShot.data;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// -------- CALENDAR UI ----------
-                  Container(
-                    height: 400.h,
-                    padding: EdgeInsets.all(24.sp),
-                    decoration: BoxDecoration(
-                      color: AppColor.cFFFFFF,
-                      borderRadius: BorderRadius.circular(14.r),
+            }
+
+            if (!snapshot.hasData) {
+              return const SizedBox.shrink();
+            }
+
+            CalenderResponse response = snapshot.data;
+            _bookingEvents = _groupBookingsByDate(response.data ?? []);
+
+            final selectedBookings =
+                _selectedDay == null ? [] : _getBookingsForDay(_selectedDay!);
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// -------- CALENDAR ----------
+                Container(
+                  height: 400.h,
+                  padding: EdgeInsets.all(24.sp),
+                  decoration: BoxDecoration(
+                    color: AppColor.cFFFFFF,
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  child: TableCalendar(
+                    firstDay: DateTime.utc(2020, 1, 1),
+                    lastDay: DateTime.utc(2030, 12, 31),
+                    focusedDay: focusedDay,
+                    selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
+                    startingDayOfWeek: StartingDayOfWeek.monday,
+                    calendarFormat: CalendarFormat.month,
+                    onDaySelected: _onDaySelected,
+
+                    /// 🔴 DOT will show automatically
+                    eventLoader: (day) {
+                      final key = DateTime(day.year, day.month, day.day);
+                      return _bookingEvents[key] ?? [];
+                    },
+
+                    headerStyle: HeaderStyle(
+                      titleCentered: true,
+                      formatButtonVisible: false,
+                      titleTextStyle: TextStyle(
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.c1A1A1A,
+                      ),
                     ),
-                    child: TableCalendar(
-                      firstDay: DateTime.utc(2020, 1, 1),
-                      lastDay: DateTime.utc(2030, 12, 31),
-                      focusedDay: focusedDay,
-                      selectedDayPredicate:
-                          (day) => isSameDay(day, _selectedDay),
-                      eventLoader: _eventsForDay,
-                      startingDayOfWeek: StartingDayOfWeek.monday,
-                      calendarFormat: CalendarFormat.month,
-                      rangeStartDay: _rangeStartDay,
-                      rangeEndDay: _rangeEndDay,
-                      onRangeSelected: _onRangeSelecte,
-                      rangeSelectionMode: RangeSelectionMode.toggledOn,
-                      onDaySelected: _onDaySelected,
-                      headerStyle: HeaderStyle(
-                        titleCentered: true,
-                        formatButtonVisible: false,
-                        titleTextStyle: TextStyle(
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.c1A1A1A,
-                        ),
-                        leftChevronVisible: true,
-                        rightChevronVisible: true,
+
+                    daysOfWeekStyle: DaysOfWeekStyle(
+                      weekdayStyle: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.c454F5B,
                       ),
-
-                      daysOfWeekStyle: DaysOfWeekStyle(
-                        weekdayStyle: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.c454F5B,
-                        ),
-                        weekendStyle: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.c2C57AA,
-                        ),
+                      weekendStyle: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.c2C57AA,
                       ),
+                    ),
 
-                      calendarStyle: CalendarStyle(
-                        todayDecoration: BoxDecoration(
-                          color: Colors.transparent,
-                          shape: BoxShape.circle,
-                        ),
-                        selectedDecoration: BoxDecoration(
-                          color: Colors.transparent,
-                          shape: BoxShape.rectangle,
-                        ),
-                        selectedTextStyle: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    calendarStyle: CalendarStyle(
+                      todayDecoration: const BoxDecoration(
+                        color: Colors.transparent,
+                        shape: BoxShape.circle,
                       ),
-                      calendarBuilders: CalendarBuilders(
-                        markerBuilder: (context, date, events) {
-                          if (!_isWithinRange(date)) return null;
-
-                          final isStart = isSameDay(date, _rangeStartDay);
-                          final isEnd = isSameDay(date, _rangeEndDay);
-
-                          return Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Container(
-                              //  margin: const EdgeInsets.symmetric(horizontal: 2),
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                color: Colors.blue.shade50,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(isStart ? 8 : 0),
-                                  bottomLeft: Radius.circular(isStart ? 8 : 0),
-                                  topRight: Radius.circular(isEnd ? 8 : 0),
-                                  bottomRight: Radius.circular(isEnd ? 8 : 0),
-                                ),
-                              ),
-                              child: const Text(
-                                'Santorini Trip',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 6,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.blue,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
+                      todayTextStyle: const TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      selectedDecoration: const BoxDecoration(
+                        color: Colors.transparent,
+                        shape: BoxShape.rectangle,
+                      ),
+                      selectedTextStyle: const TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
+                ),
 
-                  /// -------- TRIP LIST ----------
-                  UIHelper.verticalSpace(24.h),
+                /// -------- BOOKINGS LIST ----------
+                UIHelper.verticalSpace(24.h),
+
+                if (_selectedDay != null && selectedBookings.isNotEmpty) ...[
                   Text(
-                    "Tuesday, June 20",
+                    selectedBookings.first.dateFormatted ?? '',
                     style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -204,26 +182,34 @@ class _CalenderScreenState extends State<CalenderScreen> {
                   ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 3,
+                    itemCount: selectedBookings.length,
                     itemBuilder: (context, index) {
+                      final booking = selectedBookings[index];
+
                       return CustomBookingCardTileWidget(
-                        title: "Flight to Athens",
-                        time: "6:30 AM - 2:15 PM",
-                        confirmation: "Confirmation: ABC123",
+                        title: booking.bookingName ?? '',
+                        time:
+                            '${booking.startTimeFormatted} - ${booking.endTimeFormatted}',
+                        confirmation:
+                            'Confirmation: ${booking.confirmationNumber}',
                         iconPath: Assets.icons.planIcon,
                         onTap: () {
-                          NavigationService.navigateTo(
-                            Routes.bookingCardDetailsScreen,
-                          );
+                          // NavigationService.navigateTo(
+                          //   Routes.bookingCardDetailsScreen,
+                          //   arguments: booking,
+                          // );
                         },
                       );
                     },
                   ),
+                ] else if (_selectedDay != null) ...[
+                  Text(
+                    'No bookings for this date',
+                    style: TextFontStyle.headline12w400c6C757DsfPro,
+                  ),
                 ],
-              );
-            } else {
-              return SizedBox.shrink();
-            }
+              ],
+            );
           },
         ),
       ),
