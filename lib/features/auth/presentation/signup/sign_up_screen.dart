@@ -276,7 +276,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {
-                                  NavigationService.goBack();
+                                  NavigationService.goBack;
                                 },
                           text: " Log In",
                           style: TextFontStyle.headline16w400c52595FsfPro

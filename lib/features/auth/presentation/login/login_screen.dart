@@ -118,19 +118,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       );
                     },
                   ),
-                  // UIHelper.verticalSpace(16.h),
-                  // GestureDetector(
-                  //   onTap: () {
-                  //     NavigationService.navigateTo(Routes.forgetPasswordScreen);
-                  //   },
-                  //   child: Align(
-                  //     alignment: Alignment.centerRight,
-                  //     child: Text(
-                  //       "Forget Password ?",
-                  //       style: TextFontStyle.headline16w500C9A9A9AsfPro,
-                  //     ),
-                  //   ),
-                  // ),
+                  UIHelper.verticalSpace(16.h),
+                  GestureDetector(
+                    onTap: () {
+                      NavigationService.navigateTo(Routes.forgetPasswordScreen);
+                    },
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        "Forget Password ?",
+                        style: TextFontStyle.headline16w500C9A9A9AsfPro,
+                      ),
+                    ),
+                  ),
                   UIHelper.verticalSpace(80.h),
                   CustomButton(
                     onTap: () {
