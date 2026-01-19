@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:claradonaldson_app/common/apple_style_calendar.dart';
@@ -502,7 +503,8 @@ void showEditExpense({
   );
 }
 
-void showAddDocuments({required BuildContext context, }) {
+void showAddDocuments({required BuildContext context, required int id }) {
+  log("Memberid>>>>>>>>>>>>>$id");
   showDialog(
     context: context,
 
@@ -516,7 +518,7 @@ void showAddDocuments({required BuildContext context, }) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomAddDocumentsWidget(),
+          child: CustomAddDocumentsWidget(id:id ,),
         ),
   );
 }

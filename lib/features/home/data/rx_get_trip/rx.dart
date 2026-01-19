@@ -53,7 +53,7 @@ final class GetTripRx extends RxResponseInt<GetTripResponse> {
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
       } else {
-        ToastUtil.showSuccessMessage(error.response!.data["message"]);
+        ToastUtil.showLongToast(error.response!.data["message"]);
       }
     }
     log(error.toString());

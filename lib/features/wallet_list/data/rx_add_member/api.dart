@@ -12,12 +12,12 @@ final class AddPersonApi {
   static AddPersonApi get instance => _singleton;
 
   Future<Map> addMember({
-    required String userId,
+    required String name,
 
   }) async {
     try {
       Map data = {
-        "user_id": userId,
+        "name": name,
 
       };
 

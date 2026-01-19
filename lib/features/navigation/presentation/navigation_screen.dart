@@ -36,9 +36,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
     // );
     getProfileRx.getProfile();
     getExpenseRx.getExpense();
-    getdocumentsRx.getDocuments();
-    getMembersRx.getMembers();
-  //  getBookingRx.getBooking(id: id)
+    //  getdocumentsRx.getDocuments();
+    getPersonRx.getPerson();
+    //  getBookingRx.getBooking(id: id)
     super.initState();
   }
 

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -7,15 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomAddDocumentsContainerWidget extends StatelessWidget {
-  const CustomAddDocumentsContainerWidget({
-    super.key,
-  });
+  final int id;
+  const CustomAddDocumentsContainerWidget({super.key, required this.id});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showAddDocuments(context: context,);
+        log("Memberid>>>>>>>>>>>>>$id");
+        showAddDocuments(context: context, id: id);
       },
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14.r),
@@ -45,17 +47,17 @@ class CustomAddDocumentsContainerWidget extends StatelessWidget {
                 UIHelper.verticalSpace(8.h),
                 Text(
                   "Add Document",
-                  style: TextFontStyle.headline16w500C9A9A9AsfPro
-                      .copyWith(color: AppColor.c1A1A1A),
+                  style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
                 ),
                 UIHelper.verticalSpace(16.h),
                 Text(
                   "Upload passports, visas, insurance, or other travel documents",
-                  style: TextFontStyle.headline14w400c3D4040sfPro
-                      .copyWith(
-                        fontWeight: FontWeight.w200,
-                        color: AppColor.c6C757D,
-                      ),
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    fontWeight: FontWeight.w200,
+                    color: AppColor.c6C757D,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ],

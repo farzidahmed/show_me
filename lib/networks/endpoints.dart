@@ -79,11 +79,11 @@ final class EndPoints {
   static String editTodo(int id) => "todos/$id/";
 
   //wallet
-  static String addDocuments() => "wallet/";
+  static String addDocuments(int id) => "wallet/folder/$id/documents/create/";
   static String editDocuments(int id) => "wallet/$id/";
-  static String getDocuments() => "wallet/";
+  static String getDocuments(int id) => "wallet/folder/$id/documents/";
   static String getMemnbers() => "wallet/members/";
-  static String addMember() => "wallet/add-member/";
+  static String addMember() => "wallet/folders/create/";
   static String deleteDocuments(int id) => "wallet/$id/";
   static String deleteMembers(String id) => "wallet/members/$id/";
   static String searchDocments(String searchQuery) =>
@@ -106,5 +106,6 @@ final class EndPoints {
   // privacy policy
   static String privacyPolicy() => "core/privacy/";
   static String termsAndCondition() => "core/terms/";
+  static String getPerson() => "wallet/folders/";
 
 }

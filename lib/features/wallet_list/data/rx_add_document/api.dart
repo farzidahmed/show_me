@@ -19,6 +19,7 @@ final class AddDocumentsApi {
     required String expiryDate,
     required String notes,
     required String location,
+    required int id,
     File? file
   }) async {
     try {
@@ -36,7 +37,7 @@ final class AddDocumentsApi {
           MapEntry('file', await MultipartFile.fromFile(file.path)),
         );
       }
-      Response response = await postHttp(EndPoints.addDocuments(), data);
+      Response response = await postHttp(EndPoints.addDocuments(id), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(json.encode(response.data));
