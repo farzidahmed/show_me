@@ -19,9 +19,9 @@ final class GetdocumentsRx extends RxResponseInt<DocumentsResponse> {
   ValueStream get getTripDetailsStream => dataFetcher.stream;
   final api = GetdocumentsApi.instance;
 
-  Future<bool> getDocuments() async {
+  Future<bool> getDocuments({required int id}) async {
     try {
-      final data = await api.getDocuments();
+      final data = await api.getDocuments(id:id );
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

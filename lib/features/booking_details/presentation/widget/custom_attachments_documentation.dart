@@ -367,7 +367,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                              getdocumentsRx.getDocuments();
+                        //      getdocumentsRx.getDocuments();
                               NavigationService.goBack;
                               ToastUtil.showLongToast(
                                 "Documents added successfully",

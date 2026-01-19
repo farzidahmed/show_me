@@ -26,6 +26,7 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
     required String expiryDate,
     required String notes,
     required String location,
+    required int id,
     File? file,
   }) async {
     try {
@@ -36,7 +37,7 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
         expiryDate: expiryDate,
         notes: notes,
         location: location,
-        file: file,
+        file: file, id: id,
       );
       handleSuccessWithReturn(data);
       return true;
@@ -53,7 +54,7 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
       } else {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
+        ToastUtil.showLongToast(error.response!.data["message"]);
       }
     }
     log(error.toString());

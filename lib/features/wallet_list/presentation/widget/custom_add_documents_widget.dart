@@ -20,7 +20,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 class CustomAddDocumentsWidget extends StatefulWidget {
-  const CustomAddDocumentsWidget({super.key});
+  final int id;
+  const CustomAddDocumentsWidget({super.key, required this.id});
 
   @override
   State<CustomAddDocumentsWidget> createState() =>
@@ -353,6 +354,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
+                      log("Memberid>>>>>>>>>>>>>${widget.id}");
                       addDocumentsRx
                           .addDocumemts(
                             title: _tripNameController.text,
@@ -362,11 +364,12 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                             notes: _descriptionController.text,
                             location: _locationController.text,
                             file: _file,
+                            id: widget.id,
                           )
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                              getdocumentsRx.getDocuments();
+                              // getdocumentsRx.getDocuments();
                               NavigationService.goBack;
                               ToastUtil.showLongToast(
                                 "Documents added successfully",

@@ -1,8 +1,8 @@
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/members_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/person_docs_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/person_response_wallet.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_documents_contianer_widget.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_seleted_person_widget.dart';
@@ -27,16 +27,18 @@ class WalletListScreen extends StatefulWidget {
 class _WalletListScreenState extends State<WalletListScreen> {
   final TextEditingController _searchController = TextEditingController();
   bool _isSearching = false;
-  
 
   @override
   void initState() {
     super.initState();
-    getdocumentsRx.getDocuments();
-
-    getMembersRx.getMembers(); // Normal list load
+    // getdocumentsRx.getDocuments();
+    getPersonRx.getPerson();
+    // getdocumentsPersonRx.getDocuments(
+    //   id: selectedPersonId ?? 0,
+    // ); // Normal list load
   }
 
+  int? selectedPersonId;
   @override
   void dispose() {
     _searchController.dispose();
@@ -97,12 +99,12 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 ),
                 Expanded(
                   child: StreamBuilder(
-                    stream: getMembersRx.getMembersStream,
+                    stream: getPersonRx.getTripDetailsStream,
                     builder: (context, snapShot) {
                       if (snapShot.connectionState == ConnectionState.waiting) {
                         return SizedBox.shrink();
                       } else if (snapShot.hasData) {
-                        MembersResponse response = snapShot.data;
+                        PersonResponseWallet response = snapShot.data;
                         return SizedBox(
                           height: 60.h,
                           child: ListView.builder(
@@ -116,7 +118,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                               return Padding(
                                 padding: EdgeInsets.only(right: 12.w),
                                 child: CustomSeletedPersonWidget(
-                                  title: data?.fullName ?? "",
+                                  title: data?.name ?? "",
                                   bg:
                                       isSelected
                                           ? AppColor.c2C3E50
@@ -129,11 +131,15 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                       isSelected
                                           ? AppColor.cFFFFFF
                                           : AppColor.c1A1A1A,
-                                  charecter: data?.firstNameInitial ?? "",
+                                  charecter: data?.firstWord ?? "",
                                   onTap: () {
                                     setState(() {
                                       selectedIndex = index;
+                                      selectedPersonId = data?.id ?? 0;
                                     });
+                                    getdocumentsPersonRx.getDocuments(
+                                      id: data?.id ?? 0,
+                                    );
                                   },
                                   onLongPress: () {
                                     showMemberDialog(
@@ -149,7 +155,9 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                       },
                                       yesTap: () {
                                         deleteMembersRx
-                                            .deleteMembers(id: data?.id ?? "")
+                                            .deleteMembers(
+                                              id: data?.id.toString() ?? "",
+                                            )
                                             .waitingForSucess()
                                             .then((success) {
                                               if (success) {
@@ -181,11 +189,33 @@ class _WalletListScreenState extends State<WalletListScreen> {
 
             // ✅ SEARCH LIST OR NORMAL LIST
             _isSearching ? _searchList() : _allDocumentsList(),
-
             UIHelper.verticalSpace(16.h),
 
             // ✅ ADD DOCUMENT BUTTON
-            CustomAddDocumentsContainerWidget(),
+
+            // ✅ ADD DOCUMENT BUTTON - Only show if members exist
+            StreamBuilder(
+              stream: getPersonRx.getTripDetailsStream,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  PersonResponseWallet response = snapshot.data;
+                  final bool hasMembers =
+                      response.data != null && response.data!.isNotEmpty;
+
+                  return Opacity(
+                    opacity: hasMembers ? 1.0 : 0.4, // dim if no members
+                    child: IgnorePointer(
+                      ignoring: !hasMembers, // disable click if no members
+                      child: CustomAddDocumentsContainerWidget(
+                        id: selectedPersonId ?? 0,
+                      ),
+                    ),
+                  );
+                } else {
+                  return SizedBox.shrink(); // hide button if no data yet
+                }
+              },
+            ),
           ],
         ),
       ),
@@ -246,7 +276,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       .then((success) {
                         if (success) {
                           ToastUtil.showLongToast("Deleted Documents");
-                          getdocumentsRx.getDocuments();
+                          // getdocumentsRx.getDocuments();
                           _onSearchChanged(_searchController.text);
                         }
                       });
@@ -264,12 +294,12 @@ class _WalletListScreenState extends State<WalletListScreen> {
   // ✅ NORMAL DOCUMENTS LIST
   Widget _allDocumentsList() {
     return StreamBuilder(
-      stream: getdocumentsRx.getTripDetailsStream,
+      stream: getdocumentsPersonRx.getTripDetailsStream,
       builder: (context, snapShot) {
         if (snapShot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         } else if (snapShot.hasData) {
-          DocumentsResponse response = snapShot.data;
+          PersonDocsResponse response = snapShot.data;
 
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
@@ -306,7 +336,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       .then((success) {
                         if (success) {
                           ToastUtil.showLongToast("Deleted Documents");
-                          getdocumentsRx.getDocuments();
+                          //  getdocumentsRx.getDocuments();
                           _onSearchChanged(_searchController.text);
                         }
                       });

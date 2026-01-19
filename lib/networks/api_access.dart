@@ -68,12 +68,16 @@ import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_remove/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_edit_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents_person/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_get_members/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_person/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_search_ducoments/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_search_memeber/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/member_search_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/members_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/person_docs_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/person_response_wallet.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/search_documents_response.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -249,14 +253,8 @@ DeleteTodoRx deleteTodoRx = DeleteTodoRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );
-ResendRx resendRx = ResendRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
-);
-TokenRx tokenRx = TokenRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
-);
+ResendRx resendRx = ResendRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+TokenRx tokenRx = TokenRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
 AccessMemberRx accessMemberRx = AccessMemberRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
@@ -280,4 +278,12 @@ TermsAndConditionRx termsAndConditionRx = TermsAndConditionRx(
 CalenderListRx calenderListRx = CalenderListRx(
   empty: CalenderResponse(),
   dataFetcher: BehaviorSubject<CalenderResponse>(),
+);
+GetPersonRx getPersonRx = GetPersonRx(
+  empty: PersonResponseWallet(),
+  dataFetcher: BehaviorSubject<PersonResponseWallet>(),
+);
+GetdocumentsPersonRx getdocumentsPersonRx = GetdocumentsPersonRx(
+  empty: PersonDocsResponse(),
+  dataFetcher: BehaviorSubject<PersonDocsResponse>(),
 );

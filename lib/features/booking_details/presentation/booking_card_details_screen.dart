@@ -36,7 +36,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
   @override
   void initState() {
     getBookingDetailsRx.getBooking(id: widget.id);
-    getdocumentsRx.getDocuments();
+  //  getdocumentsRx.getDocuments();
     super.initState();
   }
 

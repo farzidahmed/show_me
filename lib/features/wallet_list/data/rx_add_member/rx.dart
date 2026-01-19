@@ -16,9 +16,9 @@ final class AddPersonRx extends RxResponseInt<Map> {
 
   ValueStream get getFileData => dataFetcher.stream;
 
-  Future<bool> addMember({required String userId}) async {
+  Future<bool> addMember({required String name}) async {
     try {
-      final data = await api.addMember(userId: userId);
+      final data = await api.addMember(name: name);
       handleSuccessWithReturn(data);
       // otp = data['data']['otp'].toString();
       // log(" otp>>>>>>>>>>>>>>>>>>>>>>>> $otp");

@@ -13,9 +13,9 @@ final class GetdocumentsApi {
 
   static GetdocumentsApi get instance => _singleton;
 
-  Future<DocumentsResponse> getDocuments() async {
+  Future<DocumentsResponse> getDocuments({required int id}) async {
     try {
-      Response response = await getHttp(EndPoints.getDocuments());
+      Response response = await getHttp(EndPoints.getDocuments(id));
       if (response.statusCode == 200) {
         final data = DocumentsResponse.fromRawJson(json.encode(response.data));
         return data;
