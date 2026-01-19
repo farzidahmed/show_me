@@ -195,10 +195,12 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                           )
                           .waitingForSucess()
                           .then((success) {
-                            NavigationService.navigateToWithArgs(
-                              Routes.confirmScreen,
-                              {"nameText": widget.name},
-                            );
+                            if (success) {
+                              NavigationService.navigateToWithArgs(
+                                Routes.confirmScreen,
+                                {"nameText": widget.name},
+                              );
+                            }
                           });
                     }
                   },

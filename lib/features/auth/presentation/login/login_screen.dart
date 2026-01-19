@@ -140,7 +140,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         _isLoading = true;
                       });
 
-
                       try {
                         final success =
                             await loginRx
