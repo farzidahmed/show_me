@@ -171,9 +171,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                                     .waitingForSucess()
                                     .then((success) {
                                       if (success) {
-                                        ToastUtil.showSuccessMessage(
-                                          "Resend Otp",
-                                        );
+                                        ToastUtil.showLongToast("Resend Otp");
                                         log("Api call hobe");
                                       }
                                     });
