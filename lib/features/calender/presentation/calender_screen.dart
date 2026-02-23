@@ -1,8 +1,12 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/calender/model/calender_response.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -22,11 +26,15 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   /// API bookings grouped by date
   Map<DateTime, List<Datum>> _bookingEvents = {};
+  String getSelectedDayString() {
+    if (_selectedDay == null) return "";
+    return "${_selectedDay!.year}-${_selectedDay!.month.toString().padLeft(2, '0')}-${_selectedDay!.day.toString().padLeft(2, '0')}";
+  }
 
   @override
   void initState() {
     super.initState();
-    calenderListRx.calender(date: "2026-01-18");
+    calenderListRx.calender(date: getSelectedDayString());
   }
 
   /// group API bookings by date
@@ -102,7 +110,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
               children: [
                 /// -------- CALENDAR ----------
                 Container(
-                  height: 400.h,
+                  height: 380.h,
                   padding: EdgeInsets.all(24.sp),
                   decoration: BoxDecoration(
                     color: AppColor.cFFFFFF,
@@ -194,10 +202,16 @@ class _CalenderScreenState extends State<CalenderScreen> {
                             'Confirmation: ${booking.confirmationNumber}',
                         iconPath: Assets.icons.planIcon,
                         onTap: () {
-                          // NavigationService.navigateTo(
-                          //   Routes.bookingCardDetailsScreen,
-                          //   arguments: booking,
-                          // );
+                          log("booking title :${booking.bookingName}");
+                          log("booking id :${booking.id}");
+
+                          NavigationService.navigateToWithArgs(
+                            Routes.bookingCardDetailsScreen,
+                            {
+                              'titile': booking.bookingName ?? "",
+                              'id': booking.id,
+                            },
+                          );
                         },
                       );
                     },
