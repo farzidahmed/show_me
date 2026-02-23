@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_balance_response.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -71,10 +72,15 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                       // Icons( icons.info_outline, color: AppColor.cC4CDD5, size: 16.w),
                     ],
                   ),
-                  Icon(
-                    Icons.info_outline_rounded,
-                    color: AppColor.c1A1A1A,
-                    size: 32..w,
+                  GestureDetector(
+                    onTap: () {
+                      showInfoDialog(context);
+                    },
+                    child: Icon(
+                      Icons.info_outline_rounded,
+                      color: AppColor.c1A1A1A,
+                      size: 32..w,
+                    ),
                   ),
                 ],
               ),
@@ -137,7 +143,7 @@ class CustomBalanceRattingWidget extends StatelessWidget {
           //  final user = users[index];
           return BalanceItem(
             name: user.userName ?? "",
-            amount: user.amount ?? 0,
+            amount: (double.tryParse(user.amount.toString()) ?? 0.0).toInt(),
             imageUrl: user.avatar ?? "",
           );
         },

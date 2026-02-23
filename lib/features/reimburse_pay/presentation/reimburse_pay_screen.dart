@@ -95,16 +95,51 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
             ),
             UIHelper.verticalSpace(36.h),
             Container(
+              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.h),
               decoration: BoxDecoration(
                 color: AppColor.cFFFFFF,
                 borderRadius: BorderRadius.circular(14.r),
                 border: Border.all(color: AppColor.cE2E5F0),
-              ),child: Row(
+              ),
+              child: Row(
                 children: [
-                  
+                  SvgPicture.asset(Assets.icons.okIcon, width: 28.w),
+                  Text(
+                    "Mark as already paid",
+                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
+                  ),
                 ],
               ),
-            )
+            ),
+            UIHelper.verticalSpace(36.h),
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.h),
+                decoration: BoxDecoration(
+                  color: AppColor.cFFFFFF,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(color: AppColor.cE2E5F0),
+                ),
+                child: Row(
+                  spacing: 12.w,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SvgPicture.asset(Assets.icons.applePay, width: 28.w),
+                    Expanded(
+                      child: Text(
+                        "Pay with Apple Pay",
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c1A1A1A),
+                      ),
+                    ),
+                    SvgPicture.asset(Assets.icons.arrowRightIcons, width: 20.w),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

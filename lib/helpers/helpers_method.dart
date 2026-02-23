@@ -503,7 +503,7 @@ void showEditExpense({
   );
 }
 
-void showAddDocuments({required BuildContext context, required int id }) {
+void showAddDocuments({required BuildContext context, required int id}) {
   log("Memberid>>>>>>>>>>>>>$id");
   showDialog(
     context: context,
@@ -518,7 +518,7 @@ void showAddDocuments({required BuildContext context, required int id }) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomAddDocumentsWidget(id:id ,),
+          child: CustomAddDocumentsWidget(id: id),
         ),
   );
 }
@@ -795,9 +795,10 @@ void showLoadingDialog(BuildContext context) {
   );
 }
 
-
-
-void showAttachnmentDocuments({required BuildContext context,required int id}) {
+void showAttachnmentDocuments({
+  required BuildContext context,
+  required int id,
+}) {
   showDialog(
     context: context,
 
@@ -811,7 +812,51 @@ void showAttachnmentDocuments({required BuildContext context,required int id}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomAttachmentsDocumentation(id: id,),
+          child: CustomAttachmentsDocumentation(id: id),
+        ),
+  );
+}
+
+void showInfoDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    builder:
+        (_) => Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(height: 10),
+                      Text(
+                        "Expense simplification is available only when all expenses are in the same currency.\n\n"
+                        "• If multiple currencies are used, simplification will apply separately within each currency group.\n"
+                        "• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.\n"
+                        "• Once all expenses are converted into a single currency, all expenses can be simplified together.",
+                        style: TextFontStyle.headline14w400c3D4040sfPro
+                            .copyWith(color: AppColor.c6C757D, height: 1.5),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 0,
+                right: 0,
+                child: IconButton(
+                  icon: Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
+            ],
+          ),
         ),
   );
 }

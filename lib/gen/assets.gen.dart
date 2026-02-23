@@ -34,6 +34,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/albums_icon (2).svg
   String get albumsIcon2 => 'assets/icons/albums_icon (2).svg';
 
+  /// File path: assets/icons/apple_pay.svg
+  String get applePay => 'assets/icons/apple_pay.svg';
+
   /// File path: assets/icons/arrow_down.svg
   String get arrowDown => 'assets/icons/arrow_down.svg';
 
@@ -127,6 +130,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/notification_icons.svg
   String get notificationIcons => 'assets/icons/notification_icons.svg';
 
+  /// File path: assets/icons/ok_icon.svg
+  String get okIcon => 'assets/icons/ok_icon.svg';
+
   /// File path: assets/icons/open_eye_icons.svg
   String get openEyeIcons => 'assets/icons/open_eye_icons.svg';
 
@@ -186,6 +192,7 @@ class $AssetsIconsGen {
         expensesSecond,
         toDoSecond,
         albumsIcon2,
+        applePay,
         arrowDown,
         arrowLeft,
         arrowRightIcons,
@@ -217,6 +224,7 @@ class $AssetsIconsGen {
         mapsIcons,
         menuIcon,
         notificationIcons,
+        okIcon,
         openEyeIcons,
         pass,
         passIcon,

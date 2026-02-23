@@ -25,22 +25,36 @@ final class DioSingleton {
     dio = Dio(options)..interceptors.add(Logger());
   }
 
-  void update(String auth) {
-    if (kDebugMode) {
-      print("Dio update");
-    }
+  // void update(String auth) {
+  //   if (kDebugMode) {
+  //     print("Dio update");
+  //   }
 
+  //   BaseOptions options = BaseOptions(
+  //     baseUrl: url,
+  //     responseType: ResponseType.json,
+  //     headers: {
+  //       NetworkConstants.ACCEPT: NetworkConstants.ACCEPT_TYPE,
+  //       if (appData.read(kKeyIsLoggedIn))
+  //         NetworkConstants.AUTHORIZATION: "Bearer $auth",
+  //     },
+  //     connectTimeout: const Duration(milliseconds: 100000),
+  //     receiveTimeout: const Duration(milliseconds: 100000),
+  //   );
+  //   dio = Dio(options)..interceptors.add(Logger());
+  // }
+  void update(String auth) {
     BaseOptions options = BaseOptions(
       baseUrl: url,
       responseType: ResponseType.json,
       headers: {
         NetworkConstants.ACCEPT: NetworkConstants.ACCEPT_TYPE,
-        if (appData.read(kKeyIsLoggedIn))
-          NetworkConstants.AUTHORIZATION: "Bearer $auth",
+        NetworkConstants.AUTHORIZATION: "Bearer $auth",
       },
       connectTimeout: const Duration(milliseconds: 100000),
       receiveTimeout: const Duration(milliseconds: 100000),
     );
+
     dio = Dio(options)..interceptors.add(Logger());
   }
 
@@ -54,7 +68,7 @@ final class DioSingleton {
       headers: {
         NetworkConstants.ACCEPT: NetworkConstants.ACCEPT_TYPE,
         NetworkConstants.AUTHORIZATION:
-            "Bearer ${appData.read(kKeyAccessToken)} ",
+            "Bearer ${appData.read(kKeyAccessToken)}",
       },
       connectTimeout: const Duration(milliseconds: 100000),
       receiveTimeout: const Duration(milliseconds: 100000),
