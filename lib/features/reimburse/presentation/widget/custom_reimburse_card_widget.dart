@@ -26,89 +26,93 @@ class ReimburseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 54.w),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12.r),
-              color: AppColor.cFFFFFF,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0x1E2C3E50),
-                  blurRadius: 4,
-                  offset: const Offset(0, 1),
-                  spreadRadius: 0,
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                CustomNetworkImage(
-                  borderRadius: 100.r,
-                  width: 48.h,
-                  height: 48.h,
-                  urls: imageUrl,
-                ),
-                UIHelper.verticalSpace(12.h),
-                RichText(
-                  text: TextSpan(
-                    text: "$textPrefix ",
-                    style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.c353535,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: personName,
-                        style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
-                          color: AppColor.c1A1A1A,
-                          fontWeight: FontWeight.w600,
-                        ),
+      child: SizedBox(
+        height: 240.h,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 54.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12.r),
+                color: AppColor.cFFFFFF,
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0x1E2C3E50),
+                    blurRadius: 4,
+                    offset: const Offset(0, 1),
+                    spreadRadius: 0,
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  CustomNetworkImage(
+                    borderRadius: 100.r,
+                    width: 48.h,
+                    height: 48.h,
+                    urls: imageUrl,
+                  ),
+                  UIHelper.verticalSpace(12.h),
+                  RichText(
+                    text: TextSpan(
+                      text: "$textPrefix ",
+                      style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: AppColor.c353535,
                       ),
-                    ],
+                      children: [
+                        TextSpan(
+                          text: personName,
+                          style: TextFontStyle.headline20w600c1A1A1AsfPro
+                              .copyWith(
+                                color: AppColor.c1A1A1A,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                UIHelper.verticalSpace(4.h),
-                Text(
-                  amount,
-                  style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
-                    fontWeight: FontWeight.w700,
+                  UIHelper.verticalSpace(4.h),
+                  Text(
+                    amount,
+                    style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Positioned(
-            top: 170.h,
-            left: 0,
-            right: 0,
-            child: Align(
-              alignment: Alignment.center,
-              child: InkWell(
-                onTap: onPressed,
-                borderRadius: BorderRadius.circular(14.r),
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 18.h,
-                    horizontal: 30.w,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColor.c2C3E50,
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                  child: Text(
-                    buttonText,
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.cFFFFFF,
+            Positioned(
+              top: 170.h,
+              left: 0,
+              right: 0,
+              child: Align(
+                alignment: Alignment.center,
+                child: InkWell(
+                  onTap: onPressed,
+                  borderRadius: BorderRadius.circular(14.r),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 18.h,
+                      horizontal: 30.w,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColor.c2C3E50,
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    child: Text(
+                      buttonText,
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.cFFFFFF,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

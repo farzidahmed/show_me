@@ -3,8 +3,6 @@ import 'dart:developer';
 import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/features/calender/data/rx_get_trip/api.dart';
 import 'package:claradonaldson_app/features/calender/model/calender_response.dart';
-import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/api.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';

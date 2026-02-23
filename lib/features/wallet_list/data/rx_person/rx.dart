@@ -1,10 +1,7 @@
 import 'dart:developer';
 
 import 'package:claradonaldson_app/constants/app_constants.dart';
-import 'package:claradonaldson_app/features/add_to_do_list/model/person_reponse.dart';
-import 'package:claradonaldson_app/features/wallet_list/data/rx_get_documents/api.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_person/api.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/person_response_wallet.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/di.dart';
