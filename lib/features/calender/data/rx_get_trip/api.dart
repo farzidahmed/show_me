@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:claradonaldson_app/features/calender/model/calender_response.dart';
-import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/networks/dio/dio.dart';
 import 'package:claradonaldson_app/networks/endpoints.dart';
 import 'package:claradonaldson_app/networks/exception_handler/data_source.dart';

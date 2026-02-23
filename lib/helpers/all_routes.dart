@@ -22,6 +22,7 @@ import 'package:claradonaldson_app/features/navigation/presentation/navigation_s
 import 'package:claradonaldson_app/features/notification/presentation/notification_screen.dart';
 import 'package:claradonaldson_app/features/privecy_policy/presentation/privecy_policy_screen.dart';
 import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
+import 'package:claradonaldson_app/features/reimburse_pay/presentation/reimburse_pay_screen.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/presentation/terms_and_condition_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/travel_expense_list_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
@@ -58,6 +59,7 @@ final class Routes {
   static const String groupChatScreen = '/groupChatScreen';
   static const String mapScreen = '/mapScreen';
   static const String walletListScreen = '/walletListScreen';
+  static const String reimbursePayScreen = '/reimbursePayScreen';
 }
 
 final class RouteGenerator {
@@ -292,6 +294,10 @@ final class RouteGenerator {
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: MapScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => MapScreen());
+      case Routes.reimbursePayScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: ReimbursePayScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => ReimbursePayScreen());
 
       default:
         return null;

@@ -6,6 +6,8 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/widget/custom_reimburse_card_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/reimburse_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -59,6 +61,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                 amount: "\$150.00",
                 buttonText: "Reimburse",
                 onPressed: () {
+                  NavigationService.navigateTo(Routes.reimbursePayScreen);
                   log("Reimburse button tapped!");
                 },
               ),
