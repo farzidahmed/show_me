@@ -57,11 +57,14 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-      return !appData.read(kKeyIsFirstTime)
-          ? OnboardingScreen()
-          : appData.read(kKeyIsLoggedIn)
+      return appData.read(kKeyIsLoggedIn)
           ? const NavigationScreen()
           : const LoginScreen();
+      // appData.read(kKeyIsFirstTime)
+      //     ? OnboardingScreen()
+      //     : appData.read(kKeyIsLoggedIn)
+      //     ? const NavigationScreen()
+      //     : const LoginScreen();
       // : const OnboardingScreen();
     }
   }
