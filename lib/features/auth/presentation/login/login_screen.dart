@@ -201,6 +201,12 @@ class _LoginScreenState extends State<LoginScreen> {
         ToastUtil.showLongToast("Login Success");
         NavigationService.navigateToReplacementUntil(Routes.navigationScreen);
       }
+      // else {
+      //   NavigationService.navigateToWithArgs(Routes.userVerifyScreen, {
+      //     'email': _emailController.text,
+      //     'name': '',
+      //   });
+      // }
     } catch (e) {
       debugPrint('Login error: $e');
       ToastUtil.showLongToast("Login failed. Try again.");

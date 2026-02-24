@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/services.dart';
+
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -110,6 +112,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fillColor: AppColor.cFFFFFF,
                   hintText: "Phone number",
                   textInputAction: TextInputAction.next,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Phone number is required';

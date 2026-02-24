@@ -82,9 +82,7 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                                   .waitingForSucess()
                                   .then((success) {
                                     if (success) {
-                                      ToastUtil.showSuccessMessage(
-                                        "Remove Trip",
-                                      );
+                                      ToastUtil.showLongToast("Remove Trip");
                                       getExpenseRx.getExpense();
                                     }
                                   });
