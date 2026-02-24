@@ -23,7 +23,7 @@ final class GetFatchPersonRx extends RxResponseInt<PersonResponse> {
   Future<bool> getFatchPerson({required int id}) async {
     try {
       final data = await api.getFatchPerson(id: id);
-      asseignId = data.data?[0].userId;
+      asseignId = null;
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

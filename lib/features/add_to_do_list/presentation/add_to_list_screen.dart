@@ -278,7 +278,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                         .waitingForSucess()
                         .then((sucess) {
                           if (sucess) {
-                            ToastUtil.showSuccessMessage(
+                            ToastUtil.showLongToast(
                               "To-Do remove successfully",
                             );
                             getTodosListRx.getTOdos(

@@ -164,6 +164,13 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                     onChanged: (value) {
                       setState(() {
                         person = value;
+
+                        // ✅ selected name দিয়ে userId খুঁজে asseignId সেট করো
+                        final selected = response.data!.firstWhere(
+                          (item) => item.fullName == value,
+                          orElse: () => response.data!.first,
+                        );
+                        getFatchPersonRx.asseignId = selected.userId;
                       });
                     },
                     isBorder: false,
@@ -205,6 +212,9 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                 Expanded(
                   child: CustomDialogButtonWidget(
                     onTap: () {
+                      log(
+                        "Selected Person: ${getFatchPersonRx.asseignId ?? ""}",
+                      );
                       addTodoRx
                           .addTodo(
                             title: titileController.text,
