@@ -175,6 +175,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/to_do_icon.svg
   String get toDoIcon => 'assets/icons/to_do_icon.svg';
 
+  /// File path: assets/icons/to_does.svg
+  String get toDoes => 'assets/icons/to_does.svg';
+
   /// File path: assets/icons/unselected_ratio.svg
   String get unselectedRatio => 'assets/icons/unselected_ratio.svg';
 
@@ -239,6 +242,7 @@ class $AssetsIconsGen {
         teamrsIcons,
         toDoBoldIcon,
         toDoIcon,
+        toDoes,
         unselectedRatio,
         walletBoldIcon,
         walletFileIcon,
@@ -259,8 +263,12 @@ class $AssetsImagesGen {
   AssetGenImage get expense2 =>
       const AssetGenImage('assets/images/expense2.png');
 
+  /// File path: assets/images/expense_img.jpg
+  AssetGenImage get expenseImgJpg =>
+      const AssetGenImage('assets/images/expense_img.jpg');
+
   /// File path: assets/images/expense_img.png
-  AssetGenImage get expenseImg =>
+  AssetGenImage get expenseImgPng =>
       const AssetGenImage('assets/images/expense_img.png');
 
   /// File path: assets/images/google_maps (2).png
@@ -283,6 +291,9 @@ class $AssetsImagesGen {
   AssetGenImage get splashImg7 =>
       const AssetGenImage('assets/images/splash_img (7).png');
 
+  /// File path: assets/images/to_png.jpg
+  AssetGenImage get toPng => const AssetGenImage('assets/images/to_png.jpg');
+
   /// File path: assets/images/todo.png
   AssetGenImage get todo => const AssetGenImage('assets/images/todo.png');
 
@@ -297,12 +308,14 @@ class $AssetsImagesGen {
         booking,
         expense,
         expense2,
-        expenseImg,
+        expenseImgJpg,
+        expenseImgPng,
         googleMaps2,
         noBooking,
         noImg2,
         splashBg,
         splashImg7,
+        toPng,
         todo,
         topBg,
         trip
