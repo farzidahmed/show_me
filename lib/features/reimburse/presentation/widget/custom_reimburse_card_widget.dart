@@ -8,8 +8,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ReimburseCard extends StatelessWidget {
   final String imageUrl;
   final String textPrefix; // e.g. "You owe"
-  final String personName; // e.g. "Clara"
-  final String amount; // e.g. "$150.00"
+  // final String personName; // e.g. "Clara"
+  // final String amount; // e.g. "$150.00"
   final String buttonText;
   final VoidCallback? onPressed;
 
@@ -17,8 +17,8 @@ class ReimburseCard extends StatelessWidget {
     super.key,
     required this.imageUrl,
     required this.textPrefix,
-    required this.personName,
-    required this.amount,
+    // required this.personName,
+    // required this.amount,
     this.buttonText = "Reimburse",
     this.onPressed,
   });
@@ -54,32 +54,42 @@ class ReimburseCard extends StatelessWidget {
                     urls: imageUrl,
                   ),
                   UIHelper.verticalSpace(12.h),
-                  RichText(
-                    text: TextSpan(
-                      text: "$textPrefix ",
+                  // RichText(
+                  //   text: TextSpan(
+                  //     text: "$textPrefix ",
+                  //     style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
+                  //       fontWeight: FontWeight.w400,
+                  //       color: AppColor.c353535,
+                  //     ),
+                  //     children: [
+                  //       TextSpan(
+                  //         text: personName,
+                  //         style: TextFontStyle.headline20w600c1A1A1AsfPro
+                  //             .copyWith(
+                  //               color: AppColor.c1A1A1A,
+                  //               fontWeight: FontWeight.w600,
+                  //             ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                  Center(
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      textPrefix,
                       style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
                         fontWeight: FontWeight.w400,
                         color: AppColor.c353535,
                       ),
-                      children: [
-                        TextSpan(
-                          text: personName,
-                          style: TextFontStyle.headline20w600c1A1A1AsfPro
-                              .copyWith(
-                                color: AppColor.c1A1A1A,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
-                      ],
                     ),
                   ),
                   UIHelper.verticalSpace(4.h),
-                  Text(
-                    amount,
-                    style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  // Text(
+                  //   amount,
+                  //   style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
+                  //     fontWeight: FontWeight.w700,
+                  //   ),
+                  // ),
                 ],
               ),
             ),

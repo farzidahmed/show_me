@@ -100,28 +100,7 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
 
 class CustomBalanceRattingWidget extends StatelessWidget {
   final List<Detailed> listData;
-  CustomBalanceRattingWidget({super.key, required this.listData});
-
-  final List<Map<String, dynamic>> users = [
-    {
-      "name": "Me",
-      "amount": -145,
-      "image":
-          "https://img.freepik.com/free-photo/close-up-portrait-handsome-smiling-young-man-white-t-shirt-blurry-outdoor-nature_176420-6305.jpg",
-    },
-    {
-      "name": "Clara",
-      "amount": -150,
-      "image":
-          "https://img.freepik.com/free-photo/beautiful-woman-outdoors.jpg",
-    },
-    {
-      "name": "Domonic",
-      "amount": 350,
-      "image":
-          "https://img.freepik.com/free-photo/close-up-portrait-handsome-smiling-young-man-white-t-shirt-blurry-outdoor-nature_176420-6305.jpg",
-    },
-  ];
+  const CustomBalanceRattingWidget({super.key, required this.listData});
 
   @override
   Widget build(BuildContext context) {
@@ -131,20 +110,28 @@ class CustomBalanceRattingWidget extends StatelessWidget {
         style: TextFontStyle.headline16w500C9A9A9AsfPro,
       );
     }
+
+    /// 🔥 Find maximum amount for scaling
+    final maxAmount = listData
+        .map((e) => (double.tryParse(e.amount.toString()) ?? 0).abs())
+        .reduce((a, b) => a > b ? a : b);
+
     return SizedBox(
-      height: 500.h, // BalanceItem total height
+      height: 420.h, // total available chart height
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         itemCount: listData.length,
         separatorBuilder: (_, __) => SizedBox(width: 20.w),
         itemBuilder: (_, index) {
           final user = listData[index];
-          //  final user = users[index];
+          final amount = (double.tryParse(user.amount.toString()) ?? 0.0);
+
           return BalanceItem(
             name: user.userName ?? "",
-            amount: (double.tryParse(user.amount.toString()) ?? 0.0).toInt(),
+            amount: amount,
             imageUrl: user.avatar ?? "",
+            maxAmount: maxAmount,
           );
         },
       ),
@@ -154,25 +141,39 @@ class CustomBalanceRattingWidget extends StatelessWidget {
 
 class BalanceItem extends StatelessWidget {
   final String name;
-  final int amount;
+  final double amount;
   final String imageUrl;
+  final double maxAmount;
 
   const BalanceItem({
     super.key,
     required this.name,
     required this.amount,
     required this.imageUrl,
+    required this.maxAmount,
   });
 
   @override
   Widget build(BuildContext context) {
     final bool isPositive = amount >= 0;
 
+    /// 🔥 Max bar height inside chart
+    final double maxBarHeight = 260.h;
+
+    /// 🔥 Scale proportionally
+    final double calculatedHeight =
+        maxAmount == 0 ? 40.h : (amount.abs() / maxAmount) * maxBarHeight;
+
+    /// 🔥 Keep safe min & max
+    final double barHeight = calculatedHeight.clamp(40.h, maxBarHeight);
+
     return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        // MAIN BAR
+        /// BAR
         Container(
-          height: 120.h + amount.abs() / 2, // height always grows by amount
+          height: barHeight,
+          width: 70.w,
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100.r),
@@ -181,11 +182,10 @@ class BalanceItem extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors:
                   isPositive
-                      ? [Color(0xFF176639), Color(0xFF2ECC71)] // green
-                      : [Color(0xFFFF5C5C), Color(0xFF993737)], // red
+                      ? const [Color(0xFF176639), Color(0xFF2ECC71)]
+                      : const [Color(0xFFFF5C5C), Color(0xFF993737)],
             ),
           ),
-
           child: Align(
             alignment:
                 isPositive ? Alignment.bottomCenter : Alignment.topCenter,
@@ -198,8 +198,9 @@ class BalanceItem extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: 8.h),
+        SizedBox(height: 10.h),
 
+        /// NAME
         Text(
           name,
           style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
@@ -207,10 +208,11 @@ class BalanceItem extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: 16.h),
+        SizedBox(height: 10.h),
 
+        /// AMOUNT
         Text(
-          "${amount >= 0 ? '+' : '-'}\$${amount.abs()}",
+          "${isPositive ? '+' : '-'}\$${amount.abs().toStringAsFixed(0)}",
           style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
             color: isPositive ? Colors.green : Colors.red,
             fontWeight: FontWeight.w600,

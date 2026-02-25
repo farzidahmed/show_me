@@ -54,28 +54,23 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 spacing: 24.w,
                 children: [
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      CustomNetworkImage(
-                        height: 32.h,
-                        width: 32.h,
-                        borderRadius: 100.r,
-                        urls:
-                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc9APxkj0xClmrU3PpMZglHQkx446nQPG6lA&s",
-                      ),
-                      Positioned(
-                        left: 16.w,
-                        child: CustomNetworkImage(
-                          height: 32.h,
-                          width: 32.h,
-                          borderRadius: 100.r,
-                          urls:
-                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc9APxkj0xClmrU3PpMZglHQkx446nQPG6lA&s",
-                        ),
-                      ),
-                    ],
+                  CustomNetworkImage(
+                    height: 32.h,
+                    width: 32.h,
+                    borderRadius: 100.r,
+                    urls:
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc9APxkj0xClmrU3PpMZglHQkx446nQPG6lA&s",
                   ),
+                  // Positioned(
+                  //   left: 16.w,
+                  //   child: CustomNetworkImage(
+                  //     height: 32.h,
+                  //     width: 32.h,
+                  //     borderRadius: 100.r,
+                  //     urls:
+                  //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc9APxkj0xClmrU3PpMZglHQkx446nQPG6lA&s",
+                  //   ),
+                  // ),
                   Expanded(
                     child: Text(
                       "You owe Clara",
@@ -102,6 +97,7 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                 border: Border.all(color: AppColor.cE2E5F0),
               ),
               child: Row(
+                spacing: 12.w,
                 children: [
                   SvgPicture.asset(Assets.icons.okIcon, width: 28.w),
                   Text(
