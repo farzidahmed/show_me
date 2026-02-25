@@ -10,7 +10,6 @@ import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class ToDoListScreen extends StatefulWidget {
   const ToDoListScreen({super.key});
@@ -54,9 +53,11 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                   if (response.data == null || response.data!.isEmpty) {
                     return Padding(
                       padding: EdgeInsets.only(top: 200.h),
-                      child: Center(
-                        child: SvgPicture.asset(Assets.icons.toDoSecond),
-                      ),
+                      child:
+                      //  Center(
+                      //   child: SvgPicture.asset(Assets.icons.toDoes),
+                      // ),\
+                      Image.asset(Assets.images.toPng.path),
                     );
                   }
 
