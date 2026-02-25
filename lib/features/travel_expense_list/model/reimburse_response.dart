@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 class ReimburseBalanceResponse {
-    int? status;
-    bool? success;
-    String? message;
-    Data? data;
+    final int? status;
+    final bool? success;
+    final String? message;
+    final Data? data;
 
     ReimburseBalanceResponse({
         this.status,
@@ -33,11 +33,11 @@ class ReimburseBalanceResponse {
 }
 
 class Data {
-    List<dynamic>? yourDebts;
-    List<OtherReimbursement>? otherReimbursements;
+    final YourDebt? yourDebt;
+    final List<YourDebt>? otherReimbursements;
 
     Data({
-        this.yourDebts,
+        this.yourDebt,
         this.otherReimbursements,
     });
 
@@ -46,27 +46,31 @@ class Data {
     String toRawJson() => json.encode(toJson());
 
     factory Data.fromJson(Map<String, dynamic> json) => Data(
-        yourDebts: json["your_debts"] == null ? [] : List<dynamic>.from(json["your_debts"]!.map((x) => x)),
-        otherReimbursements: json["other_reimbursements"] == null ? [] : List<OtherReimbursement>.from(json["other_reimbursements"]!.map((x) => OtherReimbursement.fromJson(x))),
+        yourDebt: json["your_debt"] == null ? null : YourDebt.fromJson(json["your_debt"]),
+        otherReimbursements: json["other_reimbursements"] == null ? [] : List<YourDebt>.from(json["other_reimbursements"]!.map((x) => YourDebt.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
-        "your_debts": yourDebts == null ? [] : List<dynamic>.from(yourDebts!.map((x) => x)),
+        "your_debt": yourDebt?.toJson(),
         "other_reimbursements": otherReimbursements == null ? [] : List<dynamic>.from(otherReimbursements!.map((x) => x.toJson())),
     };
 }
 
-class OtherReimbursement {
-    String? fromUserId;
-    String? fromUserName;
-    dynamic fromUserAvatar;
-    String? toUserId;
-    String? toUserName;
-    dynamic toUserAvatar;
-    int? amount;
-    String? sentence;
+class YourDebt {
+    final String? expenseId;
+    final DateTime? createdAt;
+    final String? fromUserId;
+    final String? fromUserName;
+    final dynamic fromUserAvatar;
+    final String? toUserId;
+    final String? toUserName;
+    final dynamic toUserAvatar;
+    final double? amount;
+    final String? sentence;
 
-    OtherReimbursement({
+    YourDebt({
+        this.expenseId,
+        this.createdAt,
         this.fromUserId,
         this.fromUserName,
         this.fromUserAvatar,
@@ -77,11 +81,13 @@ class OtherReimbursement {
         this.sentence,
     });
 
-    factory OtherReimbursement.fromRawJson(String str) => OtherReimbursement.fromJson(json.decode(str));
+    factory YourDebt.fromRawJson(String str) => YourDebt.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory OtherReimbursement.fromJson(Map<String, dynamic> json) => OtherReimbursement(
+    factory YourDebt.fromJson(Map<String, dynamic> json) => YourDebt(
+        expenseId: json["expense_id"],
+        createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         fromUserId: json["from_user_id"],
         fromUserName: json["from_user_name"],
         fromUserAvatar: json["from_user_avatar"],
@@ -93,6 +99,8 @@ class OtherReimbursement {
     );
 
     Map<String, dynamic> toJson() => {
+        "expense_id": expenseId,
+        "created_at": createdAt?.toIso8601String(),
         "from_user_id": fromUserId,
         "from_user_name": fromUserName,
         "from_user_avatar": fromUserAvatar,

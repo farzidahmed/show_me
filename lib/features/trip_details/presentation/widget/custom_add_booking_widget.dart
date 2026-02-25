@@ -82,7 +82,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               UIHelper.verticalSpace(28.h),
 
               Text(
-                "Booking Title",
+                "Booking Title *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -96,7 +96,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Date",
+                "Date *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -125,7 +125,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                     isRead: true,
                     textInputAction: TextInputAction.next,
                     controller: _dateController,
-                    hintText: "Selected Date",
+                    hintText: "Selected Date ",
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return " Date is required";
@@ -138,7 +138,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Destination",
+                "Destination  (optional)",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -158,7 +158,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Start Time (optional)",
+                          "Start Time *",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
@@ -201,7 +201,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "End Time (optional)",
+                          "End Time *",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
@@ -243,7 +243,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Confirmation Number",
+                "Confirmation Number (optional)",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -309,6 +309,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                   'Booking Added Successfully',
                                 );
 
+                                NavigationService.goBack;
+                              } else {
                                 NavigationService.goBack;
                               }
                             });

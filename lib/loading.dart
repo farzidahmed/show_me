@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
-import 'package:claradonaldson_app/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'constants/app_constants.dart';

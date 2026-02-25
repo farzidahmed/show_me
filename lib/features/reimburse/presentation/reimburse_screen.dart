@@ -55,10 +55,13 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
               UIHelper.verticalSpace(16.h),
               ReimburseCard(
                 imageUrl:
-                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
-                textPrefix: "You owe",
-                personName: "Clara",
-                amount: "\$150.00",
+                    response.data?.yourDebt?.fromUserAvatar ??
+                    "https://curieoncology.com.sg/wp-content/uploads/21-214439_free-high-quality-person-icon-default-profile-picture.png",
+                textPrefix:
+                    response.data?.yourDebt?.sentence ??
+                    "No debt information available",
+                // personName: "Clara",
+                // amount: "\$ ${response.data?.yourDebt?.amount ?? 0}",
                 buttonText: "Reimburse",
                 onPressed: () {
                   NavigationService.navigateTo(Routes.reimbursePayScreen);
