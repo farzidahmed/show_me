@@ -40,8 +40,10 @@ import 'package:claradonaldson_app/features/profile/model/profile_response.dart'
 import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/rx.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/model/terms_and_condition_response.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_add_expense/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense/data/rx_currency/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_edit_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense/data/rx_expense_list/rx.dart';
+import 'package:claradonaldson_app/features/travel_expense/model/currency_response.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense/rx.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/data/rx_expense_balance/rx.dart';
@@ -286,4 +288,8 @@ GetPersonRx getPersonRx = GetPersonRx(
 GetdocumentsPersonRx getdocumentsPersonRx = GetdocumentsPersonRx(
   empty: PersonDocsResponse(),
   dataFetcher: BehaviorSubject<PersonDocsResponse>(),
+);
+GetCurrencyRx getCurrencyRx = GetCurrencyRx(
+  empty: CurrencyResponse(),
+  dataFetcher: BehaviorSubject<CurrencyResponse>(),
 );
