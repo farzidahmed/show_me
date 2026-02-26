@@ -5,14 +5,12 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/widget/custom_reimburse_card_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/reimburse_response.dart';
-import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class ReimburseScreen extends StatefulWidget {
   const ReimburseScreen({super.key});
@@ -163,10 +161,10 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                                           .headline16w500C9A9A9AsfPro
                                           .copyWith(color: AppColor.c1A1A1A),
                                     ),
-                                    SvgPicture.asset(
-                                      Assets.icons.editIcon4,
-                                      width: 20.w,
-                                    ),
+                                    // SvgPicture.asset(
+                                    //   Assets.icons.editIcon4,
+                                    //   width: 20.w,
+                                    // ),
                                   ],
                                 ),
                                 Text(

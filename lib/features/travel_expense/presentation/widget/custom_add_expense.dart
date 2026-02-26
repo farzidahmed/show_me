@@ -5,6 +5,7 @@ import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/travel_expense/model/currency_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -141,21 +142,36 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   fillColor: AppColor.cFFFFFF,
                 ),
               ),
-              Expanded(
-                child: CustomDropdown(
-                  height: 46.h,
-                  selectedValue: currency,
-                  hintText: 'Select',
-                  items: currencys,
-                  onChanged: (value) {
-                    setState(() {
-                      currency = value;
-                    });
-                  },
-                  isBorder: false,
-                  backgroundColor: AppColor.cFFFFFF,
-                  dropDownColor: AppColor.cFFFFFF,
-                ),
+              StreamBuilder(
+                stream: getCurrencyRx.getTripDetailsStream,
+                builder: (context, snapShot) {
+                  if (snapShot.connectionState == ConnectionState.waiting) {
+                    return Center(child: CircularProgressIndicator());
+                  } else if (snapShot.hasData) {
+                    CurrencyResponse response = snapShot.data;
+
+                    List<String> currencyCodes =
+                        response.data!.map((e) => e.code ?? "").toList();
+                    return Expanded(
+                      child: CustomDropdown(
+                        height: 46.h,
+                        selectedValue: currency,
+                        hintText: 'Select',
+                        items: currencyCodes,
+                        onChanged: (value) {
+                          setState(() {
+                            currency = value;
+                          });
+                        },
+                        isBorder: false,
+                        backgroundColor: AppColor.cFFFFFF,
+                        dropDownColor: AppColor.cFFFFFF,
+                      ),
+                    );
+                  } else {
+                    return SizedBox.shrink();
+                  }
+                },
               ),
             ],
           ),
@@ -367,6 +383,9 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                           if (success) {
                             expenseRx.expense(id: widget.id);
                             NavigationService.goBack;
+                            expenseBalanceRx.expenseBalance(id: widget.id);
+                            reimburseBalanceRx.reimburseBalance(id: widget.id);
+
                             ToastUtil.showLongToast(
                               "Expense added successfully",
                             );

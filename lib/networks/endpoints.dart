@@ -107,5 +107,6 @@ final class EndPoints {
   static String privacyPolicy() => "core/privacy/";
   static String termsAndCondition() => "core/terms/";
   static String getPerson() => "wallet/folders/";
+  static String getCurrency() => "expenses/currencies/";
 
 }

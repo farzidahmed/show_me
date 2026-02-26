@@ -39,6 +39,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
     getMemberListRx.getMember(id: widget.id);
     expenseBalanceRx.expenseBalance(id: widget.id);
     reimburseBalanceRx.reimburseBalance(id: widget.id);
+    getCurrencyRx.getCurrency();
     super.initState();
   }
 

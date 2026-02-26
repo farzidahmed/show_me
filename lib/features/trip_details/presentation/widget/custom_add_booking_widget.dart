@@ -243,7 +243,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Confirmation Number (optional)",
+                "Confirmation Number *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
