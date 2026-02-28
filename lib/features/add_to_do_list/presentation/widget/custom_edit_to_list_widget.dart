@@ -13,7 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 
 class CustomEditToListWidget extends StatefulWidget {
-  const CustomEditToListWidget({super.key});
+  final int tripId;
+  const CustomEditToListWidget({super.key, required this.tripId});
 
   @override
   State<CustomEditToListWidget> createState() => _CustomEditToListWidgetState();
@@ -108,9 +109,14 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
                 onTap: () {
                   if (selectedTodoId != null) {
                     NavigationService.goBack;
+                    // showEditTodoDialog(
+                    //   context: context,
+                    //   id: selectedTodoId ?? 0,
+                    // );
                     showEditTodoDialog(
                       context: context,
-                      id: selectedTodoId ?? 0,
+                      id: widget.tripId,
+                      todosId: selectedTodoId ?? 0,
                     );
                   } else {
                     ToastUtil.showLongToast("Please select a to-do");

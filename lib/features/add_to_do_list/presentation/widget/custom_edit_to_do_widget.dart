@@ -21,7 +21,12 @@ import 'package:intl/intl.dart';
 
 class CustomEditTodoWidget extends StatefulWidget {
   final int id;
-  const CustomEditTodoWidget({super.key, required this.id});
+  final int todosId;
+  const CustomEditTodoWidget({
+    super.key,
+    required this.id,
+    required this.todosId,
+  });
 
   @override
   State<CustomEditTodoWidget> createState() => _CustomEditTodoWidgetState();
@@ -71,10 +76,24 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
           );
           if (!isDataLoaded) {
             titileController.text = todoItem?.title ?? "";
-            dateController.text = todoItem?.dueDate ?? "";
+            // dateController.text = todoItem?.dueDate ?? "";
             _descriptionController.text = todoItem?.notes ?? "";
             person = todoItem?.assignedToUsername;
-
+            if (todoItem?.dueDate != null && todoItem!.dueDate!.isNotEmpty) {
+              try {
+                // API যে format এ দেয় সেটা parse করো
+                final parsedDate = DateFormat(
+                  'dd MMMM, yyyy',
+                ).parse(todoItem.dueDate!.trim());
+                dateController.text = DateFormat(
+                  'yyyy-MM-dd',
+                ).format(parsedDate);
+                selectedDate = parsedDate;
+              } catch (e) {
+                // যদি already yyyy-MM-dd format এ থাকে
+                dateController.text = todoItem.dueDate ?? "";
+              }
+            }
             if (todoItem?.dueDate != null && todoItem!.dueDate!.isNotEmpty) {
               selectedDate = formatter.parse(todoItem.dueDate!.trim());
             }
@@ -249,7 +268,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                                 dueDdate: dateController.text,
                                 assignedTo: getFatchPersonRx.asseignId ?? "",
                                 notes: _descriptionController.text,
-                                id: widget.id,
+                                id: widget.todosId,
                               )
                               .waitingForSucess()
                               .then((sucess) {

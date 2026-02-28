@@ -37,6 +37,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
     getTodosListRx.getTOdos(id: widget.id, status: "all");
     getTodosListRx.getTOdos(id: widget.id, status: "mine");
     getTodosListRx.getTOdos(id: widget.id, status: "complete");
+    getFatchPersonRx.getFatchPerson(id: widget.id);
 
     super.initState();
   }
@@ -101,7 +102,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               GestureDetector(
                 onTap: () {
                   //     showEditTodoDialog(context: context);
-                  showEditTodoList(context: context);
+                  showEditTodoList(context: context, tripId: widget.id);
                 },
                 child: Align(
                   alignment: Alignment.centerRight,
@@ -325,8 +326,20 @@ class _AddToListScreenState extends State<AddToListScreen> {
                               );
                               getTodosListRx.getTOdos(
                                 id: widget.id,
-                                status: 'complete',
+                                status: "all",
                               );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "mine",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "complete",
+                              );
+                              // getTodosListRx.getTOdos(
+                              //   id: widget.id,
+                              //   status: 'complete',
+                              // );
                               setState(() {
                                 if (_selectedIndexes.contains(allList?.id)) {
                                   _selectedIndexes.remove(allList?.id);

@@ -36,8 +36,10 @@ final class ToggleTodoRx extends RxResponseInt<ToggleTodoResponse> {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
+      } else if (error.response?.statusCode == 403) {
+        ToastUtil.showLongToast(error.response!.data["message"]);
       } else {
-        ToastUtil.showSuccessMessage(error.response!.data["message"]);
+        ToastUtil.showLongToast(error.response!.data["message"]);
       }
     }
     log(error.toString());
