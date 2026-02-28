@@ -2,10 +2,7 @@
 
 import 'dart:developer';
 
-import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/data/rx_delete_trip/api.dart';
-import 'package:claradonaldson_app/helpers/di.dart';
-import 'package:claradonaldson_app/networks/stream_cleaner.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -31,8 +28,8 @@ final class DeleteTodoRx extends RxResponseInt<Map> {
 
   @override
   void handleSuccessWithReturn(data) {
-    appData.write(kKeyIsLoggedIn, false);
-    totalDataClean();
+    // appData.write(kKeyIsLoggedIn, false);
+    // totalDataClean();
     dataFetcher.sink.add(data);
   }
 

@@ -41,6 +41,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
     super.initState();
   }
 
+  bool _hasAllTodos = false;
   @override
   Widget build(BuildContext context) {
     log("id is >>>>>>>>${widget.id}");
@@ -96,16 +97,17 @@ class _AddToListScreenState extends State<AddToListScreen> {
               ],
             ),
             UIHelper.verticalSpace(12.h),
-            GestureDetector(
-              onTap: () {
-                //     showEditTodoDialog(context: context);
-                showEditTodoList(context: context);
-              },
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
+            if (_hasAllTodos)
+              GestureDetector(
+                onTap: () {
+                  //     showEditTodoDialog(context: context);
+                  showEditTodoList(context: context);
+                },
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
+                ),
               ),
-            ),
 
             UIHelper.verticalSpace(12.h),
             seletedIndex == 0
@@ -254,7 +256,14 @@ class _AddToListScreenState extends State<AddToListScreen> {
               child: Center(child: Image.asset(Assets.images.todo.path)),
             );
           }
-
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final hasTodos = response.data != null && response.data!.isNotEmpty;
+            if (_hasAllTodos != hasTodos) {
+              setState(() {
+                _hasAllTodos = hasTodos;
+              });
+            }
+          });
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
