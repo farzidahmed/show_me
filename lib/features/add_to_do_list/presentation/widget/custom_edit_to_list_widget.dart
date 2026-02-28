@@ -5,6 +5,7 @@ import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/c
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -105,8 +106,16 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
               width: 104.w,
               child: CustomButton(
                 onTap: () {
-                  NavigationService.goBack;
-                  showEditTodoDialog(context: context, id: selectedTodoId ?? 0);
+                  if (selectedTodoId != null) {
+                    NavigationService.goBack;
+                    showEditTodoDialog(
+                      context: context,
+                      id: selectedTodoId ?? 0,
+                    );
+                  } else {
+                    ToastUtil.showLongToast("Please select a to-do");
+                  }
+
                   //  NavigationService.navigateToWithArgs(Routes.e, map)
                 },
                 btnName: "Edit",
