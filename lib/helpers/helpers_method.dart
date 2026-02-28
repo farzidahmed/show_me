@@ -414,7 +414,7 @@ void showAddToListDialog({required BuildContext context, required int id}) {
   );
 }
 
-void showEditTodoDialog({required BuildContext context, required int id}) {
+void showEditTodoDialog({required BuildContext context, required int id,required int todosId}) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -434,7 +434,7 @@ void showEditTodoDialog({required BuildContext context, required int id}) {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20.r),
             ),
-            content: CustomEditTodoWidget(id: id),
+            content: CustomEditTodoWidget(id: id,todosId:todosId),
           );
         },
       );
@@ -442,7 +442,8 @@ void showEditTodoDialog({required BuildContext context, required int id}) {
   );
 }
 
-void showEditTodoList({required BuildContext context}) {
+void showEditTodoList({required BuildContext context, required int tripId}) {
+  log("trip Id $tripId");
   showDialog(
     context: context,
 
@@ -456,7 +457,7 @@ void showEditTodoList({required BuildContext context}) {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditToListWidget(),
+          child: CustomEditToListWidget(tripId: tripId),
         ),
   );
 }
