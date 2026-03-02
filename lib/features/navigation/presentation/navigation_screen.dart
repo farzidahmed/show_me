@@ -46,86 +46,88 @@ class _NavigationScreenState extends State<NavigationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _screens[selectedIndex],
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColor.cFFFFFF,
-          border: Border.all(color: AppColor.cC4CDD5),
-          // borderRadius: BorderRadius.only(
-          //   topLeft: Radius.circular(20.r),
-          //   topRight: Radius.circular(20.r),
-          // ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0x142C3E50),
-              blurRadius: 8,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
-        height: 85.h,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            /// Animated top indicator
-            AnimatedAlign(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              alignment: _getAlignment(selectedIndex),
-              child: Container(
-                // margin: EdgeInsets.only(top: 4.h),
-                height: 2.h,
-                width: 65.w,
-                decoration: BoxDecoration(
-                  color: AppColor.c2C3E50,
-                  borderRadius: BorderRadius.circular(2.r),
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColor.cFFFFFF,
+            border: Border.all(color: AppColor.cC4CDD5),
+            // borderRadius: BorderRadius.only(
+            //   topLeft: Radius.circular(20.r),
+            //   topRight: Radius.circular(20.r),
+            // ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0x142C3E50),
+                blurRadius: 8,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
+          height: 85.h,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              /// Animated top indicator
+              AnimatedAlign(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+                alignment: _getAlignment(selectedIndex),
+                child: Container(
+                  // margin: EdgeInsets.only(top: 4.h),
+                  height: 2.h,
+                  width: 65.w,
+                  decoration: BoxDecoration(
+                    color: AppColor.c2C3E50,
+                    borderRadius: BorderRadius.circular(2.r),
+                  ),
                 ),
               ),
-            ),
 
-            /// Navigation items
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: 20.h, top: 10.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _buildNavItem(
-                      0,
-                      Assets.icons.homeFill4,
-                      Assets.icons.homeBold3,
-                      "Home",
-                    ),
-                    _buildNavItem(
-                      1,
-                      Assets.icons.calenderIconBold,
-                      Assets.icons.calenderBoldIcon,
+              /// Navigation items
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 20.h, top: 10.h),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _buildNavItem(
+                        0,
+                        Assets.icons.homeFill4,
+                        Assets.icons.homeBold3,
+                        "Home",
+                      ),
+                      _buildNavItem(
+                        1,
+                        Assets.icons.calenderIconBold,
+                        Assets.icons.calenderBoldIcon,
 
-                      "Calendar",
-                    ),
-                    _buildNavItem(
-                      2,
-                      Assets.icons.expensiveFillIcon,
-                      Assets.icons.expensiveBoldIcon,
-                      "Expenses",
-                    ),
-                    _buildNavItem(
-                      3,
-                      Assets.icons.toDoIcon,
-                      Assets.icons.toDoBoldIcon,
-                      "To-do",
-                    ),
-                    _buildNavItem(
-                      4,
-                      Assets.icons.walletFileIcon,
-                      Assets.icons.walletBoldIcon,
-                      "Wallet",
-                    ),
-                  ],
+                        "Calendar",
+                      ),
+                      _buildNavItem(
+                        2,
+                        Assets.icons.expensiveFillIcon,
+                        Assets.icons.expensiveBoldIcon,
+                        "Expenses",
+                      ),
+                      _buildNavItem(
+                        3,
+                        Assets.icons.toDoIcon,
+                        Assets.icons.toDoBoldIcon,
+                        "To-do",
+                      ),
+                      _buildNavItem(
+                        4,
+                        Assets.icons.walletFileIcon,
+                        Assets.icons.walletBoldIcon,
+                        "Wallet",
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
