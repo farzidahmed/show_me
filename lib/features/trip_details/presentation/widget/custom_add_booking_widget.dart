@@ -138,7 +138,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Destination  (optional)",
+                "Destination (optional)",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -146,7 +146,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               UIHelper.verticalSpace(8.h),
               CustomFormField(
                 textInputAction: TextInputAction.next,
-                hintText: "Paris, France",
+                hintText: "Hotel,Restaurant, Airport...",
                 controller: _destinationController,
               ),
               UIHelper.verticalSpace(20.h),
@@ -183,6 +183,9 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline14w400c52595FsfPro
+                                  .copyWith(color: AppColor.cA0A4B8),
                               textInputAction: TextInputAction.next,
                               isRead: true,
                               controller: _startTimeController,
@@ -226,6 +229,9 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline14w400c52595FsfPro
+                                  .copyWith(color: AppColor.cA0A4B8),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _endTimeController,
@@ -243,7 +249,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Confirmation Number *",
+                "Confirmation Number ",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -266,7 +272,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 textInputAction: TextInputAction.next,
                 maxline: 3,
                 controller: _notesController,
-                hintText: "notes here",
+                hintText: "Notes here",
               ),
               UIHelper.verticalSpace(20.h),
               Row(
@@ -326,7 +332,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                         ),
                         child: Text(
                           "Create Booking",
-                          style: TextFontStyle.headline12w400c6C757DsfPro
+                          style: TextFontStyle.headline14w400c3D4040sfPro
                               .copyWith(color: AppColor.cFFFFFF),
                         ),
                       ),

@@ -41,7 +41,7 @@ class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
             ),
             SizedBox(width: 12.w),
             Text(
-              "Terms And Conditions",
+              "Terms & Conditions",
               style: TextFontStyle.headline20w600c1A1A1AsfPro,
             ),
           ],

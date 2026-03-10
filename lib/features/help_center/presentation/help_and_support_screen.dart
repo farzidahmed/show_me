@@ -109,7 +109,7 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                 ),
                 children: [
                   TextSpan(
-                    text: 'support@showme.app',
+                    text: 'support@showme.app ',
                     style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                       color: AppColor.c454F5B,
                     ),

@@ -23,8 +23,10 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
           child: CustomNetworkImage(
             width: 48.h,
             height: 48.h,
-            urls: profileData.avatar ?? "",
-            // "https://icon2.cleanpng.com/20240328/zfv/transparent-indian-woman-meditation-yoga-spirituality-relaxati-woman-in-white-sari-meditating-peacefully6605b8d815cf29.35211639.webp",
+            urls:
+                (profileData.avatar != null && profileData.avatar!.isNotEmpty)
+                    ? profileData.avatar!
+                    : "https://media.istockphoto.com/id/2221915585/vector/grey-avatar-icon-user-avatar-photo-icon-social-media-user-icon-vector.jpg?s=612x612&w=0&k=20&c=9CObBqL8r65oVfHE4hyEqpyb8FwK7VfDqF1qXD5YMz4=",
           ),
         ),
         Expanded(
