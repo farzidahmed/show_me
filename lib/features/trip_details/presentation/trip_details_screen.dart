@@ -41,6 +41,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
     getMemberListRx.getMember(id: widget.id);
   }
 
+  Set<String> bookingDates = {};
   bool isSameDay(DateTime d1, DateTime d2) {
     return d1.year == d2.year && d1.month == d2.month && d1.day == d2.day;
   }
@@ -129,108 +130,205 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 UIHelper.verticalSpace(16.h),
 
                 /// DATE LIST
-                SizedBox(
-                  height: 75.h,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: dates.length,
-                    itemBuilder: (context, index) {
-                      final isSelected = index == isSelectedDate;
-                      return Padding(
-                        padding: EdgeInsets.only(right: 11.w),
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              isSelectedDate = index;
-                              selectedDate = DateTime(
-                                startDate.year,
-                                startDate.month,
-                                int.parse(dates[index]['date']!),
-                              );
-                            });
-                          },
-                          child: CustomDateSelected(
-                            day: dates[index]['day']!,
-                            date: dates[index]['date']!,
-                            backgroundColor:
-                                isSelected
-                                    ? AppColor.c2C3E50
-                                    : AppColor.cFFFFFF,
-                            textStyle: TextFontStyle.headline14w400c52595FsfPro
-                                .copyWith(
-                                  color:
-                                      isSelected
-                                          ? AppColor.cFFFFFF
-                                          : AppColor.c52595F,
-                                ),
-                            dayStytle: TextFontStyle.headline14w400c52595FsfPro
-                                .copyWith(
-                                  color:
-                                      isSelected
-                                          ? AppColor.cFFFFFF
-                                          : AppColor.c52595F,
-                                ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
+                // SizedBox(
+                //   height: 75.h,
+                //   child: ListView.builder(
+                //     scrollDirection: Axis.horizontal,
+                //     itemCount: dates.length,
+                //     itemBuilder: (context, index) {
+                //       final isSelected = index == isSelectedDate;
+                //       return Padding(
+                //         padding: EdgeInsets.only(right: 11.w),
+                //         child: GestureDetector(
+                //           onTap: () {
+                //             setState(() {
+                //               isSelectedDate = index;
+                //               selectedDate = DateTime(
+                //                 startDate.year,
+                //                 startDate.month,
+                //                 int.parse(dates[index]['date']!),
+                //               );
+                //             });
+                //           },
+                //           child: CustomDateSelected(
+                //             day: dates[index]['day']!,
+                //             date: dates[index]['date']!,
+                //             backgroundColor:
+                //                 isSelected
+                //                     ? AppColor.c2C3E50
+                //                     : AppColor.cFFFFFF,
+                //             textStyle: TextFontStyle.headline14w400c52595FsfPro
+                //                 .copyWith(
+                //                   color:
+                //                       isSelected
+                //                           ? AppColor.cFFFFFF
+                //                           : AppColor.c52595F,
+                //                 ),
+                //             dayStytle: TextFontStyle.headline14w400c52595FsfPro
+                //                 .copyWith(
+                //                   color:
+                //                       isSelected
+                //                           ? AppColor.cFFFFFF
+                //                           : AppColor.c52595F,
+                //                 ),
+                //           ),
+                //         ),
+                //       );
+                //     },
+                //   ),
+                // ),
 
-                UIHelper.verticalSpace(16.h),
+                // UIHelper.verticalSpace(16.h),
 
                 /// BOOKING LIST
                 StreamBuilder(
                   stream: getBookingRx.getBookingStream,
                   builder: (context, snap) {
-                    if (!snap.hasData) return const SizedBox();
+                    final bookingData =
+                        snap.hasData
+                            ? (snap.data as BookingResponse).data ?? []
+                            : [];
 
-                    BookingResponse response = snap.data;
+                    return Column(
+                      children: [
+                        SizedBox(
+                          height: 75.h,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: dates.length,
+                            itemBuilder: (context, index) {
+                              final isSelected = index == isSelectedDate;
 
-                    final filtered =
-                        response.data!
-                            .where(
-                              (b) =>
-                                  b.date != null &&
-                                  isSameDay(b.date!, selectedDate),
-                            )
-                            .toList();
+                              // ✅ Check if this date has any booking
+                              final thisDate = DateTime(
+                                startDate.year,
+                                startDate.month,
+                                int.parse(dates[index]['date']!),
+                              );
+                              final hasBooking = bookingData.any(
+                                (b) =>
+                                    b.date != null &&
+                                    isSameDay(b.date!, thisDate),
+                              );
 
-                    if (filtered.isEmpty) {
-                      return Padding(
-                        padding: EdgeInsets.all(20.h),
-                        child: Image.asset(Assets.images.noBooking.path),
-                      );
-                    }
+                              return Padding(
+                                padding: EdgeInsets.only(right: 11.w),
+                                child: GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      isSelectedDate = index;
+                                      selectedDate = thisDate;
+                                    });
+                                  },
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CustomDateSelected(
+                                        day: dates[index]['day']!,
+                                        date: dates[index]['date']!,
+                                        backgroundColor:
+                                            isSelected
+                                                ? AppColor.c2C3E50
+                                                : AppColor.cFFFFFF,
+                                        textStyle: TextFontStyle
+                                            .headline14w400c52595FsfPro
+                                            .copyWith(
+                                              color:
+                                                  isSelected
+                                                      ? AppColor.cFFFFFF
+                                                      : AppColor.c52595F,
+                                            ),
+                                        dayStytle: TextFontStyle
+                                            .headline14w400c52595FsfPro
+                                            .copyWith(
+                                              color:
+                                                  isSelected
+                                                      ? AppColor.cFFFFFF
+                                                      : AppColor.c52595F,
+                                            ),
+                                      ),
 
-                    return ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: filtered.length,
-                      itemBuilder: (context, index) {
-                        final data = filtered[index];
+                                      // ✅ Dot নিচে দেখাবে যদি booking থাকে
+                                      SizedBox(height: 4.h),
+                                      Container(
+                                        width: 6.w,
+                                        height: 6.h,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color:
+                                              hasBooking
+                                                  ? AppColor
+                                                      .c2C3E50 // dot color
+                                                  : Colors.transparent,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
 
-                        String formatTime(String time) {
-                          if (time.isEmpty) return "";
-                          return DateFormat(
-                            "HH:mm",
-                          ).format(DateFormat("HH:mm:ss").parse(time));
-                        }
+                        UIHelper.verticalSpace(16.h),
 
-                        return CustomBookingCardTileWidget(
-                          title: data.bookingName ?? "",
-                          time:
-                              "${formatTime(data.startTime ?? "")} - ${formatTime(data.endTime ?? "")}",
-                          confirmation: data.confirmationNumber ?? "",
-                          iconPath: Assets.icons.planIcon,
-                          onTap: () {
-                            NavigationService.navigateToWithArgs(
-                              Routes.bookingCardDetailsScreen,
-                              {'titile': data.bookingName ?? "", 'id': data.id},
-                            );
-                          },
-                        );
-                      },
+                        /// BOOKING LIST
+                        if (snap.hasData)
+                          Builder(
+                            builder: (context) {
+                              final filtered =
+                                  bookingData
+                                      .where(
+                                        (b) =>
+                                            b.date != null &&
+                                            isSameDay(b.date!, selectedDate),
+                                      )
+                                      .toList();
+
+                              if (filtered.isEmpty) {
+                                return Padding(
+                                  padding: EdgeInsets.all(20.h),
+                                  child: Image.asset(
+                                    Assets.images.noBooking.path,
+                                  ),
+                                );
+                              }
+
+                              return ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: filtered.length,
+                                itemBuilder: (context, index) {
+                                  final data = filtered[index];
+
+                                  String formatTime(String time) {
+                                    if (time.isEmpty) return "";
+                                    return DateFormat("HH:mm").format(
+                                      DateFormat("HH:mm:ss").parse(time),
+                                    );
+                                  }
+
+                                  return CustomBookingCardTileWidget(
+                                    title: data.bookingName ?? "",
+                                    time:
+                                        "${formatTime(data.startTime ?? "")} - ${formatTime(data.endTime ?? "")}",
+                                    confirmation: data.confirmationNumber ?? "",
+                                    iconPath: Assets.icons.planIcon,
+                                    onTap: () {
+                                      NavigationService.navigateToWithArgs(
+                                        Routes.bookingCardDetailsScreen,
+                                        {
+                                          'titile': data.bookingName ?? "",
+                                          'id': data.id,
+                                        },
+                                      );
+                                    },
+                                  );
+                                },
+                              );
+                            },
+                          ),
+                      ],
                     );
                   },
                 ),

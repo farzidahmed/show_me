@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:claradonaldson_app/common/custom_dialog_button_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
@@ -286,7 +285,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  //    SizedBox(width: 50.h),
+                  SizedBox(width: 20.h),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -299,8 +298,41 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                       ),
                     ),
                   ),
+                  // Expanded(
+                  //   child: CustomDialogButtonWidget(
+                  //     onTap: () {
+                  //       if (_formKey.currentState!.validate()) {
+                  //         addTripRx
+                  //             .addTrip(
+                  //               tripName: _tripNameController.text,
+                  //               destination: _destinationController.text,
+                  //               startDate: _startDateController.text,
+                  //               endDate: _endDateController.text,
+                  //               description: _descriptionController.text,
+                  //               image:
+                  //                   imagePath.value == null
+                  //                       ? null
+                  //                       : File(imagePath.value!.path),
+                  //             )
+                  //             .waitingForSucess()
+                  //             .then((success) {
+                  //               if (success) {
+                  //                 getTripRx.getTrip(status: "current");
+                  //                 getTripRx.getTrip(status: "upcoming");
+                  //                 getTripRx.getTrip(status: "past");
+                  //                 ToastUtil.showLongToast(
+                  //                   "Trip Added Successfully",
+                  //                 );
+                  //                 NavigationService.goBack;
+                  //               }
+                  //             });
+                  //       }
+                  //     },
+                  //     name: "Create Trip",
+                  //   ),
+                  // ),
                   Expanded(
-                    child: CustomDialogButtonWidget(
+                    child: GestureDetector(
                       onTap: () {
                         if (_formKey.currentState!.validate()) {
                           addTripRx
@@ -329,7 +361,23 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               });
                         }
                       },
-                      name: "Create Trip",
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 18.h,
+                          horizontal: 20.w,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColor.c2C3E50,
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "Create Trip",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.cFFFFFF),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ],

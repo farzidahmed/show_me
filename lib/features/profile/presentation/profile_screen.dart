@@ -63,7 +63,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           width: 96.w,
                           height: 96.h,
                           borderRadius: 100.r,
-                          urls: response.data?.avatar ?? "",
+                          urls:
+                              response.data?.avatar?.isNotEmpty == true
+                                  ? response.data!.avatar!
+                                  : "https://media.istockphoto.com/id/2221915585/vector/grey-avatar-icon-user-avatar-photo-icon-social-media-user-icon-vector.jpg?s=612x612&w=0&k=20&c=9CObBqL8r65oVfHE4hyEqpyb8FwK7VfDqF1qXD5YMz4=",
+
                           //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
                         ),
                       ),

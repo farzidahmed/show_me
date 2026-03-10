@@ -279,6 +279,10 @@ class $AssetsImagesGen {
   AssetGenImage get noBooking =>
       const AssetGenImage('assets/images/no_booking.png');
 
+  /// File path: assets/images/no_image.jpg
+  AssetGenImage get noImage =>
+      const AssetGenImage('assets/images/no_image.jpg');
+
   /// File path: assets/images/no_img (2).png
   AssetGenImage get noImg2 =>
       const AssetGenImage('assets/images/no_img (2).png');
@@ -312,6 +316,7 @@ class $AssetsImagesGen {
         expenseImgPng,
         googleMaps2,
         noBooking,
+        noImage,
         noImg2,
         splashBg,
         splashImg7,
