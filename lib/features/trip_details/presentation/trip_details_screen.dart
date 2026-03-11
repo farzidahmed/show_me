@@ -312,7 +312,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                     title: data.bookingName ?? "",
                                     time:
                                         "${formatTime(data.startTime ?? "")} - ${formatTime(data.endTime ?? "")}",
-                                    confirmation: data.confirmationNumber ?? "",
+                                    confirmation: "",
                                     iconPath: Assets.icons.planIcon,
                                     onTap: () {
                                       NavigationService.navigateToWithArgs(

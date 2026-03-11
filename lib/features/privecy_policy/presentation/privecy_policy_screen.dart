@@ -62,7 +62,7 @@ class _PrivecyPolicyScreenState extends State<PrivecyPolicyScreen> {
                   HtmlWidget(
                     // response.data?[0].pageContent ?? 'No description',
                     response.data?.content ?? "",
-                    textStyle: TextFontStyle.headline12w400c6C757DsfPro,
+                    textStyle: TextFontStyle.headline16w400c52595FsfPro,
                     customStylesBuilder: (element) {
                       if (element.classes.contains('highlight')) {
                         return {'color': 'blue'};
