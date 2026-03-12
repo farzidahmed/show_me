@@ -15,6 +15,7 @@ class CustomAddDocumentsContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         log("Memberid>>>>>>>>>>>>>$id");
         showAddDocuments(context: context, id: id);

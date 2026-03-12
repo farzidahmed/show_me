@@ -10,7 +10,6 @@ import 'package:claradonaldson_app/features/wallet_list/presentation/widget/cust
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
-import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
@@ -142,33 +141,34 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                     );
                                   },
                                   onLongPress: () {
-                                    showMemberDialog(
-                                      context: context,
-                                      titile:
-                                          'Are you sure you want to remove Clara from this wallet?',
-                                      subTitile: '',
-                                      confirmButtonName: '',
-                                      cancleButtonName: 'Cancel',
-                                      img: '',
-                                      noTap: () {
-                                        NavigationService.goBack;
-                                      },
-                                      yesTap: () {
-                                        deleteMembersRx
-                                            .deleteMembers(
-                                              id: data?.id.toString() ?? "",
-                                            )
-                                            .waitingForSucess()
-                                            .then((success) {
-                                              if (success) {
-                                                ToastUtil.showLongToast(
-                                                  "Remove Members",
-                                                );
-                                                getMembersRx.getMembers();
-                                              }
-                                            });
-                                      },
-                                    );
+                                    // showMemberDialog(
+                                    //   context: context,
+                                    //   titile:
+                                    //       'Are you sure you want to remove this member from the wallet?',
+                                    //   subTitile: '',
+                                    //   confirmButtonName: '',
+                                    //   cancleButtonName: 'Cancel',
+                                    //   img: '',
+                                    //   noTap: () {
+                                    //     NavigationService.goBack;
+                                    //   },
+                                    //   yesTap: () {
+                                    //     // deleteMembersRx
+                                    //     //     .deleteMembers(
+                                    //     //       id: data?.id.toString() ?? "",
+                                    //     //     )
+                                    //     //     .waitingForSucess()
+                                    //     //     .then((success) {
+                                    //     //       if (success) {
+                                    //     //         NavigationService.goBack;
+                                    //     //         ToastUtil.showLongToast(
+                                    //     //           "Remove Members",
+                                    //     //         );
+                                    //     //         getMembersRx.getMembers();
+                                    //     //       }
+                                    //     //     });
+                                    //   },
+                                    // );
                                   },
                                 ),
                               );
@@ -201,7 +201,6 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   PersonResponseWallet response = snapshot.data;
                   final bool hasMembers =
                       response.data != null && response.data!.isNotEmpty;
-
                   return Opacity(
                     opacity: hasMembers ? 1.0 : 0.4, // dim if no members
                     child: IgnorePointer(
@@ -297,7 +296,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
       stream: getdocumentsPersonRx.getTripDetailsStream,
       builder: (context, snapShot) {
         if (snapShot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return const SizedBox.shrink();
         } else if (snapShot.hasData) {
           PersonDocsResponse response = snapShot.data;
 
