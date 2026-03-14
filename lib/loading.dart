@@ -12,7 +12,7 @@ import 'networks/dio/dio.dart';
 import 'splash_screen.dart';
 
 class Loading extends StatefulWidget {
-  const Loading({super.key});
+  const             Loading({super.key});
 
   @override
   State<Loading> createState() => _LoadingState();
