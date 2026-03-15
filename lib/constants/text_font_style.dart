@@ -45,6 +45,7 @@ class TextFontStyle {
     fontWeight: FontWeight.w400,
     fontFamily: Assets.fonts.sfPro,
   );
+
   static final headline14w400c52595FsfPro = TextStyle(
     color: AppColor.c52595F,
     fontSize: 14.sp,

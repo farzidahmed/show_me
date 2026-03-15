@@ -1,4 +1,3 @@
-
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -45,10 +44,13 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
               children: [
                 Stack(
                   children: [
-                    CustomNetworkImage(
-                      height: 140.h,
-                      width: double.infinity,
-                      urls: img,
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: CustomNetworkImage(
+                        height: 140.h,
+                        width: double.infinity,
+                        urls: img,
+                      ),
                     ),
                     Positioned(
                       right: 10.w,

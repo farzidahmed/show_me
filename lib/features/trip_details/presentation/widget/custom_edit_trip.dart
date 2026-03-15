@@ -116,7 +116,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   UIHelper.verticalSpace(28.h),
                   Text(
-                    "Trip Image (optional)",
+                    "Trip Image",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -156,7 +156,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Trip Name",
+                    "Trip Name *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -189,7 +189,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Start Date",
+                              "Start Date *",
                               style: TextFontStyle.headline16w400c52595FsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -216,6 +216,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
+                                  style:
+                                      TextFontStyle.headline14w400c52595FsfPro,
                                   isRead: true,
                                   textInputAction: TextInputAction.next,
                                   controller: _startDateController,
@@ -240,7 +242,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "End Date",
+                              "End Date *",
                               style: TextFontStyle.headline16w400c52595FsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -267,6 +269,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
+                                  style:
+                                      TextFontStyle.headline14w400c52595FsfPro,
                                   isRead: true,
                                   textInputAction: TextInputAction.next,
                                   controller: _endDateController,
@@ -290,7 +294,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Description (optional)",
+                    "Description",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
