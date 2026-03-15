@@ -44,7 +44,7 @@ class CustomNetworkImage extends StatelessWidget {
               width: width ?? 90.w,
               height: height ?? 70.h,
               color: AppColor.cFFFFFF,
-              child: Image.asset(Assets.images.noImg2.path, fit: BoxFit.cover),
+              child: Image.asset(Assets.images.logoIbg.path),
             ),
       ),
     );

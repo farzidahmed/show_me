@@ -74,7 +74,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               ),
               UIHelper.verticalSpace(28.h),
               Text(
-                "Trip Image (optional)",
+                "Trip Image",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -124,7 +124,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Trip Name",
+                "Trip Name *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -132,7 +132,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               UIHelper.verticalSpace(8.h),
               CustomFormField(
                 textInputAction: TextInputAction.next,
-                hintText: "Summer in Paris",
+                hintText: "Summer in Paris ",
                 controller: _tripNameController,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -143,7 +143,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               ),
               UIHelper.verticalSpace(28.h),
               Text(
-                "Destination",
+                "Destination *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -163,14 +163,14 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
               UIHelper.verticalSpace(20.h),
               Row(
-                spacing: 16.w,
+                spacing: 8.w,
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Start Date",
+                          "Start Date *",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
@@ -196,6 +196,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              style: TextFontStyle.headline14w400c52595FsfPro,
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
@@ -220,7 +221,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "End Date",
+                          "End Date *",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
@@ -246,6 +247,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              style: TextFontStyle.headline14w400c52595FsfPro,
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
@@ -269,7 +271,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                "Description (optional)",
+                "Description",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),

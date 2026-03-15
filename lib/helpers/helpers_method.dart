@@ -235,11 +235,11 @@ void showAddtripDialog({required BuildContext context}) {
 
     builder:
         (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+          // contentPadding: EdgeInsets.symmetric(
+          //   horizontal: 20.w,
+          //   vertical: 24.h,
+          // ),
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
           backgroundColor: AppColor.cF9FAFB,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
@@ -414,7 +414,11 @@ void showAddToListDialog({required BuildContext context, required int id}) {
   );
 }
 
-void showEditTodoDialog({required BuildContext context, required int id,required int todosId}) {
+void showEditTodoDialog({
+  required BuildContext context,
+  required int id,
+  required int todosId,
+}) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -434,7 +438,7 @@ void showEditTodoDialog({required BuildContext context, required int id,required
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20.r),
             ),
-            content: CustomEditTodoWidget(id: id,todosId:todosId),
+            content: CustomEditTodoWidget(id: id, todosId: todosId),
           );
         },
       );
