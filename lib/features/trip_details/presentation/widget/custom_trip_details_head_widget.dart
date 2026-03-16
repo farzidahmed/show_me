@@ -50,6 +50,7 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
                         height: 140.h,
                         width: double.infinity,
                         urls: img,
+                        
                       ),
                     ),
                     Positioned(
