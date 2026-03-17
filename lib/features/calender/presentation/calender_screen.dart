@@ -26,6 +26,10 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
   /// API bookings grouped by date
   Map<DateTime, List<Datum>> _bookingEvents = {};
+
+  /// Trip date ranges extracted from bookings
+  List<(DateTime, DateTime)> _tripRanges = [];
+
   String getSelectedDayString() {
     if (_selectedDay == null) return "";
     return "${_selectedDay!.year}-${_selectedDay!.month.toString().padLeft(2, '0')}-${_selectedDay!.day.toString().padLeft(2, '0')}";
@@ -69,6 +73,131 @@ class _CalenderScreenState extends State<CalenderScreen> {
     });
   }
 
+  /// Extract unique trip ranges from bookings
+  List<(DateTime, DateTime)> _buildTripRanges(List<Datum> bookings) {
+    final Set<String> seen = {};
+    final List<(DateTime, DateTime)> ranges = [];
+    for (final b in bookings) {
+      if (b.tripStartDate == null || b.tripEndDate == null) continue;
+      final start = DateTime(
+        b.tripStartDate!.year,
+        b.tripStartDate!.month,
+        b.tripStartDate!.day,
+      );
+      final end = DateTime(
+        b.tripEndDate!.year,
+        b.tripEndDate!.month,
+        b.tripEndDate!.day,
+      );
+      final key =
+          '${start.millisecondsSinceEpoch}_${end.millisecondsSinceEpoch}';
+      if (!seen.contains(key)) {
+        seen.add(key);
+        ranges.add((start, end));
+      }
+    }
+    return ranges;
+  }
+
+  /// Whether a day falls inside any trip range (inclusive)
+  bool _isInTripRange(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    for (final range in _tripRanges) {
+      if (!d.isBefore(range.$1) && !d.isAfter(range.$2)) return true;
+    }
+    return false;
+  }
+
+  /// Whether a day is the START of a trip range
+  bool _isRangeStart(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    for (final range in _tripRanges) {
+      if (d.isAtSameMomentAs(range.$1)) return true;
+    }
+    return false;
+  }
+
+  /// Whether a day is the END of a trip range
+  bool _isRangeEnd(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    for (final range in _tripRanges) {
+      if (d.isAtSameMomentAs(range.$2)) return true;
+    }
+    return false;
+  }
+
+  /// Whether a day has a booking dot
+  bool _hasBooking(DateTime day) {
+    final key = DateTime(day.year, day.month, day.day);
+    return (_bookingEvents[key]?.isNotEmpty) ?? false;
+  }
+
+  /// Builds the custom day cell with range band + optional booking dot
+  Widget _buildDayCell(
+    BuildContext context,
+    DateTime day,
+    bool isToday,
+    bool isSelected,
+  ) {
+    final inRange = _isInTripRange(day);
+    final isStart = inRange && _isRangeStart(day);
+    final isEnd = inRange && _isRangeEnd(day);
+    final hasBooking = _hasBooking(day);
+
+    // Determine band border radius
+    BorderRadius bandRadius;
+    if (isStart && isEnd) {
+      bandRadius = BorderRadius.circular(20);
+    } else if (isStart) {
+      bandRadius = const BorderRadius.horizontal(left: Radius.circular(20));
+    } else if (isEnd) {
+      bandRadius = const BorderRadius.horizontal(right: Radius.circular(20));
+    } else {
+      bandRadius = BorderRadius.zero;
+    }
+
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 2.h),
+      decoration:
+          inRange
+              ? BoxDecoration(
+                color: AppColor.c2C57AA.withOpacity(0.35),
+                borderRadius: bandRadius,
+              )
+              : null,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            '${day.day}',
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight:
+                  isToday || isSelected ? FontWeight.w700 : FontWeight.w400,
+              color:
+                  isSelected
+                      ? AppColor.c2C57AA
+                      : isToday
+                      ? AppColor.c2C57AA
+                      : AppColor.c1A1A1A,
+            ),
+          ),
+          if (hasBooking) ...[
+            SizedBox(height: 2.h),
+            Container(
+              width: 5.w,
+              height: 5.w,
+              decoration: BoxDecoration(
+                color: AppColor.c2C57AA,
+                shape: BoxShape.circle,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,6 +230,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
             CalenderResponse response = snapshot.data;
             _bookingEvents = _groupBookingsByDate(response.data ?? []);
+            _tripRanges = _buildTripRanges(response.data ?? []);
 
             final selectedBookings =
                 _selectedDay == null ? [] : _getBookingsForDay(_selectedDay!);
@@ -125,7 +255,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     calendarFormat: CalendarFormat.month,
                     onDaySelected: _onDaySelected,
 
-                    /// 🔴 DOT will show automatically
+                    /// keep eventLoader so table_calendar knows events exist
                     eventLoader: (day) {
                       final key = DateTime(day.year, day.month, day.day);
                       return _bookingEvents[key] ?? [];
@@ -154,23 +284,81 @@ class _CalenderScreenState extends State<CalenderScreen> {
                       ),
                     ),
 
-                    calendarStyle: CalendarStyle(
-                      todayDecoration: const BoxDecoration(
+                    calendarStyle: const CalendarStyle(
+                      /// Hide default decorations — our builders handle everything
+                      todayDecoration: BoxDecoration(
                         color: Colors.transparent,
                         shape: BoxShape.circle,
                       ),
-                      todayTextStyle: const TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      selectedDecoration: const BoxDecoration(
+                      todayTextStyle: TextStyle(color: Colors.transparent),
+                      selectedDecoration: BoxDecoration(
                         color: Colors.transparent,
                         shape: BoxShape.rectangle,
                       ),
-                      selectedTextStyle: const TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                      selectedTextStyle: TextStyle(color: Colors.transparent),
+
+                      /// Hide default marker dots — our builder draws custom ones
+                      markerDecoration: BoxDecoration(
+                        color: Colors.transparent,
+                        shape: BoxShape.circle,
                       ),
+                    ),
+
+                    calendarBuilders: CalendarBuilders(
+                      /// Default days
+                      defaultBuilder: (context, day, focusedDay) {
+                        return _buildDayCell(context, day, false, false);
+                      },
+
+                      /// Today
+                      todayBuilder: (context, day, focusedDay) {
+                        return _buildDayCell(context, day, true, false);
+                      },
+
+                      /// Selected day
+                      selectedBuilder: (context, day, focusedDay) {
+                        return _buildDayCell(context, day, false, true);
+                      },
+
+                      /// Outside-month days (greyed)
+                      outsideBuilder: (context, day, focusedDay) {
+                        final inRange = _isInTripRange(day);
+                        final isStart = inRange && _isRangeStart(day);
+                        final isEnd = inRange && _isRangeEnd(day);
+                        BorderRadius bandRadius;
+                        if (isStart && isEnd) {
+                          bandRadius = BorderRadius.circular(20);
+                        } else if (isStart) {
+                          bandRadius = const BorderRadius.horizontal(
+                            left: Radius.circular(20),
+                          );
+                        } else if (isEnd) {
+                          bandRadius = const BorderRadius.horizontal(
+                            right: Radius.circular(20),
+                          );
+                        } else {
+                          bandRadius = BorderRadius.zero;
+                        }
+                        return Container(
+                          margin: EdgeInsets.symmetric(vertical: 2.h),
+                          decoration:
+                              inRange
+                                  ? BoxDecoration(
+                                    color: AppColor.c2C57AA.withOpacity(0.20),
+                                    borderRadius: bandRadius,
+                                  )
+                                  : null,
+                          child: Center(
+                            child: Text(
+                              '${day.day}',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: AppColor.cA0A4B8,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),

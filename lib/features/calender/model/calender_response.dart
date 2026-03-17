@@ -49,8 +49,10 @@ class Datum {
     int? id;
     int? trip;
     String? tripName;
+    DateTime? tripStartDate;
+    DateTime? tripEndDate;
     String? bookingName;
-    String? bookingType;
+    dynamic bookingType;
     DateTime? date;
     String? dateFormatted;
     String? destination;
@@ -60,10 +62,10 @@ class Datum {
     String? endTimeFormatted;
     String? confirmationNumber;
     String? travelNotes;
-    String? providerName;
-    String? providerWebsite;
-    String? bookingUrl;
-    String? checkInUrl;
+    dynamic providerName;
+    dynamic providerWebsite;
+    dynamic bookingUrl;
+    dynamic checkInUrl;
     List<dynamic>? attachments;
     String? icon;
     Actions? actions;
@@ -72,6 +74,8 @@ class Datum {
         this.id,
         this.trip,
         this.tripName,
+        this.tripStartDate,
+        this.tripEndDate,
         this.bookingName,
         this.bookingType,
         this.date,
@@ -96,8 +100,10 @@ class Datum {
         int? id,
         int? trip,
         String? tripName,
+        DateTime? tripStartDate,
+        DateTime? tripEndDate,
         String? bookingName,
-        String? bookingType,
+        dynamic bookingType,
         DateTime? date,
         String? dateFormatted,
         String? destination,
@@ -107,10 +113,10 @@ class Datum {
         String? endTimeFormatted,
         String? confirmationNumber,
         String? travelNotes,
-        String? providerName,
-        String? providerWebsite,
-        String? bookingUrl,
-        String? checkInUrl,
+        dynamic providerName,
+        dynamic providerWebsite,
+        dynamic bookingUrl,
+        dynamic checkInUrl,
         List<dynamic>? attachments,
         String? icon,
         Actions? actions,
@@ -119,6 +125,8 @@ class Datum {
             id: id ?? this.id,
             trip: trip ?? this.trip,
             tripName: tripName ?? this.tripName,
+            tripStartDate: tripStartDate ?? this.tripStartDate,
+            tripEndDate: tripEndDate ?? this.tripEndDate,
             bookingName: bookingName ?? this.bookingName,
             bookingType: bookingType ?? this.bookingType,
             date: date ?? this.date,
@@ -147,6 +155,8 @@ class Datum {
         id: json["id"],
         trip: json["trip"],
         tripName: json["trip_name"],
+        tripStartDate: json["trip_start_date"] == null ? null : DateTime.parse(json["trip_start_date"]),
+        tripEndDate: json["trip_end_date"] == null ? null : DateTime.parse(json["trip_end_date"]),
         bookingName: json["booking_name"],
         bookingType: json["booking_type"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
@@ -171,6 +181,8 @@ class Datum {
         "id": id,
         "trip": trip,
         "trip_name": tripName,
+        "trip_start_date": "${tripStartDate!.year.toString().padLeft(4, '0')}-${tripStartDate!.month.toString().padLeft(2, '0')}-${tripStartDate!.day.toString().padLeft(2, '0')}",
+        "trip_end_date": "${tripEndDate!.year.toString().padLeft(4, '0')}-${tripEndDate!.month.toString().padLeft(2, '0')}-${tripEndDate!.day.toString().padLeft(2, '0')}",
         "booking_name": bookingName,
         "booking_type": bookingType,
         "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
@@ -193,29 +205,17 @@ class Datum {
 }
 
 class Actions {
-    CheckIn? openMap;
-    CheckIn? checkIn;
-    CheckIn? viewBooking;
-    CheckIn? visitWebsite;
+    OpenMap? openMap;
 
     Actions({
         this.openMap,
-        this.checkIn,
-        this.viewBooking,
-        this.visitWebsite,
     });
 
     Actions copyWith({
-        CheckIn? openMap,
-        CheckIn? checkIn,
-        CheckIn? viewBooking,
-        CheckIn? visitWebsite,
+        OpenMap? openMap,
     }) => 
         Actions(
             openMap: openMap ?? this.openMap,
-            checkIn: checkIn ?? this.checkIn,
-            viewBooking: viewBooking ?? this.viewBooking,
-            visitWebsite: visitWebsite ?? this.visitWebsite,
         );
 
     factory Actions.fromRawJson(String str) => Actions.fromJson(json.decode(str));
@@ -223,47 +223,41 @@ class Actions {
     String toRawJson() => json.encode(toJson());
 
     factory Actions.fromJson(Map<String, dynamic> json) => Actions(
-        openMap: json["open_map"] == null ? null : CheckIn.fromJson(json["open_map"]),
-        checkIn: json["check_in"] == null ? null : CheckIn.fromJson(json["check_in"]),
-        viewBooking: json["view_booking"] == null ? null : CheckIn.fromJson(json["view_booking"]),
-        visitWebsite: json["visit_website"] == null ? null : CheckIn.fromJson(json["visit_website"]),
+        openMap: json["open_map"] == null ? null : OpenMap.fromJson(json["open_map"]),
     );
 
     Map<String, dynamic> toJson() => {
         "open_map": openMap?.toJson(),
-        "check_in": checkIn?.toJson(),
-        "view_booking": viewBooking?.toJson(),
-        "visit_website": visitWebsite?.toJson(),
     };
 }
 
-class CheckIn {
+class OpenMap {
     bool? available;
     String? url;
     String? label;
 
-    CheckIn({
+    OpenMap({
         this.available,
         this.url,
         this.label,
     });
 
-    CheckIn copyWith({
+    OpenMap copyWith({
         bool? available,
         String? url,
         String? label,
     }) => 
-        CheckIn(
+        OpenMap(
             available: available ?? this.available,
             url: url ?? this.url,
             label: label ?? this.label,
         );
 
-    factory CheckIn.fromRawJson(String str) => CheckIn.fromJson(json.decode(str));
+    factory OpenMap.fromRawJson(String str) => OpenMap.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory CheckIn.fromJson(Map<String, dynamic> json) => CheckIn(
+    factory OpenMap.fromJson(Map<String, dynamic> json) => OpenMap(
         available: json["available"],
         url: json["url"],
         label: json["label"],
