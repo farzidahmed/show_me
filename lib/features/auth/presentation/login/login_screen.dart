@@ -126,7 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        "Forget Password ?",
+                        "Forgot Password?",
                         style: TextFontStyle.headline16w500C9A9A9AsfPro,
                       ),
                     ),

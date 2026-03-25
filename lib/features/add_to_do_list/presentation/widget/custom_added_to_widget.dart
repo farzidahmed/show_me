@@ -200,17 +200,24 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(width: 50.h),
+                SizedBox(width: 20.h),
                 Expanded(
-                  child: Text(
-                    "Cancel",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c2C3E50,
+                  child: GestureDetector(
+                    onTap: () {
+                      NavigationService.goBack;
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c2C3E50,
+                      ),
                     ),
                   ),
                 ),
                 Expanded(
                   child: CustomDialogButtonWidget(
+                    textStyle: TextFontStyle.headline14w400c3D4040sfPro
+                        .copyWith(color: AppColor.cFFFFFF),
                     onTap: () {
                       log(
                         "Selected Person: ${getFatchPersonRx.asseignId ?? ""}",

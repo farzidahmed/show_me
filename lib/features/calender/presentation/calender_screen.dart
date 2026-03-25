@@ -144,10 +144,10 @@ class _CalenderScreenState extends State<CalenderScreen> {
     final isEnd = inRange && _isRangeEnd(day);
     final hasBooking = _hasBooking(day);
 
-    // Determine band border radius
     BorderRadius bandRadius;
+
     if (isStart && isEnd) {
-      bandRadius = BorderRadius.circular(20);
+      bandRadius = BorderRadius.circular(0);
     } else if (isStart) {
       bandRadius = const BorderRadius.horizontal(left: Radius.circular(20));
     } else if (isEnd) {
@@ -156,44 +156,42 @@ class _CalenderScreenState extends State<CalenderScreen> {
       bandRadius = BorderRadius.zero;
     }
 
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 2.h),
-      decoration:
-          inRange
-              ? BoxDecoration(
-                color: AppColor.c2C57AA.withOpacity(0.35),
-                borderRadius: bandRadius,
-              )
-              : null,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            '${day.day}',
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight:
-                  isToday || isSelected ? FontWeight.w700 : FontWeight.w400,
-              color:
-                  isSelected
-                      ? AppColor.c2C57AA
-                      : isToday
-                      ? AppColor.c2C57AA
-                      : AppColor.c1A1A1A,
-            ),
-          ),
-          if (hasBooking) ...[
-            SizedBox(height: 2.h),
-            Container(
-              width: 5.w,
-              height: 5.w,
-              decoration: BoxDecoration(
-                color: AppColor.c2C57AA,
-                shape: BoxShape.circle,
+    return SizedBox.expand(
+      child: Container(
+        decoration:
+            inRange
+                ? BoxDecoration(
+                  color: AppColor.c2C57AA.withOpacity(0.35),
+                  borderRadius: bandRadius,
+                )
+                : null,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              '${day.day}',
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight:
+                    isToday || isSelected ? FontWeight.w700 : FontWeight.w400,
+                color:
+                    isSelected || isToday ? AppColor.c2C57AA : AppColor.c1A1A1A,
               ),
             ),
+
+            if (hasBooking) ...[
+              SizedBox(height: 2.h),
+              Container(
+                width: 5.w,
+                height: 5.w,
+                decoration: BoxDecoration(
+                  color: AppColor.c2C57AA,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -285,19 +283,23 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     ),
 
                     calendarStyle: const CalendarStyle(
-                      /// Hide default decorations — our builders handle everything
+                      cellMargin: EdgeInsets.zero,
+                      cellPadding: EdgeInsets.zero,
+
                       todayDecoration: BoxDecoration(
                         color: Colors.transparent,
                         shape: BoxShape.circle,
                       ),
+
                       todayTextStyle: TextStyle(color: Colors.transparent),
+
                       selectedDecoration: BoxDecoration(
                         color: Colors.transparent,
-                        shape: BoxShape.rectangle,
+                        // shape: BoxShape.rectangle,
                       ),
+
                       selectedTextStyle: TextStyle(color: Colors.transparent),
 
-                      /// Hide default marker dots — our builder draws custom ones
                       markerDecoration: BoxDecoration(
                         color: Colors.transparent,
                         shape: BoxShape.circle,
@@ -317,7 +319,12 @@ class _CalenderScreenState extends State<CalenderScreen> {
 
                       /// Selected day
                       selectedBuilder: (context, day, focusedDay) {
-                        return _buildDayCell(context, day, false, true);
+                        return _buildDayCell(
+                          context,
+                          day,
+                          isSameDay(day, DateTime.now()),
+                          true,
+                        );
                       },
 
                       /// Outside-month days (greyed)
@@ -325,7 +332,9 @@ class _CalenderScreenState extends State<CalenderScreen> {
                         final inRange = _isInTripRange(day);
                         final isStart = inRange && _isRangeStart(day);
                         final isEnd = inRange && _isRangeEnd(day);
+
                         BorderRadius bandRadius;
+
                         if (isStart && isEnd) {
                           bandRadius = BorderRadius.circular(20);
                         } else if (isStart) {
@@ -339,21 +348,23 @@ class _CalenderScreenState extends State<CalenderScreen> {
                         } else {
                           bandRadius = BorderRadius.zero;
                         }
-                        return Container(
-                          margin: EdgeInsets.symmetric(vertical: 2.h),
-                          decoration:
-                              inRange
-                                  ? BoxDecoration(
-                                    color: AppColor.c2C57AA.withOpacity(0.20),
-                                    borderRadius: bandRadius,
-                                  )
-                                  : null,
-                          child: Center(
-                            child: Text(
-                              '${day.day}',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                color: AppColor.cA0A4B8,
+
+                        return SizedBox.expand(
+                          child: Container(
+                            decoration:
+                                inRange
+                                    ? BoxDecoration(
+                                      color: AppColor.c2C57AA.withOpacity(0.20),
+                                      borderRadius: bandRadius,
+                                    )
+                                    : null,
+                            child: Center(
+                              child: Text(
+                                '${day.day}',
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  color: AppColor.cA0A4B8,
+                                ),
                               ),
                             ),
                           ),
