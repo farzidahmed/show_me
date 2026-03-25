@@ -111,7 +111,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(8.h),
           CustomFormField(
-            hintText: "Summer in Paris",
+            hintText: "Hotel,Restaurant..",
             controller: titleController,
             fillColor: AppColor.cFFFFFF,
           ),
@@ -125,7 +125,12 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              SvgPicture.asset(Assets.icons.infoIcons, width: 16.w),
+              GestureDetector(
+                onTap: () {
+                  showInfoDialog(context);
+                },
+                child: SvgPicture.asset(Assets.icons.infoIcons, width: 16.w),
+              ),
             ],
           ),
           UIHelper.verticalSpace(8.h),
@@ -264,9 +269,15 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
               ),
               GestureDetector(
                 onTap: () {
+                  if (memberResponse == null) return;
+
                   setState(() {
                     bool allSelected = selected.every((item) => item);
-                    selected = List.generate(names.length, (_) => !allSelected);
+
+                    selected = List.generate(
+                      memberResponse!.data!.length,
+                      (_) => !allSelected,
+                    );
                   });
                 },
                 child: Text(

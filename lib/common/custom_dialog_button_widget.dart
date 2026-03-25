@@ -6,10 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomDialogButtonWidget extends StatelessWidget {
   final VoidCallback onTap;
   final String name;
+  final TextStyle? textStyle;
   const CustomDialogButtonWidget({
     super.key,
     required this.onTap,
-    required this.name,
+    required this.name, this.textStyle,
   });
 
   @override
@@ -25,7 +26,7 @@ class CustomDialogButtonWidget extends StatelessWidget {
         child: Center(
           child: Text(
             name,
-            style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+            style:textStyle?? TextFontStyle.headline12w400c6C757DsfPro.copyWith(
               color: AppColor.cFFFFFF,
             ),
           ),
