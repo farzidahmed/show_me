@@ -56,9 +56,7 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                 if (response.data == null || response.data!.isEmpty) {
                   return Padding(
                     padding: EdgeInsetsGeometry.only(top: 200.r),
-                    child: Center(
-                      child: SvgPicture.asset(Assets.icons.expensesSecond),
-                    ),
+                    child: Center(child: SvgPicture.asset(Assets.icons.noEx)),
                   );
                 }
                 return Expanded(

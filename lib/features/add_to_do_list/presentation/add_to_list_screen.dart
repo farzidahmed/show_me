@@ -150,7 +150,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
               padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: Image.asset(Assets.images.todo.path)),
+              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
             );
           }
           return ListView.builder(
@@ -194,7 +194,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
               padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: Image.asset(Assets.images.todo.path)),
+              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
             );
           }
           return ListView.builder(
@@ -254,7 +254,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
               padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: Image.asset(Assets.images.todo.path)),
+              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
             );
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {

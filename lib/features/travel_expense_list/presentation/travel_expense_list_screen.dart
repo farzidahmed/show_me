@@ -101,11 +101,12 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                       if (response.data == null || response.data!.isEmpty) {
                         return Padding(
                           padding: EdgeInsetsGeometry.only(top: 200.r),
-                          child:
-                          // Center(
-                          //   child: Image.asset(Assets.images.expense.path),
-                          // ),
-                          Image.asset(Assets.images.expense.path),
+                          child: Center(
+                            child: Center(
+                              child: SvgPicture.asset(Assets.icons.noEx),
+                            ),
+                          ),
+                          // Image.asset(Assets.images.expense.path),
                         );
                       }
                       return ListView.builder(
