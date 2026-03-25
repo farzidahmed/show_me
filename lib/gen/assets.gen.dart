@@ -127,6 +127,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/menu_icon.svg
   String get menuIcon => 'assets/icons/menu_icon.svg';
 
+  /// File path: assets/icons/no_ex.svg
+  String get noEx => 'assets/icons/no_ex.svg';
+
+  /// File path: assets/icons/no_to.svg
+  String get noTo => 'assets/icons/no_to.svg';
+
   /// File path: assets/icons/notification_icons.svg
   String get notificationIcons => 'assets/icons/notification_icons.svg';
 
@@ -226,6 +232,8 @@ class $AssetsIconsGen {
         logOutIcons2,
         mapsIcons,
         menuIcon,
+        noEx,
+        noTo,
         notificationIcons,
         okIcon,
         openEyeIcons,
