@@ -90,7 +90,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
               UIHelper.verticalSpace(8.h),
               CustomFormField(
-                hintText: "Flight to Athens",
+                hintText: "Flight to Paris",
                 controller: _bookingName,
                 textInputAction: TextInputAction.next,
               ),
@@ -125,7 +125,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                     isRead: true,
                     textInputAction: TextInputAction.next,
                     controller: _dateController,
-                    hintText: "Selected Date ",
+                    hintText: "Select Date ",
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return " Date is required";
@@ -146,7 +146,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               UIHelper.verticalSpace(8.h),
               CustomFormField(
                 textInputAction: TextInputAction.next,
-                hintText: "Hotel,Restaurant, Airport...",
+                hintText: "Paris",
                 controller: _destinationController,
               ),
               UIHelper.verticalSpace(20.h),
@@ -185,7 +185,10 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             child: CustomFormField(
                               hintTextStyle: TextFontStyle
                                   .headline14w400c52595FsfPro
-                                  .copyWith(color: AppColor.cA0A4B8),
+                                  .copyWith(
+                                    color: AppColor.cA0A4B8,
+                                    fontSize: 13,
+                                  ),
                               textInputAction: TextInputAction.next,
                               isRead: true,
                               controller: _startTimeController,
@@ -204,7 +207,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "End Time *",
+                          "End Time",
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
@@ -231,7 +234,10 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             child: CustomFormField(
                               hintTextStyle: TextFontStyle
                                   .headline14w400c52595FsfPro
-                                  .copyWith(color: AppColor.cA0A4B8),
+                                  .copyWith(
+                                    color: AppColor.cA0A4B8,
+                                    fontSize: 13,
+                                  ),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _endTimeController,
@@ -287,7 +293,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                       child: Text(
                         "Cancel",
                         style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.c2C3E50),
+                            .copyWith(color: AppColor.c2C3E50, fontSize: 14),
                       ),
                     ),
                   ),
@@ -330,10 +336,16 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                           color: AppColor.c2C3E50,
                           borderRadius: BorderRadius.circular(14.r),
                         ),
-                        child: Text(
-                          "Create Booking",
-                          style: TextFontStyle.headline14w400c3D4040sfPro
-                              .copyWith(color: AppColor.cFFFFFF),
+                        child: Center(
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            "Create Booking",
+                            style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                .copyWith(
+                                  color: AppColor.cFFFFFF,
+                                  fontSize: 14,
+                                ),
+                          ),
                         ),
                       ),
                     ),

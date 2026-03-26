@@ -50,253 +50,260 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.cF9FAFB,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                UIHelper.verticalSpace(24.h),
-                Center(
-                  child: Text(
-                    "Sign Up",
-                    style: TextFontStyle.headline32w600CFFFFFFsfPro,
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SafeArea(
+          child: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UIHelper.verticalSpace(24.h),
+                  Center(
+                    child: Text(
+                      "Sign Up",
+                      style: TextFontStyle.headline32w600CFFFFFFsfPro,
+                    ),
                   ),
-                ),
-                UIHelper.verticalSpace(100.h),
-                RequirTextWidget(text: "Full Name"),
-                UIHelper.verticalSpace(8.h),
-                // Full Name
-                CustomFormField(
-                  controller: _nameController,
-                  fillColor: AppColor.cFFFFFF,
-                  hintText: "Full name",
-                  textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Name is required';
-                    }
-                    return null;
-                  },
-                ),
-                UIHelper.verticalSpace(16.h),
-                RequirTextWidget(text: "Email Address"),
-                UIHelper.verticalSpace(8.h),
-                CustomFormField(
-                  controller: _emailController,
-                  fillColor: AppColor.cFFFFFF,
-                  hintText: "Email address",
-                  textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Email is required';
-                    } else if (!RegExp(
-                      r'^[^@]+@[^@]+\.[^@]+',
-                    ).hasMatch(value)) {
-                      return "Please enter a valid email";
-                    }
-                    return null;
-                  },
-                ),
-                UIHelper.verticalSpace(16.h),
-                RequirTextWidget(text: "Phone Number"),
-                UIHelper.verticalSpace(8.h),
-                // Phone Number
-                CustomFormField(
-                  inputType: TextInputType.number,
-
-                  controller: _phoneController,
-                  fillColor: AppColor.cFFFFFF,
-                  hintText: "Phone number",
-                  textInputAction: TextInputAction.next,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Phone number is required';
-                    }
-                    return null;
-                  },
-                ),
-
-                // Email
-                UIHelper.verticalSpace(20.h),
-                RequirTextWidget(text: "Password"),
-                UIHelper.verticalSpace(8.h),
-                // Password
-                Consumer<SignUpProvider>(
-                  builder: (context, provider, child) {
-                    return CustomFormField(
-                      controller: _passwordController,
-                      isPass: true,
-                      isObsecure: provider.newPass,
-                      fillColor: AppColor.cFFFFFF,
-                      hintText: "Password",
-                      textInputAction: TextInputAction.done,
-                      suffixIcon: GestureDetector(
-                        onTap: () {
-                          provider.toggleNewPassword();
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.all(12.sp),
-                          child: SvgPicture.asset(
-                            provider.newPass
-                                ? Assets.icons.eyeClose
-                                : Assets.icons.eyeClose,
-                          ),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Password is required';
-                        } else if (value.length < 6) {
-                          return 'Password must be at least 6 characters';
-                        }
-                        return null;
-                      },
-                    );
-                  },
-                ),
-
-                // The rest of your UI (Checkbox, Buttons, RichText)
-                UIHelper.verticalSpace(20.h),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Checkbox(
-                      value: isChecked,
-                      onChanged: (val) {
-                        setState(() {
-                          isChecked = val!;
-                        });
-                      },
-                      side: const BorderSide(color: Colors.black),
-                      activeColor: Colors.black,
-                      checkColor: Colors.white,
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {},
-                        child: RichText(
-                          textAlign: TextAlign.start,
-                          text: TextSpan(
-                            text:
-                                "By registering, I confirm that I accept ShowMe’s ",
-                            style: TextFontStyle.headline14w400c3D4040sfPro,
-                            children: [
-                              TextSpan(
-                                recognizer:
-                                    TapGestureRecognizer()
-                                      ..onTap = () {
-                                        NavigationService.navigateTo(
-                                          Routes.termdAndConditionScreen,
-                                        );
-                                      },
-                                text: "Terms & Conditions",
-                                style: TextFontStyle.headline14w400c3D4040sfPro
-                                    .copyWith(
-                                      decoration: TextDecoration.underline,
-                                    ),
-                              ),
-                              TextSpan(
-                                text: " and",
-                                style: TextFontStyle.headline14w400c3D4040sfPro,
-                              ),
-                              TextSpan(
-                                recognizer:
-                                    TapGestureRecognizer()
-                                      ..onTap = () {
-                                        NavigationService.navigateTo(
-                                          Routes.privecyPolicyScreen,
-                                        );
-                                      },
-                                text: " Privacy Policy.",
-                                style: TextFontStyle.headline14w400c3D4040sfPro
-                                    .copyWith(
-                                      decoration: TextDecoration.underline,
-                                    ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                UIHelper.verticalSpace(40.h),
-
-                CustomButton(
-                  onTap: () {
-                    if (isChecked) {
-                      if (_formKey.currentState!.validate()) {
-                        if (!isLoading) {
-                          signupRx
-                              .signup(
-                                name: _nameController.text,
-                                email: _emailController.text,
-                                phone: _phoneController.text.toString(),
-                                password: _passwordController.text,
-                              )
-                              .waitingForSucess()
-                              .then((success) {
-                                if (success) {
-                                  NavigationService.navigateToWithArgs(
-                                    Routes.userVerifyScreen,
-                                    {
-                                      'email': _emailController.text,
-                                      'name': _nameController.text,
-                                    },
-                                  );
-                                }
-                              });
-                        }
+                  UIHelper.verticalSpace(100.h),
+                  RequirTextWidget(text: "Full Name"),
+                  UIHelper.verticalSpace(8.h),
+                  // Full Name
+                  CustomFormField(
+                    controller: _nameController,
+                    fillColor: AppColor.cFFFFFF,
+                    hintText: "Full name",
+                    textInputAction: TextInputAction.next,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Name is required';
                       }
-                    } else {
-                      ToastUtil.showLongToast(
-                        "Please accept terms & conditions",
-                      );
-                    }
-                  },
-                  btnName: isLoading ? "Sign Up...." : "Sign Up",
-                  borderRadius: 100.r,
-                ),
-                UIHelper.verticalSpace(16.h),
-                CustomWhiteButtonWIdget(
-                  onTap: () {
-                    SocialLoginHelper.instance.signInWithGoogle(context);
-                  },
-                  text: "Or Sign Up with",
-                ),
-                UIHelper.verticalSpace(60.h),
+                      return null;
+                    },
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  RequirTextWidget(text: "Email Address"),
+                  UIHelper.verticalSpace(8.h),
+                  CustomFormField(
+                    controller: _emailController,
+                    fillColor: AppColor.cFFFFFF,
+                    hintText: "Email address",
+                    textInputAction: TextInputAction.next,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Email is required';
+                      } else if (!RegExp(
+                        r'^[^@]+@[^@]+\.[^@]+',
+                      ).hasMatch(value)) {
+                        return "Please enter a valid email";
+                      }
+                      return null;
+                    },
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  RequirTextWidget(text: "Phone Number"),
+                  UIHelper.verticalSpace(8.h),
+                  // Phone Number
+                  CustomFormField(
+                    inputType: TextInputType.number,
 
-                Center(
-                  child: RichText(
-                    text: TextSpan(
-                      text: "Already have an account?",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c6C757D,
-                      ),
-                      children: [
-                        TextSpan(
-                          recognizer:
-                              TapGestureRecognizer()
-                                ..onTap = () {
-                                  NavigationService.goBack;
-                                },
-                          text: " Log In",
-                          style: TextFontStyle.headline16w400c52595FsfPro
-                              .copyWith(color: AppColor.c60AEE1),
+                    controller: _phoneController,
+                    fillColor: AppColor.cFFFFFF,
+                    hintText: "Phone number",
+                    textInputAction: TextInputAction.next,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Phone number is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  // Email
+                  UIHelper.verticalSpace(20.h),
+                  RequirTextWidget(text: "Password"),
+                  UIHelper.verticalSpace(8.h),
+                  // Password
+                  Consumer<SignUpProvider>(
+                    builder: (context, provider, child) {
+                      return CustomFormField(
+                        controller: _passwordController,
+                        isPass: true,
+                        isObsecure: provider.newPass,
+                        fillColor: AppColor.cFFFFFF,
+                        hintText: "Password",
+                        textInputAction: TextInputAction.done,
+                        suffixIcon: GestureDetector(
+                          onTap: () {
+                            provider.toggleNewPassword();
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.all(12.sp),
+                            child: SvgPicture.asset(
+                              provider.newPass
+                                  ? Assets.icons.eyeClose
+                                  : Assets.icons.eyeClose,
+                            ),
+                          ),
                         ),
-                      ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Password is required';
+                          } else if (value.length < 6) {
+                            return 'Password must be at least 6 characters';
+                          }
+                          return null;
+                        },
+                      );
+                    },
+                  ),
+
+                  // The rest of your UI (Checkbox, Buttons, RichText)
+                  UIHelper.verticalSpace(20.h),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Checkbox(
+                        value: isChecked,
+                        onChanged: (val) {
+                          setState(() {
+                            isChecked = val!;
+                          });
+                        },
+                        side: const BorderSide(color: Colors.black),
+                        activeColor: Colors.black,
+                        checkColor: Colors.white,
+                      ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: RichText(
+                            textAlign: TextAlign.start,
+                            text: TextSpan(
+                              text:
+                                  "By registering, I confirm that I accept ShowMe’s ",
+                              style: TextFontStyle.headline14w400c3D4040sfPro,
+                              children: [
+                                TextSpan(
+                                  recognizer:
+                                      TapGestureRecognizer()
+                                        ..onTap = () {
+                                          NavigationService.navigateTo(
+                                            Routes.termdAndConditionScreen,
+                                          );
+                                        },
+                                  text: "Terms & Conditions",
+                                  style: TextFontStyle
+                                      .headline14w400c3D4040sfPro
+                                      .copyWith(
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                ),
+                                TextSpan(
+                                  text: " and",
+                                  style:
+                                      TextFontStyle.headline14w400c3D4040sfPro,
+                                ),
+                                TextSpan(
+                                  recognizer:
+                                      TapGestureRecognizer()
+                                        ..onTap = () {
+                                          NavigationService.navigateTo(
+                                            Routes.privecyPolicyScreen,
+                                          );
+                                        },
+                                  text: " Privacy Policy.",
+                                  style: TextFontStyle
+                                      .headline14w400c3D4040sfPro
+                                      .copyWith(
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  UIHelper.verticalSpace(40.h),
+
+                  CustomButton(
+                    onTap: () {
+                      if (isChecked) {
+                        if (_formKey.currentState!.validate()) {
+                          if (!isLoading) {
+                            signupRx
+                                .signup(
+                                  name: _nameController.text,
+                                  email: _emailController.text,
+                                  phone: _phoneController.text.toString(),
+                                  password: _passwordController.text,
+                                )
+                                .waitingForSucess()
+                                .then((success) {
+                                  if (success) {
+                                    NavigationService.navigateToWithArgs(
+                                      Routes.userVerifyScreen,
+                                      {
+                                        'email': _emailController.text,
+                                        'name': _nameController.text,
+                                      },
+                                    );
+                                  }
+                                });
+                          }
+                        }
+                      } else {
+                        ToastUtil.showLongToast(
+                          "Please accept terms & conditions",
+                        );
+                      }
+                    },
+                    btnName: isLoading ? "Sign Up...." : "Sign Up",
+                    borderRadius: 100.r,
+                  ),
+                  UIHelper.verticalSpace(16.h),
+                  CustomWhiteButtonWIdget(
+                    onTap: () {
+                      SocialLoginHelper.instance.signInWithGoogle(context);
+                    },
+                    text: "Or Sign Up with",
+                  ),
+                  UIHelper.verticalSpace(60.h),
+
+                  Center(
+                    child: RichText(
+                      text: TextSpan(
+                        text: "Already have an account?",
+                        style: TextFontStyle.headline16w400c52595FsfPro
+                            .copyWith(color: AppColor.c6C757D),
+                        children: [
+                          TextSpan(
+                            recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    NavigationService.goBack;
+                                  },
+                            text: " Log In",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c60AEE1),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                UIHelper.verticalSpace(30.h),
-              ],
+                  UIHelper.verticalSpace(30.h),
+                ],
+              ),
             ),
           ),
         ),

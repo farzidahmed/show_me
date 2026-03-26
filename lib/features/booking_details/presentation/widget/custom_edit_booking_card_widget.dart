@@ -121,7 +121,7 @@ class _CustomEditBookingCardWidgetState
 
                     UIHelper.verticalSpace(20.h),
                     Text(
-                      "Booking Name",
+                      "Booking Name *",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
@@ -133,7 +133,7 @@ class _CustomEditBookingCardWidgetState
                     ),
                     UIHelper.verticalSpace(28.h),
                     Text(
-                      "Date",
+                      "Date *",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
@@ -183,7 +183,7 @@ class _CustomEditBookingCardWidgetState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Start Time (optional)",
+                                "Start Time *",
                                 style: TextFontStyle.headline16w400c52595FsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
@@ -193,8 +193,7 @@ class _CustomEditBookingCardWidgetState
                                 onTap: () {
                                   showAppleStyleTimePicker(
                                     context: context,
-                                    initialTime:
-                                        selectedTime,
+                                    initialTime: selectedTime,
                                     onTimePicked: (time) {
                                       setState(() {
                                         selectedTime = time;
@@ -212,7 +211,7 @@ class _CustomEditBookingCardWidgetState
                                     isRead: true,
                                     textInputAction: TextInputAction.next,
                                     controller: _startTimeController,
-                                    hintText: "Select Time",
+                                    hintText: "Start Time",
                                     prefixIcon: SvgPicture.asset(
                                       Assets.icons.tablerClock,
                                     ),
@@ -227,7 +226,7 @@ class _CustomEditBookingCardWidgetState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "End Time (optional)",
+                                "End Time",
                                 style: TextFontStyle.headline16w400c52595FsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
@@ -237,8 +236,7 @@ class _CustomEditBookingCardWidgetState
                                 onTap: () {
                                   showAppleStyleTimePicker(
                                     context: context,
-                                    initialTime:
-                                        selectedTime,
+                                    initialTime: selectedTime,
                                     onTimePicked: (time) {
                                       setState(() {
                                         selectedTime = time;
@@ -256,7 +254,7 @@ class _CustomEditBookingCardWidgetState
                                     isRead: true,
                                     textInputAction: TextInputAction.next,
                                     controller: _endTimeController,
-                                    hintText: "Select Time",
+                                    hintText: "End Time",
                                     prefixIcon: SvgPicture.asset(
                                       Assets.icons.tablerClock,
                                     ),
@@ -271,7 +269,7 @@ class _CustomEditBookingCardWidgetState
                     UIHelper.verticalSpace(20.h),
 
                     Text(
-                      "Location (optional)",
+                      "Destination",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
@@ -283,7 +281,7 @@ class _CustomEditBookingCardWidgetState
                     ),
                     UIHelper.verticalSpace(20.h),
                     Text(
-                      "Confirmation Number (optional)",
+                      "Confirmation Number",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
@@ -295,15 +293,20 @@ class _CustomEditBookingCardWidgetState
                     ),
                     UIHelper.verticalSpace(20.h),
                     Text(
-                      "Travel Notes (optional)",
+                      "Travel Notes",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
                     ),
                     UIHelper.verticalSpace(8.h),
                     CustomFormField(
+                      hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
+                          .copyWith(
+                            fontSize: 16.sp,
+                            fontStyle: FontStyle.italic,
+                          ),
                       controller: _descriptionController,
-                      hintText: "Add notes about your trip...",
+                      hintText: "Notes here",
                       maxline: 3,
                     ),
 
@@ -311,7 +314,7 @@ class _CustomEditBookingCardWidgetState
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SizedBox(width: 50.h),
+                        SizedBox(width: 10.h),
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
@@ -320,7 +323,10 @@ class _CustomEditBookingCardWidgetState
                             child: Text(
                               "Cancel",
                               style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                  .copyWith(color: AppColor.c2C3E50),
+                                  .copyWith(
+                                    color: AppColor.c2C3E50,
+                                    fontSize: 14,
+                                  ),
                             ),
                           ),
                         ),

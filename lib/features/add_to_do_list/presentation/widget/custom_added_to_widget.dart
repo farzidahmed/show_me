@@ -80,7 +80,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             ),
             UIHelper.verticalSpace(28.h),
             Text(
-              "Title",
+              "Title *",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -93,7 +93,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Due Date (optional)",
+              "Due Date",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -135,7 +135,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Assign To",
+              "Assign To *",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -184,7 +184,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Notes (optional)",
+              "Notes",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -193,7 +193,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             CustomFormField(
               fillColor: AppColor.cFFFFFF,
               controller: _descriptionController,
-              hintText: "Add notes about your trip...",
+              hintText: "Note here",
               maxline: 3,
             ),
             UIHelper.verticalSpace(20.h),

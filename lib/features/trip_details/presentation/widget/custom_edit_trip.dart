@@ -103,7 +103,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Edit Trip Detail",
+                        "Edit Trip Details",
                         style: TextFontStyle.headline20w600c2C3E50fPro,
                       ),
                       GestureDetector(
@@ -216,8 +216,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
-                                  style:
-                                      TextFontStyle.headline14w400c52595FsfPro,
+                                  style: TextFontStyle
+                                      .headline14w400c52595FsfPro
+                                      .copyWith(fontSize: 13),
                                   isRead: true,
                                   textInputAction: TextInputAction.next,
                                   controller: _startDateController,
@@ -269,8 +270,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
-                                  style:
-                                      TextFontStyle.headline14w400c52595FsfPro,
+                                  style: TextFontStyle
+                                      .headline14w400c52595FsfPro
+                                      .copyWith(fontSize: 13),
                                   isRead: true,
                                   textInputAction: TextInputAction.next,
                                   controller: _endDateController,
@@ -307,7 +309,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Invite Members (optional)",
+                    "Invite Members",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),

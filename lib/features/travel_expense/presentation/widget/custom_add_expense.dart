@@ -104,14 +104,14 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(28.h),
           Text(
-            "Title",
+            "Title *",
             style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
               color: AppColor.c1A1A1A,
             ),
           ),
           UIHelper.verticalSpace(8.h),
           CustomFormField(
-            hintText: "Hotel,Restaurant..",
+            hintText: "Hotel, Restaurant..",
             controller: titleController,
             fillColor: AppColor.cFFFFFF,
           ),
@@ -120,7 +120,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Expense",
+                "Expense *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -182,7 +182,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(20.h),
           Text(
-            "Date",
+            "Date *",
             style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
               color: AppColor.c1A1A1A,
             ),
@@ -233,7 +233,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(20.h),
           Text(
-            "Paid By",
+            "Paid By *",
             style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
               color: AppColor.c1A1A1A,
             ),
@@ -262,7 +262,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Split By",
+                "Split By *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
@@ -344,7 +344,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
           ),
           UIHelper.verticalSpace(20.h),
           Text(
-            "Description (optional)",
+            "Description",
             style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
               color: AppColor.c1A1A1A,
             ),
@@ -354,7 +354,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             controller: descriptionController,
             maxline: 3,
             fieldHeight: 56.h,
-            hintText: "Add notes about your trip...",
+            hintText: "Note here",
             fillColor: AppColor.cFFFFFF,
           ),
           UIHelper.verticalSpace(28.h),
