@@ -203,7 +203,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                               ),
                               TextSpan(
-                                text: " and  ",
+                                text: " and",
                                 style: TextFontStyle.headline14w400c3D4040sfPro,
                               ),
                               TextSpan(
