@@ -21,13 +21,14 @@ class CustomBookingCardTileWidget extends StatelessWidget {
     required this.confirmation,
     required this.iconPath,
     this.iconBgColor = AppColor.cE0F2FE,
-    this.borderColor = AppColor.cE9EBF3, required this.onTap,
+    this.borderColor = AppColor.cE9EBF3,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap:onTap ,
+      onTap: onTap,
       child: Container(
         margin: EdgeInsets.only(bottom: 14.h),
         padding: EdgeInsets.all(12.sp),
@@ -43,7 +44,7 @@ class CustomBookingCardTileWidget extends StatelessWidget {
                 color: iconBgColor,
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: SvgPicture.asset(iconPath, width: 20.w),
+              child: SvgPicture.network(iconPath, width: 20.w),
             ),
             SizedBox(width: 10.w),
             Column(
