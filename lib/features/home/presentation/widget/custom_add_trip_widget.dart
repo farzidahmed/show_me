@@ -196,6 +196,9 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline16w300cA0A4B8sfPro
+                                  .copyWith(fontSize: 13.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro,
                               isRead: true,
                               textInputAction: TextInputAction.next,
@@ -247,6 +250,9 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           },
                           child: AbsorbPointer(
                             child: CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline16w300cA0A4B8sfPro
+                                  .copyWith(fontSize: 13.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro,
                               isRead: true,
                               textInputAction: TextInputAction.next,

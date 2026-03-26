@@ -221,10 +221,14 @@ class _CustomAddFolderMemeberWidgetState
                     color: AppColor.c2C3E50,
                     borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Text(
-                    "Save Members",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.cFFFFFF,
+                  child: Center(
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      "Save Members",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.cFFFFFF,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 ),

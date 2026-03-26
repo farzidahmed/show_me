@@ -28,7 +28,8 @@ class CustomAttachmentsDocumentation extends StatefulWidget {
       _CustomAttachmentsDocumentationState();
 }
 
-class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocumentation> {
+class _CustomAttachmentsDocumentationState
+    extends State<CustomAttachmentsDocumentation> {
   final _tripNameController = TextEditingController();
 
   final _descriptionController = TextEditingController();
@@ -105,7 +106,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             UIHelper.verticalSpace(28.h),
 
             Text(
-              "Title",
+              "Title *",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -118,7 +119,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Number (Optional)",
+              "Number",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -131,7 +132,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Location (Optional)",
+              "Location",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -140,7 +141,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             UIHelper.verticalSpace(8.h),
             CustomFormField(
               controller: _locationController,
-              hintText: "location",
+              hintText: "Location",
             ),
 
             UIHelper.verticalSpace(20.h),
@@ -152,7 +153,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Issue Date (optional)",
+                        "Issue Date",
                         style: TextFontStyle.headline16w400c52595FsfPro
                             .copyWith(color: AppColor.c1A1A1A),
                       ),
@@ -201,7 +202,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Expiry Date (optional)",
+                        "Expiry Date",
                         style: TextFontStyle.headline16w400c52595FsfPro
                             .copyWith(color: AppColor.c1A1A1A),
                       ),
@@ -249,7 +250,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Upload Document (optional)",
+              "Upload Document",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -322,7 +323,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Notes (optional)",
+              "Notes",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -331,7 +332,7 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
             CustomFormField(
               maxline: 3,
               controller: _descriptionController,
-              hintText: "Add any additional notes...",
+              hintText: "Note here",
             ),
             UIHelper.verticalSpace(20.h),
             Row(
@@ -362,12 +363,13 @@ class _CustomAttachmentsDocumentationState extends State<CustomAttachmentsDocume
                             expiryDate: _endDateController.text,
                             notes: _descriptionController.text,
                             location: _locationController.text,
-                            file: _file, id:widget.id ,
+                            file: _file,
+                            id: widget.id,
                           )
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                        //      getdocumentsRx.getDocuments();
+                              //      getdocumentsRx.getDocuments();
                               NavigationService.goBack;
                               ToastUtil.showLongToast(
                                 "Documents added successfully",
