@@ -166,6 +166,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/send_icons.svg
   String get sendIcons => 'assets/icons/send_icons.svg';
 
+  /// File path: assets/icons/sfd.svg
+  String get sfd => 'assets/icons/sfd.svg';
+
   /// File path: assets/icons/tabler_clock.svg
   String get tablerClock => 'assets/icons/tabler_clock.svg';
 
@@ -245,6 +248,7 @@ class $AssetsIconsGen {
         searchIcon,
         selectedRation,
         sendIcons,
+        sfd,
         tablerClock,
         tablerMapPin,
         teamrsIcons,

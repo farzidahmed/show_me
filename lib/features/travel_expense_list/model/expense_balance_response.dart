@@ -7,6 +7,7 @@ class ExpenseBalanceResponse {
   double? youOwe;
   double? youAreOwed;
   double? netBalance;
+  String? currencyIcon;
   List<Detailed>? detailed;
 
   ExpenseBalanceResponse({
@@ -15,7 +16,8 @@ class ExpenseBalanceResponse {
     this.message,
     this.youOwe,
     this.youAreOwed,
-    this.netBalance,
+    this.netBalance, 
+    this.currencyIcon, 
     this.detailed,
   });
 
@@ -26,6 +28,7 @@ class ExpenseBalanceResponse {
     double? youOwe,
     double? youAreOwed,
     double? netBalance,
+    String? currencyIcon,
     List<Detailed>? detailed,
   }) =>
       ExpenseBalanceResponse(
@@ -35,6 +38,7 @@ class ExpenseBalanceResponse {
         youOwe: youOwe ?? this.youOwe,
         youAreOwed: youAreOwed ?? this.youAreOwed,
         netBalance: netBalance ?? this.netBalance,
+        currencyIcon: currencyIcon ?? this.currencyIcon,
         detailed: detailed ?? this.detailed,
       );
 
@@ -48,6 +52,7 @@ class ExpenseBalanceResponse {
         status: json["status"],
         success: json["success"],
         message: json["message"],
+        currencyIcon: json["currency_icon"],
         youOwe: (json["you_owe"] as num?)?.toDouble(),
         youAreOwed: (json["you_are_owed"] as num?)?.toDouble(),
         netBalance: (json["net_balance"] as num?)?.toDouble(),
@@ -63,6 +68,7 @@ class ExpenseBalanceResponse {
         "message": message,
         "you_owe": youOwe,
         "you_are_owed": youAreOwed,
+        "currency_icon": currencyIcon,
         "net_balance": netBalance,
         "detailed": detailed == null
             ? []

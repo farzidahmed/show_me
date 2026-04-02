@@ -135,7 +135,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                     padding: EdgeInsets.only(top: 12.h),
                                     child: CustomExpanse(
                                       title: expense?.title ?? "",
-                                      amount: "\$${expense?.amount ?? ""}",
+                                      amount:
+                                          "${expense?.currencyIcon ?? ""} ${expense?.amount ?? ""}",
                                       subtitle: expense?.paidByName ?? "",
                                       iconPath: Assets.icons.planIcon,
                                       onTap: () {

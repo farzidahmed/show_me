@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,11 +55,30 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                   if (response.data == null || response.data!.isEmpty) {
                     return Padding(
                       padding: EdgeInsets.only(top: 200.h),
-                      child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(Assets.icons.sfd),
+
+                            Text(
+                              "No To-Do's",
+                              style: TextFontStyle.headline24w600cA0A4B8sfPro
+                                  .copyWith(color: AppColor.c6C757D),
+                            ),
+                            UIHelper.verticalSpace(8.h),
+                            Text(
+                              "Create your first trip to add your To-Do",
+                              style: TextFontStyle.headline16w400c52595FsfPro
+                                  .copyWith(color: AppColor.c6C757D),
+                            ),
+                          ],
+                        ),
+                      ),
                       //  Image.asset(Assets.images.toPng.path),
                     );
                   }
-
                   return Expanded(
                     child: ListView.builder(
                       physics: BouncingScrollPhysics(),

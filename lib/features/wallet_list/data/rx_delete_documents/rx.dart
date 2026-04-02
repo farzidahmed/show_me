@@ -2,14 +2,8 @@
 
 import 'dart:developer';
 
-
-import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/api.dart';
-import 'package:claradonaldson_app/helpers/di.dart';
-import 'package:claradonaldson_app/networks/stream_cleaner.dart';
 import 'package:dio/dio.dart';
-
-
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
@@ -34,8 +28,6 @@ final class DeletedDocumentsRx extends RxResponseInt<Map> {
 
   @override
   void handleSuccessWithReturn(data) {
-    appData.write(kKeyIsLoggedIn, false);
-    totalDataClean();
     dataFetcher.sink.add(data);
   }
 

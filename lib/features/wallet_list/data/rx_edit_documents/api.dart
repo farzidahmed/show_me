@@ -81,13 +81,13 @@ final class EditDocumentsApi {
         'number': number,
         "issue_date": issueDate,
         "expiry_date": expiryDate,
-        "location": notes,
+        "location": location,
         // "file": notes,
         "notes": notes,
       });
       if (file != null && await File(file.path).exists()) {
         data.files.add(
-          MapEntry('avatar', await MultipartFile.fromFile(file.path)),
+          MapEntry('file', await MultipartFile.fromFile(file.path)),
         );
       }
       Response response = await putHttp(EndPoints.editDocuments(id), data);

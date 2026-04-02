@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_filter_row_widget.dart';
@@ -150,7 +151,29 @@ class _AddToListScreenState extends State<AddToListScreen> {
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
               padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(Assets.icons.sfd),
+
+                    Text(
+                      "No To-Do's",
+                      style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
+                    ),
+                    UIHelper.verticalSpace(8.h),
+                    Text(
+                      "Create your first trip to add your To-Do",
+                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             );
           }
           return ListView.builder(
