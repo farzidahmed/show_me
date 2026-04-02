@@ -93,7 +93,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _nameController,
-                    hintText: "Enter you name",
+                    hintText: "Enter YOUR name",
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
@@ -102,7 +102,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     isRead: true,
                     fillColor: AppColor.cFFFFFF,
                     controller: _emailController,
-                    hintText: "Enter you email",
+                    hintText: "Enter YOUR email",
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
@@ -110,7 +110,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _phoneController,
-                    hintText: "Enter you number",
+                    hintText: "Enter YOUR phone number",
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),

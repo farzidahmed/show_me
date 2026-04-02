@@ -47,7 +47,8 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                               .copyWith(color: AppColor.c1A1A1A),
                           children: [
                             TextSpan(
-                              text: "\$${response.youOwe ?? ""}",
+                              text:
+                                  "${response.currencyIcon ?? ""}${response.youOwe ?? ""}",
                               style: TextFontStyle.headline16w500C9A9A9AsfPro
                                   .copyWith(color: AppColor.cEF4444),
                             ),
@@ -61,7 +62,8 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                               .copyWith(color: AppColor.c1A1A1A),
                           children: [
                             TextSpan(
-                              text: "\$${response.youAreOwed}",
+                              text:
+                                  "${response.currencyIcon ?? ""} ${response.youAreOwed}",
                               style: TextFontStyle.headline16w500C9A9A9AsfPro
                                   .copyWith(color: AppColor.c2ECC71),
                             ),
@@ -129,7 +131,7 @@ class CustomBalanceRattingWidget extends StatelessWidget {
 
           return BalanceItem(
             name: user.userName ?? "",
-            amount: amount,
+            amount: (amount),
             imageUrl: user.avatar ?? "",
             maxAmount: maxAmount,
           );
@@ -212,7 +214,7 @@ class BalanceItem extends StatelessWidget {
 
         /// AMOUNT
         Text(
-          "${isPositive ? '+' : '-'}\$${amount.abs().toStringAsFixed(0)}",
+          "${isPositive ? '+' : '-'} ${amount.abs().toStringAsFixed(0)}",
           style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
             color: isPositive ? Colors.green : Colors.red,
             fontWeight: FontWeight.w600,

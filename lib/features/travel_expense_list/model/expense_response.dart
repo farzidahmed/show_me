@@ -77,6 +77,7 @@ class Expense {
   DateTime? createdAt;
   DateTime? updatedAt;
   String? icon;
+  String? currencyIcon;
 
   Expense({
     this.id,
@@ -93,6 +94,7 @@ class Expense {
     this.createdAt,
     this.updatedAt,
     this.icon,
+    this.currencyIcon,
   });
 
   factory Expense.fromRawJson(String str) => Expense.fromJson(json.decode(str));
@@ -119,6 +121,7 @@ class Expense {
     updatedAt:
         json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     icon: json["icon"],
+    currencyIcon: json["currency_icon"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -140,6 +143,7 @@ class Expense {
     "created_at": createdAt?.toIso8601String(),
     "updated_at": updatedAt?.toIso8601String(),
     "icon": icon,
+    "currency_icon": currencyIcon,
   };
 }
 

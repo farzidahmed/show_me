@@ -56,7 +56,21 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                 if (response.data == null || response.data!.isEmpty) {
                   return Padding(
                     padding: EdgeInsetsGeometry.only(top: 200.r),
-                    child: Center(child: SvgPicture.asset(Assets.icons.noEx)),
+                    child: Center(
+                      child: Column(
+                        spacing: 6.h,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(Assets.icons.noEx),
+                          Text(
+                            "Create your first trip to add your expenses",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c2C3E50),
+                          ),
+                        ],
+                      ),
+                    ),
                   );
                 }
                 return Expanded(

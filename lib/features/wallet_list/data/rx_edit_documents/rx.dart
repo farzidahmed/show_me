@@ -37,6 +37,7 @@ final class EditDocumentsRx extends RxResponseInt<Map> {
         location: location,
         notes: notes,
         id: id,
+        file: file,
       );
       handleSuccessWithReturn(data);
 

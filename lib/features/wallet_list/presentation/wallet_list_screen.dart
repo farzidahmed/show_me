@@ -335,7 +335,9 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       .then((success) {
                         if (success) {
                           ToastUtil.showLongToast("Deleted Documents");
-                          //  getdocumentsRx.getDocuments();
+                          getdocumentsPersonRx.getDocuments(
+                            id: selectedPersonId ?? 0,
+                          );
                           _onSearchChanged(_searchController.text);
                         }
                       });

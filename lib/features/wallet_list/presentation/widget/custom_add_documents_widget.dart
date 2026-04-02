@@ -105,7 +105,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             UIHelper.verticalSpace(28.h),
 
             Text(
-              "Title",
+              "Title *",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -118,7 +118,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Number (Optional)",
+              "Number",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -131,7 +131,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Location (Optional)",
+              "Location",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -152,7 +152,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Issue Date (optional)",
+                        "Issue Date",
                         style: TextFontStyle.headline16w400c52595FsfPro
                             .copyWith(color: AppColor.c1A1A1A),
                       ),
@@ -201,7 +201,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Expiry Date (optional)",
+                        "Expiry Date",
                         style: TextFontStyle.headline16w400c52595FsfPro
                             .copyWith(color: AppColor.c1A1A1A),
                       ),
@@ -249,7 +249,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Upload Document (optional)",
+              "Upload Document",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -322,7 +322,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
             ),
             UIHelper.verticalSpace(20.h),
             Text(
-              "Notes (optional)",
+              "Notes",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
@@ -369,6 +369,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
+                              getdocumentsPersonRx.getDocuments(id: widget.id);
                               // getdocumentsRx.getDocuments();
                               NavigationService.goBack;
                               ToastUtil.showLongToast(
