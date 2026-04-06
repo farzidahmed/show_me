@@ -25,14 +25,13 @@ class CustomAddBookingWidget extends StatefulWidget {
 }
 
 class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
+  // ✅ GlobalKey যোগ করা হয়েছে Form validation এর জন্য
+  final _formKey = GlobalKey<FormState>();
+
   final _bookingName = TextEditingController();
-
   final _dateController = TextEditingController();
-
   final _startTimeController = TextEditingController();
-
   final _endTimeController = TextEditingController();
-
   final _confirmationController = TextEditingController();
   final _destinationController = TextEditingController();
   final _notesController = TextEditingController();
@@ -43,6 +42,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
   @override
   void dispose() {
     _bookingName.dispose();
+    _dateController.dispose();
     _startTimeController.dispose();
     _endTimeController.dispose();
     _confirmationController.dispose();
@@ -59,300 +59,317 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
       },
       child: SizedBox(
         width: double.infinity,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Add Booking",
-                    style: TextFontStyle.headline20w600c2C3E50fPro,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      NavigationService.goBack;
-                    },
-                    child: Icon(Icons.close),
-                  ),
-                ],
-              ),
-              UIHelper.verticalSpace(28.h),
-
-              Text(
-                "Booking Title *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-
-              UIHelper.verticalSpace(8.h),
-              CustomFormField(
-                hintText: "Flight to Paris",
-                controller: _bookingName,
-                textInputAction: TextInputAction.next,
-              ),
-              UIHelper.verticalSpace(20.h),
-              Text(
-                "Date *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-
-              UIHelper.verticalSpace(8.h),
-              GestureDetector(
-                onTap: () {
-                  showAppleStyleDatePicker(
-                    context: context,
-                    initialDate: DateTime.now(),
-                    minimumDate: DateTime(2020),
-                    maximumDate: DateTime(2030),
-                    onDatePicked: (date) {
-                      final formatted = DateFormat("yyyy-MM-dd").format(date);
-
-                      // ✅ show picked date in text field
-                      _dateController.text = formatted;
-
-                      log("Picked End Date: $formatted");
-                    },
-                  );
-                },
-                child: AbsorbPointer(
-                  child: CustomFormField(
-                    isRead: true,
-                    textInputAction: TextInputAction.next,
-                    controller: _dateController,
-                    hintText: "Select Date ",
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return " Date is required";
-                      }
-                      return null;
-                    },
-                    prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
-                  ),
-                ),
-              ),
-              UIHelper.verticalSpace(20.h),
-              Text(
-                "Destination",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-              UIHelper.verticalSpace(8.h),
-              CustomFormField(
-                textInputAction: TextInputAction.next,
-                hintText: "Paris",
-                controller: _destinationController,
-              ),
-              UIHelper.verticalSpace(20.h),
-              Row(
-                spacing: 16.w,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Start Time *",
-                          style: TextFontStyle.headline16w400c52595FsfPro
-                              .copyWith(color: AppColor.c1A1A1A),
-                        ),
-
-                        UIHelper.verticalSpace(8.h),
-                        GestureDetector(
-                          onTap: () {
-                            showAppleStyleTimePicker(
-                              context: context,
-                              initialTime: selectedTime,
-                              onTimePicked: (time) {
-                                setState(() {
-                                  selectedTime = time;
-
-                                  _startTimeController
-                                      .text = formatTimeOfDay24Hour(time);
-                                });
-
-                                log('Selected: ${time.format(context)}');
-                              },
-                            );
-                          },
-                          child: AbsorbPointer(
-                            child: CustomFormField(
-                              hintTextStyle: TextFontStyle
-                                  .headline14w400c52595FsfPro
-                                  .copyWith(
-                                    color: AppColor.cA0A4B8,
-                                    fontSize: 13,
-                                  ),
-                              textInputAction: TextInputAction.next,
-                              isRead: true,
-                              controller: _startTimeController,
-                              hintText: "Select Time",
-                              prefixIcon: SvgPicture.asset(
-                                Assets.icons.tablerClock,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+        // ✅ Form widget দিয়ে wrap করা হয়েছে
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Add Booking",
+                      style: TextFontStyle.headline20w600c2C3E50fPro,
                     ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "End Time",
-                          style: TextFontStyle.headline16w400c52595FsfPro
-                              .copyWith(color: AppColor.c1A1A1A),
-                        ),
-
-                        UIHelper.verticalSpace(8.h),
-                        GestureDetector(
-                          onTap: () {
-                            showAppleStyleTimePicker(
-                              context: context,
-                              initialTime: selectedTime,
-                              onTimePicked: (time) {
-                                setState(() {
-                                  selectedTime = time;
-
-                                  _endTimeController
-                                      .text = formatTimeOfDay24Hour(time);
-                                });
-
-                                log('Selected: ${time.format(context)}');
-                              },
-                            );
-                          },
-                          child: AbsorbPointer(
-                            child: CustomFormField(
-                              hintTextStyle: TextFontStyle
-                                  .headline14w400c52595FsfPro
-                                  .copyWith(
-                                    color: AppColor.cA0A4B8,
-                                    fontSize: 13,
-                                  ),
-                              isRead: true,
-                              textInputAction: TextInputAction.next,
-                              controller: _endTimeController,
-                              hintText: "Select Time",
-                              prefixIcon: SvgPicture.asset(
-                                Assets.icons.tablerClock,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              UIHelper.verticalSpace(20.h),
-              Text(
-                "Confirmation Number ",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-              UIHelper.verticalSpace(8.h),
-              CustomFormField(
-                textInputAction: TextInputAction.next,
-                controller: _confirmationController,
-                hintText: "ABC123",
-              ),
-              UIHelper.verticalSpace(20.h),
-              Text(
-                "Travel Notes",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-              UIHelper.verticalSpace(8.h),
-              CustomFormField(
-                textInputAction: TextInputAction.next,
-                maxline: 3,
-                controller: _notesController,
-                hintText: "Notes here",
-              ),
-              UIHelper.verticalSpace(20.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  //    SizedBox(width: 30.h),
-                  Expanded(
-                    child: GestureDetector(
+                    GestureDetector(
                       onTap: () {
                         NavigationService.goBack;
                       },
-                      child: Text(
-                        "Cancel",
-                        style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.c2C3E50, fontSize: 14),
-                      ),
+                      child: Icon(Icons.close),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(28.h),
+
+                Text(
+                  "Booking Title *",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+
+                // ✅ Booking Title validation
+                CustomFormField(
+                  hintText: "Flight to Paris",
+                  controller: _bookingName,
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Booking title is required";
+                    }
+                    return null;
+                  },
+                ),
+                UIHelper.verticalSpace(20.h),
+
+                Text(
+                  "Date *",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+
+                // ✅ Date validation
+                GestureDetector(
+                  onTap: () {
+                    showAppleStyleDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      minimumDate: DateTime(2020),
+                      maximumDate: DateTime(2030),
+                      onDatePicked: (date) {
+                        final formatted = DateFormat("yyyy-MM-dd").format(date);
+                        setState(() {
+                          _dateController.text = formatted;
+                        });
+                        log("Picked Date: $formatted");
+                      },
+                    );
+                  },
+                  child: AbsorbPointer(
+                    child: CustomFormField(
+                      isRead: true,
+                      textInputAction: TextInputAction.next,
+                      controller: _dateController,
+                      hintText: "Select Date",
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return "Date is required";
+                        }
+                        return null;
+                      },
+                      prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
                     ),
                   ),
+                ),
+                UIHelper.verticalSpace(20.h),
 
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        addBookingRx
-                            .addBooking(
-                              bookingName: _bookingName.text,
-                              date: _dateController.text,
-                              destination: _destinationController.text,
-                              startTime: _startTimeController.text,
-                              endTime: _endTimeController.text,
-                              confirmationNumber: _confirmationController.text,
-                              travelNotes: _notesController.text,
-                              id: widget.id,
-                            )
-                            .waitingForSucess()
-                            .then((success) {
-                              if (success) {
-                                getBookingRx.getBooking(id: widget.id);
+                Text(
+                  "Destination",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  textInputAction: TextInputAction.next,
+                  hintText: "Paris",
+                  controller: _destinationController,
+                ),
+                UIHelper.verticalSpace(20.h),
 
-                                ToastUtil.showLongToast(
-                                  'Booking Added Successfully',
-                                );
+                Row(
+                  spacing: 16.w,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Start Time *",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c1A1A1A),
+                          ),
+                          UIHelper.verticalSpace(8.h),
 
-                                NavigationService.goBack;
-                              } else {
-                                NavigationService.goBack;
-                              }
-                            });
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 18.h,
-                          horizontal: 20.w,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColor.c2C3E50,
-                          borderRadius: BorderRadius.circular(14.r),
-                        ),
-                        child: Center(
-                          child: Text(
-                            textAlign: TextAlign.center,
-                            "Create Booking",
-                            style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(
-                                  color: AppColor.cFFFFFF,
-                                  fontSize: 14,
+                          // ✅ Start Time validation
+                          GestureDetector(
+                            onTap: () {
+                              showAppleStyleTimePicker(
+                                context: context,
+                                initialTime: selectedTime,
+                                onTimePicked: (time) {
+                                  setState(() {
+                                    selectedTime = time;
+                                    _startTimeController
+                                        .text = formatTimeOfDay24Hour(time);
+                                  });
+                                  log('Selected: ${time.format(context)}');
+                                },
+                              );
+                            },
+                            child: AbsorbPointer(
+                              child: CustomFormField(
+                                hintTextStyle: TextFontStyle
+                                    .headline14w400c52595FsfPro
+                                    .copyWith(
+                                      color: AppColor.cA0A4B8,
+                                      fontSize: 13,
+                                    ),
+                                textInputAction: TextInputAction.next,
+                                isRead: true,
+                                controller: _startTimeController,
+                                hintText: "Select Time",
+                                validator: (value) {
+                                  if (value == null || value.trim().isEmpty) {
+                                    return "Start time is required";
+                                  }
+                                  return null;
+                                },
+                                prefixIcon: SvgPicture.asset(
+                                  Assets.icons.tablerClock,
                                 ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "End Time",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c1A1A1A),
+                          ),
+                          UIHelper.verticalSpace(8.h),
+                          GestureDetector(
+                            onTap: () {
+                              showAppleStyleTimePicker(
+                                context: context,
+                                initialTime: selectedTime,
+                                onTimePicked: (time) {
+                                  setState(() {
+                                    selectedTime = time;
+                                    _endTimeController
+                                        .text = formatTimeOfDay24Hour(time);
+                                  });
+                                  log('Selected: ${time.format(context)}');
+                                },
+                              );
+                            },
+                            child: AbsorbPointer(
+                              child: CustomFormField(
+                                hintTextStyle: TextFontStyle
+                                    .headline14w400c52595FsfPro
+                                    .copyWith(
+                                      color: AppColor.cA0A4B8,
+                                      fontSize: 13,
+                                    ),
+                                isRead: true,
+                                textInputAction: TextInputAction.next,
+                                controller: _endTimeController,
+                                hintText: "Select Time",
+                                prefixIcon: SvgPicture.asset(
+                                  Assets.icons.tablerClock,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(20.h),
+
+                Text(
+                  "Confirmation Number ",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  textInputAction: TextInputAction.next,
+                  controller: _confirmationController,
+                  hintText: "ABC123",
+                ),
+                UIHelper.verticalSpace(20.h),
+
+                Text(
+                  "Travel Notes",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  textInputAction: TextInputAction.next,
+                  maxline: 3,
+                  controller: _notesController,
+                  hintText: "Notes here",
+                ),
+                UIHelper.verticalSpace(20.h),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          NavigationService.goBack;
+                        },
+                        child: Text(
+                          "Cancel",
+                          style: TextFontStyle.headline16w500C9A9A9AsfPro
+                              .copyWith(color: AppColor.c2C3E50, fontSize: 14),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          // ✅ Validate করার পর API call হবে
+                          if (_formKey.currentState!.validate()) {
+                            addBookingRx
+                                .addBooking(
+                                  bookingName: _bookingName.text,
+                                  date: _dateController.text,
+                                  destination: _destinationController.text,
+                                  startTime: _startTimeController.text,
+                                  endTime: _endTimeController.text,
+                                  confirmationNumber:
+                                      _confirmationController.text,
+                                  travelNotes: _notesController.text,
+                                  id: widget.id,
+                                )
+                                .waitingForSucess()
+                                .then((success) {
+                                  if (success) {
+                                    getBookingRx.getBooking(id: widget.id);
+                                    ToastUtil.showLongToast(
+                                      'Booking Added Successfully',
+                                    );
+                                    NavigationService.goBack;
+                                  }
+                                });
+                          }
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 18.h,
+                            horizontal: 20.w,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColor.c2C3E50,
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          child: Center(
+                            child: Text(
+                              textAlign: TextAlign.center,
+                              "Create Booking",
+                              style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                  .copyWith(
+                                    color: AppColor.cFFFFFF,
+                                    fontSize: 14,
+                                  ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -94,9 +94,6 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                 dateController.text = todoItem.dueDate ?? "";
               }
             }
-            if (todoItem?.dueDate != null && todoItem!.dueDate!.isNotEmpty) {
-              selectedDate = formatter.parse(todoItem.dueDate!.trim());
-            }
 
             isDataLoaded = true;
           }
@@ -125,7 +122,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   ),
                   UIHelper.verticalSpace(28.h),
                   Text(
-                    "Title",
+                    "Title *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -182,7 +179,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Assign To",
+                    "Aign To *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
