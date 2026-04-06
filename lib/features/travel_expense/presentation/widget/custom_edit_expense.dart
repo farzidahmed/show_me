@@ -42,8 +42,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
   final List<String> currencys = ["USD", "BDT"];
 
   String? currency;
-  String? selectedPersonId; // NEW: userId store করবে
-  MemberListResponse? memberResponse; // NEW: member list store করবে
+  String? selectedPersonId;
+  MemberListResponse? memberResponse;
 
   List<bool> selected = [];
   DateTime selectedDate = DateTime.now();
@@ -51,13 +51,11 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
   @override
   void initState() {
     super.initState();
-    getMemberListRx.getMember(id: widget.tripId); // Member list load করুন
+    getMemberListRx.getMember(id: widget.tripId);
   }
 
-  // NEW: Selected member IDs return করবে
   List<String> get selectedSplitList {
     List<String> result = [];
-
     if (memberResponse?.data != null) {
       for (int i = 0; i < memberResponse!.data!.length; i++) {
         if (i < selected.length && selected[i]) {
@@ -65,11 +63,11 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
         }
       }
     }
-
     return result;
   }
 
   bool isDataLoaded = false;
+
   @override
   void dispose() {
     _startDateController.dispose();
@@ -91,9 +89,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
         } else if (snapShot.hasData) {
           ExpenseResponse response = snapShot.data;
 
-          // Response থেকে specific expense খুঁজে বের করুন
           Expense? targetExpense;
-
           for (var dateGroup in response.data ?? []) {
             for (var expense in dateGroup.expenses ?? []) {
               if (expense.id == widget.expenseId) {
@@ -104,12 +100,10 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
             if (targetExpense != null) break;
           }
 
-          // যদি expense না পাওয়া যায়
           if (targetExpense == null) {
             return Center(child: Text("Expense not found"));
           }
 
-          // একবার মাত্র data load করুন
           if (!isDataLoaded) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               setState(() {
@@ -120,26 +114,31 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     targetExpense.date != null
                         ? DateFormat('yyyy-MM-dd').format(targetExpense.date!)
                         : "";
-                //targetExpense.date. ?? "";
                 selectedPersonId = targetExpense.paidBy ?? "";
                 _descriptionController.text = targetExpense.description ?? "";
 
-                // Split users থেকে selected checkboxes set করুন
-                if (targetExpense.splits != null &&
-                    memberResponse?.data != null) {
-                  // Splits থেকে user IDs বের করুন
-                  List<String> splitUserIds =
-                      targetExpense.splits!
-                          .map((split) => split.user ?? "")
-                          .toList();
+                if (memberResponse?.data != null) {
+                  if (targetExpense.splits != null &&
+                      targetExpense.splits!.isNotEmpty) {
+                    // ✅ API থেকে splits আসলে সেটা দিয়ে set করুন
+                    List<String> splitUserIds =
+                        targetExpense.splits!
+                            .map((split) => split.user ?? "")
+                            .toList();
 
-                  // Member list এর সাথে match করে selected array তৈরি করুন
-                  selected = List.generate(
-                    memberResponse!.data!.length,
-                    (index) => splitUserIds.contains(
-                      memberResponse!.data![index].userId,
-                    ),
-                  );
+                    selected = List.generate(
+                      memberResponse!.data!.length,
+                      (index) => splitUserIds.contains(
+                        memberResponse!.data![index].userId,
+                      ),
+                    );
+                  } else {
+                    // ✅ splits না থাকলে সবাই default checked
+                    selected = List.generate(
+                      memberResponse!.data!.length,
+                      (_) => true,
+                    );
+                  }
                 }
 
                 isDataLoaded = true;
@@ -223,29 +222,23 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                           return Center(child: CircularProgressIndicator());
                         } else if (snapShot.hasData) {
                           CurrencyResponse response = snapShot.data;
-
                           List<String> currencyCodes =
                               response.data!.map((e) => e.code ?? "").toList();
 
                           return Expanded(
                             child: CustomDropdown(
                               height: 46.h,
-
-                              /// ✅ selected currency show করবে
                               selectedValue:
                                   currencyCodes.contains(currency)
                                       ? currency
                                       : null,
-
                               hintText: 'Select',
                               items: currencyCodes,
-
                               onChanged: (value) {
                                 setState(() {
                                   currency = value;
                                 });
                               },
-
                               isBorder: false,
                               backgroundColor: AppColor.cFFFFFF,
                               dropDownColor: AppColor.cFFFFFF,
@@ -298,7 +291,6 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                // Member list থেকে dropdown populate করুন
                 StreamBuilder(
                   stream: getMemberListRx.getBookingStream,
                   builder: (context, memberSnapshot) {
@@ -372,7 +364,6 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   ],
                 ),
                 UIHelper.verticalSpace(10.h),
-                // Member list থেকে checkboxes show করুন
                 StreamBuilder(
                   stream: getMemberListRx.getBookingStream,
                   builder: (context, memberSnapshot) {
@@ -382,11 +373,11 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     } else if (memberSnapshot.hasData) {
                       memberResponse = memberSnapshot.data;
 
-                      // Selected list এর size adjust করুন
+                      // ✅ size adjust এ সবাই default true (checked)
                       if (selected.length != memberResponse!.data!.length) {
                         selected = List.generate(
                           memberResponse!.data!.length,
-                          (_) => false,
+                          (_) => true,
                         );
                       }
 
