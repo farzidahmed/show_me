@@ -53,7 +53,8 @@ final class EditDocumentsRx extends RxResponseInt<Map> {
   @override
   handleErrorWithReturn(error) {
     if (error is DioException) {
-      if (error.response!.statusCode == 400) {
+      if (error.response!.statusCode == 400 ||
+          error.response?.statusCode == 404) {
         ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
       } else if (error.response!.data['code'] == 403) {
         ToastUtil.showLongToast(errorMessage = error.response!.data['message']);

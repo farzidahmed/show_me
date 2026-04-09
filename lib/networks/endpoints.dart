@@ -81,7 +81,7 @@ final class EndPoints {
 
   //wallet
   static String addDocuments(int id) => "wallet/folder/$id/documents/create/";
-  static String editDocuments(int id) => "wallet/$id/";
+  static String editDocuments(int id) => "wallet/documents/$id/edit/";
   static String getDocuments(int id) => "wallet/folder/$id/documents/";
   static String getMemnbers() => "wallet/members/";
   static String addMember() => "wallet/folders/create/";

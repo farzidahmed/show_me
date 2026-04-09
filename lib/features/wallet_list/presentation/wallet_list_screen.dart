@@ -290,7 +290,16 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 iconPath: Assets.icons.passIcon,
                 onTap: () {},
                 onEdit: () {
-                  showEditDocumentes(context: context, id: data?.id ?? 0);
+                  showEditDocumentes(
+                    context: context, 
+                    id: data?.id ?? 0,
+                    onSuccess: () {
+                      _onSearchChanged(_searchController.text);
+                      if (selectedPersonId != null) {
+                        getdocumentsPersonRx.getDocuments(id: selectedPersonId!);
+                      }
+                    },
+                  );
                 },
                 onDelete: () {
                   deletedDocumentsRx
@@ -316,6 +325,10 @@ class _WalletListScreenState extends State<WalletListScreen> {
 
   // ✅ NORMAL DOCUMENTS LIST
   Widget _allDocumentsList() {
+    if (selectedPersonId == null) {
+      return const SizedBox.shrink();
+    }
+
     return StreamBuilder(
       stream: getdocumentsPersonRx.getTripDetailsStream,
       builder: (context, snapShot) {
@@ -350,7 +363,18 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 iconPath: Assets.icons.passIcon,
                 onTap: () {},
                 onEdit: () {
-                  showEditDocumentes(context: context, id: data?.id ?? 0);
+                  showEditDocumentes(
+                    context: context, 
+                    id: data?.id ?? 0,
+                    onSuccess: () {
+                      getdocumentsPersonRx.getDocuments(
+                        id: selectedPersonId ?? 0,
+                      );
+                      if (_searchController.text.isNotEmpty) {
+                        _onSearchChanged(_searchController.text);
+                      }
+                    },
+                  );
                 },
                 onDelete: () {
                   deletedDocumentsRx
