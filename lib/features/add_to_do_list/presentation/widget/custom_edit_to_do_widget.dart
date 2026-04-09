@@ -75,27 +75,39 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
             orElse: () => response.data!.first,
           );
           if (!isDataLoaded) {
-            titileController.text = todoItem?.title ?? "";
-            // dateController.text = todoItem?.dueDate ?? "";
-            _descriptionController.text = todoItem?.notes ?? "";
-            person = todoItem?.assignedToUsername;
-            if (todoItem?.dueDate != null && todoItem!.dueDate!.isNotEmpty) {
-              try {
-                // API যে format এ দেয় সেটা parse করো
-                final parsedDate = DateFormat(
-                  'dd MMMM, yyyy',
-                ).parse(todoItem.dueDate!.trim());
-                dateController.text = DateFormat(
-                  'yyyy-MM-dd',
-                ).format(parsedDate);
-                selectedDate = parsedDate;
-              } catch (e) {
-                // যদি already yyyy-MM-dd format এ থাকে
-                dateController.text = todoItem.dueDate ?? "";
-              }
-            }
-
-            isDataLoaded = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              setState(() {
+                titileController.text = todoItem?.title ?? "";
+                // dateController.text = todoItem?.dueDate ?? "";
+                _descriptionController.text = todoItem?.notes ?? "";
+                person = todoItem?.assignedToUsername;
+                // if (todoItem?.dueDate != null &&
+                //     todoItem!.dueDate!.isNotEmpty) {
+                //   try {
+                //     // API যে format এ দেয় সেটা parse করো
+                //     final parsedDate = DateFormat(
+                //       'dd MMMM, yyyy',
+                //     ).parse(todoItem.dueDate!.trim());
+                //     dateController.text = DateFormat(
+                //       'yyyy-MM-dd',
+                //     ).format(parsedDate);
+                //     selectedDate = parsedDate;
+                //   } catch (e) {
+                //     // যদি already yyyy-MM-dd format এ থাকে
+                //     dateController.text = todoItem.dueDate ?? "";
+                //   }
+                // }
+                log("dueDate >>>> ${todoItem?.dueDate}");
+                log("dueDate >>>> ${todoItem?.dueDate}");
+                dateController.text =
+                    todoItem?.dueDate != null
+                        ? DateFormat('yyyy-MM-dd').format(
+                          DateFormat('dd MMMM, yyyy').parse(todoItem!.dueDate!),
+                        )
+                        : "";
+                isDataLoaded = true;
+              });
+            });
           }
 
           return SizedBox(
@@ -179,7 +191,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Aign To *",
+                    "Assign To *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -263,7 +275,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                               .editTodos(
                                 title: titileController.text,
                                 dueDdate: dateController.text,
-                                assignedTo: getFatchPersonRx.asseignId ?? "",
+                                assignedTo: person ?? "",
                                 notes: _descriptionController.text,
                                 id: widget.todosId,
                               )
@@ -286,6 +298,10 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                                   );
                                 }
                               });
+
+                          log(
+                            "getFatchPersonRx.asseignId >>>> ${getFatchPersonRx.asseignId}",
+                          );
                         },
                         child: Container(
                           padding: EdgeInsets.symmetric(

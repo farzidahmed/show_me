@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -54,7 +56,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
     }
   }
 
-  int selectedIndex = 0;
+  int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -201,12 +203,34 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   PersonResponseWallet response = snapshot.data;
                   final bool hasMembers =
                       response.data != null && response.data!.isNotEmpty;
+                  final bool isMemberSelected = selectedPersonId != null;
+
                   return Opacity(
-                    opacity: hasMembers ? 1.0 : 0.4, // dim if no members
-                    child: IgnorePointer(
-                      ignoring: !hasMembers, // disable click if no members
-                      child: CustomAddDocumentsContainerWidget(
-                        id: selectedPersonId ?? 0,
+                    opacity:
+                        isMemberSelected
+                            ? 1.0
+                            : 0.4, // dim if no member selected
+                    child: GestureDetector(
+                      onTap: () {
+                        if (!hasMembers) {
+                          ToastUtil.showLongToast(
+                            "Please add a member first to add documents.",
+                          );
+                        } else if (!isMemberSelected) {
+                          ToastUtil.showLongToast(
+                            "Please select a member first to add documents.",
+                          );
+                        } else {
+                          showAddDocuments(
+                            context: context,
+                            id: selectedPersonId!,
+                          );
+                        }
+                      },
+                      child: AbsorbPointer(
+                        child: CustomAddDocumentsContainerWidget(
+                          id: selectedPersonId ?? 0,
+                        ),
                       ),
                     ),
                   );
@@ -275,7 +299,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       .then((success) {
                         if (success) {
                           ToastUtil.showLongToast("Deleted Documents");
-                          // getdocumentsRx.getDocuments();
+                          getdocumentsRx.getDocuments(id: data?.id ?? 0);
                           _onSearchChanged(_searchController.text);
                         }
                       });
@@ -341,6 +365,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                           _onSearchChanged(_searchController.text);
                         }
                       });
+                  log("data?.id >>>> ${data?.id}");
                 },
               );
             },

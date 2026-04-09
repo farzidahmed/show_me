@@ -20,7 +20,25 @@ import 'package:intl/intl.dart';
 
 class CustomEditDocumentesWidget extends StatefulWidget {
   final int id;
-  const CustomEditDocumentesWidget({super.key, required this.id});
+  final String? title;
+  final String? number;
+  final String? issueDate;
+  final String? expiryDate;
+  final String? location;
+  final String? notes;
+  final String? file;
+
+  const CustomEditDocumentesWidget({
+    super.key,
+    required this.id,
+    this.title,
+    this.number,
+    this.issueDate,
+    this.expiryDate,
+    this.location,
+    this.notes,
+    this.file,
+  });
 
   @override
   State<CustomEditDocumentesWidget> createState() =>
@@ -76,42 +94,33 @@ class _CustomEditDocumentesWidgetState
   }
 
   @override
+  void initState() {
+    super.initState();
+    _titileController.text = widget.title ?? "";
+    _numberController.text = widget.number ?? "";
+    _startDateController.text =
+        widget.issueDate != null
+            ? DateFormat('yyyy-MM-dd').format(
+              DateFormat('dd MMMM, yyyy').parse(widget.issueDate!),
+            )
+            : "";
+    _endDateController.text =
+        widget.expiryDate != null
+            ? DateFormat('yyyy-MM-dd').format(
+              DateFormat('dd MMMM, yyyy').parse(widget.expiryDate!),
+            )
+            : "";
+    _lcoationController.text = widget.location ?? "";
+    _descriptionController.text = widget.notes ?? "";
+    _apiFileUrl = widget.file;
+  }
+
+  @override
   Widget build(BuildContext context) {
     log("Edit documents id is >>>>>>>>>>${widget.id}");
-    return StreamBuilder(
-      stream: getdocumentsRx.getTripDetailsStream,
-      builder: (context, snapShot) {
-        if (snapShot.connectionState == ConnectionState.waiting) {
-          return SizedBox.shrink();
-        } else if (snapShot.hasData) {
-          DocumentsResponse response = snapShot.data;
-
-          final doc = response.data?.firstWhere((e) => e.id == widget.id);
-          if (doc != null && !_isDataLoaded) {
-            _titileController.text = doc.title ?? "";
-            _numberController.text = doc.number ?? "";
-            _startDateController.text =
-                doc.issueDate != null
-                    ? DateFormat(
-                      'yyyy-MM-dd',
-                    ).format(DateFormat('dd MMMM, yyyy').parse(doc.issueDate!))
-                    : "";
-            _endDateController.text =
-                doc.expiryDate != null
-                    ? DateFormat(
-                      'yyyy-MM-dd',
-                    ).format(DateFormat('dd MMMM, yyyy').parse(doc.expiryDate!))
-                    : "";
-            _lcoationController.text = doc.location ?? "";
-            _descriptionController.text = doc.notes ?? "";
-            _apiFileUrl = doc.file;
-
-            _isDataLoaded = true;
-          }
-
-          return SizedBox(
-            width: double.infinity,
-            child: SingleChildScrollView(
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
               padding: EdgeInsets.all(24.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -405,7 +414,7 @@ class _CustomEditDocumentesWidgetState
                             //       }
                             //     });
                             log(
-                              "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${doc?.file}",
+                              "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${widget.file}",
                             );
                           },
                           child: Container(
@@ -433,10 +442,5 @@ class _CustomEditDocumentesWidgetState
               ),
             ),
           );
-        } else {
-          return SizedBox.shrink();
-        }
-      },
-    );
   }
 }
