@@ -528,17 +528,7 @@ void showAddDocuments({required BuildContext context, required int id}) {
   );
 }
 
-void showEditDocumentes({
-  required BuildContext context,
-  required int id,
-  String? title,
-  String? number,
-  String? issueDate,
-  String? expiryDate,
-  String? location,
-  String? notes,
-  String? file,
-}) {
+void showEditDocumentes({required BuildContext context, required int id, VoidCallback? onSuccess}) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -549,16 +539,7 @@ void showEditDocumentes({
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditDocumentesWidget(
-            id: id,
-            title: title,
-            number: number,
-            issueDate: issueDate,
-            expiryDate: expiryDate,
-            location: location,
-            notes: notes,
-            file: file,
-          ),
+          child: CustomEditDocumentesWidget(id: id, onSuccess: onSuccess),
         ),
   );
 }
