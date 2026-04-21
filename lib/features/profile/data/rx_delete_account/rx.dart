@@ -2,14 +2,9 @@
 
 import 'dart:developer';
 
-
-import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_delete_account/api.dart';
-import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:claradonaldson_app/networks/stream_cleaner.dart';
 import 'package:dio/dio.dart';
-
-
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
@@ -24,7 +19,7 @@ final class DeleteAccountRx extends RxResponseInt<Map> {
 
   Future<bool> deleteAccount() async {
     try {
-      final data = await api.deleteAccount();
+      Map data = await api.deleteAccount();
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -32,12 +27,12 @@ final class DeleteAccountRx extends RxResponseInt<Map> {
     }
   }
 
-  @override
-  void handleSuccessWithReturn(data) {
-    appData.write(kKeyIsLoggedIn, false);
-    totalDataClean();
-    dataFetcher.sink.add(data);
-  }
+  // @override
+  // void handleSuccessWithReturn(data) {
+  //   //appData.write(kKeyIsLoggedIn, false);
+  //   totalDataClean();
+  //   // dataFetcher.sink.add(data);
+  // }
 
   @override
   handleErrorWithReturn(dynamic error) {
