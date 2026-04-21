@@ -33,13 +33,7 @@ final class DeletedDocumentsRx extends RxResponseInt<Map> {
 
   @override
   handleErrorWithReturn(dynamic error) {
-    if (error is DioException) {
-      if (error.response!.statusCode == 401) {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
-      } else {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
-      }
-    }
+    ToastUtil.showLongToast(error.toString());
     log(error.toString());
     dataFetcher.sink.addError(error);
     return false;

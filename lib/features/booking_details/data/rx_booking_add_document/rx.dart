@@ -37,7 +37,8 @@ final class BookingAddDocumentsRx extends RxResponseInt<Map> {
         expiryDate: expiryDate,
         notes: notes,
         location: location,
-        file: file, id: id,
+        file: file,
+        id: id,
       );
       handleSuccessWithReturn(data);
       return true;

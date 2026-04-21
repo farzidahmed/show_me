@@ -36,8 +36,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    getTripDetailsRx.getTripDetails(id: widget.id);
     getBookingRx.getBooking(id: widget.id);
+    getTripDetailsRx.getTripDetails(id: widget.id);
+
     getMemberListRx.getMember(id: widget.id);
   }
 

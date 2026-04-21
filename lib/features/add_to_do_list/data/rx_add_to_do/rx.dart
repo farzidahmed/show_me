@@ -28,10 +28,10 @@ final class AddTodoRx extends RxResponseInt<Map> {
     try {
       final data = await api.addTodo(
         title: title,
-        dueDate:dueDate,
+        dueDate: dueDate,
         notes: notes,
         asseignedId: asseignedId,
-        id: id
+        id: id,
       );
       handleSuccessWithReturn(data);
       return true;

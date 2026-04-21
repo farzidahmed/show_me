@@ -1,4 +1,3 @@
-
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:fluttertoast/fluttertoast.dart';
-
 
 final class ToastUtil {
   ToastUtil._();
@@ -49,20 +47,12 @@ final class ToastUtil {
     );
   }
 
-
-  
   static void showShortToast(String message) {
-    Fluttertoast.showToast(
-      msg: message.tr,
-      toastLength: Toast.LENGTH_SHORT,
-    );
+    Fluttertoast.showToast(msg: message.tr, toastLength: Toast.LENGTH_SHORT);
   }
 
-    static void showLongToast(String message) {
+  static void showLongToast(String message) {
     String trn = message.tr;
-    Fluttertoast.showToast(
-      msg: trn,
-      toastLength: Toast.LENGTH_LONG,
-    );
+    Fluttertoast.showToast(msg: trn, toastLength: Toast.LENGTH_LONG);
   }
 }

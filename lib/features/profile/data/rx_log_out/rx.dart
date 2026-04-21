@@ -22,7 +22,7 @@ final class LogoutRX extends RxResponseInt<Map> {
 
   Future<bool> logOut({required String refreshToken}) async {
     try {
-      final data = await api.logout(refreshTOken:refreshToken );
+      final data = await api.logout(refreshTOken: refreshToken);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

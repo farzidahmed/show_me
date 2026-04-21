@@ -47,7 +47,8 @@ final class EndPoints {
   static String editBooking(int id) => "home/bookings/$id/update/";
   static String update(int id) => "home/bookings/$id/update/";
   static String getBookingDetails(int id) => "home/bookings/$id/";
-  static String accessMember(int id,String userId) => "home/trips/$id/members/$userId/permission/update/";
+  static String accessMember(int id, String userId) =>
+      "home/trips/$id/members/$userId/permission/update/";
   static String getSearchTrip(String searchqury) =>
       "home/trips/search/?search=$searchqury";
   static String bookingAttachtament(int id) =>
@@ -80,11 +81,11 @@ final class EndPoints {
 
   //wallet
   static String addDocuments(int id) => "wallet/folder/$id/documents/create/";
-  static String editDocuments(int id) => "wallet/$id/";
+  static String editDocuments(int id) => "wallet/documents/$id/edit/";
   static String getDocuments(int id) => "wallet/folder/$id/documents/";
   static String getMemnbers() => "wallet/members/";
   static String addMember() => "wallet/folders/create/";
-  static String deleteDocuments(int id) => "wallet/$id/";
+  static String deleteDocuments(int id) => "wallet/documents/$id/delete/";
   static String deleteMembers(String id) => "wallet/members/$id/";
   static String searchDocments(String searchQuery) =>
       "wallet/search/?q=$searchQuery";
@@ -101,7 +102,7 @@ final class EndPoints {
 
   static String token() => "notifications/register-fcm-token/";
   //social login
-  
+
   static String socialLogin() => "socialauth/google/";
   // privacy policy
   static String privacyPolicy() => "core/privacy/";
@@ -109,4 +110,8 @@ final class EndPoints {
   static String getPerson() => "wallet/folders/";
   static String getCurrency() => "expenses/currencies/";
 
+  //help center
+  static String getMessage() => "supportmessage/support/chat/";
+  static String chatCreate() => "supportmessage/support/chat/";
+  static String sendMessage() => "supportmessage/support/message/send/";
 }

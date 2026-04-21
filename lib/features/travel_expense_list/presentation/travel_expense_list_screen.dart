@@ -102,11 +102,21 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                         return Padding(
                           padding: EdgeInsetsGeometry.only(top: 200.r),
                           child: Center(
-                            child: Center(
-                              child: SvgPicture.asset(Assets.icons.noEx),
+                            child: Column(
+                              spacing: 6.h,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(Assets.icons.noEx),
+                                Text(
+                                  "Add your expenses to record all the expenses",
+                                  style: TextFontStyle
+                                      .headline14w400c3D4040sfPro
+                                      .copyWith(color: AppColor.c2C3E50),
+                                ),
+                              ],
                             ),
                           ),
-                          // Image.asset(Assets.images.expense.path),
                         );
                       }
                       return ListView.builder(

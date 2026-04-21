@@ -528,21 +528,18 @@ void showAddDocuments({required BuildContext context, required int id}) {
   );
 }
 
-void showEditDocumentes({required BuildContext context, required int id}) {
+void showEditDocumentes({required BuildContext context, required int id, VoidCallback? onSuccess}) {
   showDialog(
     context: context,
-
     barrierDismissible: true,
-
     builder:
         (context) => Dialog(
           insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
           backgroundColor: AppColor.cF9FAFB,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: CustomEditDocumentesWidget(id: id),
+          child: CustomEditDocumentesWidget(id: id, onSuccess: onSuccess),
         ),
   );
 }

@@ -4,10 +4,14 @@ import 'dart:io';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart';
+import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart'
+    hide Datum;
+import 'package:claradonaldson_app/features/wallet_list/model/person_docs_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -20,7 +24,13 @@ import 'package:intl/intl.dart';
 
 class CustomEditDocumentesWidget extends StatefulWidget {
   final int id;
-  const CustomEditDocumentesWidget({super.key, required this.id});
+  final VoidCallback? onSuccess;
+
+  const CustomEditDocumentesWidget({
+    super.key,
+    required this.id,
+    this.onSuccess,
+  });
 
   @override
   State<CustomEditDocumentesWidget> createState() =>
@@ -75,45 +85,69 @@ class _CustomEditDocumentesWidgetState
     super.dispose();
   }
 
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _titileController.text = widget.title ?? "";
+  //   _numberController.text = widget.number ?? "";
+  //   _startDateController.text =
+  //       widget.issueDate != null
+  //           ? DateFormat('yyyy-MM-dd').format(
+  //             DateFormat('dd MMMM, yyyy').parse(widget.issueDate!),
+  //           )
+  //           : "";
+  //   _endDateController.text =
+  //       widget.expiryDate != null
+  //           ? DateFormat('yyyy-MM-dd').format(
+  //             DateFormat('dd MMMM, yyyy').parse(widget.expiryDate!),
+  //           )
+  //           : "";
+  //   _lcoationController.text = widget.location ?? "";
+  //   _descriptionController.text = widget.notes ?? "";
+  //   _apiFileUrl = widget.file;
+  // }
+
   @override
   Widget build(BuildContext context) {
     log("Edit documents id is >>>>>>>>>>${widget.id}");
-    return StreamBuilder(
-      stream: getdocumentsRx.getTripDetailsStream,
-      builder: (context, snapShot) {
-        if (snapShot.connectionState == ConnectionState.waiting) {
-          return SizedBox.shrink();
-        } else if (snapShot.hasData) {
-          DocumentsResponse response = snapShot.data;
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(24.w),
+        child: StreamBuilder(
+          stream: getdocumentsPersonRx.getTripDetailsStream,
+          builder: (context, snapShot) {
+            if (snapShot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            } else if (snapShot.hasData) {
+              PersonDocsResponse response = snapShot.data;
+              final specialMoment = response.data!.firstWhere(
+                (element) => element.id == widget.id,
+                orElse: () => Datum(),
+              );
+              _titileController.text = specialMoment.title ?? "";
+              _numberController.text = specialMoment.number ?? "";
+              _startDateController.text =
+                  specialMoment.issueDate != null
+                      ? DateFormat('yyyy-MM-dd').format(
+                        DateFormat(
+                          'dd MMMM, yyyy',
+                        ).parse(specialMoment.issueDate!),
+                      )
+                      : "";
+              _endDateController.text =
+                  specialMoment.expiryDate != null
+                      ? DateFormat('yyyy-MM-dd').format(
+                        DateFormat(
+                          'dd MMMM, yyyy',
+                        ).parse(specialMoment.expiryDate!),
+                      )
+                      : "";
+              _lcoationController.text = specialMoment.location ?? "";
+              _descriptionController.text = specialMoment.notes ?? "";
+              _apiFileUrl = specialMoment.file;
 
-          final doc = response.data?.firstWhere((e) => e.id == widget.id);
-          if (doc != null && !_isDataLoaded) {
-            _titileController.text = doc.title ?? "";
-            _numberController.text = doc.number ?? "";
-            _startDateController.text =
-                doc.issueDate != null
-                    ? DateFormat(
-                      'yyyy-MM-dd',
-                    ).format(DateFormat('dd MMMM, yyyy').parse(doc.issueDate!))
-                    : "";
-            _endDateController.text =
-                doc.expiryDate != null
-                    ? DateFormat(
-                      'yyyy-MM-dd',
-                    ).format(DateFormat('dd MMMM, yyyy').parse(doc.expiryDate!))
-                    : "";
-            _lcoationController.text = doc.location ?? "";
-            _descriptionController.text = doc.notes ?? "";
-            _apiFileUrl = doc.file;
-
-            _isDataLoaded = true;
-          }
-
-          return SizedBox(
-            width: double.infinity,
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(24.w),
-              child: Column(
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -135,7 +169,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpace(28.h),
 
                   Text(
-                    "Title",
+                    "Title *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -148,7 +182,7 @@ class _CustomEditDocumentesWidgetState
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Number (Optional)",
+                    "Number",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -161,7 +195,7 @@ class _CustomEditDocumentesWidgetState
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Location (Optional)",
+                    "Location",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -182,7 +216,7 @@ class _CustomEditDocumentesWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Issue Date (optional)",
+                              "Issue Date",
                               style: TextFontStyle.headline16w400c52595FsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -222,7 +256,7 @@ class _CustomEditDocumentesWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Expiry Date (optional)",
+                              "Expiry Date",
                               style: TextFontStyle.headline16w400c52595FsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -262,7 +296,7 @@ class _CustomEditDocumentesWidgetState
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Upload Document (optional)",
+                    "Upload Document",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -354,7 +388,7 @@ class _CustomEditDocumentesWidgetState
                   ),
                   UIHelper.verticalSpace(20.h),
                   Text(
-                    "Notes (optional)",
+                    "Notes",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
@@ -385,28 +419,35 @@ class _CustomEditDocumentesWidgetState
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            // editDocumentsRx
-                            //     .editDocuments(
-                            //       title: _titileController.text,
-                            //       number: _numberController.text,
-                            //       issueDate: _startDateController.text,
-                            //       expiryDate: _endDateController.text,
-                            //       location: _lcoationController.text,
-                            //       notes: _descriptionController.text,
-                            //       id: widget.id,
-                            //       file: _file,
-                            //     )
-                            //     .waitingForSucess()
-                            //     .then((success) {
-                            //       if (success) {
-                            //         ToastUtil.showLongToast("Edited Documents");
-                            //         getdocumentsRx.getDocuments();
-                            //         NavigationService.goBack;
-                            //       }
-                            //     });
-                            log(
-                              "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${doc?.file}",
-                            );
+                            editDocumentsRx
+                                .editDocuments(
+                                  title: _titileController.text,
+                                  number: _numberController.text,
+                                  issueDate: _startDateController.text,
+                                  expiryDate: _endDateController.text,
+                                  location: _lcoationController.text,
+                                  notes: _descriptionController.text,
+                                  id: widget.id,
+                                  file:
+                                      _apiFileUrl != null
+                                          ? File(_apiFileUrl!)
+                                          : null,
+                                )
+                                .waitingForSucess()
+                                .then((success) {
+                                  if (success) {
+                                    ToastUtil.showLongToast("Edited Documents");
+                                    getdocumentsRx.getDocuments(id: widget.id);
+                                    getPersonRx.getPerson();
+                                    if (widget.onSuccess != null) {
+                                      widget.onSuccess!();
+                                    }
+                                    NavigationService.goBack;
+                                  }
+                                });
+                            // log(
+                            //   "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${widget.file}",
+                            // );
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(
@@ -430,13 +471,13 @@ class _CustomEditDocumentesWidgetState
                     ],
                   ),
                 ],
-              ),
-            ),
-          );
-        } else {
-          return SizedBox.shrink();
-        }
-      },
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
+        ),
+      ),
     );
   }
 }
