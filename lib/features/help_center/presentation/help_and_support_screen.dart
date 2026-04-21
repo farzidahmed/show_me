@@ -2,8 +2,10 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -73,7 +75,11 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
             UIHelper.verticalSpace(4.h),
             GestureDetector(
               onTap: () {
-                NavigationService.navigateTo(Routes.chattingScreen);
+                chatCreateRx.chatCreate().waitingForSucess().then((success) {
+                  if (success) {
+                    NavigationService.navigateTo(Routes.chattingScreen);
+                  }
+                });
               },
               child: Text(
                 "Open Messenger",

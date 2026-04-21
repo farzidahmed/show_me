@@ -109,4 +109,9 @@ final class EndPoints {
   static String termsAndCondition() => "core/terms/";
   static String getPerson() => "wallet/folders/";
   static String getCurrency() => "expenses/currencies/";
+
+  //help center
+  static String getMessage() => "supportmessage/support/chat/";
+  static String chatCreate() => "supportmessage/support/chat/";
+  static String sendMessage() => "supportmessage/support/message/send/";
 }

@@ -48,7 +48,7 @@ final class EditProfileRx extends RxResponseInt<Map> {
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
       } else {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
+        ToastUtil.showLongToast(error.response!.data["message"]);
       }
     }
     log(error.toString());

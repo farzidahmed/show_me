@@ -1,4 +1,3 @@
-
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:claradonaldson_app/features/auth/data/rx_notification_token/api.dart';

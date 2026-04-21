@@ -21,7 +21,7 @@ final class GetdocumentsRx extends RxResponseInt<DocumentsResponse> {
 
   Future<bool> getDocuments({required int id}) async {
     try {
-      final data = await api.getDocuments(id:id );
+      final data = await api.getDocuments(id: id);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

@@ -25,6 +25,10 @@ import 'package:claradonaldson_app/features/change_password/data/rx_change_passw
 import 'package:claradonaldson_app/features/edit_profile/data/rx_edit_profile/rx.dart';
 import 'package:claradonaldson_app/features/group_chat/data/rx_chat_retrip_api/rx.dart';
 import 'package:claradonaldson_app/features/group_chat/model/chat_retrive_api.dart';
+import 'package:claradonaldson_app/features/help_center/data/rx_chat_create/rx.dart';
+import 'package:claradonaldson_app/features/help_center/data/rx_get_message/rx.dart';
+import 'package:claradonaldson_app/features/help_center/data/rx_send_mesage/rx.dart';
+import 'package:claradonaldson_app/features/help_center/model/get_message_response.dart';
 import 'package:claradonaldson_app/features/home/data/rx_add_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_delete_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
@@ -292,4 +296,16 @@ GetdocumentsPersonRx getdocumentsPersonRx = GetdocumentsPersonRx(
 GetCurrencyRx getCurrencyRx = GetCurrencyRx(
   empty: CurrencyResponse(),
   dataFetcher: BehaviorSubject<CurrencyResponse>(),
+);
+GetMessageRx getMessageRx = GetMessageRx(
+  empty: GetMessageResponse(),
+  dataFetcher: BehaviorSubject<GetMessageResponse>(),
+);
+ChatCreateRx chatCreateRx = ChatCreateRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+SendMessageRx sendMessageRx = SendMessageRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );

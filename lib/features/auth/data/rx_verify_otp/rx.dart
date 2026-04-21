@@ -6,7 +6,6 @@ import 'package:claradonaldson_app/features/auth/data/rx_verify_otp/api.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
-
 import '../../../../../../helpers/toast.dart';
 import '../../../../../../networks/rx_base.dart';
 
@@ -23,7 +22,7 @@ final class VerifyForgetPassOtpRx extends RxResponseInt<Map> {
     try {
       final data = await api.verifyOtp(email: email, otp: otp);
       handleSuccessWithReturn(data);
-     // resetToken = data['token'];
+      // resetToken = data['token'];
       log("Token  is ============> $resetToken");
       return true;
     } catch (error) {

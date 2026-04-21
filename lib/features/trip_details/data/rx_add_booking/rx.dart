@@ -34,7 +34,8 @@ final class AddBookingRx extends RxResponseInt<Map> {
         startTime: startTime,
         endTime: endTime,
         confirmationNumber: confirmationNumber,
-        travelNotes: travelNotes, id: id,
+        travelNotes: travelNotes,
+        id: id,
       );
       handleSuccessWithReturn(data);
       // otp = data['data']['otp'].toString();
