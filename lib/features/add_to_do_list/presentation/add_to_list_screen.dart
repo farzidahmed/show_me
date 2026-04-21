@@ -145,7 +145,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
       stream: getTodosListRx.getTripDetailsStream,
       builder: (context, snapShot) {
         if (snapShot.connectionState == ConnectionState.waiting) {
-          return Center(child: Lottie.asset(Assets.lottie.loading));
+          return Center(child: CircularProgressIndicator());
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
