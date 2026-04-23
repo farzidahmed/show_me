@@ -57,7 +57,7 @@ class _CustomEditDocumentesWidgetState
   bool _isDataLoaded = false;
   String? _apiFileUrl;
   getFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.pickFiles();
 
     if (result != null) {
       setState(() {});

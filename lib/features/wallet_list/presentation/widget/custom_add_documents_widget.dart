@@ -47,7 +47,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   File? _file;
 
   getFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.pickFiles();
 
     if (result != null) {
       final file = File(result.files.single.path!);

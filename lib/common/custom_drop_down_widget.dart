@@ -33,6 +33,10 @@ class CustomDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ✅ Create a ValueNotifier with the current selectedValue
+    // Since it's a StatelessWidget, this will be recreated on every rebuild from parent
+    final valueListenable = ValueNotifier<String?>(selectedValue);
+
     return Container(
       height: height ?? 50.h,
       decoration: BoxDecoration(
@@ -41,7 +45,24 @@ class CustomDropdown extends StatelessWidget {
         border: Border.all(color: AppColor.cFFFFFF),
       ),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton2(
+        child: DropdownButton2<String>(
+          valueListenable: valueListenable, // ✅ Added valueListenable
+          selectedItemBuilder: (context) {
+            return items.map((String item) {
+              int index = items.indexOf(item);
+              return Text(
+                displayItems != null && displayItems!.length > index
+                    ? displayItems![index]
+                    : item,
+                style: TextStyle(
+                  color:
+                      AppColor.c1A1A1A, // ✅ Visible on light button background
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                ),
+              );
+            }).toList();
+          },
           iconStyleData: IconStyleData(
             icon: Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -49,7 +70,6 @@ class CustomDropdown extends StatelessWidget {
             ),
           ),
           isExpanded: true,
-          value: selectedValue,
           hint: Text(
             hintText,
             style: TextStyle(
@@ -70,21 +90,26 @@ class CustomDropdown extends StatelessWidget {
           ),
           items: List.generate(
             items.length,
-            (index) => DropdownMenuItem<String>(
+            (index) => DropdownItem<String>(
               value: items[index], // actual value (userId)
               child: Text(
                 displayItems != null && displayItems!.length > index
                     ? displayItems![index] // display text (fullName)
                     : items[index], // fallback to value if no displayItems
                 style: TextStyle(
-                  color: AppColor.c6C757D,
+                  color:
+                      AppColor
+                          .c1A1A1A, // ✅ Selected text should be white or visible
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w400,
                 ),
               ),
             ),
           ),
-          onChanged: onChanged,
+          onChanged: (val) {
+            valueListenable.value = val; // Update local notifier
+            onChanged(val); // Call parent callback
+          },
         ),
       ),
     );
