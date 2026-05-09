@@ -31,8 +31,8 @@ final class DeleteTripRx extends RxResponseInt<Map> {
 
   @override
   void handleSuccessWithReturn(data) {
-    appData.write(kKeyIsLoggedIn, false);
-    totalDataClean();
+    // appData.write(kKeyIsLoggedIn, false);
+    // totalDataClean();
     dataFetcher.sink.add(data);
   }
 

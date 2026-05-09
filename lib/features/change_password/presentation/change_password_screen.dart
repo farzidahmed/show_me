@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:claradonaldson_app/providers/change_pass_provider.dart';
@@ -178,6 +179,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                         .waitingForSucess()
                         .then((success) {
                           if (success) {
+                            ToastUtil.showLongToast(
+                              "Password changed successfully",
+                            );
                             NavigationService.goBack();
                           }
                         });

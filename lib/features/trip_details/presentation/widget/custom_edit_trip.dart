@@ -7,9 +7,11 @@ import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -454,6 +456,43 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     },
                   ),
                   UIHelper.verticalSpace(10.h),
+                  CustomProfileTileWidget(
+                    titile: "Delete Trip",
+                    img: Assets.icons.deleteIcons,
+                    color: AppColor.cFF5C5C,
+                    ontap: () {
+                      // NavigationService.goBack;
+                      showCustomDialog(
+                        context: context,
+                        titile: 'Delete?',
+                        subTitile: 'Are you sure you want to delete this trip?',
+                        confirmButtonName: 'Yes, Delete Trip',
+                        cancleButtonName: 'No, Cancel',
+                        img: '',
+                        yesTap: () {
+                          deleleteTripRx
+                              .deleteTrip(id: widget.id)
+                              .waitingForSucess()
+                              .then((success) {
+                                if (success) {
+                                  getTripRx.getTrip(status: "current");
+                                  getTripRx.getTrip(status: "upcoming");
+                                  getTripRx.getTrip(status: "past");
+                                  ToastUtil.showLongToast("Remove Trip");
+                                  getExpenseRx.getExpense();
+                                  NavigationService.navigateToReplacementUntil(
+                                    Routes.navigationScreen,
+                                  );
+                                }
+                              });
+                        },
+                        noTap: () {
+                          NavigationService.goBack;
+                        },
+                      );
+                    },
+                  ),
+                  UIHelper.verticalSpace(20.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -478,7 +517,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   tirpName: _tripNameController.text,
                                   destination: _destinationController.text,
                                   startDate: _startDateController.text,
-                                  endDate: _endDateController.text,
+                                  endDate: _endDateController.text ?? "",
                                   description: _descriptionController.text,
                                   id: widget.id,
                                   image:

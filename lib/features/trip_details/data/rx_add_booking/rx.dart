@@ -21,9 +21,9 @@ final class AddBookingRx extends RxResponseInt<Map> {
     required String date,
     required String destination,
     required String startTime,
-    required String endTime,
-    required String confirmationNumber,
-    required String travelNotes,
+    String? endTime,
+    String? confirmationNumber,
+    String? travelNotes,
     required int id,
   }) async {
     try {

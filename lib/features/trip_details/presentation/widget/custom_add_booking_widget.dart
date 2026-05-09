@@ -317,8 +317,12 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          // ✅ Validate করার পর API call হবে
+                          log("end time ${_endTimeController.text}");
+
                           if (_formKey.currentState!.validate()) {
+                            log(
+                              "end time>>>>>>>>>>>>: ${_endTimeController.text}",
+                            );
                             addBookingRx
                                 .addBooking(
                                   bookingName: _bookingName.text,

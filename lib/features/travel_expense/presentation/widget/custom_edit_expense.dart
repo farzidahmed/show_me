@@ -468,6 +468,12 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                               .then((success) {
                                 if (success) {
                                   expenseRx.expense(id: widget.tripId);
+                                  expenseBalanceRx.expenseBalance(
+                                    id: widget.tripId,
+                                  );
+                                  reimburseBalanceRx.reimburseBalance(
+                                    id: widget.tripId,
+                                  );
                                   NavigationService.goBack;
                                   ToastUtil.showLongToast(
                                     "Expense edited successfully",
