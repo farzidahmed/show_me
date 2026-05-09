@@ -16,9 +16,9 @@ final class AddBookingApi {
     required String date,
     required String destination,
     required String startTime,
-    required String endTime,
-    required String confirmationNumber,
-    required String travelNotes,
+    String? endTime,
+    String? confirmationNumber,
+    String? travelNotes,
     required int id,
   }) async {
     try {
@@ -27,7 +27,7 @@ final class AddBookingApi {
         'date': date,
         "destination": destination,
         "start_time": startTime,
-        "end_time":   endTime,
+        "end_time": (endTime == null || endTime.isEmpty) ? null : endTime,
         "confirmation_number": confirmationNumber,
         "travel_notes": travelNotes,
       };

@@ -45,6 +45,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   DateTime endDate = DateTime.now();
   TimeOfDay selectedTime = TimeOfDay.now();
   File? _file;
+  final _formKey = GlobalKey<FormState>();
 
   getFile() async {
     FilePickerResult? result = await FilePicker.pickFiles();
@@ -81,323 +82,343 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(24.w),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  "Add Document",
-                  style: TextFontStyle.headline20w600c2C3E50fPro,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Add Document",
+                      style: TextFontStyle.headline20w600c2C3E50fPro,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        NavigationService.goBack;
+                      },
+                      child: Icon(Icons.close),
+                    ),
+                  ],
                 ),
+                UIHelper.verticalSpace(28.h),
+
+                Text(
+                  "Title *",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  hintText: "US Passport",
+                  controller: _tripNameController,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Title is required";
+                    }
+                    return null;
+                  },
+                ),
+                UIHelper.verticalSpace(20.h),
+                Text(
+                  "Number",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  controller: _numberController,
+                  hintText: "123456789",
+                ),
+                UIHelper.verticalSpace(20.h),
+                Text(
+                  "Location",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+
+                UIHelper.verticalSpace(8.h),
+                CustomFormField(
+                  controller: _locationController,
+                  hintText: "location",
+                ),
+
+                UIHelper.verticalSpace(20.h),
+                Row(
+                  spacing: 16.w,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Issue Date",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c1A1A1A),
+                          ),
+
+                          UIHelper.verticalSpace(8.h),
+                          GestureDetector(
+                            onTap: () {
+                              showAppleStyleDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                minimumDate: DateTime(2020),
+                                maximumDate: DateTime(2030),
+                                onDatePicked: (date) {
+                                  final formatted = DateFormat(
+                                    "yyyy-MM-dd",
+                                  ).format(date);
+
+                                  // ✅ show picked date in text field
+                                  _startDateController.text = formatted;
+
+                                  log("Picked End Date: $formatted");
+                                },
+                              );
+                            },
+                            child: AbsorbPointer(
+                              child: CustomFormField(
+                                isRead: true,
+                                textInputAction: TextInputAction.next,
+                                controller: _startDateController,
+                                hintText: "Start Date",
+                                // validator: (value) {
+                                //   if (value == null || value.isEmpty) {
+                                //     return "Start date is required";
+                                //   }
+                                //   return null;
+                                // },
+                                prefixIcon: SvgPicture.asset(
+                                  Assets.icons.dateIcon,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Expiry Date",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c1A1A1A),
+                          ),
+
+                          UIHelper.verticalSpace(8.h),
+                          GestureDetector(
+                            onTap: () {
+                              showAppleStyleDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                minimumDate: DateTime(2020),
+                                maximumDate: DateTime(2030),
+                                onDatePicked: (date) {
+                                  final formatted = DateFormat(
+                                    "yyyy-MM-dd",
+                                  ).format(date);
+
+                                  // ✅ show picked date in text field
+                                  _endDateController.text = formatted;
+
+                                  log("Picked End Date: $formatted");
+                                },
+                              );
+                            },
+                            child: AbsorbPointer(
+                              child: CustomFormField(
+                                isRead: true,
+                                textInputAction: TextInputAction.next,
+                                controller: _endDateController,
+                                hintText: "End Date",
+                                // validator: (value) {
+                                //   if (value == null || value.isEmpty) {
+                                //     return "End date is required";
+                                //   }
+                                //   return null;
+                                // },
+                                prefixIcon: SvgPicture.asset(
+                                  Assets.icons.dateIcon,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                UIHelper.verticalSpace(20.h),
+                Text(
+                  "Upload Document",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
+                  ),
+                ),
+                UIHelper.verticalSpace(8.h),
+
                 GestureDetector(
                   onTap: () {
-                    NavigationService.goBack;
+                    getFile();
                   },
-                  child: Icon(Icons.close),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(28.h),
+                  child:
+                      _file == null
+                          ? ClipRRect(
+                            borderRadius: BorderRadius.circular(14.r),
+                            child: DottedBorder(
+                              options: RectDottedBorderOptions(
+                                dashPattern: [5, 3],
+                                strokeWidth: 1.5,
 
-            Text(
-              "Title *",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            CustomFormField(
-              hintText: "US Passport",
-              controller: _tripNameController,
-            ),
-            UIHelper.verticalSpace(20.h),
-            Text(
-              "Number",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            CustomFormField(
-              controller: _numberController,
-              hintText: "123456789",
-            ),
-            UIHelper.verticalSpace(20.h),
-            Text(
-              "Location",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-
-            UIHelper.verticalSpace(8.h),
-            CustomFormField(
-              controller: _locationController,
-              hintText: "location",
-            ),
-
-            UIHelper.verticalSpace(20.h),
-            Row(
-              spacing: 16.w,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Issue Date",
-                        style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c1A1A1A),
-                      ),
-
-                      UIHelper.verticalSpace(8.h),
-                      GestureDetector(
-                        onTap: () {
-                          showAppleStyleDatePicker(
-                            context: context,
-                            initialDate: DateTime.now(),
-                            minimumDate: DateTime(2020),
-                            maximumDate: DateTime(2030),
-                            onDatePicked: (date) {
-                              final formatted = DateFormat(
-                                "yyyy-MM-dd",
-                              ).format(date);
-
-                              // ✅ show picked date in text field
-                              _startDateController.text = formatted;
-
-                              log("Picked End Date: $formatted");
-                            },
-                          );
-                        },
-                        child: AbsorbPointer(
-                          child: CustomFormField(
-                            isRead: true,
-                            textInputAction: TextInputAction.next,
-                            controller: _startDateController,
-                            hintText: "Start Date",
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "Start date is required";
-                              }
-                              return null;
-                            },
-                            prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Expiry Date",
-                        style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c1A1A1A),
-                      ),
-
-                      UIHelper.verticalSpace(8.h),
-                      GestureDetector(
-                        onTap: () {
-                          showAppleStyleDatePicker(
-                            context: context,
-                            initialDate: DateTime.now(),
-                            minimumDate: DateTime(2020),
-                            maximumDate: DateTime(2030),
-                            onDatePicked: (date) {
-                              final formatted = DateFormat(
-                                "yyyy-MM-dd",
-                              ).format(date);
-
-                              // ✅ show picked date in text field
-                              _endDateController.text = formatted;
-
-                              log("Picked End Date: $formatted");
-                            },
-                          );
-                        },
-                        child: AbsorbPointer(
-                          child: CustomFormField(
-                            isRead: true,
-                            textInputAction: TextInputAction.next,
-                            controller: _endDateController,
-                            hintText: "End Date",
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return "End date is required";
-                              }
-                              return null;
-                            },
-                            prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(20.h),
-            Text(
-              "Upload Document",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-            UIHelper.verticalSpace(8.h),
-
-            GestureDetector(
-              onTap: () {
-                getFile();
-              },
-              child:
-                  _file == null
-                      ? ClipRRect(
-                        borderRadius: BorderRadius.circular(14.r),
-                        child: DottedBorder(
-                          options: RectDottedBorderOptions(
-                            dashPattern: [5, 3],
-                            strokeWidth: 1.5,
-
-                            color: AppColor.cE2E5F0,
-                          ),
-                          child: Container(
-                            padding: EdgeInsets.all(16.sp),
-                            decoration: BoxDecoration(
-                              color: AppColor.cFFFFFF,
-                              borderRadius: BorderRadius.circular(14.r),
-                            ),
-                            child: Column(
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  padding: EdgeInsets.all(15.sp),
-                                  decoration: BoxDecoration(
-                                    color: AppColor.cEEF1F5,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(Icons.add, size: 18.h),
+                                color: AppColor.cE2E5F0,
+                              ),
+                              child: Container(
+                                padding: EdgeInsets.all(16.sp),
+                                decoration: BoxDecoration(
+                                  color: AppColor.cFFFFFF,
+                                  borderRadius: BorderRadius.circular(14.r),
                                 ),
-                                UIHelper.verticalSpace(8.h),
-                                Text(
-                                  "Add Document",
-                                  style: TextFontStyle
-                                      .headline16w500C9A9A9AsfPro
-                                      .copyWith(color: AppColor.c1A1A1A),
-                                ),
-                                UIHelper.verticalSpace(16.h),
-                                Text(
-                                  "Upload passports, visas, insurance, or other travel documents",
-                                  style: TextFontStyle
-                                      .headline14w400c3D4040sfPro
-                                      .copyWith(
-                                        fontWeight: FontWeight.w200,
-                                        color: AppColor.c6C757D,
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      width: double.infinity,
+                                      padding: EdgeInsets.all(15.sp),
+                                      decoration: BoxDecoration(
+                                        color: AppColor.cEEF1F5,
+                                        shape: BoxShape.circle,
                                       ),
-                                  textAlign: TextAlign.center,
+                                      child: Icon(Icons.add, size: 18.h),
+                                    ),
+                                    UIHelper.verticalSpace(8.h),
+                                    Text(
+                                      "Add Document",
+                                      style: TextFontStyle
+                                          .headline16w500C9A9A9AsfPro
+                                          .copyWith(color: AppColor.c1A1A1A),
+                                    ),
+                                    UIHelper.verticalSpace(16.h),
+                                    Text(
+                                      "Upload passports, visas, insurance, or other travel documents",
+                                      style: TextFontStyle
+                                          .headline14w400c3D4040sfPro
+                                          .copyWith(
+                                            fontWeight: FontWeight.w200,
+                                            color: AppColor.c6C757D,
+                                          ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
+                            ),
+                          )
+                          : Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.all(15.sp),
+                            decoration: BoxDecoration(color: AppColor.cEEF1F5),
+                            child: Text(
+                              _file != null ? _file!.path.split("/").last : "",
                             ),
                           ),
-                        ),
-                      )
-                      : Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(15.sp),
-                        decoration: BoxDecoration(color: AppColor.cEEF1F5),
-                        child: Text(
-                          _file != null ? _file!.path.split("/").last : "",
-                        ),
-                      ),
-            ),
-            UIHelper.verticalSpace(20.h),
-            Text(
-              "Notes",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
-            ),
-            UIHelper.verticalSpace(20.h),
-            CustomFormField(
-              maxline: 3,
-              controller: _descriptionController,
-              hintText: "Add any additional notes...",
-            ),
-            UIHelper.verticalSpace(20.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SizedBox(width: 30.h),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      NavigationService.goBack;
-                    },
-                    child: Text(
-                      "Cancel",
-                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                        color: AppColor.c2C3E50,
-                      ),
-                    ),
+                ),
+                UIHelper.verticalSpace(20.h),
+                Text(
+                  "Notes",
+                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
                   ),
                 ),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      log("Memberid>>>>>>>>>>>>>${widget.id}");
-                      addDocumentsRx
-                          .addDocumemts(
-                            title: _tripNameController.text,
-                            number: _numberController.text,
-                            issueDate: _startDateController.text,
-                            expiryDate: _endDateController.text,
-                            notes: _descriptionController.text,
-                            location: _locationController.text,
-                            file: _file,
-                            id: widget.id,
-                          )
-                          .waitingForSucess()
-                          .then((success) {
-                            if (success) {
-                              getdocumentsPersonRx.getDocuments(id: widget.id);
-                              // getdocumentsRx.getDocuments();
-                              NavigationService.goBack;
-                              ToastUtil.showLongToast(
-                                "Documents added successfully",
-                              );
-                            }
-                          });
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 18.h,
-                        horizontal: 20.w,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColor.c2C3E50,
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      child: Text(
-                        "Add Document",
-                        style: TextFontStyle.headline12w400c6C757DsfPro
-                            .copyWith(color: AppColor.cFFFFFF),
+                UIHelper.verticalSpace(20.h),
+                CustomFormField(
+                  maxline: 3,
+                  controller: _descriptionController,
+                  hintText: "Add any additional notes...",
+                ),
+                UIHelper.verticalSpace(20.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(width: 30.h),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          NavigationService.goBack;
+                        },
+                        child: Text(
+                          "Cancel",
+                          style: TextFontStyle.headline16w500C9A9A9AsfPro
+                              .copyWith(color: AppColor.c2C3E50),
+                        ),
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          if (!_formKey.currentState!.validate()) return;
+                          log("Memberid>>>>>>>>>>>>>${widget.id}");
+                          addDocumentsRx
+                              .addDocumemts(
+                                title: _tripNameController.text,
+                                number: _numberController.text,
+                                issueDate: _startDateController.text,
+                                expiryDate: _endDateController.text,
+                                notes: _descriptionController.text,
+                                location: _locationController.text,
+                                file: _file,
+                                id: widget.id,
+                              )
+                              .waitingForSucess()
+                              .then((success) {
+                                if (success) {
+                                  getdocumentsPersonRx.getDocuments(
+                                    id: widget.id,
+                                  );
+                                  // getdocumentsRx.getDocuments();
+                                  NavigationService.goBack;
+                                  ToastUtil.showLongToast(
+                                    "Documents added successfully",
+                                  );
+                                }
+                              });
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 18.h,
+                            horizontal: 20.w,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColor.c2C3E50,
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          child: Text(
+                            "Add Document",
+                            style: TextFontStyle.headline12w400c6C757DsfPro
+                                .copyWith(color: AppColor.cFFFFFF),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

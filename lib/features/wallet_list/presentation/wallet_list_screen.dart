@@ -71,175 +71,181 @@ class _WalletListScreenState extends State<WalletListScreen> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    showMember(context: context);
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 12.w),
-                    child: Container(
-                      padding: EdgeInsets.all(15.sp),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF3C4D5E),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: StreamBuilder(
-                    stream: getPersonRx.getTripDetailsStream,
-                    builder: (context, snapShot) {
-                      if (snapShot.connectionState == ConnectionState.waiting) {
-                        return SizedBox.shrink();
-                      } else if (snapShot.hasData) {
-                        PersonResponseWallet response = snapShot.data;
-                        return SizedBox(
-                          height: 60.h,
-                          child: ListView.builder(
-                            physics: BouncingScrollPhysics(),
-                            //   shrinkWrap: true,
-                            scrollDirection: Axis.horizontal,
-                            itemCount: response.data?.length,
-                            itemBuilder: (context, index) {
-                              final bool isSelected = selectedIndex == index;
-                              final data = response.data?[index];
-                              return Padding(
-                                padding: EdgeInsets.only(right: 12.w),
-                                child: CustomSeletedPersonWidget(
-                                  title: data?.name ?? "",
-                                  bg:
-                                      isSelected
-                                          ? AppColor.c2C3E50
-                                          : AppColor.cFFFFFF,
-                                  borderColor:
-                                      isSelected
-                                          ? Colors.transparent
-                                          : AppColor.cE2E5F0,
-                                  textStyleColor:
-                                      isSelected
-                                          ? AppColor.cFFFFFF
-                                          : AppColor.c1A1A1A,
-                                  charecter: data?.firstWord ?? "",
-                                  onTap: () {
-                                    setState(() {
-                                      selectedIndex = index;
-                                      selectedPersonId = data?.id ?? 0;
-                                    });
-                                    getdocumentsPersonRx.getDocuments(
-                                      id: data?.id ?? 0,
-                                    );
-                                  },
-                                  onLongPress: () {
-                                    // showMemberDialog(
-                                    //   context: context,
-                                    //   titile:
-                                    //       'Are you sure you want to remove this member from the wallet?',
-                                    //   subTitile: '',
-                                    //   confirmButtonName: '',
-                                    //   cancleButtonName: 'Cancel',
-                                    //   img: '',
-                                    //   noTap: () {
-                                    //     NavigationService.goBack;
-                                    //   },
-                                    //   yesTap: () {
-                                    //     // deleteMembersRx
-                                    //     //     .deleteMembers(
-                                    //     //       id: data?.id.toString() ?? "",
-                                    //     //     )
-                                    //     //     .waitingForSucess()
-                                    //     //     .then((success) {
-                                    //     //       if (success) {
-                                    //     //         NavigationService.goBack;
-                                    //     //         ToastUtil.showLongToast(
-                                    //     //           "Remove Members",
-                                    //     //         );
-                                    //     //         getMembersRx.getMembers();
-                                    //     //       }
-                                    //     //     });
-                                    //   },
-                                    // );
-                                  },
-                                ),
-                              );
-                            },
-                          ),
-                        );
-                      } else {
-                        return SizedBox.shrink();
-                      }
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      showMember(context: context);
                     },
-                  ),
-                ),
-              ],
-            ),
-            UIHelper.verticalSpace(12.h),
-            _buidSearchFiledMethod(),
-            UIHelper.verticalSpace(16.h),
-
-            // ✅ SEARCH LIST OR NORMAL LIST
-            _isSearching ? _searchList() : _allDocumentsList(),
-            UIHelper.verticalSpace(16.h),
-
-            // ✅ ADD DOCUMENT BUTTON
-
-            // ✅ ADD DOCUMENT BUTTON - Only show if members exist
-            StreamBuilder(
-              stream: getPersonRx.getTripDetailsStream,
-              builder: (context, snapshot) {
-                if (snapshot.hasData) {
-                  PersonResponseWallet response = snapshot.data;
-                  final bool hasMembers =
-                      response.data != null && response.data!.isNotEmpty;
-                  final bool isMemberSelected = selectedPersonId != null;
-
-                  return Opacity(
-                    opacity:
-                        isMemberSelected
-                            ? 1.0
-                            : 0.4, // dim if no member selected
-                    child: GestureDetector(
-                      onTap: () {
-                        if (!hasMembers) {
-                          ToastUtil.showLongToast(
-                            "Please add a member first to add documents.",
-                          );
-                        } else if (!isMemberSelected) {
-                          ToastUtil.showLongToast(
-                            "Please select a member first to add documents.",
-                          );
-                        } else {
-                          showAddDocuments(
-                            context: context,
-                            id: selectedPersonId!,
-                          );
-                        }
-                      },
-                      child: AbsorbPointer(
-                        child: CustomAddDocumentsContainerWidget(
-                          id: selectedPersonId ?? 0,
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 12.w),
+                      child: Container(
+                        padding: EdgeInsets.all(15.sp),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF3C4D5E),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.add,
+                          color: Colors.white,
+                          size: 28,
                         ),
                       ),
                     ),
-                  );
-                } else {
-                  return SizedBox.shrink(); // hide button if no data yet
-                }
-              },
-            ),
-          ],
+                  ),
+                  Expanded(
+                    child: StreamBuilder(
+                      stream: getPersonRx.getTripDetailsStream,
+                      builder: (context, snapShot) {
+                        if (snapShot.connectionState ==
+                            ConnectionState.waiting) {
+                          return SizedBox.shrink();
+                        } else if (snapShot.hasData) {
+                          PersonResponseWallet response = snapShot.data;
+                          return SizedBox(
+                            height: 60.h,
+                            child: ListView.builder(
+                              physics: BouncingScrollPhysics(),
+                              //   shrinkWrap: true,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: response.data?.length,
+                              itemBuilder: (context, index) {
+                                final bool isSelected = selectedIndex == index;
+                                final data = response.data?[index];
+                                return Padding(
+                                  padding: EdgeInsets.only(right: 12.w),
+                                  child: CustomSeletedPersonWidget(
+                                    title: data?.name ?? "",
+                                    bg:
+                                        isSelected
+                                            ? AppColor.c2C3E50
+                                            : AppColor.cFFFFFF,
+                                    borderColor:
+                                        isSelected
+                                            ? Colors.transparent
+                                            : AppColor.cE2E5F0,
+                                    textStyleColor:
+                                        isSelected
+                                            ? AppColor.cFFFFFF
+                                            : AppColor.c1A1A1A,
+                                    charecter: data?.firstWord ?? "",
+                                    onTap: () {
+                                      setState(() {
+                                        selectedIndex = index;
+                                        selectedPersonId = data?.id ?? 0;
+                                      });
+                                      getdocumentsPersonRx.getDocuments(
+                                        id: data?.id ?? 0,
+                                      );
+                                    },
+                                    onLongPress: () {
+                                      // showMemberDialog(
+                                      //   context: context,
+                                      //   titile:
+                                      //       'Are you sure you want to remove this member from the wallet?',
+                                      //   subTitile: '',
+                                      //   confirmButtonName: '',
+                                      //   cancleButtonName: 'Cancel',
+                                      //   img: '',
+                                      //   noTap: () {
+                                      //     NavigationService.goBack;
+                                      //   },
+                                      //   yesTap: () {
+                                      //     // deleteMembersRx
+                                      //     //     .deleteMembers(
+                                      //     //       id: data?.id.toString() ?? "",
+                                      //     //     )
+                                      //     //     .waitingForSucess()
+                                      //     //     .then((success) {
+                                      //     //       if (success) {
+                                      //     //         NavigationService.goBack;
+                                      //     //         ToastUtil.showLongToast(
+                                      //     //           "Remove Members",
+                                      //     //         );
+                                      //     //         getMembersRx.getMembers();
+                                      //     //       }
+                                      //     //     });
+                                      //   },
+                                      // );
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        } else {
+                          return SizedBox.shrink();
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              UIHelper.verticalSpace(12.h),
+              _buidSearchFiledMethod(),
+              UIHelper.verticalSpace(16.h),
+
+              // ✅ SEARCH LIST OR NORMAL LIST
+              _isSearching ? _searchList() : _allDocumentsList(),
+              UIHelper.verticalSpace(16.h),
+
+              // ✅ ADD DOCUMENT BUTTON
+
+              // ✅ ADD DOCUMENT BUTTON - Only show if members exist
+              StreamBuilder(
+                stream: getPersonRx.getTripDetailsStream,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    PersonResponseWallet response = snapshot.data;
+                    final bool hasMembers =
+                        response.data != null && response.data!.isNotEmpty;
+                    final bool isMemberSelected = selectedPersonId != null;
+
+                    return Opacity(
+                      opacity:
+                          isMemberSelected
+                              ? 1.0
+                              : 0.4, // dim if no member selected
+                      child: GestureDetector(
+                        onTap: () {
+                          if (!hasMembers) {
+                            ToastUtil.showLongToast(
+                              "Please add a member first to add documents.",
+                            );
+                          } else if (!isMemberSelected) {
+                            ToastUtil.showLongToast(
+                              "Please select a member first to add documents.",
+                            );
+                          } else {
+                            showAddDocuments(
+                              context: context,
+                              id: selectedPersonId!,
+                            );
+                          }
+                        },
+                        child: AbsorbPointer(
+                          child: CustomAddDocumentsContainerWidget(
+                            id: selectedPersonId ?? 0,
+                          ),
+                        ),
+                      ),
+                    );
+                  } else {
+                    return SizedBox.shrink(); // hide button if no data yet
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -291,12 +297,14 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 onTap: () {},
                 onEdit: () {
                   showEditDocumentes(
-                    context: context, 
+                    context: context,
                     id: data?.id ?? 0,
                     onSuccess: () {
                       _onSearchChanged(_searchController.text);
                       if (selectedPersonId != null) {
-                        getdocumentsPersonRx.getDocuments(id: selectedPersonId!);
+                        getdocumentsPersonRx.getDocuments(
+                          id: selectedPersonId!,
+                        );
                       }
                     },
                   );
@@ -364,7 +372,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 onTap: () {},
                 onEdit: () {
                   showEditDocumentes(
-                    context: context, 
+                    context: context,
                     id: data?.id ?? 0,
                     onSuccess: () {
                       getdocumentsPersonRx.getDocuments(
