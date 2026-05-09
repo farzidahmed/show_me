@@ -36,7 +36,8 @@ void main() async {
 
   FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   NotificationService().initNotification();
-
+  // final authService = AuthService();
+  // await authService.initializeGoogleSignIn();
   // initInternetChecker();
   DioSingleton.instance.create();
   try {

@@ -17,7 +17,7 @@ class SocialLoginHelper {
   SocialLoginHelper._internal();
   static SocialLoginHelper get instance => _singleton;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  late final GoogleSignIn googleSignIn = GoogleSignIn();
+  late final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
   // GOOGLE Login Function__________________
   Future<bool> signInWithGoogle(BuildContext context) async {
@@ -29,7 +29,7 @@ class SocialLoginHelper {
 
       await googleSignIn.signOut();
 
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.authenticate();
       if (googleUser == null) {
         return false;
       }
@@ -37,8 +37,13 @@ class SocialLoginHelper {
       final GoogleSignInAuthentication googleAuth =
           await googleUser.authentication;
 
+      final clientAuth = await googleUser.authorizationClient.authorizeScopes([
+        'email',
+        'profile',
+      ]);
+
       final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
+        accessToken: clientAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
@@ -79,7 +84,7 @@ class SocialLoginHelper {
       // Force sign out before re-sign-in to show the account picker
       await googleSignIn.signOut();
 
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.authenticate();
       if (googleUser == null) {
         throw Exception("Google Sign-In Cancelled");
       }
@@ -87,8 +92,13 @@ class SocialLoginHelper {
       final GoogleSignInAuthentication googleAuth =
           await googleUser.authentication;
 
+      final clientAuth = await googleUser.authorizationClient.authorizeScopes([
+        'email',
+        'profile',
+      ]);
+
       final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
+        accessToken: clientAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
