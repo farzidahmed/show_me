@@ -146,6 +146,10 @@ final class DioSingleton {
     dio.options.headers[NetworkConstants.AUTHORIZATION] =
         "Bearer ${appData.read(kKeyAccessToken)}";
   }
+
+  void clear() {
+    dio.options.headers.remove(NetworkConstants.AUTHORIZATION);
+  }
 }
 
 Future<Response> postHttp(String path, [dynamic data]) => DioSingleton

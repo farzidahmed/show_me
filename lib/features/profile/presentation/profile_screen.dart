@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/constants/color.dart';
@@ -170,6 +172,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         .waitingForSucess()
                         .then((sucess) {
                           if (sucess) {
+                            appData.write(kKeyIsLoggedIn, false);
                             ToastUtil.showLongToast("Log out successfully");
                             NavigationService.navigateToReplacementUntil(
                               Routes.loginScreen,
@@ -201,6 +204,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       sucess,
                     ) {
                       if (sucess) {
+                        appData.write(kKeyIsLoggedIn, false);
+                        // log(
+                        //   'Token out+++++++++++++++++++ ${appData.remove(kKeyAccessToken)}',
+                        // );
+                        if (appData.remove(kKeyAccessToken) == true) {
+                          log("Remove token");
+                        }
                         ToastUtil.showLongToast("Delete your account ");
                         NavigationService.navigateToReplacementUntil(
                           Routes.loginScreen,

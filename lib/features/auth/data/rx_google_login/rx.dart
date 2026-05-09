@@ -2,6 +2,7 @@
 
 import 'package:claradonaldson_app/features/auth/data/rx_google_login/api.dart';
 import 'package:claradonaldson_app/features/auth/model/login_respones.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/networks/dio/dio.dart';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
@@ -45,10 +46,16 @@ final class SocialLoginRx extends RxResponseInt<LoginResponse> {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
         errorMessage = error.response!.data['message'];
+        ToastUtil.showLongToast(errorMessage ?? "");
       } else if (error.response!.data['code'] == 403) {
         errorMessage = error.response!.data['message'];
+        ToastUtil.showLongToast(errorMessage ?? "");
+      } else if (error.response!.data['code'] == 401) {
+        errorMessage = error.response!.data['message'];
+        ToastUtil.showLongToast(errorMessage ?? "");
       } else {
         errorMessage = error.response!.data['message'];
+        ToastUtil.showLongToast(errorMessage ?? "");
       }
     }
     // log(error.toString());

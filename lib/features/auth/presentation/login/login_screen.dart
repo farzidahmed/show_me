@@ -6,8 +6,8 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
+import 'package:claradonaldson_app/helpers/auth_service.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
-import 'package:claradonaldson_app/helpers/social_login_helper.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
@@ -30,6 +30,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
+
+  final AuthService _authService = AuthService();
 
   @override
   void dispose() {
@@ -145,7 +147,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   CustomWhiteButtonWIdget(
                     onTap: () {
-                      SocialLoginHelper.instance.signInWithGoogle(context);
+                      _authService.signInWithGoogle();
+                      // SocialLoginHelper.instance.signInWithGoogle(context);
                     },
                     text: 'Or Log In with',
                   ),

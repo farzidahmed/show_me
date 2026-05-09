@@ -12,7 +12,7 @@ import 'networks/dio/dio.dart';
 import 'splash_screen.dart';
 
 class Loading extends StatefulWidget {
-  const             Loading({super.key});
+  const Loading({super.key});
 
   @override
   State<Loading> createState() => _LoadingState();
@@ -28,8 +28,10 @@ class _LoadingState extends State<Loading> {
 
   bool _isLoading = true;
 
-  loadInitialData() async {
+  Future<void> loadInitialData() async {
     await setInitValue();
+
+    log("Token: ${appData.read(kKeyAccessToken)}");
 
     bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
 
