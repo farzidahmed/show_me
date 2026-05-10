@@ -295,9 +295,15 @@ final class RouteGenerator {
             ? _FadedTransitionRoute(widget: MapScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => MapScreen());
       case Routes.reimbursePayScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: ReimbursePayScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => ReimbursePayScreen());
+            ? _FadedTransitionRoute(
+              widget: ReimbursePayScreen(tripId: args['tripId']),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => ReimbursePayScreen(tripId: args['tripId']),
+            );
 
       default:
         return null;

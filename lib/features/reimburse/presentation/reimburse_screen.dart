@@ -62,7 +62,10 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                 // amount: "\$ ${response.data?.yourDebt?.amount ?? 0}",
                 buttonText: "Reimburse",
                 onPressed: () {
-                  NavigationService.navigateTo(Routes.reimbursePayScreen);
+                  NavigationService.navigateToWithArgs(
+                    Routes.reimbursePayScreen,
+                    {"tripId": response.data?.yourDebt?.expenseId ?? ""},
+                  );
                   log("Reimburse button tapped!");
                 },
               ),
