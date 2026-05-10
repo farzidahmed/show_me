@@ -97,12 +97,15 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                             border: Border.all(color: AppColor.cE2E5F0),
                           ),
                           child: Container(
-                            padding: EdgeInsets.all(10.sp),
+                            padding: EdgeInsets.all(12.sp),
                             decoration: const BoxDecoration(
                               color: AppColor.cEEF1F5,
                               shape: BoxShape.circle,
                             ),
-                            child: SvgPicture.asset(Assets.icons.albumsIcon2),
+                            child: SvgPicture.asset(
+                              Assets.icons.albumsIcon2,
+                              width: 24.w,
+                            ),
                           ),
                         ),
                       )
