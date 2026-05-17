@@ -5,11 +5,13 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/model/expense_details_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ReimbursePayScreen extends StatefulWidget {
@@ -25,6 +27,39 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
   void initState() {
     expenseDetailsRx.expenseDetails(expenseId: widget.tripId);
     super.initState();
+  }
+
+  Future<void> stripePaymentSheet(String paymentIntentClientSecret) async {
+    await Stripe.instance.initPaymentSheet(
+      paymentSheetParameters: SetupPaymentSheetParameters(
+        paymentIntentClientSecret: paymentIntentClientSecret,
+        merchantDisplayName: 'Travelling App',
+      ),
+    );
+    await Stripe.instance
+        .presentPaymentSheet()
+        .then((value) {
+          if (value == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Payment Success',
+                  style: TextStyle(fontSize: 18.sp, color: Colors.white),
+                ),
+              ),
+            );
+          }
+        })
+        .catchError((e) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Payment Failed',
+                style: TextStyle(fontSize: 18.sp, color: Colors.red),
+              ),
+            ),
+          );
+        });
   }
 
   @override
@@ -111,31 +146,47 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                     ),
                   ),
                   UIHelper.verticalSpace(36.h),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 12.h,
-                      horizontal: 10.h,
+                  if (response.data?.expense?.isReimbursement == true)
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 12.h,
+                        horizontal: 10.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.cFFFFFF,
+                        borderRadius: BorderRadius.circular(14.r),
+                        border: Border.all(color: AppColor.cE2E5F0),
+                      ),
+                      child: Row(
+                        spacing: 12.w,
+                        children: [
+                          SvgPicture.asset(Assets.icons.okIcon, width: 28.w),
+                          Text(
+                            "Mark as already paid",
+                            style: TextFontStyle.headline16w400c52595FsfPro
+                                .copyWith(color: AppColor.c1A1A1A),
+                          ),
+                        ],
+                      ),
                     ),
-                    decoration: BoxDecoration(
-                      color: AppColor.cFFFFFF,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(color: AppColor.cE2E5F0),
-                    ),
-                    child: Row(
-                      spacing: 12.w,
-                      children: [
-                        SvgPicture.asset(Assets.icons.okIcon, width: 28.w),
-                        Text(
-                          "Mark as already paid",
-                          style: TextFontStyle.headline16w400c52595FsfPro
-                              .copyWith(color: AppColor.c1A1A1A),
-                        ),
-                      ],
-                    ),
-                  ),
                   UIHelper.verticalSpace(36.h),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () async {
+                      await paymentRx
+                          .paymentExpense(id: int.parse(widget.tripId))
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              if (paymentRx.clientSecret
+                                  .toString()
+                                  .isNotEmpty) {
+                                stripePaymentSheet(
+                                  paymentRx.clientSecret.toString(),
+                                );
+                              }
+                            }
+                          });
+                    },
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         vertical: 12.h,
