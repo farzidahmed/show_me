@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:auto_animated/auto_animated.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/firebase_options.dart';
+import 'package:claradonaldson_app/helpers/auth_service.dart';
 import 'package:claradonaldson_app/helpers/notification_service.dart';
 import 'package:claradonaldson_app/loading.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -22,6 +23,7 @@ import 'helpers/helpers_method.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
 import 'networks/dio/dio.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 Future<void> backgroundHandler(RemoteMessage message) async {}
 
@@ -36,9 +38,13 @@ void main() async {
 
   FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   NotificationService().initNotification();
-  // final authService = AuthService();
-  // await authService.initializeGoogleSignIn();
+  final authService = AuthService();
+  await authService.initializeGoogleSignIn();
   // initInternetChecker();
+  Stripe.publishableKey =
+      "pk_test_51RKXUyQwhEFKQj09m5N5AAhQvYZyvPJiR5EEeB5Sw1pcGNJ41eqPmmFQnRhvTUbimBolhGUlL0zvbwli9kiAmFx100ZGQGdyL1";
+  //Publishable key = pk_test_51RIjcPRxSGdiBTnwlUIaKdMZWoDgnwEmHvrZYx5AJDPWwGbhsNFnXK2A9Fqmqu47Ts2Pzvp3tJ5VwD03uUMdO0BM00Ko0ajD2G
+  await Stripe.instance.applySettings();
   DioSingleton.instance.create();
   try {
     if (Platform.isIOS) {

@@ -41,6 +41,7 @@ import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.da
 import 'package:claradonaldson_app/features/profile/data/rx_log_out/rx.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/rx.dart';
 import 'package:claradonaldson_app/features/profile/model/profile_response.dart';
+import 'package:claradonaldson_app/features/reimburse_pay/data/rx_payment_client/rx.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/data/rx_reiburse_detials_api/rx.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/model/expense_details_response.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/rx.dart';
@@ -315,3 +316,4 @@ ExpenseDetailsRx expenseDetailsRx = ExpenseDetailsRx(
   empty: ExpenseDetailsResponse(),
   dataFetcher: BehaviorSubject<ExpenseDetailsResponse>(),
 );
+PaymentRx paymentRx = PaymentRx(empty: {}, dataFetcher: BehaviorSubject<Map>());

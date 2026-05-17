@@ -145,10 +145,10 @@ class Reimbursements {
   DateTime? createdAt;
   String? fromUserId;
   String? fromUserName;
-  String? fromUserAvatar;
+  dynamic fromUserAvatar;
   String? toUserId;
   String? toUserName;
-  dynamic toUserAvatar;
+  String? toUserAvatar;
   dynamic? amount;
   String? sentence;
 
@@ -170,10 +170,10 @@ class Reimbursements {
     DateTime? createdAt,
     String? fromUserId,
     String? fromUserName,
-    String? fromUserAvatar,
+    dynamic fromUserAvatar,
     String? toUserId,
     String? toUserName,
-    dynamic toUserAvatar,
+    String? toUserAvatar,
     dynamic? amount,
     String? sentence,
   }) => Reimbursements(
