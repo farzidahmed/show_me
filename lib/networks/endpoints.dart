@@ -114,6 +114,8 @@ final class EndPoints {
   static String getMessage() => "supportmessage/support/chat/";
   static String chatCreate() => "supportmessage/support/chat/";
   static String sendMessage() => "supportmessage/support/message/send/";
+  static String stripePayment(int id) =>
+      "payment/expenses/$id/apple-pay/create-intent/";
   static String expenseDetials(String expenseId) =>
       "expenses/expense/$expenseId/reimburse/";
 }

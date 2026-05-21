@@ -145,7 +145,7 @@ class Reimbursements {
   DateTime? createdAt;
   String? fromUserId;
   String? fromUserName;
-  String? fromUserAvatar;
+  dynamic fromUserAvatar;
   String? toUserId;
   String? toUserName;
   dynamic toUserAvatar;
@@ -170,7 +170,7 @@ class Reimbursements {
     DateTime? createdAt,
     String? fromUserId,
     String? fromUserName,
-    String? fromUserAvatar,
+    dynamic fromUserAvatar,
     String? toUserId,
     String? toUserName,
     dynamic toUserAvatar,
