@@ -2,8 +2,6 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/features/reimburse_pay/data/rx_reiburse_detials_api/api.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/model/expense_details_response.dart';
-import 'package:claradonaldson_app/features/terms_and_condition/data/rx_terms_and_condition/api.dart';
-import 'package:claradonaldson_app/features/terms_and_condition/model/terms_and_condition_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';

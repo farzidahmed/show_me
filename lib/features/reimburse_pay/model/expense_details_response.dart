@@ -73,7 +73,7 @@ class Data {
 class Expense {
   String? expenseId;
   String? title;
-  dynamic? amount;
+  dynamic amount;
   String? currency;
   DateTime? date;
   String? description;
@@ -94,7 +94,7 @@ class Expense {
   Expense copyWith({
     String? expenseId,
     String? title,
-    dynamic? amount,
+    dynamic amount,
     String? currency,
     DateTime? date,
     String? description,
@@ -149,7 +149,7 @@ class Reimbursements {
   String? toUserId;
   String? toUserName;
   dynamic toUserAvatar;
-  dynamic? amount;
+  dynamic amount;
   String? sentence;
 
   Reimbursements({
@@ -174,7 +174,7 @@ class Reimbursements {
     String? toUserId,
     String? toUserName,
     dynamic toUserAvatar,
-    dynamic? amount,
+    dynamic amount,
     String? sentence,
   }) => Reimbursements(
     expenseId: expenseId ?? this.expenseId,

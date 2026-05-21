@@ -3,7 +3,6 @@
 import 'dart:developer';
 
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/api.dart';
-import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
