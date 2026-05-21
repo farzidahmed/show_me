@@ -4,8 +4,6 @@ import 'dart:io';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/features/wallet_list/model/documents_response.dart'
-    hide Datum;
 import 'package:claradonaldson_app/features/wallet_list/model/person_docs_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -54,9 +52,9 @@ class _CustomEditDocumentesWidgetState
   DateTime selectedDate = DateTime.now();
   DateTime endDate = DateTime.now();
   TimeOfDay selectedTime = TimeOfDay.now();
-  bool _isDataLoaded = false;
+  final bool _isDataLoaded = false;
   String? _apiFileUrl;
-  getFile() async {
+  Future<void> getFile() async {
     FilePickerResult? result = await FilePicker.pickFiles();
 
     if (result != null) {
