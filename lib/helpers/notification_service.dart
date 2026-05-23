@@ -2,74 +2,88 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:claradonaldson_app/constants/app_constants.dart';
-import 'package:claradonaldson_app/helpers/di.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../constants/app_constants.dart';
+import 'di.dart';
+
+@pragma('vm:entry-point')
+Future<void> handleBackgroundMessage(RemoteMessage message) async {
+  log("Background Message: ${message.notification?.title}");
+}
+
 class NotificationService {
+  // 1. THIS PREVENTS DUPLICATE INSTANCES
+  static final NotificationService _instance = NotificationService._internal();
+  factory NotificationService() => _instance;
+  NotificationService._internal();
+
   final _firebaseMessaging = FirebaseMessaging.instance;
+  final _localNotification = FlutterLocalNotificationsPlugin();
+
+  // 2. THIS PREVENTS DUPLICATE LISTENERS
+  bool _isInitialized = false;
 
   final _androidChannel = const AndroidNotificationChannel(
     'high_importance_channel',
     'High Importance Notifications',
-    description: "This is notification description",
-    importance: Importance.defaultImportance,
+    importance: Importance.max,
   );
-
-  final _localNotification = FlutterLocalNotificationsPlugin();
 
   void handleMessage(RemoteMessage? message) {
     if (message == null) return;
-
-    // navigation route
-    // Get.to(()=> const NotificationScreen());
-    // NavigationService.navigateTo(Routes.navigationScreen);
+    log("Clicked: ${message.data}");
   }
 
-  Future initLocalNotification() async {
-    const ios = DarwinInitializationSettings();
+  Future<void> initLocalNotification() async {
+    const ios = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const settings = InitializationSettings(android: android, iOS: ios);
 
     await _localNotification.initialize(
       settings,
+      // settings: settings,
       onDidReceiveNotificationResponse: (payload) {
-        final message = RemoteMessage.fromMap(jsonDecode(payload.toString()));
-        handleMessage(message);
+        if (payload.payload != null) {
+          final data = jsonDecode(payload.payload!);
+          handleMessage(RemoteMessage(data: Map<String, dynamic>.from(data)));
+        }
       },
     );
 
-    final platform =
-        _localNotification
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >();
-    await platform?.createNotificationChannel(_androidChannel);
+    if (Platform.isAndroid) {
+      final platform =
+          _localNotification
+              .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin
+              >();
+      await platform?.createNotificationChannel(_androidChannel);
+    }
   }
 
-  Future initPushNotification() async {
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
+  Future<void> initPushNotification() async {
+    await _firebaseMessaging.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
 
-    // Handle when app is launched initially via a notification
-    FirebaseMessaging.instance.getInitialMessage().then(handleMessage);
-
-    // Handle when the app is opened via a notification
+    _firebaseMessaging.getInitialMessage().then(handleMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(handleMessage);
-
-    // Handle background messages
     FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
 
-    // Handle foreground notifications
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
-      if (notification != null) {
-        // Display local notification for foreground messages
+      if (notification == null) return;
+
+      // 3. THIS PREVENTS DUPLICATES ON iOS
+      // Only show local notification on Android. iOS shows its own.
+      if (Platform.isAndroid) {
         _localNotification.show(
           notification.hashCode,
           notification.title,
@@ -78,10 +92,8 @@ class NotificationService {
             android: AndroidNotificationDetails(
               _androidChannel.id,
               _androidChannel.name,
-              channelDescription: _androidChannel.description,
               icon: '@mipmap/ic_launcher',
             ),
-            iOS: const DarwinNotificationDetails(),
           ),
           payload: jsonEncode(message.data),
         );
@@ -89,76 +101,37 @@ class NotificationService {
     });
   }
 
-  Future<void> handleBackgroundMessage(RemoteMessage message) async {
-    log("Title ${message.notification?.title ?? ""}");
-    log("Body ${message.notification?.body ?? ""}");
-    log("data ${message.data}");
-  }
-
   Future<void> initNotification() async {
+    // 4. STOP IF ALREADY RUNNING
+    if (_isInitialized) return;
+
     try {
-      // Request permission for notifications
       await _firebaseMessaging.requestPermission(
         alert: true,
-        announcement: false,
         badge: true,
-        carPlay: false,
-        criticalAlert: false,
-        provisional: false,
         sound: true,
       );
 
       String? fcmToken;
-
-      // Platform-specific handling for token retrieval
       if (Platform.isIOS) {
-        log("Come here");
-        log(FirebaseMessaging.instance.toString());
-        final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-        //  Fluttertoast.showToast(msg: apnsToken.toString());
-        fcmToken = await _firebaseMessaging.getToken();
-        log("FCM Token is =======> $fcmToken");
-        // Fluttertoast.showToast(msg: fcmToken.toString());
-        if (apnsToken != null) {
-          fcmToken = apnsToken;
-          fcmToken = await _firebaseMessaging.getToken();
-          log("FCM Token =====>>> $fcmToken");
-          log("APNS Token =====>>> $apnsToken");
-        } else {
-          log("Error: APNS token is not set.");
-        }
+        await Future.delayed(const Duration(seconds: 1));
+        final apnsToken = await _firebaseMessaging.getAPNSToken();
+        if (apnsToken != null) fcmToken = await _firebaseMessaging.getToken();
+        log("fcm token is ======> $fcmToken");
       } else {
         fcmToken = await _firebaseMessaging.getToken();
-        log("FCM Token =====>>> $fcmToken");
+
+        log("fcm token is ======> $fcmToken");
       }
 
-      // Save the FCM token globally and persist it
-      // globalfcmToken = fcmToken ?? 'noFCMToken';
-      appData.write(kKeyFCMToken, fcmToken);
+      if (fcmToken != null) appData.write(kKeyFCMToken, fcmToken);
 
-      // Log device-specific details
-      log("Device ID =====>>> ${appData.read(kKeyDeviceID)}");
-      // log("FCM Token =====>>> $globalfcmToken");
-
-      // Push notification and local notification initialization
       await initPushNotification();
       await initLocalNotification();
 
-      // (Optional) Perform any additional API calls with token and device details
-      // Example:
-      // addTokenRx.addToken(
-      //   id: userId,
-      //   token: globalfcmToken,
-      //   deviceId: appData.read(kKeyDeviceID),
-      // );
+      _isInitialized = true; // Mark as done
     } catch (e) {
-      log("Error initializing notifications: $e");
+      log("Error: $e");
     }
-
-    // notificaation api call pass user id , fcm token , device token, is active
-    // addTokenRx.addToken(id: id, token: fcmToken!, deviceId: appData.read(kKeyDeviceID));
-
-    initPushNotification();
-    initLocalNotification();
   }
 }
