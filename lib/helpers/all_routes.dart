@@ -19,7 +19,7 @@ import 'package:claradonaldson_app/features/help_center/presentation/help_and_su
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/map_view/presentation/map_view_screen.dart';
 import 'package:claradonaldson_app/features/navigation/presentation/navigation_screen.dart';
-import 'package:claradonaldson_app/features/notification/presentation/notification_screen.dart';
+import 'package:claradonaldson_app/features/notification_screen/presentation/notification_screen.dart';
 import 'package:claradonaldson_app/features/privecy_policy/presentation/privecy_policy_screen.dart';
 import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/presentation/reimburse_pay_screen.dart';

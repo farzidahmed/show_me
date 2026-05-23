@@ -118,4 +118,10 @@ final class EndPoints {
       "payment/expenses/$id/apple-pay/create-intent/";
   static String expenseDetials(String expenseId) =>
       "expenses/expense/$expenseId/reimburse/";
+
+  //notification
+
+  static String notification() => "notifications/";
+  static String tripAccept(String id) => "home/trips/invitations/accept/$id/";
+  static String tripInvite(String id) => "home/trips/invitations/decline/$id/";
 }

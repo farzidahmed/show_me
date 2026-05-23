@@ -35,6 +35,10 @@ import 'package:claradonaldson_app/features/home/data/rx_get_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/data/rx_search_trip/rx.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/features/home/model/search_trip_response.dart';
+import 'package:claradonaldson_app/features/notification_screen/data/rx_notificaiton/rx.dart';
+import 'package:claradonaldson_app/features/notification_screen/data/rx_trip_accept/rx.dart';
+import 'package:claradonaldson_app/features/notification_screen/data/rx_trip_invite/rx.dart';
+import 'package:claradonaldson_app/features/notification_screen/model/notification_model.dart';
 import 'package:claradonaldson_app/features/privecy_policy/data/rx_privacy_policy/rx.dart';
 import 'package:claradonaldson_app/features/privecy_policy/model/privacy_policy_response.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_delete_account/rx.dart';
@@ -316,4 +320,16 @@ ExpenseDetailsRx expenseDetailsRx = ExpenseDetailsRx(
   empty: ExpenseDetailsResponse(),
   dataFetcher: BehaviorSubject<ExpenseDetailsResponse>(),
 );
+NotificationRx notificationRx = NotificationRx(
+  empty: NotificationResponse(),
+  dataFetcher: BehaviorSubject<NotificationResponse>(),
+);
 PaymentRx paymentRx = PaymentRx(empty: {}, dataFetcher: BehaviorSubject<Map>());
+TripAcceptRx tripAcceptRx = TripAcceptRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+TripInviteRx tripInviteRx = TripInviteRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
