@@ -32,10 +32,13 @@ class _NavigationScreenState extends State<NavigationScreen> {
   ];
   @override
   void initState() {
-    tokenRx.token(
-      deviceId: appData.read(kKeyDeviceID),
-      fcm: appData.read(kKeyFCMToken),
-    );
+    if (appData.read(kKeyFCMToken) != null) {
+      tokenRx.token(
+        deviceId: appData.read(kKeyDeviceID),
+        fcm: appData.read(kKeyFCMToken),
+      );
+    }
+
     getProfileRx.getProfile();
     getExpenseRx.getExpense();
     //  getdocumentsRx.getDocuments();
