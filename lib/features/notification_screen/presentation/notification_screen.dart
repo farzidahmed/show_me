@@ -6,6 +6,7 @@ import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -39,7 +40,117 @@ class _NotificationScreenState extends State<NotificationScreen> {
             stream: notificationRx.getNotificationStream,
             builder: (context, snapShot) {
               if (snapShot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: 5,
+                  itemBuilder:
+                      (context, index) => Padding(
+                        padding: EdgeInsets.only(bottom: 12.h),
+                        child: Shimmer.fromColors(
+                          baseColor: Colors.grey.shade300,
+                          highlightColor: Colors.grey.shade100,
+                          child: Container(
+                            padding: EdgeInsets.all(12.w),
+                            decoration: BoxDecoration(
+                              color: AppColor.cFFFFFF,
+                              borderRadius: BorderRadius.circular(8.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(0x142C3E50),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              spacing: 10.w,
+                              children: [
+                                CircleAvatar(child: Icon(Icons.person)),
+                                Expanded(
+                                  child: Column(
+                                    spacing: 6.h,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        height: 14.h,
+                                        width: 120.w,
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(
+                                            4.r,
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        height: 12.h,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(
+                                            4.r,
+                                          ),
+                                        ),
+                                      ),
+                                      Row(
+                                        spacing: 12.w,
+                                        children: [
+                                          Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 10.w,
+                                              vertical: 5.h,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: Colors.grey.shade300,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(20.r),
+                                            ),
+                                            child: Container(
+                                              width: 30.w,
+                                              height: 12.h,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(4.r),
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 10.w,
+                                              vertical: 5.h,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: Colors.grey.shade300,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(20.r),
+                                            ),
+                                            child: Container(
+                                              width: 40.w,
+                                              height: 12.h,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(4.r),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                );
               } else if (snapShot.hasData) {
                 NotificationResponse notificationResponse = snapShot.data;
                 return Column(
@@ -115,13 +226,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               onTap: () {
                                                 tripAcceptRx
                                                     .tripAcceptNotification(
-                                                      notificationData?.id
-                                                              .toString() ??
+                                                      notificationData?.token ??
                                                           "",
                                                     )
                                                     .waitingForSucess()
                                                     .then((success) {
                                                       if (success) {
+                                                        notificationRx
+                                                            .notification();
                                                         ToastUtil.showLongToast(
                                                           "Trip Accepted",
                                                         );
@@ -154,13 +266,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               onTap: () {
                                                 tripInviteRx
                                                     .tripInviteNotification(
-                                                      notificationData?.id
-                                                              .toString() ??
+                                                      notificationData?.token ??
                                                           "",
                                                     )
                                                     .waitingForSucess()
                                                     .then((success) {
                                                       if (success) {
+                                                        notificationRx
+                                                            .notification();
                                                         ToastUtil.showLongToast(
                                                           "Trip Declined",
                                                         );

@@ -124,7 +124,8 @@ class NotificationService {
         log("fcm token is ======> $fcmToken");
       }
 
-      if (fcmToken != null) appData.write(kKeyFCMToken, fcmToken);
+           if (fcmToken != null) appData.write(kKeyFCMToken, fcmToken);
+
 
       await initPushNotification();
       await initLocalNotification();
