@@ -3,7 +3,6 @@
 import 'package:claradonaldson_app/features/auth/data/rx_notification_token/api.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:dio/dio.dart';
-
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../../../networks/rx_base.dart';
@@ -45,7 +44,6 @@ final class TokenRx extends RxResponseInt<Map> {
         );
       }
     }
-    // log(error.toString());
     dataFetcher.sink.addError(error);
     return false;
   }
