@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomFormField(
                     controller: _emailController,
                     fillColor: AppColor.cFFFFFF,
-                    hintText: "Email address ",
+                    hintText: "Email Address ",
                     textInputAction: TextInputAction.next,
                     validator: (value) {
                       if (value == null || value.isEmpty) {

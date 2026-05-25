@@ -54,7 +54,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 CustomFormField(
                   controller: _emailController,
                   fillColor: AppColor.cFFFFFF,
-                  hintText: "Email address",
+                  hintText: "Email Address",
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -62,7 +62,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     } else if (!RegExp(
                       r'^[^@]+@[^@]+\.[^@]+',
                     ).hasMatch(value)) {
-                      return "The email address you entered isn't connected to an account.";
+                      return "Use a different email";
                     }
                     return null;
                   },
@@ -87,6 +87,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             );
                           }
                         });
+                    NavigationService.navigateToWithArgs(
+                      Routes.otpVerifyScreen,
+                      {'email': _emailController.text},
+                    );
                   },
                   btnName: "Next",
                   borderRadius: 100.r,

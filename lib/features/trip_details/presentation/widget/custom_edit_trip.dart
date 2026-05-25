@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
@@ -493,63 +494,100 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     },
                   ),
                   UIHelper.verticalSpace(20.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(width: 50.h),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            NavigationService.goBack;
-                          },
-                          child: Text(
-                            "Cancel",
-                            style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(color: AppColor.c2C3E50),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: CustomButton(
-                          onTap: () {
-                            editTripRx
-                                .editTrip(
-                                  tirpName: _tripNameController.text,
-                                  destination: _destinationController.text,
-                                  startDate: _startDateController.text,
-                                  endDate: _endDateController.text ?? "",
-                                  description: _descriptionController.text,
-                                  id: widget.id,
-                                  image:
-                                      imagePath.value != null
-                                          ? File(imagePath.value!.path)
-                                          : null,
-                                )
-                                .waitingForSucess()
-                                .then((success) {
-                                  if (success) {
-                                    NavigationService.goBack;
-                                    ToastUtil.showLongToast("Trip updated");
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     SizedBox(width: 50.h),
+                  //     Expanded(
+                  //       child: GestureDetector(
+                  //         onTap: () {
+                  //           NavigationService.goBack;
+                  //         },
+                  //         child: Text(
+                  //           "Cancel",
+                  //           style: TextFontStyle.headline16w500C9A9A9AsfPro
+                  //               .copyWith(color: AppColor.c2C3E50),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     Expanded(
+                  //       child: CustomButton(
+                  //         onTap: () {
+                  //           editTripRx
+                  //               .editTrip(
+                  //                 tirpName: _tripNameController.text,
+                  //                 destination: _destinationController.text,
+                  //                 startDate: _startDateController.text,
+                  //                 endDate: _endDateController.text ?? "",
+                  //                 description: _descriptionController.text,
+                  //                 id: widget.id,
+                  //                 image:
+                  //                     imagePath.value != null
+                  //                         ? File(imagePath.value!.path)
+                  //                         : null,
+                  //               )
+                  //               .waitingForSucess()
+                  //               .then((success) {
+                  //                 if (success) {
+                  //                   NavigationService.goBack;
+                  //                   ToastUtil.showLongToast("Trip updated");
 
-                                    getTripDetailsRx.getTripDetails(
-                                      id: widget.id,
-                                    );
-                                    getTripRx.getTrip(status: "current");
-                                    getTripRx.getTrip(status: "upcoming");
+                  //                   getTripDetailsRx.getTripDetails(
+                  //                     id: widget.id,
+                  //                   );
+                  //                   getTripRx.getTrip(status: "current");
+                  //                   getTripRx.getTrip(status: "upcoming");
 
-                                    // Current
+                  //                   // Current
 
-                                    // Past
-                                    getTripRx.getTrip(status: "past");
-                                    // getTripRx.getTrip(status: status)
-                                  }
-                                });
-                            log("Trip images>>>>>>>>${imagePath.value?.path}");
-                          },
-                          btnName: 'Save',
-                        ),
-                      ),
-                    ],
+                  //                   // Past
+                  //                   getTripRx.getTrip(status: "past");
+                  //                   // getTripRx.getTrip(status: status)
+                  //                 }
+                  //               });
+                  //           log("Trip images>>>>>>>>${imagePath.value?.path}");
+                  //         },
+                  //         btnName: 'Save',
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  CustomAddButtonWIdget(
+                    fontSize: 13,
+                    buttonName: "Save",
+                    onTap: () {
+                      editTripRx
+                          .editTrip(
+                            tirpName: _tripNameController.text,
+                            destination: _destinationController.text,
+                            startDate: _startDateController.text,
+                            endDate: _endDateController.text ?? "",
+                            description: _descriptionController.text,
+                            id: widget.id,
+                            image:
+                                imagePath.value != null
+                                    ? File(imagePath.value!.path)
+                                    : null,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              NavigationService.goBack;
+                              ToastUtil.showLongToast("Trip updated");
+
+                              getTripDetailsRx.getTripDetails(id: widget.id);
+                              getTripRx.getTrip(status: "current");
+                              getTripRx.getTrip(status: "upcoming");
+
+                              // Current
+
+                              // Past
+                              getTripRx.getTrip(status: "past");
+                              // getTripRx.getTrip(status: status)
+                            }
+                          });
+                      log("Trip images>>>>>>>>${imagePath.value?.path}");
+                    },
                   ),
                 ],
               ),
