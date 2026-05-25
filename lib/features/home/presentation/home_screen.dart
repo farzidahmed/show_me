@@ -71,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: AppColor.cF9FAFB,
       appBar: AppBar(
         centerTitle: true,
-        title: Text("Show Me", style: TextFontStyle.headline28w600c2C3E50sfPro),
+        title: Text("ShowMe", style: TextFontStyle.headline28w600c2C3E50sfPro),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

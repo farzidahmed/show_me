@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
@@ -18,7 +19,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomAddDocumentsWidget extends StatefulWidget {
   final int id;
@@ -48,7 +48,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
   File? _file;
   final _formKey = GlobalKey<FormState>();
 
-  getFile() async {
+  Future<void> getFile() async {
     FilePickerResult? result = await FilePicker.pickFiles();
 
     if (result != null) {
@@ -154,7 +154,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 UIHelper.verticalSpace(8.h),
                 CustomFormField(
                   controller: _locationController,
-                  hintText: "location",
+                  hintText: "Location",
                 ),
 
                 UIHelper.verticalSpace(20.h),
@@ -196,7 +196,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 isRead: true,
                                 textInputAction: TextInputAction.next,
                                 controller: _startDateController,
-                                hintText: "Start Date",
+                                hintText: "Issue Date",
                                 // validator: (value) {
                                 //   if (value == null || value.isEmpty) {
                                 //     return "Start date is required";
@@ -247,7 +247,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 isRead: true,
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
-                                hintText: "End Date",
+                                hintText: "Issue Date",
                                 // validator: (value) {
                                 //   if (value == null || value.isEmpty) {
                                 //     return "End date is required";
@@ -315,7 +315,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                     ),
                                     UIHelper.verticalSpace(16.h),
                                     Text(
-                                      "Upload passports, visas, insurance, or other travel documents",
+                                      "Upload travel documents",
                                       style: TextFontStyle
                                           .headline14w400c3D4040sfPro
                                           .copyWith(
@@ -349,7 +349,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 CustomFormField(
                   maxline: 3,
                   controller: _descriptionController,
-                  hintText: "Add any additional notes...",
+                  hintText: "Add Notes",
                 ),
                 UIHelper.verticalSpace(20.h),
                 CustomAddButtonWIdget(

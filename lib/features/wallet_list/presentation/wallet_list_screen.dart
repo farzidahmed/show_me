@@ -190,7 +190,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   ),
                 ],
               ),
-              UIHelper.verticalSpace(12.h),
+              UIHelper.verticalSpace(18.h),
               _buidSearchFiledMethod(),
               UIHelper.verticalSpace(16.h),
 
@@ -227,13 +227,17 @@ class _WalletListScreenState extends State<WalletListScreen> {
                               selectedPersonId = dataList[foundIndex].id ?? 0;
                             });
                             getdocumentsPersonRx.getDocuments(
-                                id: selectedPersonId ?? 0);
+                              id: selectedPersonId ?? 0,
+                            );
                             showAddDocuments(
-                                context: context, id: selectedPersonId!);
+                              context: context,
+                              id: selectedPersonId!,
+                            );
                           } else {
                             showLoadingDialog(context);
                             bool success = await addPersonRx.addMember(
-                                name: "My Documents");
+                              name: "My Documents",
+                            );
                             if (success) {
                               await getPersonRx.getPerson();
                               if (mounted) {
@@ -244,7 +248,9 @@ class _WalletListScreenState extends State<WalletListScreen> {
                               if (updatedData.isNotEmpty) {
                                 int newIndex = updatedData.length - 1;
                                 for (int i = 0; i < updatedData.length; i++) {
-                                  if (updatedData[i].name?.trim().toLowerCase() ==
+                                  if (updatedData[i].name
+                                          ?.trim()
+                                          .toLowerCase() ==
                                       "my documents") {
                                     newIndex = i;
                                   }
@@ -255,16 +261,20 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                       updatedData[newIndex].id ?? 0;
                                 });
                                 getdocumentsPersonRx.getDocuments(
-                                    id: selectedPersonId ?? 0);
+                                  id: selectedPersonId ?? 0,
+                                );
                                 if (mounted) {
                                   showAddDocuments(
-                                      context: context, id: selectedPersonId!);
+                                    context: context,
+                                    id: selectedPersonId!,
+                                  );
                                 }
                               }
                             } else {
                               if (mounted) {
                                 Navigator.pop(
-                                    context); // Close loading dialog on fail
+                                  context,
+                                ); // Close loading dialog on fail
                               }
                             }
                           }
@@ -336,7 +346,25 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 country: data?.location ?? "",
                 expiryDate: data?.expiryDate ?? "",
                 iconPath: Assets.icons.passIcon,
-                onTap: () {},
+                onTap: () {
+                  final fileUrl = data?.file?.toString() ?? "";
+                  if (fileUrl.isEmpty) {
+                    ToastUtil.showLongToast(
+                      "No file uploaded for this document",
+                    );
+                    return;
+                  }
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder:
+                  //         (_) => DocumentViewerScreen(
+                  //           fileUrl: fileUrl,
+                  //           title: data?.title ?? "Document",
+                  //         ),
+                  //   ),
+                  // );
+                },
                 onEdit: () {
                   showEditDocumentes(
                     context: context,
@@ -387,17 +415,17 @@ class _WalletListScreenState extends State<WalletListScreen> {
         } else if (snapShot.hasData) {
           PersonDocsResponse response = snapShot.data;
 
-          if (response.data == null || response.data!.isEmpty) {
-            return Padding(
-              padding: EdgeInsets.symmetric(vertical: 40.h),
-              child: Text(
-                "No documents found",
-                style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                  color: AppColor.c6C757D,
-                ),
-              ),
-            );
-          }
+          // if (response.data == null || response.data!.isEmpty) {
+          //   return Padding(
+          //     padding: EdgeInsets.symmetric(vertical: 40.h),
+          //     child: Text(
+          //       "No documents found",
+          //       style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+          //         color: AppColor.c6C757D,
+          //       ),
+          //     ),
+          //   );
+          // }
 
           return ListView.builder(
             shrinkWrap: true,
@@ -411,7 +439,24 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 country: data?.location ?? "",
                 expiryDate: data?.expiryDate ?? "",
                 iconPath: Assets.icons.passIcon,
-                onTap: () {},
+                onTap: () {
+                  final fileUrl = data?.file?.toString() ?? "";
+                  if (fileUrl.isEmpty) {
+                    ToastUtil.showLongToast(
+                      "No file uploaded for this document",
+                    );
+                    return;
+                  }
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (_) => DocumentViewerScreen(
+                  //       fileUrl: fileUrl,
+                  //       title: data?.title ?? "Document",
+                  //     ),
+                  //   ),
+                  // );
+                },
                 onEdit: () {
                   showEditDocumentes(
                     context: context,

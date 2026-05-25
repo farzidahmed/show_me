@@ -2,11 +2,11 @@ import 'dart:developer';
 
 import 'package:claradonaldson_app/common/custom_app_bar_widget.dart';
 import 'package:claradonaldson_app/constants/color.dart';
-import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/model/to_dos_response.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_add_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_filter_row_widget.dart';
 import 'package:claradonaldson_app/features/add_to_do_list/presentation/widget/custom_tag_widget.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -99,7 +99,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               ],
             ),
             UIHelper.verticalSpace(12.h),
-            if (_hasAllTodos)
+            if (_hasAllTodos && seletedIndex == 0)
               GestureDetector(
                 onTap: () {
                   //     showEditTodoDialog(context: context);
@@ -120,22 +120,25 @@ class _AddToListScreenState extends State<AddToListScreen> {
           ],
         ),
       ),
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          //  showPickImageBottomSheet(context, imagePath);
-          showAddToListDialog(context: context, id: widget.id);
-        },
-        child: Container(
-          height: 48.h,
-          width: 48.w,
-          padding: EdgeInsets.all(10.sp),
-          decoration: BoxDecoration(
-            color: AppColor.c3C4D5E,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
-        ),
-      ),
+      floatingActionButton:
+          seletedIndex == 0
+              ? GestureDetector(
+                onTap: () {
+                  //  showPickImageBottomSheet(context, imagePath);
+                  showAddToListDialog(context: context, id: widget.id);
+                },
+                child: Container(
+                  height: 48.h,
+                  width: 48.w,
+                  padding: EdgeInsets.all(10.sp),
+                  decoration: BoxDecoration(
+                    color: AppColor.c3C4D5E,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
+                ),
+              )
+              : const SizedBox.shrink(),
     );
   }
 
@@ -149,31 +152,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
-            return Padding(
-              padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SvgPicture.asset(Assets.icons.sfd),
-
-                    Text(
-                      "No To-Do's",
-                      style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
-                        color: AppColor.c6C757D,
-                      ),
-                    ),
-                    UIHelper.verticalSpace(8.h),
-                    Text(
-                      "Create your first trip to add your To-Do",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c6C757D,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            return CustonNoTextResponseWIdget(
+              title: ' No To-Do’s',
+              description: 'Here you’ll see all completed To-Do’s',
+              icon: Assets.icons.toDoIcon,
             );
           }
           return ListView.builder(
@@ -215,9 +197,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
-            return Padding(
-              padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
+            return CustonNoTextResponseWIdget(
+              title: ' No To-Do’s',
+              description: 'Here you’ll see all your assigned To-Do’s',
+              icon: Assets.icons.toDoIcon,
             );
           }
           return ListView.builder(
@@ -243,16 +226,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                           ? Assets.icons.selectedRation
                           : Assets.icons.unselectedRatio,
                   isIcons: true,
-                  onTap: () {
-                    setState(() {
-                      // toggle selection
-                      if (isSelected) {
-                        _selectedIndexes.remove(index);
-                      } else {
-                        _selectedIndexes.add(index);
-                      }
-                    });
-                  },
+                  onTap: () {},
                   iconTap: () {},
                 ),
               );
@@ -276,8 +250,13 @@ class _AddToListScreenState extends State<AddToListScreen> {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
-              padding: EdgeInsetsGeometry.only(top: 200.r),
-              child: Center(child: SvgPicture.asset(Assets.icons.noTo)),
+              padding: EdgeInsetsGeometry.only(top: 10.r),
+              child: CustonNoTextResponseWIdget(
+                title: ' No To-Do’s',
+                description:
+                    ' Create your first To-Do to start planning your trip',
+                icon: Assets.icons.toDoIcon,
+              ),
             );
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {

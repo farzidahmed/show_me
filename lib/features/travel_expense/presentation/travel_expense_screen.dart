@@ -151,7 +151,7 @@ class CustonNoTextResponseWIdget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(icon),
+            SvgPicture.asset(icon, width: 64.w),
             Text(
               title,
               style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
@@ -163,6 +163,7 @@ class CustonNoTextResponseWIdget extends StatelessWidget {
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.cA0A4B8,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),
