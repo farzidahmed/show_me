@@ -180,11 +180,34 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                         UIHelper.verticalSpace(8.h),
                         GestureDetector(
                           onTap: () {
+                            DateTime initialDate = DateTime.now();
+                            DateTime maxDate = DateTime(2030);
+
+                            if (_startDateController.text.isNotEmpty) {
+                              try {
+                                initialDate = DateTime.parse(
+                                  _startDateController.text,
+                                );
+                              } catch (e) {}
+                            }
+
+                            if (_endDateController.text.isNotEmpty) {
+                              try {
+                                DateTime parsedEnd = DateTime.parse(
+                                  _endDateController.text,
+                                );
+                                maxDate = parsedEnd;
+                                if (initialDate.isAfter(maxDate)) {
+                                  initialDate = maxDate;
+                                }
+                              } catch (e) {}
+                            }
+
                             showAppleStyleDatePicker(
                               context: context,
-                              initialDate: DateTime.now(),
+                              initialDate: initialDate,
                               minimumDate: DateTime(2020),
-                              maximumDate: DateTime(2030),
+                              maximumDate: maxDate,
                               onDatePicked: (date) {
                                 final formatted = DateFormat(
                                   "yyyy-MM-dd",
@@ -193,7 +216,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                 // ✅ show picked date in text field
                                 _startDateController.text = formatted;
 
-                                log("Picked End Date: $formatted");
+                                log("Picked Start Date: $formatted");
                               },
                             );
                           },
@@ -234,10 +257,35 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                         UIHelper.verticalSpace(8.h),
                         GestureDetector(
                           onTap: () {
+                            DateTime minDate = DateTime(2020);
+                            DateTime initialDate = DateTime.now();
+
+                            if (_startDateController.text.isNotEmpty) {
+                              try {
+                                minDate = DateTime.parse(
+                                  _startDateController.text,
+                                );
+                                if (initialDate.isBefore(minDate)) {
+                                  initialDate = minDate;
+                                }
+                              } catch (e) {}
+                            }
+
+                            if (_endDateController.text.isNotEmpty) {
+                              try {
+                                DateTime parsedEnd = DateTime.parse(
+                                  _endDateController.text,
+                                );
+                                if (!parsedEnd.isBefore(minDate)) {
+                                  initialDate = parsedEnd;
+                                }
+                              } catch (e) {}
+                            }
+
                             showAppleStyleDatePicker(
                               context: context,
-                              initialDate: DateTime.now(),
-                              minimumDate: DateTime(2020),
+                              initialDate: initialDate,
+                              minimumDate: minDate,
                               maximumDate: DateTime(2030),
                               onDatePicked: (date) {
                                 final formatted = DateFormat(
@@ -293,110 +341,128 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 maxline: 3,
               ),
               UIHelper.verticalSpace(20.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(width: 20.h),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Text(
-                        "Cancel",
-                        style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.c2C3E50),
-                      ),
-                    ),
-                  ),
-                  // Expanded(
-                  //   child: CustomDialogButtonWidget(
-                  //     onTap: () {
-                  //       if (_formKey.currentState!.validate()) {
-                  //         addTripRx
-                  //             .addTrip(
-                  //               tripName: _tripNameController.text,
-                  //               destination: _destinationController.text,
-                  //               startDate: _startDateController.text,
-                  //               endDate: _endDateController.text,
-                  //               description: _descriptionController.text,
-                  //               image:
-                  //                   imagePath.value == null
-                  //                       ? null
-                  //                       : File(imagePath.value!.path),
-                  //             )
-                  //             .waitingForSucess()
-                  //             .then((success) {
-                  //               if (success) {
-                  //                 getTripRx.getTrip(status: "current");
-                  //                 getTripRx.getTrip(status: "upcoming");
-                  //                 getTripRx.getTrip(status: "past");
-                  //                 ToastUtil.showLongToast(
-                  //                   "Trip Added Successfully",
-                  //                 );
-                  //                 NavigationService.goBack;
-                  //               }
-                  //             });
-                  //       }
-                  //     },
-                  //     name: "Create Trip",
-                  //   ),
-                  // ),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        if (_formKey.currentState!.validate()) {
-                          addTripRx
-                              .addTrip(
-                                tripName: _tripNameController.text,
-                                destination: _destinationController.text,
-                                startDate: _startDateController.text,
-                                endDate: _endDateController.text,
-                                description: _descriptionController.text,
-                                image:
-                                    imagePath.value == null
-                                        ? null
-                                        : File(imagePath.value!.path),
-                              )
-                              .waitingForSucess()
-                              .then((success) {
-                                if (success) {
-                                  getTripRx.getTrip(status: "current");
-                                  getTripRx.getTrip(status: "upcoming");
-                                  getTripRx.getTrip(status: "past");
-                                  ToastUtil.showLongToast(
-                                    "Trip Added Successfully",
-                                  );
-                                  NavigationService.goBack;
-                                }
-                              });
-                        }
-                      },
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 18.h,
-                          horizontal: 20.w,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColor.c2C3E50,
-                          borderRadius: BorderRadius.circular(14.r),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Create Trip",
-                            style: TextFontStyle.headline14w400c3D4040sfPro
-                                .copyWith(color: AppColor.cFFFFFF),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+              CustomAddButtonWIdget(
+                onTap: () {
+                  if (_formKey.currentState!.validate()) {
+                    addTripRx
+                        .addTrip(
+                          tripName: _tripNameController.text,
+                          destination: _destinationController.text,
+                          startDate: _startDateController.text,
+                          endDate: _endDateController.text,
+                          description: _descriptionController.text,
+                          image:
+                              imagePath.value == null
+                                  ? null
+                                  : File(imagePath.value!.path),
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            getTripRx.getTrip(status: "current");
+                            getTripRx.getTrip(status: "upcoming");
+                            getTripRx.getTrip(status: "past");
+                            ToastUtil.showLongToast("Trip Added Successfully");
+                            NavigationService.goBack;
+                          }
+                        });
+                  }
+                },
+                buttonName: "Create Trip",
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class CustomAddButtonWIdget extends StatelessWidget {
+  final VoidCallback onTap;
+  final String buttonName;
+  final int? fontSize;
+  const CustomAddButtonWIdget({
+    super.key,
+    required this.onTap,
+    required this.buttonName,
+    this.fontSize,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        SizedBox(width: 20.h),
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              NavigationService.goBack;
+            },
+            child: Text(
+              "Cancel",
+              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                color: AppColor.c2C3E50,
+              ),
+            ),
+          ),
+        ),
+        // Expanded(
+        //   child: CustomDialogButtonWidget(
+        //     onTap: () {
+        //       if (_formKey.currentState!.validate()) {
+        //         addTripRx
+        //             .addTrip(
+        //               tripName: _tripNameController.text,
+        //               destination: _destinationController.text,
+        //               startDate: _startDateController.text,
+        //               endDate: _endDateController.text,
+        //               description: _descriptionController.text,
+        //               image:
+        //                   imagePath.value == null
+        //                       ? null
+        //                       : File(imagePath.value!.path),
+        //             )
+        //             .waitingForSucess()
+        //             .then((success) {
+        //               if (success) {
+        //                 getTripRx.getTrip(status: "current");
+        //                 getTripRx.getTrip(status: "upcoming");
+        //                 getTripRx.getTrip(status: "past");
+        //                 ToastUtil.showLongToast(
+        //                   "Trip Added Successfully",
+        //                 );
+        //                 NavigationService.goBack;
+        //               }
+        //             });
+        //       }
+        //     },
+        //     name: "Create Trip",
+        //   ),
+        // ),
+        Expanded(
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
+              decoration: BoxDecoration(
+                color: AppColor.c2C3E50,
+                borderRadius: BorderRadius.circular(14.r),
+              ),
+              child: Center(
+                child: Text(
+                  buttonName,
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    color: AppColor.cFFFFFF,
+                    fontSize: fontSize?.sp ?? 14.sp,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

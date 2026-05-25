@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
@@ -117,11 +118,47 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 // ✅ Date validation
                 GestureDetector(
                   onTap: () {
+                    DateTime minDate = DateTime(2020);
+                    DateTime maxDate = DateTime(2030);
+                    DateTime initialDate = DateTime.now();
+
+                    try {
+                      final tripData = getTripDetailsRx.dataFetcher.value.data;
+                      if (tripData != null) {
+                        if (tripData.startDate != null) {
+                          minDate = tripData.startDate!;
+                        }
+                        if (tripData.endDate != null) {
+                          maxDate = tripData.endDate!;
+                        }
+
+                        // Ensure initialDate is within bounds
+                        if (initialDate.isBefore(minDate)) {
+                          initialDate = minDate;
+                        }
+                        if (initialDate.isAfter(maxDate)) {
+                          initialDate = maxDate;
+                        }
+                      }
+                    } catch (e) {
+                      log("Error fetching trip dates: $e");
+                    }
+
+                    if (_dateController.text.isNotEmpty) {
+                      try {
+                        DateTime parsed = DateTime.parse(_dateController.text);
+                        if (!parsed.isBefore(minDate) &&
+                            !parsed.isAfter(maxDate)) {
+                          initialDate = parsed;
+                        }
+                      } catch (e) {}
+                    }
+
                     showAppleStyleDatePicker(
                       context: context,
-                      initialDate: DateTime.now(),
-                      minimumDate: DateTime(2020),
-                      maximumDate: DateTime(2030),
+                      initialDate: initialDate,
+                      minimumDate: minDate,
+                      maximumDate: maxDate,
                       onDatePicked: (date) {
                         final formatted = DateFormat("yyyy-MM-dd").format(date);
                         setState(() {
@@ -299,78 +336,108 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 ),
                 UIHelper.verticalSpace(20.h),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          NavigationService.goBack;
-                        },
-                        child: Text(
-                          "Cancel",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.c2C3E50, fontSize: 14),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          log("end time ${_endTimeController.text}");
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     Expanded(
+                //       child: GestureDetector(
+                //         onTap: () {
+                //           NavigationService.goBack;
+                //         },
+                //         child: Text(
+                //           "Cancel",
+                //           style: TextFontStyle.headline16w500C9A9A9AsfPro
+                //               .copyWith(color: AppColor.c2C3E50, fontSize: 14),
+                //         ),
+                //       ),
+                //     ),
+                //     Expanded(
+                //       child: GestureDetector(
+                //         onTap: () {
+                //           log("end time ${_endTimeController.text}");
 
-                          if (_formKey.currentState!.validate()) {
-                            log(
-                              "end time>>>>>>>>>>>>: ${_endTimeController.text}",
-                            );
-                            addBookingRx
-                                .addBooking(
-                                  bookingName: _bookingName.text,
-                                  date: _dateController.text,
-                                  destination: _destinationController.text,
-                                  startTime: _startTimeController.text,
-                                  endTime: _endTimeController.text,
-                                  confirmationNumber:
-                                      _confirmationController.text,
-                                  travelNotes: _notesController.text,
-                                  id: widget.id,
-                                )
-                                .waitingForSucess()
-                                .then((success) {
-                                  if (success) {
-                                    getBookingRx.getBooking(id: widget.id);
-                                    ToastUtil.showLongToast(
-                                      'Booking Added Successfully',
-                                    );
-                                    NavigationService.goBack;
-                                  }
-                                });
-                          }
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 18.h,
-                            horizontal: 20.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColor.c2C3E50,
-                            borderRadius: BorderRadius.circular(14.r),
-                          ),
-                          child: Center(
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              "Create Booking",
-                              style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                  .copyWith(
-                                    color: AppColor.cFFFFFF,
-                                    fontSize: 14,
-                                  ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                //           if (_formKey.currentState!.validate()) {
+                //             log(
+                //               "end time>>>>>>>>>>>>: ${_endTimeController.text}",
+                //             );
+                //             addBookingRx
+                //                 .addBooking(
+                //                   bookingName: _bookingName.text,
+                //                   date: _dateController.text,
+                //                   destination: _destinationController.text,
+                //                   startTime: _startTimeController.text,
+                //                   endTime: _endTimeController.text,
+                //                   confirmationNumber:
+                //                       _confirmationController.text,
+                //                   travelNotes: _notesController.text,
+                //                   id: widget.id,
+                //                 )
+                //                 .waitingForSucess()
+                //                 .then((success) {
+                //                   if (success) {
+                //                     getBookingRx.getBooking(id: widget.id);
+                //                     ToastUtil.showLongToast(
+                //                       'Booking Added Successfully',
+                //                     );
+                //                     NavigationService.goBack;
+                //                   }
+                //                 });
+                //           }
+                //         },
+                //         child: Container(
+                //           padding: EdgeInsets.symmetric(
+                //             vertical: 18.h,
+                //             horizontal: 20.w,
+                //           ),
+                //           decoration: BoxDecoration(
+                //             color: AppColor.c2C3E50,
+                //             borderRadius: BorderRadius.circular(14.r),
+                //           ),
+                //           child: Center(
+                //             child: Text(
+                //               textAlign: TextAlign.center,
+                //               "Create Booking",
+                //               style: TextFontStyle.headline16w500C9A9A9AsfPro
+                //                   .copyWith(
+                //                     color: AppColor.cFFFFFF,
+                //                     fontSize: 14,
+                //                   ),
+                //             ),
+                //           ),
+                //         ),
+                //       ),
+                //     ),
+                //   ],
+                // ),
+                CustomAddButtonWIdget(
+                  fontSize: 13,
+                  buttonName: "Create Booking",
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      log("end time>>>>>>>>>>>>: ${_endTimeController.text}");
+                      addBookingRx
+                          .addBooking(
+                            bookingName: _bookingName.text,
+                            date: _dateController.text,
+                            destination: _destinationController.text,
+                            startTime: _startTimeController.text,
+                            endTime: _endTimeController.text,
+                            confirmationNumber: _confirmationController.text,
+                            travelNotes: _notesController.text,
+                            id: widget.id,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              getBookingRx.getBooking(id: widget.id);
+                              ToastUtil.showLongToast(
+                                'Booking Added Successfully',
+                              );
+                              NavigationService.goBack;
+                            }
+                          });
+                    }
+                  },
                 ),
               ],
             ),

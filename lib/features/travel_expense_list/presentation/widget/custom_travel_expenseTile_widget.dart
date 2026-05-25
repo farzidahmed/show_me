@@ -46,6 +46,7 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8.h,
                 children: [
                   Text(
                     title,
@@ -53,22 +54,21 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  SizedBox(height: 4.h),
+
                   Text(
                     dateRange,
                     style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
                       color: AppColor.c6C757D,
                     ),
                   ),
-                  SizedBox(height: 4.h),
                   Row(
+                    spacing: 4.w,
                     children: [
                       SvgPicture.asset(
                         peopleIconPath,
                         height: 16.h,
                         width: 16.w,
                       ),
-                      SizedBox(width: 4.w),
                       Expanded(
                         child: Text(
                           participants,

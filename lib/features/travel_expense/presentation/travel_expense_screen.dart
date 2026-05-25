@@ -54,24 +54,17 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
               } else if (snapShot.hasData) {
                 GetExpenseListResponse response = snapShot.data;
                 if (response.data == null || response.data!.isEmpty) {
-                  return Padding(
-                    padding: EdgeInsetsGeometry.only(top: 200.r),
-                    child: Center(
-                      child: Column(
-                        spacing: 6.h,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SvgPicture.asset(Assets.icons.noEx),
-                          Text(
-                            "Create your first trip to add your expenses",
-                            style: TextFontStyle.headline14w400c3D4040sfPro
-                                .copyWith(color: AppColor.c2C3E50),
-                          ),
-                        ],
-                      ),
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 200.h),
+                      child: SvgPicture.asset(Assets.icons.expensesSecond),
                     ),
                   );
+                  //  CustonNoTextResponseWIdget(
+                  //   title: 'No Expenses',
+                  //   description: 'Create your first trip to add your expenses',
+                  //   icon: Assets.icons.expensesSecond,
+                  // );
                 }
                 return Expanded(
                   child: ListView.builder(
@@ -132,6 +125,47 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class CustonNoTextResponseWIdget extends StatelessWidget {
+  final String title;
+  final String icon;
+  final String description;
+  const CustonNoTextResponseWIdget({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsGeometry.only(top: 200.r),
+      child: Center(
+        child: Column(
+          spacing: 6.h,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(icon),
+            Text(
+              title,
+              style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            Text(
+              description,
+              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                color: AppColor.cA0A4B8,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

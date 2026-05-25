@@ -1,11 +1,14 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/colors.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinput/pinput.dart';
@@ -47,11 +50,18 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
                 Center(
                   child: Text(
-                    "Enter Your Otp",
+                    "Check your email",
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
-                UIHelper.verticalSpace(80.h),
+                UIHelper.verticalSpace(24.h),
+                Text(
+                  "We’ve sent a 6-digit verification code to your email address. Enter it below to continue",
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    color: AppColor.c3D4040,
+                  ),
+                ),
+                UIHelper.verticalSpace(50.h),
                 Pinput(
                   isCursorAnimationEnabled: true,
                   controller: _otpverifyController,
@@ -136,9 +146,44 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   ),
                 ),
                 UIHelper.verticalSpace(8.h),
-                Text(
-                  "Please enter the otp to verify your email",
-                  style: TextFontStyle.headline14w400c3D4040sfPro,
+                // Text(
+                //   "Didn’t receive it? Check your spam folder or resend the code",
+                //   style: TextFontStyle.headline14w400c3D4040sfPro,
+                // ),
+                RichText(
+                  textAlign: TextAlign.start,
+                  text: TextSpan(
+                    text:
+                        "Didn’t receive it? Check your spam folder or resend the code ",
+                    style: TextFontStyle.headline14w400c3D4040sfPro,
+                    children: [
+                      TextSpan(
+                        recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () {
+                                // NavigationService.navigateTo(
+                                //   Routes.termdAndConditionScreen,
+                                // );
+                                resendRx
+                                    .resendOtp(
+                                      email: widget.email,
+                                      otpType: _otpverifyController.text,
+                                    )
+                                    .waitingForSucess()
+                                    .then((success) {
+                                      if (success) {
+                                        ToastUtil.showLongToast(
+                                          "Otp Resend successfully",
+                                        );
+                                      }
+                                    });
+                              },
+                        text: "Resend code",
+                        style: TextFontStyle.headline14w400c3D4040sfPro
+                            .copyWith(decoration: TextDecoration.underline),
+                      ),
+                    ],
+                  ),
                 ),
 
                 UIHelper.verticalSpace(104.h),
@@ -162,7 +207,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           }
                         });
                   },
-                  btnName: "Next",
+                  btnName: "Continue",
                   borderRadius: 100.r,
                 ),
                 UIHelper.verticalSpace(16.h),

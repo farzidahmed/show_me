@@ -200,47 +200,89 @@ class _WalletListScreenState extends State<WalletListScreen> {
 
               // ✅ ADD DOCUMENT BUTTON
 
-              // ✅ ADD DOCUMENT BUTTON - Only show if members exist
+              // ✅ ADD DOCUMENT BUTTON - Auto creates "My Documents" if none selected
               StreamBuilder(
                 stream: getPersonRx.getTripDetailsStream,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     PersonResponseWallet response = snapshot.data;
-                    final bool hasMembers =
-                        response.data != null && response.data!.isNotEmpty;
                     final bool isMemberSelected = selectedPersonId != null;
 
-                    return Opacity(
-                      opacity:
-                          isMemberSelected
-                              ? 1.0
-                              : 0.4, // dim if no member selected
-                      child: GestureDetector(
-                        onTap: () {
-                          if (!hasMembers) {
-                            ToastUtil.showLongToast(
-                              "Please add a member first to add documents.",
-                            );
-                          } else if (!isMemberSelected) {
-                            ToastUtil.showLongToast(
-                              "Please select a member first to add documents.",
-                            );
-                          } else {
-                            showAddDocuments(
-                              context: context,
-                              id: selectedPersonId!,
-                            );
+                    return GestureDetector(
+                      onTap: () async {
+                        if (!isMemberSelected) {
+                          final dataList = response.data ?? [];
+                          int foundIndex = -1;
+                          for (int i = 0; i < dataList.length; i++) {
+                            if (dataList[i].name?.trim().toLowerCase() ==
+                                "my documents") {
+                              foundIndex = i;
+                              break;
+                            }
                           }
-                        },
-                        child: AbsorbPointer(
-                          child: CustomAddDocumentsContainerWidget(
-                            id: selectedPersonId ?? 0,
-                          ),
+
+                          if (foundIndex != -1) {
+                            setState(() {
+                              selectedIndex = foundIndex;
+                              selectedPersonId = dataList[foundIndex].id ?? 0;
+                            });
+                            getdocumentsPersonRx.getDocuments(
+                                id: selectedPersonId ?? 0);
+                            showAddDocuments(
+                                context: context, id: selectedPersonId!);
+                          } else {
+                            showLoadingDialog(context);
+                            bool success = await addPersonRx.addMember(
+                                name: "My Documents");
+                            if (success) {
+                              await getPersonRx.getPerson();
+                              if (mounted) {
+                                Navigator.pop(context); // Close loading dialog
+                              }
+                              final updatedData =
+                                  getPersonRx.dataFetcher.value.data ?? [];
+                              if (updatedData.isNotEmpty) {
+                                int newIndex = updatedData.length - 1;
+                                for (int i = 0; i < updatedData.length; i++) {
+                                  if (updatedData[i].name?.trim().toLowerCase() ==
+                                      "my documents") {
+                                    newIndex = i;
+                                  }
+                                }
+                                setState(() {
+                                  selectedIndex = newIndex;
+                                  selectedPersonId =
+                                      updatedData[newIndex].id ?? 0;
+                                });
+                                getdocumentsPersonRx.getDocuments(
+                                    id: selectedPersonId ?? 0);
+                                if (mounted) {
+                                  showAddDocuments(
+                                      context: context, id: selectedPersonId!);
+                                }
+                              }
+                            } else {
+                              if (mounted) {
+                                Navigator.pop(
+                                    context); // Close loading dialog on fail
+                              }
+                            }
+                          }
+                        } else {
+                          showAddDocuments(
+                            context: context,
+                            id: selectedPersonId!,
+                          );
+                        }
+                      },
+                      child: AbsorbPointer(
+                        child: CustomAddDocumentsContainerWidget(
+                          id: selectedPersonId ?? 0,
                         ),
                       ),
                     );
                   } else {
-                    return SizedBox.shrink(); // hide button if no data yet
+                    return const SizedBox.shrink(); // hide button if no data yet
                   }
                 },
               ),

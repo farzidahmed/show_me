@@ -53,31 +53,37 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                   GetExpenseListResponse response = snapShot.data;
 
                   if (response.data == null || response.data!.isEmpty) {
-                    return Padding(
-                      padding: EdgeInsets.only(top: 200.h),
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(Assets.icons.sfd),
-
-                            Text(
-                              "No To-Do's",
-                              style: TextFontStyle.headline24w600cA0A4B8sfPro
-                                  .copyWith(color: AppColor.c6C757D),
-                            ),
-                            UIHelper.verticalSpace(8.h),
-                            Text(
-                              "Create your first trip to add your To-Do",
-                              style: TextFontStyle.headline16w400c52595FsfPro
-                                  .copyWith(color: AppColor.c6C757D),
-                            ),
-                          ],
-                        ),
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 200.h),
+                        child: SvgPicture.asset(Assets.icons.toDoSecond),
                       ),
-                      //  Image.asset(Assets.images.toPng.path),
                     );
+                    //  Padding(
+                    //   padding: EdgeInsets.only(top: 200.h),
+                    //   child: Center(
+                    //     child: Column(
+                    //       mainAxisAlignment: MainAxisAlignment.center,
+                    //       crossAxisAlignment: CrossAxisAlignment.center,
+                    //       children: [
+                    //         SvgPicture.asset(Assets.icons.sfd),
+
+                    //         Text(
+                    //           "No To-Do's",
+                    //           style: TextFontStyle.headline24w600cA0A4B8sfPro
+                    //               .copyWith(color: AppColor.c6C757D),
+                    //         ),
+                    //         UIHelper.verticalSpace(8.h),
+                    //         Text(
+                    //           "Create your first trip to add your To-Do",
+                    //           style: TextFontStyle.headline16w400c52595FsfPro
+                    //               .copyWith(color: AppColor.c6C757D),
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ),
+                    //   //  Image.asset(Assets.images.toPng.path),
+                    // );
                   }
                   return Expanded(
                     child: ListView.builder(
