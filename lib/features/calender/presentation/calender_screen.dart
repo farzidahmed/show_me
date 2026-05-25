@@ -147,21 +147,22 @@ class _CalenderScreenState extends State<CalenderScreen> {
     BorderRadius bandRadius;
 
     if (isStart && isEnd) {
-      bandRadius = BorderRadius.circular(0);
+      bandRadius = BorderRadius.circular(100.r);
     } else if (isStart) {
-      bandRadius = const BorderRadius.horizontal(left: Radius.circular(20));
+      bandRadius = BorderRadius.horizontal(left: Radius.circular(100.r));
     } else if (isEnd) {
-      bandRadius = const BorderRadius.horizontal(right: Radius.circular(20));
+      bandRadius = BorderRadius.horizontal(right: Radius.circular(100.r));
     } else {
       bandRadius = BorderRadius.zero;
     }
 
     return SizedBox.expand(
       child: Container(
+        margin: EdgeInsets.symmetric(vertical: 8.h),
         decoration:
             inRange
                 ? BoxDecoration(
-                  color: AppColor.c2C57AA.withOpacity(0.35),
+                  color: AppColor.c2C57AA.withOpacity(0.2),
                   borderRadius: bandRadius,
                 )
                 : null,
@@ -182,8 +183,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
             if (hasBooking) ...[
               SizedBox(height: 2.h),
               Container(
-                width: 5.w,
-                height: 5.w,
+                width: 4.w,
+                height: 4.w,
                 decoration: BoxDecoration(
                   color: AppColor.c2C57AA,
                   shape: BoxShape.circle,

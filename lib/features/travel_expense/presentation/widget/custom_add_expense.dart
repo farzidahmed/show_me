@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomAddExpense extends StatefulWidget {
   final int id;
@@ -474,62 +475,41 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             ),
             UIHelper.verticalSpace(28.h),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SizedBox(width: 30.h),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      NavigationService.goBack;
-                    },
-                    child: Text(
-                      "Cancel",
-                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                        color: AppColor.c2C3E50,
-                      ),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: CustomButton(
-                    onTap: () {
-                      // ✅ Form + Dropdown + Split একসাথে validate
-                      final isFormValid = _formKey.currentState!.validate();
-                      final isExtraValid = _validateNonFormFields();
+            CustomAddButtonWIdget(
+              buttonName: 'Expense',
+              onTap: () {
+                // ✅ Form + Dropdown + Split একসাথে validate
+                final isFormValid = _formKey.currentState!.validate();
+                final isExtraValid = _validateNonFormFields();
 
-                      if (isFormValid && isExtraValid) {
-                        addExpenseRx
-                            .addExpense(
-                              title: titleController.text,
-                              ammount: amountController.text,
-                              currency: currency ?? "",
-                              date: _startDateController.text,
-                              paidBY: selectedPersonId ?? "",
-                              description: descriptionController.text,
-                              id: widget.id,
-                              splite: selectedSplitList,
-                            )
-                            .waitingForSucess()
-                            .then((success) {
-                              if (success) {
-                                expenseRx.expense(id: widget.id);
-                                NavigationService.goBack;
-                                expenseBalanceRx.expenseBalance(id: widget.id);
-                                reimburseBalanceRx.reimburseBalance(
-                                  id: widget.id,
-                                );
-                                ToastUtil.showLongToast(
-                                  "Expense added successfully",
-                                );
-                              }
-                            });
-                      }
-                    },
-                    btnName: 'Expense',
-                  ),
-                ),
-              ],
+                if (isFormValid && isExtraValid) {
+                  addExpenseRx
+                      .addExpense(
+                        title: titleController.text,
+                        ammount: amountController.text,
+                        currency: currency ?? "",
+                        date: _startDateController.text,
+                        paidBY: selectedPersonId ?? "",
+                        description: descriptionController.text,
+                        id: widget.id,
+                        splite: selectedSplitList,
+                      )
+                      .waitingForSucess()
+                      .then((success) {
+                        if (success) {
+                          expenseRx.expense(id: widget.id);
+                          NavigationService.goBack;
+                          expenseBalanceRx.expenseBalance(id: widget.id);
+                          reimburseBalanceRx.reimburseBalance(
+                            id: widget.id,
+                          );
+                          ToastUtil.showLongToast(
+                            "Expense added successfully",
+                          );
+                        }
+                      });
+                }
+              },
             ),
           ],
         ),

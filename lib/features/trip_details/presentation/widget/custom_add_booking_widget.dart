@@ -422,7 +422,10 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             destination: _destinationController.text,
                             startTime: _startTimeController.text,
                             endTime: _endTimeController.text,
-                            confirmationNumber: _confirmationController.text,
+                            confirmationNumber:
+                                _confirmationController.text.isEmpty
+                                    ? null
+                                    : _confirmationController.text,
                             travelNotes: _notesController.text,
                             id: widget.id,
                           )

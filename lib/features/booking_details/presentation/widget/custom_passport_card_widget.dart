@@ -50,7 +50,7 @@ class PassportCardWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "US Passport",
+                      tile,
                       style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),

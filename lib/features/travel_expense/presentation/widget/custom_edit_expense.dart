@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditExpense extends StatefulWidget {
   final int tripId;
@@ -419,7 +420,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 UIHelper.verticalSpace(20.h),
                 Text(
-                  "Description (optional)",
+                  "Description",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
@@ -433,58 +434,36 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   fillColor: AppColor.cFFFFFF,
                 ),
                 UIHelper.verticalSpace(28.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(width: 30.h),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          NavigationService.goBack;
-                        },
-                        child: Text(
-                          "Cancel",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.c2C3E50),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: CustomButton(
-                        onTap: () {
-                          editExpenseRx
-                              .editExpense(
-                                title: titile.text,
-                                ammount: _expenseController.text,
-                                currency: currency ?? "",
-                                date: _startDateController.text,
-                                paidBY: selectedPersonId ?? "",
-                                description: _descriptionController.text,
-                                splite: selectedSplitList,
-                                tripId: widget.tripId,
-                                expenseId: widget.expenseId,
-                              )
-                              .waitingForSucess()
-                              .then((success) {
-                                if (success) {
-                                  expenseRx.expense(id: widget.tripId);
-                                  expenseBalanceRx.expenseBalance(
-                                    id: widget.tripId,
-                                  );
-                                  reimburseBalanceRx.reimburseBalance(
-                                    id: widget.tripId,
-                                  );
-                                  NavigationService.goBack;
-                                  ToastUtil.showLongToast(
-                                    "Expense edited successfully",
-                                  );
-                                }
-                              });
-                        },
-                        btnName: 'Save',
-                      ),
-                    ),
-                  ],
+                CustomAddButtonWIdget(
+                  buttonName: 'Save',
+                  onTap: () {
+                    editExpenseRx
+                        .editExpense(
+                          title: titile.text,
+                          ammount: _expenseController.text,
+                          currency: currency ?? "",
+                          date: _startDateController.text,
+                          paidBY: selectedPersonId ?? "",
+                          description: _descriptionController.text,
+                          splite: selectedSplitList,
+                          tripId: widget.tripId,
+                          expenseId: widget.expenseId,
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            expenseRx.expense(id: widget.tripId);
+                            expenseBalanceRx.expenseBalance(id: widget.tripId);
+                            reimburseBalanceRx.reimburseBalance(
+                              id: widget.tripId,
+                            );
+                            NavigationService.goBack;
+                            ToastUtil.showLongToast(
+                              "Expense edited successfully",
+                            );
+                          }
+                        });
+                  },
                 ),
               ],
             ),

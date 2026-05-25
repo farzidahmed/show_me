@@ -22,15 +22,16 @@ class CustomSelectedTapWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(20.r),
         ),
         child: Text(
           titile,
           style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
             color: textColor,
+            fontSize: 13.sp,
           ),
         ),
       ),

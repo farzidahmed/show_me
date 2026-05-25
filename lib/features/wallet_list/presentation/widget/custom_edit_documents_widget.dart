@@ -19,6 +19,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditDocumentesWidget extends StatefulWidget {
   final int id;
@@ -398,75 +399,39 @@ class _CustomEditDocumentesWidgetState
                     hintText: "Add any additional notes...",
                   ),
                   UIHelper.verticalSpace(20.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(width: 50.h),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            NavigationService.goBack;
-                          },
-                          child: Text(
-                            "Cancel",
-                            style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(color: AppColor.c2C3E50),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            editDocumentsRx
-                                .editDocuments(
-                                  title: _titileController.text,
-                                  number: _numberController.text,
-                                  issueDate: _startDateController.text,
-                                  expiryDate: _endDateController.text,
-                                  location: _lcoationController.text,
-                                  notes: _descriptionController.text,
-                                  id: widget.id,
-                                  file:
-                                      _apiFileUrl != null
-                                          ? File(_apiFileUrl!)
-                                          : null,
-                                )
-                                .waitingForSucess()
-                                .then((success) {
-                                  if (success) {
-                                    ToastUtil.showLongToast("Edited Documents");
-                                    getdocumentsRx.getDocuments(id: widget.id);
-                                    getPersonRx.getPerson();
-                                    if (widget.onSuccess != null) {
-                                      widget.onSuccess!();
-                                    }
-                                    NavigationService.goBack;
-                                  }
-                                });
-                            // log(
-                            //   "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${widget.file}",
-                            // );
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 18.h,
-                              horizontal: 10.w,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.c2C3E50,
-                              borderRadius: BorderRadius.circular(14.r),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Save Changes",
-                                style: TextFontStyle.headline12w400c6C757DsfPro
-                                    .copyWith(color: AppColor.cFFFFFF),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                  CustomAddButtonWIdget(
+                    buttonName: "Save Changes",
+                    onTap: () {
+                      editDocumentsRx
+                          .editDocuments(
+                            title: _titileController.text,
+                            number: _numberController.text,
+                            issueDate: _startDateController.text,
+                            expiryDate: _endDateController.text,
+                            location: _lcoationController.text,
+                            notes: _descriptionController.text,
+                            id: widget.id,
+                            file:
+                                _apiFileUrl != null
+                                    ? File(_apiFileUrl!)
+                                    : null,
+                          )
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast("Edited Documents");
+                              getdocumentsRx.getDocuments(id: widget.id);
+                              getPersonRx.getPerson();
+                              if (widget.onSuccess != null) {
+                                widget.onSuccess!();
+                              }
+                              NavigationService.goBack;
+                            }
+                          });
+                      // log(
+                      //   "documents file is >>>>>>>>>>>>>>>>>>>>>>>>>>>>>${widget.file}",
+                      // );
+                    },
                   ),
                 ],
               );

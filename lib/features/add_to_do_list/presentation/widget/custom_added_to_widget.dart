@@ -18,6 +18,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomAddedToWidget extends StatefulWidget {
   final int id;
@@ -247,68 +248,46 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               ),
               UIHelper.verticalSpace(20.h),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(width: 20.h),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Text(
-                        "Cancel",
-                        style: TextFontStyle.headline16w500C9A9A9AsfPro
-                            .copyWith(color: AppColor.c2C3E50),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: CustomDialogButtonWidget(
-                      textStyle: TextFontStyle.headline14w400c3D4040sfPro
-                          .copyWith(color: AppColor.cFFFFFF),
-                      onTap: () {
-                        // ✅ Form + Dropdown একসাথে validate
-                        final isFormValid = _formKey.currentState!.validate();
-                        final isDropdownValid = _validateDropdown();
+              CustomAddButtonWIdget(
+                buttonName: 'Create To-Do',
+                onTap: () {
+                  // ✅ Form + Dropdown একসাথে validate
+                  final isFormValid = _formKey.currentState!.validate();
+                  final isDropdownValid = _validateDropdown();
 
-                        if (isFormValid && isDropdownValid) {
-                          log(
-                            "Selected Person: ${getFatchPersonRx.asseignId ?? ""}",
-                          );
-                          addTodoRx
-                              .addTodo(
-                                title: titileController.text,
-                                dueDate: dateController.text,
-                                notes: _descriptionController.text,
-                                asseignedId: getFatchPersonRx.asseignId ?? "",
-                                id: widget.id,
-                              )
-                              .waitingForSucess()
-                              .then((success) {
-                                if (success) {
-                                  ToastUtil.showLongToast("To do created");
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "all",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "mine",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "complete",
-                                  );
-                                  NavigationService.goBack;
-                                }
-                              });
-                        }
-                      },
-                      name: 'Create To-Do',
-                    ),
-                  ),
-                ],
+                  if (isFormValid && isDropdownValid) {
+                    log(
+                      "Selected Person: ${getFatchPersonRx.asseignId ?? ""}",
+                    );
+                    addTodoRx
+                        .addTodo(
+                          title: titileController.text,
+                          dueDate: dateController.text,
+                          notes: _descriptionController.text,
+                          asseignedId: getFatchPersonRx.asseignId ?? "",
+                          id: widget.id,
+                        )
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showLongToast("To do created");
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: "all",
+                            );
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: "mine",
+                            );
+                            getTodosListRx.getTOdos(
+                              id: widget.id,
+                              status: "complete",
+                            );
+                            NavigationService.goBack;
+                          }
+                        });
+                  }
+                },
               ),
             ],
           ),

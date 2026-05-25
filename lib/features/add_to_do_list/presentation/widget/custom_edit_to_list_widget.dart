@@ -11,6 +11,7 @@ import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditToListWidget extends StatefulWidget {
   final int tripId;
@@ -101,32 +102,20 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
             },
           ),
 
-          Align(
-            alignment: Alignment.bottomRight,
-            child: SizedBox(
-              width: 104.w,
-              child: CustomButton(
-                onTap: () {
-                  if (selectedTodoId != null) {
-                    NavigationService.goBack;
-                    // showEditTodoDialog(
-                    //   context: context,
-                    //   id: selectedTodoId ?? 0,
-                    // );
-                    showEditTodoDialog(
-                      context: context,
-                      id: widget.tripId,
-                      todosId: selectedTodoId ?? 0,
-                    );
-                  } else {
-                    ToastUtil.showLongToast("Please select a to-do");
-                  }
-
-                  //  NavigationService.navigateToWithArgs(Routes.e, map)
-                },
-                btnName: "Edit",
-              ),
-            ),
+          CustomAddButtonWIdget(
+            buttonName: "Edit",
+            onTap: () {
+              if (selectedTodoId != null) {
+                NavigationService.goBack;
+                showEditTodoDialog(
+                  context: context,
+                  id: widget.tripId,
+                  todosId: selectedTodoId ?? 0,
+                );
+              } else {
+                ToastUtil.showLongToast("Please select a to-do");
+              }
+            },
           ),
         ],
       ),
