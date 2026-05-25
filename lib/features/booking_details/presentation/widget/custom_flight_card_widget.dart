@@ -19,7 +19,8 @@ class CustomFlightCard extends StatelessWidget {
     required this.date,
     required this.timeRange,
     required this.airportName,
-    required this.confirmationCode, required this.bookingType,
+    required this.confirmationCode,
+    required this.bookingType,
   });
 
   @override
@@ -41,9 +42,10 @@ class CustomFlightCard extends StatelessWidget {
               SvgPicture.asset(Assets.icons.bimanIcon, width: 29.w),
               Flexible(
                 child: Text(
-                 bookingType,
+                  bookingType,
                   style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                     color: AppColor.c1A1A1A,
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ),
@@ -54,11 +56,13 @@ class CustomFlightCard extends StatelessWidget {
 
           // 🕓 Date & time
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 6.w,
 
             children: [
               SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
               Column(
+                spacing: 6.h,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(

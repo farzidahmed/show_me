@@ -16,6 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditBookingCardWidget extends StatefulWidget {
   final int id;
@@ -311,103 +312,35 @@ class _CustomEditBookingCardWidgetState
                     ),
 
                     UIHelper.verticalSpace(10.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(width: 10.h),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              NavigationService.goBack;
-                            },
-                            child: Text(
-                              "Cancel",
-                              style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                  .copyWith(
-                                    color: AppColor.c2C3E50,
-                                    fontSize: 14,
-                                  ),
-                            ),
-                          ),
-                        ),
-                        // Expanded(
-                        //   child: CustomButton(
-                        //     onTap: () {
-                        //       editBookingRx
-                        //           .editBookingTrip(
-                        //             bookingName: _bookingNameController.text,
-                        //             date: _dateController.text,
-                        //             destination: _destinationController.text,
-                        //             startTime: _startTimeController.text,
-                        //             endTime: _endTimeController.text,
-                        //             confirmationNumber: _numberController.text,
-                        //             travelNotes: _descriptionController.text,
-                        //             id: widget.id,
-                        //           )
-                        //           .waitingForSucess()
-                        //           .then((succes) {
-                        //             if (succes) {
-                        //               ToastUtil.showLongToast(
-                        //                 "Booking updated successfully",
-                        //               );
-                        //               getBookingDetailsRx.getBooking(
-                        //                 id: widget.id,
-                        //               );
-                        //               getBookingRx.getBooking(id: widget.id);
-                        //               NavigationService.goBack;
-                        //             }
-                        //           });
-                        //     },
-                        //     btnName: 'Save Changes',
-                        //   ),
-                        // ),
-                        GestureDetector(
-                          onTap: () {
-                            log("Eidt id >>>>>>>>>>>${widget.id}");
-                            editBookingRx
-                                .editBookingTrip(
-                                  bookingName: _bookingNameController.text,
-                                  date: _dateController.text,
-                                  destination: _destinationController.text,
-                                  startTime: _startTimeController.text,
-                                  endTime: _endTimeController.text,
-                                  confirmationNumber: _numberController.text,
-                                  travelNotes: _descriptionController.text,
+                    CustomAddButtonWIdget(
+                      buttonName: "Save Changes",
+                      onTap: () {
+                        log("Eidt id >>>>>>>>>>>${widget.id}");
+                        editBookingRx
+                            .editBookingTrip(
+                              bookingName: _bookingNameController.text,
+                              date: _dateController.text,
+                              destination: _destinationController.text,
+                              startTime: _startTimeController.text,
+                              endTime: _endTimeController.text,
+                              confirmationNumber: _numberController.text,
+                              travelNotes: _descriptionController.text,
+                              id: widget.id,
+                            )
+                            .waitingForSucess()
+                            .then((succes) {
+                              if (succes) {
+                                ToastUtil.showLongToast(
+                                  "Booking updated successfully",
+                                );
+                                getBookingDetailsRx.getBooking(
                                   id: widget.id,
-                                )
-                                .waitingForSucess()
-                                .then((succes) {
-                                  if (succes) {
-                                    ToastUtil.showLongToast(
-                                      "Booking updated successfully",
-                                    );
-                                    getBookingDetailsRx.getBooking(
-                                      id: widget.id,
-                                    );
-                                    getBookingRx.getBooking(id: widget.id);
-                                    NavigationService.goBack;
-                                  }
-                                });
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 18.h,
-                              horizontal: 20.w,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.c2C3E50,
-                              borderRadius: BorderRadius.circular(14.r),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Save Changes",
-                                style: TextFontStyle.headline12w400c6C757DsfPro
-                                    .copyWith(color: AppColor.cFFFFFF),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                                );
+                                getBookingRx.getBooking(id: widget.id);
+                                NavigationService.goBack;
+                              }
+                            });
+                      },
                     ),
                   ],
                 ),

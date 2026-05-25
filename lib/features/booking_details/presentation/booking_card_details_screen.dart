@@ -36,7 +36,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
   @override
   void initState() {
     getBookingDetailsRx.getBooking(id: widget.id);
-  //  getdocumentsRx.getDocuments();
+    //  getdocumentsRx.getDocuments();
     super.initState();
   }
 
@@ -99,7 +99,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             Expanded(
               child: Text(
                 widget.titile,
-                style: TextFontStyle.headline20w600c1A1A1AsfPro,
+                style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
             GestureDetector(
@@ -134,44 +136,45 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomFlightCard(
-                    date: response.data?.dateFormatted.toString() ?? "",
+                    date: response.data?.dateFormatted.toString() ?? "N/A",
                     timeRange:
                         "${formatTime(response.data?.startTime ?? "")} - ${formatTime(response.data?.endTime ?? "")}",
-                    airportName: response.data?.destination ?? "",
-                    confirmationCode: response.data?.confirmationNumber ?? "",
-                    bookingType: response.data?.bookingName ?? "",
+                    airportName: response.data?.destination ?? "N/A",
+                    confirmationCode:
+                        response.data?.confirmationNumber ?? "N/A",
+                    bookingType: response.data?.bookingName ?? "N/A",
                   ),
                   UIHelper.verticalSpace(24.h),
-                  Text(
-                    "Location",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
-                  ),
-                  UIHelper.verticalSpace(8.h),
-                  Container(
-                    height: 200.h,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14.r),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(14.r),
-                      child: GoogleMap(
-                        mapToolbarEnabled: true,
-                        initialCameraPosition: CameraPosition(
-                          target: getLatLngFromUrl(
-                            response.data?.actions?.openMap?.url ?? "",
-                          ),
-                          zoom: 14,
-                        ),
-                        mapType: MapType.normal,
-                        myLocationEnabled: true,
-                        myLocationButtonEnabled: true,
-                        zoomControlsEnabled: true,
-                      ),
-                    ),
-                  ),
-                  UIHelper.verticalSpace(24.h),
+                  // Text(
+                  //   "Location",
+                  //   style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                  //     color: AppColor.c1A1A1A,
+                  //   ),
+                  // ),
+                  // UIHelper.verticalSpace(8.h),
+                  // Container(
+                  //   height: 200.h,
+                  //   decoration: BoxDecoration(
+                  //     borderRadius: BorderRadius.circular(14.r),
+                  //   ),
+                  //   child: ClipRRect(
+                  //     borderRadius: BorderRadius.circular(14.r),
+                  //     child: GoogleMap(
+                  //       mapToolbarEnabled: true,
+                  //       initialCameraPosition: CameraPosition(
+                  //         target: getLatLngFromUrl(
+                  //           response.data?.actions?.openMap?.url ?? "N/A",
+                  //         ),
+                  //         zoom: 14,
+                  //       ),
+                  //       mapType: MapType.normal,
+                  //       myLocationEnabled: true,
+                  //       myLocationButtonEnabled: true,
+                  //       zoomControlsEnabled: true,
+                  //     ),
+                  //   ),
+                  // ),
+                  // UIHelper.verticalSpace(24.h),
                   Text(
                     "Attachments",
                     style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
@@ -231,7 +234,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               ),
 
                               Container(
-                                padding: EdgeInsets.all(15.sp),
+                                padding: EdgeInsets.all(12.sp),
                                 decoration: BoxDecoration(
                                   color: AppColor.cEEF1F5,
                                   shape: BoxShape.circle,
@@ -245,38 +248,38 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     ),
                   ),
                   UIHelper.verticalSpace(40.h),
-                  CustomCheckInButton(
-                    text: 'Check In Online',
-                    img: Assets.icons.checkIcons,
-                    onTap: () {
-                      launchWebsite(response.data?.actions?.checkIn?.url ?? "");
-                    },
-                  ),
-                  UIHelper.verticalSpace(16.h),
-                  CustomCheckInButton(
-                    text: 'Visit Website',
-                    img: Assets.icons.earthIcons,
-                    onTap: () {
-                      launchWebsite(
-                        response.data?.actions?.visitWebsite?.url ?? "",
-                      );
-                    },
-                  ),
-                  UIHelper.verticalSpace(16.h),
-                  CustomCheckInButton(
-                    text: 'Open in Maps',
-                    img: Assets.icons.mapsIcons,
-                    onTap: () {
-                      launchURL(response.data?.actions?.openMap?.url ?? "");
-                      // launchUrl(
-                      //   Uri.parse(
-                      //     "mailto:${response.data?.actions?.openMap?.url}",
-                      //   ),
-                      // );
-                      //   NavigationService.navigateTo(Routes.mapScreen);
-                    },
-                  ),
-                  UIHelper.verticalSpace(20.h),
+                  // CustomCheckInButton(
+                  //   text: 'Check In Online',
+                  //   img: Assets.icons.checkIcons,
+                  //   onTap: () {
+                  //     launchWebsite(response.data?.actions?.checkIn?.url ?? "");
+                  //   },
+                  // ),
+                  // UIHelper.verticalSpace(16.h),
+                  // CustomCheckInButton(
+                  //   text: 'Visit Website',
+                  //   img: Assets.icons.earthIcons,
+                  //   onTap: () {
+                  //     launchWebsite(
+                  //       response.data?.actions?.visitWebsite?.url ?? "",
+                  //     );
+                  //   },
+                  // ),
+                  // UIHelper.verticalSpace(16.h),
+                  // CustomCheckInButton(
+                  //   text: 'Open in Maps',
+                  //   img: Assets.icons.mapsIcons,
+                  //   onTap: () {
+                  //     launchURL(response.data?.actions?.openMap?.url ?? "");
+                  //     // launchUrl(
+                  //     //   Uri.parse(
+                  //     //     "mailto:${response.data?.actions?.openMap?.url}",
+                  //     //   ),
+                  //     // );
+                  //     //   NavigationService.navigateTo(Routes.mapScreen);
+                  //   },
+                  // ),
+                  // UIHelper.verticalSpace(20.h),
                 ],
               );
             } else {

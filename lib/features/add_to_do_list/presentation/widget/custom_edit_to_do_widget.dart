@@ -18,6 +18,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditTodoWidget extends StatefulWidget {
   final int id;
@@ -249,77 +250,41 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                     maxline: 3,
                   ),
                   UIHelper.verticalSpace(20.h),
-                  Row(
-                    spacing: 14.w,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(width: 30.h),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            NavigationService.goBack;
-                          },
-                          child: Text(
-                            "Cancel",
-                            style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(color: AppColor.c2C3E50),
-                          ),
-                        ),
-                      ),
-                      // Expanded(
-                      //   child: CustomButton(onTap: () {}, btnName: 'Save Changes'),
-                      // ),
-                      GestureDetector(
-                        onTap: () {
-                          editTodosRx
-                              .editTodos(
-                                title: titileController.text,
-                                dueDdate: dateController.text,
-                                assignedTo: person ?? "",
-                                notes: _descriptionController.text,
-                                id: widget.todosId,
-                              )
-                              .waitingForSucess()
-                              .then((sucess) {
-                                if (sucess) {
-                                  NavigationService.goBack;
-                                  ToastUtil.showLongToast("To-Dos updated");
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "all",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "mine",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "complete",
-                                  );
-                                }
-                              });
+                  CustomAddButtonWIdget(
+                    buttonName: "Save Changes",
+                    onTap: () {
+                      editTodosRx
+                          .editTodos(
+                            title: titileController.text,
+                            dueDdate: dateController.text,
+                            assignedTo: person ?? "",
+                            notes: _descriptionController.text,
+                            id: widget.todosId,
+                          )
+                          .waitingForSucess()
+                          .then((sucess) {
+                            if (sucess) {
+                              NavigationService.goBack;
+                              ToastUtil.showLongToast("To-Dos updated");
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "all",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "mine",
+                              );
+                              getTodosListRx.getTOdos(
+                                id: widget.id,
+                                status: "complete",
+                              );
+                            }
+                          });
 
-                          log(
-                            "getFatchPersonRx.asseignId >>>> ${getFatchPersonRx.asseignId}",
-                          );
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 18.h,
-                            horizontal: 20.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColor.c2C3E50,
-                            borderRadius: BorderRadius.circular(14.r),
-                          ),
-                          child: Text(
-                            "Save Changes",
-                            style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(color: AppColor.cFFFFFF),
-                          ),
-                        ),
-                      ),
-                    ],
+                      log(
+                        "getFatchPersonRx.asseignId >>>> ${getFatchPersonRx.asseignId}",
+                      );
+                    },
                   ),
                 ],
               ),

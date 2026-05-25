@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/features/reimburse/presentation/widget/custom
 import 'package:claradonaldson_app/features/travel_expense_list/model/reimburse_response.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
@@ -56,18 +57,27 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                     response.data?.yourDebt?.fromUserAvatar ??
                     "https://curieoncology.com.sg/wp-content/uploads/21-214439_free-high-quality-person-icon-default-profile-picture.png",
                 textPrefix:
-                    response.data?.yourDebt?.sentence ??
-                    "No debt information available",
+                    response.data?.yourDebt?.sentence ?? "Nothing to reimburse",
                 // personName: "Clara",
                 // amount: "\$ ${response.data?.yourDebt?.amount ?? 0}",
                 buttonText: "Reimburse",
-                onPressed: () {
-                  NavigationService.navigateToWithArgs(
-                    Routes.reimbursePayScreen,
-                    {"tripId": response.data?.yourDebt?.expenseId ?? ""},
-                  );
-                  log("Reimburse button tapped!");
-                },
+                onPressed:
+                    response.data?.yourDebt?.sentence?.isNotEmpty == true
+                        ? () {
+                          NavigationService.navigateToWithArgs(
+                            Routes.reimbursePayScreen,
+                            {
+                              "tripId":
+                                  response.data?.yourDebt?.expenseId ?? "",
+                            },
+                          );
+                          log("Reimburse button tapped!");
+                        }
+                        : () {
+                          ToastUtil.showLongToast(
+                            "No debt information available",
+                          );
+                        },
               ),
               UIHelper.verticalSpace(58.h),
               Text(
@@ -83,7 +93,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                   padding: EdgeInsets.only(top: 100.h),
                   child: Center(
                     child: Text(
-                      "Other reimbursements not found",
+                      "No reimbursements yet",
                       style: TextFontStyle.headline16w500C9A9A9AsfPro,
                     ),
                   ),
