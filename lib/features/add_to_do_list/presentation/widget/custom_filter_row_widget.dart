@@ -46,17 +46,21 @@ class _TagFilterRowState extends State<TagFilterRow> {
         Row(
           spacing: 12.w,
           children: List.generate(widget.tags.length, (index) {
-            return CustomTagWidget(
-              text: widget.tags[index],
-              backgroundColor:
-                  selectedIndex == index ? AppColor.c2C3E50 : AppColor.cFFFFFF,
-              textColor:
-                  selectedIndex == index ? AppColor.cFFFFFF : AppColor.c2C3E50,
-              borderColor:
-                  selectedIndex == index
-                      ? AppColor.cE2E5F0
-                      : Colors.transparent,
-              onTap: () => _onTagTap(index),
+            bool isSecondary = widget.tags[index] == "Mine" || widget.tags[index] == "Completed";
+            return Opacity(
+              opacity: isSecondary ? 0.6 : 1.0,
+              child: CustomTagWidget(
+                text: widget.tags[index],
+                backgroundColor:
+                    selectedIndex == index ? AppColor.c2C3E50 : AppColor.cFFFFFF,
+                textColor:
+                    selectedIndex == index ? AppColor.cFFFFFF : AppColor.c2C3E50,
+                borderColor:
+                    selectedIndex == index
+                        ? AppColor.cE2E5F0
+                        : Colors.transparent,
+                onTap: () => _onTagTap(index),
+              ),
             );
           }),
         ),

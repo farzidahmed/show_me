@@ -67,7 +67,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
             ),
           ],
         ),
-        height: 85.h,
+        height: 90.h,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -91,7 +91,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: EdgeInsets.only(bottom: 20.h, top: 10.h),
+                padding: EdgeInsets.only(bottom: 30.h, top: 10.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
