@@ -332,7 +332,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   textInputAction: TextInputAction.next,
                   maxline: 3,
                   controller: _notesController,
-                  hintText: "Notes here",
+                  hintText: "Add Notes",
                 ),
                 UIHelper.verticalSpace(20.h),
 

@@ -225,7 +225,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               hintTextStyle: TextFontStyle
                                   .headline16w300cA0A4B8sfPro
                                   .copyWith(fontSize: 13.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro,
+                              style: TextFontStyle.headline14w400c52595FsfPro
+                                  .copyWith(fontSize: 13.sp),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
@@ -304,7 +305,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               hintTextStyle: TextFontStyle
                                   .headline16w300cA0A4B8sfPro
                                   .copyWith(fontSize: 13.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro,
+                              style: TextFontStyle.headline14w400c52595FsfPro
+                                  .copyWith(fontSize: 13.sp),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
