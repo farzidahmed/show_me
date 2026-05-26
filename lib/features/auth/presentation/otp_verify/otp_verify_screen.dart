@@ -1,7 +1,6 @@
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
-import 'package:claradonaldson_app/gen/colors.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
@@ -167,7 +166,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                                 resendRx
                                     .resendOtp(
                                       email: widget.email,
-                                      otpType: _otpverifyController.text,
+                                      otpType: "otp_verify",
                                     )
                                     .waitingForSucess()
                                     .then((success) {
