@@ -1,10 +1,10 @@
 import 'dart:developer';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/currency_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -18,7 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomAddExpense extends StatefulWidget {
   final int id;
@@ -476,7 +475,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             UIHelper.verticalSpace(28.h),
 
             CustomAddButtonWIdget(
-              buttonName: 'Expense',
+              buttonName: 'Create Expense',
               onTap: () {
                 // ✅ Form + Dropdown + Split একসাথে validate
                 final isFormValid = _formKey.currentState!.validate();
@@ -500,12 +499,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                           expenseRx.expense(id: widget.id);
                           NavigationService.goBack;
                           expenseBalanceRx.expenseBalance(id: widget.id);
-                          reimburseBalanceRx.reimburseBalance(
-                            id: widget.id,
-                          );
-                          ToastUtil.showLongToast(
-                            "Expense added successfully",
-                          );
+                          reimburseBalanceRx.reimburseBalance(id: widget.id);
+                          ToastUtil.showLongToast("Expense added successfully");
                         }
                       });
                 }

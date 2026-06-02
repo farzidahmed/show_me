@@ -226,7 +226,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                   .headline16w300cA0A4B8sfPro
                                   .copyWith(fontSize: 13.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
-                                  .copyWith(fontSize: 13.sp),
+                                  .copyWith(
+                                    fontSize: 13.sp,
+                                    overflow: TextOverflow.visible,
+                                  ),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
@@ -306,7 +309,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                   .headline16w300cA0A4B8sfPro
                                   .copyWith(fontSize: 13.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
-                                  .copyWith(fontSize: 13.sp),
+                                  .copyWith(
+                                    fontSize: 13.sp,
+                                    overflow: TextOverflow.visible,
+                                  ),
                               isRead: true,
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
@@ -394,71 +400,37 @@ class CustomAddButtonWIdget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        SizedBox(width: 20.h),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              NavigationService.goBack;
-            },
-            child: Text(
-              "Cancel",
-              style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                color: AppColor.c2C3E50,
-              ),
+        const Spacer(),
+        GestureDetector(
+          onTap: () {
+            NavigationService.goBack;
+          },
+          child: Text(
+            "Cancel",
+
+            style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+              color: AppColor.c2C3E50,
             ),
           ),
         ),
-        // Expanded(
-        //   child: CustomDialogButtonWidget(
-        //     onTap: () {
-        //       if (_formKey.currentState!.validate()) {
-        //         addTripRx
-        //             .addTrip(
-        //               tripName: _tripNameController.text,
-        //               destination: _destinationController.text,
-        //               startDate: _startDateController.text,
-        //               endDate: _endDateController.text,
-        //               description: _descriptionController.text,
-        //               image:
-        //                   imagePath.value == null
-        //                       ? null
-        //                       : File(imagePath.value!.path),
-        //             )
-        //             .waitingForSucess()
-        //             .then((success) {
-        //               if (success) {
-        //                 getTripRx.getTrip(status: "current");
-        //                 getTripRx.getTrip(status: "upcoming");
-        //                 getTripRx.getTrip(status: "past");
-        //                 ToastUtil.showLongToast(
-        //                   "Trip Added Successfully",
-        //                 );
-        //                 NavigationService.goBack;
-        //               }
-        //             });
-        //       }
-        //     },
-        //     name: "Create Trip",
-        //   ),
-        // ),
-        Expanded(
-          child: GestureDetector(
-            onTap: onTap,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
-              decoration: BoxDecoration(
-                color: AppColor.c2C3E50,
-                borderRadius: BorderRadius.circular(14.r),
-              ),
-              child: Center(
-                child: Text(
-                  buttonName,
-                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                    color: AppColor.cFFFFFF,
-                    fontSize: fontSize?.sp ?? 14.sp,
-                  ),
+
+        UIHelper.horizontalSpace(36.w),
+        GestureDetector(
+          onTap: onTap,
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
+            decoration: BoxDecoration(
+              color: AppColor.c2C3E50,
+              borderRadius: BorderRadius.circular(14.r),
+            ),
+            child: Center(
+              child: Text(
+                buttonName,
+                style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                  color: AppColor.cFFFFFF,
+                  fontSize: fontSize?.sp ?? 14.sp,
                 ),
               ),
             ),

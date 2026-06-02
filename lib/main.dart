@@ -7,11 +7,14 @@ import 'package:claradonaldson_app/firebase_options.dart';
 import 'package:claradonaldson_app/helpers/auth_service.dart';
 import 'package:claradonaldson_app/helpers/notification_service.dart';
 import 'package:claradonaldson_app/loading.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
@@ -23,7 +26,6 @@ import 'helpers/helpers_method.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
 import 'networks/dio/dio.dart';
-import 'package:flutter_stripe/flutter_stripe.dart';
 
 Future<void> backgroundHandler(RemoteMessage message) async {}
 
@@ -62,13 +64,13 @@ void main() async {
     log('Error setting high refresh rate: $e');
   }
 
-  runApp(const MyApp());
-  // runApp(
-  //   DevicePreview(
-  //     enabled: !kReleaseMode,
-  //     builder: ((context) => const MyApp()),
-  //   ),
-  // );
+  //runApp(const MyApp());
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode,
+      builder: ((context) => const MyApp()),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
