@@ -55,12 +55,12 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
           },
           child: SvgPicture.asset(Assets.icons.menuIcon),
         ),
-        GestureDetector(
-          onTap: () {
-            NavigationService.navigateTo(Routes.notificationScreen);
-          },
-          child: SvgPicture.asset(Assets.icons.notificationIcons),
-        ),
+        // GestureDetector(
+        //   onTap: () {
+        //     NavigationService.navigateTo(Routes.notificationScreen);
+        //   },
+        //   child: SvgPicture.asset(Assets.icons.notificationIcons),
+        // ),
       ],
     );
   }

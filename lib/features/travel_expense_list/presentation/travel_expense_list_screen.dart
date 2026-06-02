@@ -125,13 +125,18 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                 //       .copyWith(color: AppColor.cA0A4B8),
                                 //   textAlign: TextAlign.center,
                                 // ),
-                                Center(
-                                  child: Text(
-                                    textAlign: TextAlign.center,
-                                    "Create your first expense to start tracking trip spending",
-                                    style: TextFontStyle
-                                        .headline16w400c52595FsfPro
-                                        .copyWith(color: AppColor.cA0A4B8),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 50.w,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      textAlign: TextAlign.center,
+                                      "Create your first expense to start tracking trip spending",
+                                      style: TextFontStyle
+                                          .headline16w400c52595FsfPro
+                                          .copyWith(color: AppColor.cA0A4B8),
+                                    ),
                                   ),
                                 ),
                                 // CustonNoTextResponseWIdget(

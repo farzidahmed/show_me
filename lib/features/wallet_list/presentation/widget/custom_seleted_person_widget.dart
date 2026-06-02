@@ -28,7 +28,7 @@ class CustomSeletedPersonWidget extends StatelessWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       child: Container(
-        padding: EdgeInsets.all(14.sp),
+        padding: EdgeInsets.all(8.sp),
         decoration: BoxDecoration(
           border: Border.all(color: borderColor),
           color: bg,
