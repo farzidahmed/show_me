@@ -107,16 +107,39 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(Assets.icons.noEx),
+                                Image.asset(
+                                  Assets.images.ex.path,
+                                  width: 64.w,
+                                  height: 64.h,
+                                ),
+                                Text(
+                                  "No Expenses",
+                                  style: TextFontStyle
+                                      .headline24w600cA0A4B8sfPro
+                                      .copyWith(fontWeight: FontWeight.w500),
+                                ),
+                                // Text(
+                                //   description,
+                                //   style: TextFontStyle
+                                //       .headline16w400c52595FsfPro
+                                //       .copyWith(color: AppColor.cA0A4B8),
+                                //   textAlign: TextAlign.center,
+                                // ),
                                 Center(
                                   child: Text(
                                     textAlign: TextAlign.center,
                                     "Create your first expense to start tracking trip spending",
                                     style: TextFontStyle
-                                        .headline14w400c3D4040sfPro
-                                        .copyWith(color: AppColor.c2C3E50),
+                                        .headline16w400c52595FsfPro
+                                        .copyWith(color: AppColor.cA0A4B8),
                                   ),
                                 ),
+                                // CustonNoTextResponseWIdget(
+                                //   title: 'No Expenses',
+                                //   description:
+                                //       'Create your first trip to add your expenses',
+                                //   icon: Assets.icons.expensesSecond,
+                                // ),
                               ],
                             ),
                           ),

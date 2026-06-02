@@ -1,10 +1,10 @@
 import 'dart:developer';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_drop_down_widget.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/currency_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
@@ -19,7 +19,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditExpense extends StatefulWidget {
   final int tripId;
@@ -435,7 +434,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 UIHelper.verticalSpace(28.h),
                 CustomAddButtonWIdget(
-                  buttonName: 'Save',
+                  buttonName: 'Save Changes',
                   onTap: () {
                     editExpenseRx
                         .editExpense(

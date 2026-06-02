@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/common/iamge_picker.dart';
@@ -553,8 +552,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   //   ],
                   // ),
                   CustomAddButtonWIdget(
-                    fontSize: 13,
-                    buttonName: "Save",
+                    fontSize: 16,
+                    buttonName: "Save Changes",
                     onTap: () {
                       editTripRx
                           .editTrip(
