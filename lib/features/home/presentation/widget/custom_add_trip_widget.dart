@@ -224,13 +224,17 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                             child: CustomFormField(
                               hintTextStyle: TextFontStyle
                                   .headline16w300cA0A4B8sfPro
-                                  .copyWith(fontSize: 13.sp),
+                                  .copyWith(fontSize: 12.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
                                   .copyWith(
-                                    fontSize: 13.sp,
-                                    overflow: TextOverflow.visible,
+                                    fontSize: 12.sp,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                               isRead: true,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 4.w,
+                                vertical: 14.h,
+                              ),
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
                               hintText: "Start Date",
@@ -307,13 +311,17 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                             child: CustomFormField(
                               hintTextStyle: TextFontStyle
                                   .headline16w300cA0A4B8sfPro
-                                  .copyWith(fontSize: 13.sp),
+                                  .copyWith(fontSize: 12.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
                                   .copyWith(
-                                    fontSize: 13.sp,
-                                    overflow: TextOverflow.visible,
+                                    fontSize: 12.sp,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                               isRead: true,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 4.w,
+                                vertical: 14.h,
+                              ),
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
                               hintText: "End Date",
@@ -416,7 +424,7 @@ class CustomAddButtonWIdget extends StatelessWidget {
           ),
         ),
 
-        UIHelper.horizontalSpace(36.w),
+        UIHelper.horizontalSpace(28.w),
         GestureDetector(
           onTap: onTap,
           child: Container(

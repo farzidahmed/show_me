@@ -36,6 +36,7 @@ final class CustomFormField extends StatelessWidget {
   final Color? focusBorderColor;
   final Color? fillColor;
   final TextStyle? hintTextStyle;
+  final EdgeInsetsGeometry? contentPadding;
 
   const CustomFormField({
     super.key,
@@ -69,6 +70,7 @@ final class CustomFormField extends StatelessWidget {
     this.focusBorderColor,
     this.fillColor,
     this.hintTextStyle,
+    this.contentPadding,
   });
 
   @override
@@ -94,6 +96,7 @@ final class CustomFormField extends StatelessWidget {
         inputFormatters: inputFormatters,
         enabled: isEnabled,
         decoration: InputDecoration(
+          contentPadding: contentPadding,
           filled: true,
           fillColor: fillColor,
           isDense: true,

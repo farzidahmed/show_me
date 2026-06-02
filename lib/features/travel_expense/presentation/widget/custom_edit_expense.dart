@@ -169,7 +169,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 UIHelper.verticalSpace(28.h),
                 Text(
-                  "Title",
+                  "Title*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
@@ -185,7 +185,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Expense",
+                      "Expenses*",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
@@ -253,7 +253,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 UIHelper.verticalSpace(20.h),
                 Text(
-                  "Date",
+                  "Date*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
@@ -285,7 +285,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 UIHelper.verticalSpace(20.h),
                 Text(
-                  "Paid By",
+                  "Paid By*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
@@ -338,7 +338,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Split By",
+                      "Split By*",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
