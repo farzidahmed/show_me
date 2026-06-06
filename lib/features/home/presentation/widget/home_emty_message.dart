@@ -16,13 +16,13 @@ class HomeEmtyMessageWidget extends StatelessWidget {
     return Column(
       children: [
         UIHelper.verticalSpace(64.h),
-        SvgPicture.asset(Assets.icons.bimanIcon, height: 88.h, width: 88.h),
+        SvgPicture.asset(Assets.icons.plan, height: 88.h, width: 88.h),
 
         UIHelper.verticalSpace(8.h),
         Text(
           "No Trip",
           style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
-            color: AppColor.cA0A4B8,
+            color: AppColor.c2C3E50,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -30,13 +30,13 @@ class HomeEmtyMessageWidget extends StatelessWidget {
         Text(
           "Tap the button below to plan",
           style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-            color: AppColor.cA0A4B8,
+            color: AppColor.c2C3E50,
           ),
         ),
         Text(
           "your next trip",
           style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-            color: AppColor.cA0A4B8,
+            color: AppColor.c2C3E50,
           ),
         ),
         UIHelper.verticalSpace(60.h),

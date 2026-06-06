@@ -1,10 +1,11 @@
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:flutter_svg/svg.dart';
 
 class CustomTripCardWidget extends StatelessWidget {
   final String title;
@@ -55,9 +56,20 @@ class CustomTripCardWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
-              child: CustomNetworkImage(
-                urls: imageUrl,
-              ),
+              child:
+                  imageUrl.isEmpty
+                      ? Container(
+                        padding: EdgeInsets.all(18.sp),
+                        decoration: const BoxDecoration(
+                          color: AppColor.cEEF1F5,
+                          shape: BoxShape.circle,
+                        ),
+                        child: SvgPicture.asset(
+                          Assets.icons.albumsIcon2,
+                          width: 16.w,
+                        ),
+                      )
+                      : CustomNetworkImage(urls: imageUrl),
             ),
             Expanded(
               child: Column(
@@ -97,14 +109,16 @@ class CustomTripCardWidget extends StatelessWidget {
                   UIHelper.verticalSpace(4.h),
                   Text(
                     location,
-                    style: TextFontStyle.headline12w300cA0A4B8sfPro
-                        .copyWith(color: AppColor.c1A1A1A),
+                    style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
                   ),
                   UIHelper.verticalSpace(8.h),
                   Text(
                     dateRange,
-                    style: TextFontStyle.headline12w300cA0A4B8sfPro
-                        .copyWith(color: AppColor.c1A1A1A),
+                    style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
                   ),
                 ],
               ),

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/reimburse/presentation/reimburse_screen.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_balance_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/widget/custom_expense_tile_widget.dart';
@@ -99,55 +100,11 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                       ExpenseResponse response = snapShot.data;
 
                       if (response.data == null || response.data!.isEmpty) {
-                        return Padding(
-                          padding: EdgeInsetsGeometry.only(top: 200.r),
-                          child: Center(
-                            child: Column(
-                              spacing: 6.h,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  Assets.images.ex.path,
-                                  width: 64.w,
-                                  height: 64.h,
-                                ),
-                                Text(
-                                  "No Expenses",
-                                  style: TextFontStyle
-                                      .headline24w600cA0A4B8sfPro
-                                      .copyWith(fontWeight: FontWeight.w500),
-                                ),
-                                // Text(
-                                //   description,
-                                //   style: TextFontStyle
-                                //       .headline16w400c52595FsfPro
-                                //       .copyWith(color: AppColor.cA0A4B8),
-                                //   textAlign: TextAlign.center,
-                                // ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 50.w,
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      textAlign: TextAlign.center,
-                                      "Create your first expense to start tracking trip spending",
-                                      style: TextFontStyle
-                                          .headline16w400c52595FsfPro
-                                          .copyWith(color: AppColor.cA0A4B8),
-                                    ),
-                                  ),
-                                ),
-                                // CustonNoTextResponseWIdget(
-                                //   title: 'No Expenses',
-                                //   description:
-                                //       'Create your first trip to add your expenses',
-                                //   icon: Assets.icons.expensesSecond,
-                                // ),
-                              ],
-                            ),
-                          ),
+                        return CustomEmptyScreenWidget(
+                          title: "No Expenses",
+                          subTitle:
+                              "Create your first expense to start tracking trip spending",
+                          icon: Assets.icons.expensiveBoldIcon,
                         );
                       }
                       return ListView.builder(

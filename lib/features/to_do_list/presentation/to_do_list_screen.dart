@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/to_do_list/presentation/widget/custom_to_list_tile_widget.dart';
 import 'package:claradonaldson_app/features/travel_expense/model/get_expense_list_response.dart';
+import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
@@ -51,83 +52,11 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
                   GetExpenseListResponse response = snapShot.data;
 
                   if (response.data == null || response.data!.isEmpty) {
-                    return Center(
-                      child:
-                      // Padding(
-                      //   padding: EdgeInsets.only(top: 200.h),
-                      //   child: SvgPicture.asset(Assets.icons.toDoSecond),
-                      // ),
-                      Padding(
-                        padding: EdgeInsetsGeometry.only(top: 200.r),
-                        child: Center(
-                          child: Column(
-                            spacing: 6.h,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                Assets.images.to.path,
-                                width: 64.w,
-                                height: 64.h,
-                              ),
-                              Text(
-                                "No To-Dos",
-                                style: TextFontStyle.headline24w600cA0A4B8sfPro
-                                    .copyWith(fontWeight: FontWeight.w500),
-                              ),
-                              // Text(
-                              //   description,
-                              //   style: TextFontStyle
-                              //       .headline16w400c52595FsfPro
-                              //       .copyWith(color: AppColor.cA0A4B8),
-                              //   textAlign: TextAlign.center,
-                              // ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 60.w),
-                                child: Text(
-                                  textAlign: TextAlign.center,
-                                  "Create a trip to start adding your to-dos",
-                                  style: TextFontStyle
-                                      .headline16w400c52595FsfPro
-                                      .copyWith(color: AppColor.cA0A4B8),
-                                ),
-                              ),
-                              // CustonNoTextResponseWIdget(
-                              //   title: 'No Expenses',
-                              //   description:
-                              //       'Create your first trip to add your expenses',
-                              //   icon: Assets.icons.expensesSecond,
-                              // ),
-                            ],
-                          ),
-                        ),
-                      ),
+                    return CustomEmptyScreenWidget(
+                      title: "No To-Dos",
+                      subTitle: "Create a trip to start adding your to-dos",
+                      icon: Assets.icons.toDoBoldIcon,
                     );
-                    //  Padding(
-                    //   padding: EdgeInsets.only(top: 200.h),
-                    //   child: Center(
-                    //     child: Column(
-                    //       mainAxisAlignment: MainAxisAlignment.center,
-                    //       crossAxisAlignment: CrossAxisAlignment.center,
-                    //       children: [
-                    //         SvgPicture.asset(Assets.icons.sfd),
-
-                    //         Text(
-                    //           "No To-Do's",
-                    //           style: TextFontStyle.headline24w600cA0A4B8sfPro
-                    //               .copyWith(color: AppColor.c6C757D),
-                    //         ),
-                    //         UIHelper.verticalSpace(8.h),
-                    //         Text(
-                    //           "Create your first trip to add your To-Do",
-                    //           style: TextFontStyle.headline16w400c52595FsfPro
-                    //               .copyWith(color: AppColor.c6C757D),
-                    //         ),
-                    //       ],
-                    //     ),
-                    //   ),
-                    //   //  Image.asset(Assets.images.toPng.path),
-                    // );
                   }
                   return Expanded(
                     child: ListView.builder(

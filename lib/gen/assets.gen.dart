@@ -153,6 +153,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/people_icon.svg
   String get peopleIcon => 'assets/icons/people_icon.svg';
 
+  /// File path: assets/icons/plan.svg
+  String get plan => 'assets/icons/plan.svg';
+
   /// File path: assets/icons/plan_icon.svg
   String get planIcon => 'assets/icons/plan_icon.svg';
 
@@ -245,6 +248,7 @@ class $AssetsIconsGen {
     pass,
     passIcon,
     peopleIcon,
+    plan,
     planIcon,
     privacyPolicyIcons,
     searchIcon,
