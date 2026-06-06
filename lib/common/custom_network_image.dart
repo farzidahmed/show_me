@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../gen/assets.gen.dart';
@@ -44,7 +45,26 @@ class CustomNetworkImage extends StatelessWidget {
               width: width ?? 90.w,
               height: height ?? 70.h,
               color: AppColor.cFFFFFF,
-              child: Image.asset(Assets.images.logoIbg.path),
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(vertical: 47.h),
+                decoration: BoxDecoration(
+                  color: AppColor.cFFFFFF,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(color: AppColor.cE2E5F0),
+                ),
+                child: Container(
+                  padding: EdgeInsets.all(18.sp),
+                  decoration: const BoxDecoration(
+                    color: AppColor.cEEF1F5,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SvgPicture.asset(
+                    Assets.icons.albumsIcon2,
+                    width: 16.w,
+                  ),
+                ),
+              ),
             ),
       ),
     );

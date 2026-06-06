@@ -152,10 +152,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
-            return CustonNoTextResponseWIdget(
+            return CustomEmptyScreenWidget(
               title: ' No To-Do’s',
-              description: 'Here you’ll see all completed To-Do’s',
-              icon: Assets.icons.toDoIcon,
+              subTitle: 'Here you’ll see all completed To-Do’s',
+              icon: Assets.icons.toDoBoldIcon,
             );
           }
           return ListView.builder(
@@ -197,10 +197,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
-            return CustonNoTextResponseWIdget(
+            return CustomEmptyScreenWidget(
               title: ' No To-Do’s',
-              description: 'Here you’ll see all your assigned To-Do’s',
-              icon: Assets.icons.toDoIcon,
+              subTitle: 'Here you’ll see all completed To-Do’s',
+              icon: Assets.icons.toDoBoldIcon,
             );
           }
           return ListView.builder(
@@ -251,11 +251,10 @@ class _AddToListScreenState extends State<AddToListScreen> {
           if (response.data == null || response.data!.isEmpty) {
             return Padding(
               padding: EdgeInsetsGeometry.only(top: 10.r),
-              child: CustonNoTextResponseWIdget(
+              child: CustomEmptyScreenWidget(
                 title: ' No To-Do’s',
-                description:
-                    ' Create your first To-Do to start planning your trip',
-                icon: Assets.icons.toDoIcon,
+                subTitle: 'Here you’ll see all completed To-Do’s',
+                icon: Assets.icons.toDoBoldIcon,
               ),
             );
           }
