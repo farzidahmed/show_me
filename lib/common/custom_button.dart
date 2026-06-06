@@ -26,7 +26,8 @@ class CustomButton extends StatelessWidget {
         height: 54.h,
         alignment: Alignment.center,
         decoration: ShapeDecoration(
-          color: AppColor.primaryCOlor,
+          // color: AppColor.primaryCOlor,
+          color: AppColor.c2C3E50,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 8),
           ),

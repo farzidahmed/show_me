@@ -315,6 +315,9 @@ class $AssetsImagesGen {
   AssetGenImage get splashImg7 =>
       const AssetGenImage('assets/images/splash_img (7).png');
 
+  /// File path: assets/images/to.png
+  AssetGenImage get to => const AssetGenImage('assets/images/to.png');
+
   /// File path: assets/images/to_png.jpg
   AssetGenImage get toPng => const AssetGenImage('assets/images/to_png.jpg');
 
@@ -342,6 +345,7 @@ class $AssetsImagesGen {
     noImg2,
     splashBg,
     splashImg7,
+    to,
     toPng,
     todo,
     topBg,

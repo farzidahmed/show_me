@@ -7,11 +7,9 @@ import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
-import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class ToDoListScreen extends StatefulWidget {
   const ToDoListScreen({super.key});
@@ -54,9 +52,55 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
 
                   if (response.data == null || response.data!.isEmpty) {
                     return Center(
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 200.h),
-                        child: SvgPicture.asset(Assets.icons.toDoSecond),
+                      child:
+                      // Padding(
+                      //   padding: EdgeInsets.only(top: 200.h),
+                      //   child: SvgPicture.asset(Assets.icons.toDoSecond),
+                      // ),
+                      Padding(
+                        padding: EdgeInsetsGeometry.only(top: 200.r),
+                        child: Center(
+                          child: Column(
+                            spacing: 6.h,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                Assets.images.to.path,
+                                width: 64.w,
+                                height: 64.h,
+                              ),
+                              Text(
+                                "No To-Dos",
+                                style: TextFontStyle.headline24w600cA0A4B8sfPro
+                                    .copyWith(fontWeight: FontWeight.w500),
+                              ),
+                              // Text(
+                              //   description,
+                              //   style: TextFontStyle
+                              //       .headline16w400c52595FsfPro
+                              //       .copyWith(color: AppColor.cA0A4B8),
+                              //   textAlign: TextAlign.center,
+                              // ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 60.w),
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  "Create a trip to start adding your to-dos",
+                                  style: TextFontStyle
+                                      .headline16w400c52595FsfPro
+                                      .copyWith(color: AppColor.cA0A4B8),
+                                ),
+                              ),
+                              // CustonNoTextResponseWIdget(
+                              //   title: 'No Expenses',
+                              //   description:
+                              //       'Create your first trip to add your expenses',
+                              //   icon: Assets.icons.expensesSecond,
+                              // ),
+                            ],
+                          ),
+                        ),
                       ),
                     );
                     //  Padding(
