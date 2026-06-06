@@ -15,13 +15,15 @@ class HomeEmtyMessageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        UIHelper.verticalSpace(64.h),
         SvgPicture.asset(Assets.icons.bimanIcon, height: 88.h, width: 88.h),
 
-        UIHelper.verticalSpace(24.h),
+        UIHelper.verticalSpace(8.h),
         Text(
           "No Trip",
           style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
             color: AppColor.cA0A4B8,
+            fontWeight: FontWeight.w500,
           ),
         ),
         UIHelper.verticalSpace(10.h),

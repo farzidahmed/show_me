@@ -45,14 +45,23 @@ final class SignupRx extends RxResponseInt<Map> {
   handleErrorWithReturn(error) {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
-        ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
+        final errors = error.response!.data['errors'];
+        if (errors != null && errors is Map) {
+          final message = (errors).values
+              .expand((v) => v is List ? v : [v])
+              .join('\n');
+          ToastUtil.showLongToast(message);
+        } else {
+          ToastUtil.showLongToast(
+            error.response!.data['message'] ?? 'An error occurred',
+          );
+        }
       } else if (error.response!.data['code'] == 403) {
-        ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
+        ToastUtil.showLongToast(error.response!.data['message']);
       } else {
-        ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
+        ToastUtil.showLongToast(error.response!.data['message']);
       }
     }
-    // log(error.toString());
     dataFetcher.sink.addError(error);
     return false;
   }
