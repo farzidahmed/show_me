@@ -47,10 +47,9 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: CustomNetworkImage(
-                        height: 140.h,
+                        height: 180.h,
                         width: double.infinity,
                         urls: img,
-                        
                       ),
                     ),
                     Positioned(

@@ -136,7 +136,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             child: SizedBox(
                               width: MediaQuery.of(context).size.width,
                               child: CustomNetworkImage(
-                                height: 200.r,
+                                height: 180.h,
                                 borderRadius: 12.r,
                                 urls: response.data?.image ?? "",
                               ),
@@ -149,8 +149,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             ),
                             child: Image.file(
                               File(value.path),
-                              width: 300.w,
-                              height: 150.h,
+                              width: double.infinity,
+                              height: 180.h,
                               fit: BoxFit.cover,
                             ),
                           );

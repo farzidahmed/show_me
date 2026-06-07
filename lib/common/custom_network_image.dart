@@ -47,21 +47,22 @@ class CustomNetworkImage extends StatelessWidget {
               color: AppColor.cFFFFFF,
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(vertical: 47.h),
                 decoration: BoxDecoration(
                   color: AppColor.cFFFFFF,
                   borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(color: AppColor.cE2E5F0),
                 ),
-                child: Container(
-                  padding: EdgeInsets.all(18.sp),
-                  decoration: const BoxDecoration(
-                    color: AppColor.cEEF1F5,
-                    shape: BoxShape.circle,
-                  ),
-                  child: SvgPicture.asset(
-                    Assets.icons.albumsIcon2,
-                    width: 16.w,
+                child: Center(
+                  child: Container(
+                    padding: EdgeInsets.all(24.sp),
+                    decoration: const BoxDecoration(
+                      color: AppColor.cEEF1F5,
+                      shape: BoxShape.circle,
+                    ),
+                    child: SvgPicture.asset(
+                      Assets.icons.albumsIcon2,
+                      width: 32.w,
+                    ),
                   ),
                 ),
               ),
