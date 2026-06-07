@@ -341,12 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
               imageUrl: trip.image ?? "",
               statusLabel: trip.status ?? "",
-              // participantImages:
-              //     trip.members
-              //         ?.where((m) => m.image != null && m.image!.isNotEmpty)
-              //         .map((m) => m.image!)
-              //         .toList() ??
-              //     [],
+              data: trip,
               onTap: () {
                 NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
                   'id': trip.id,

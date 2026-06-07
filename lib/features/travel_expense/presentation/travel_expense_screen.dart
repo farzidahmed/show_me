@@ -138,10 +138,10 @@ class CustomEmptyScreenWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsGeometry.only(top: 200.r),
+      padding: EdgeInsetsGeometry.only(top: 230.r),
       child: Center(
         child: Column(
-          spacing: 6.h,
+          spacing: 8.h,
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
