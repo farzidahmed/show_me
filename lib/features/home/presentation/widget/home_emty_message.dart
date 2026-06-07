@@ -15,7 +15,7 @@ class HomeEmtyMessageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        UIHelper.verticalSpace(64.h),
+        UIHelper.verticalSpace(70.h),
         SvgPicture.asset(Assets.icons.plan, height: 88.h, width: 88.h),
 
         UIHelper.verticalSpace(8.h),
@@ -41,6 +41,7 @@ class HomeEmtyMessageWidget extends StatelessWidget {
         ),
         UIHelper.verticalSpace(60.h),
         CustomButton(
+          borderRadius: 14.r,
           onTap: () {
             showAddtripDialog(context: context);
           },

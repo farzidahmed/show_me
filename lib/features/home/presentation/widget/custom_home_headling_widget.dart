@@ -53,7 +53,7 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
           onTap: () {
             NavigationService.navigateTo(Routes.profileScreen);
           },
-          child: SvgPicture.asset(Assets.icons.menuIcon),
+          child: SvgPicture.asset(Assets.icons.menuIcon, width: 24.w),
         ),
         // GestureDetector(
         //   onTap: () {

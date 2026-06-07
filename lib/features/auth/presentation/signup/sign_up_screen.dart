@@ -242,6 +242,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       if (isChecked) {
                         if (_formKey.currentState!.validate()) {
                           if (!isLoading) {
+                            setState(() {
+                              isLoading = true;
+                            });
                             signupRx
                                 .signup(
                                   name: _nameController.text,
@@ -251,6 +254,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 )
                                 .waitingForSucess()
                                 .then((success) {
+                                  if (mounted) {
+                                    setState(() {
+                                      isLoading = false;
+                                    });
+                                  }
                                   if (success) {
                                     NavigationService.navigateToWithArgs(
                                       Routes.userVerifyScreen,

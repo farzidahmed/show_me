@@ -67,7 +67,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   separatorBuilder: (index) => SizedBox(width: 10.w),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Enter your 8 digit otp code";
+                      return "Please enter the 6-digit code";
                     }
                     return null;
                   },

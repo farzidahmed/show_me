@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:claradonaldson_app/common/custom_network_image.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -15,9 +13,7 @@ class CustomDestinationCard extends StatelessWidget {
   final String imageUrl;
   final String? statusLabel;
   final Color? statusBgColor;
-  // final List<String>? participantImages;
   final VoidCallback? onTap;
-
   final Datum? data;
 
   const CustomDestinationCard({
@@ -28,23 +24,12 @@ class CustomDestinationCard extends StatelessWidget {
     required this.imageUrl,
     this.statusLabel,
     this.statusBgColor,
-    //  this.participantImages,
     this.onTap,
     this.data,
   });
 
   @override
   Widget build(BuildContext context) {
-    // final images =
-    //     participantImages ??
-    //     data?.members
-    //         ?.where(
-    //           (member) => member.image != null && member.image!.isNotEmpty,
-    //         )
-    //         .map((member) => member.image!)
-    //         .toList() ??
-    //     [];
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -123,42 +108,102 @@ class CustomDestinationCard extends StatelessWidget {
                     dateRange,
                     style: TextFontStyle.headline14w400c6C757DsfPro,
                   ),
-                  // if (images.isNotEmpty) ...[
-
-                  // ],
                   UIHelper.verticalSpace(10.h),
-                  SizedBox(
-                    height: 32.h,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: List.generate(data?.members?.length ?? 0, (
-                        index,
-                      ) {
-                        final iamges = data?.members?[index].image;
-                        if (iamges != null && iamges.isNotEmpty) {
-                          log('Image exists for member $index: $iamges');
-                        } else {
-                          log('No image for member $index');
-                        }
-
-                        return Positioned(
-                          left: index * 24,
-                          child: ClipOval(
-                            //radius: 16,
-                            child: CustomNetworkImage(
-                              urls: iamges ?? "",
-                              borderRadius: 100.r,
-                            ),
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
+                  _buildMembersRow(data?.members ?? []),
                 ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildMembersRow(List<Member> members) {
+    if (members.isEmpty) return const SizedBox.shrink();
+
+    const int maxVisible = 4;
+    final int visibleCount =
+        members.length > maxVisible ? maxVisible : members.length;
+    final int overflow = members.length - maxVisible;
+    final double avatarSize = 32.h;
+    final double overlap = 20.h;
+
+    return SizedBox(
+      height: avatarSize,
+      width: visibleCount * overlap + (overflow > 0 ? avatarSize : avatarSize),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          ...List.generate(visibleCount, (index) {
+            final member = members[index];
+            final hasImage = member.image != null && member.image!.isNotEmpty;
+            final initials =
+                (member.fullName ?? '?')
+                    .trim()
+                    .split(' ')
+                    .where((w) => w.isNotEmpty)
+                    .take(2)
+                    .map((w) => w[0].toUpperCase())
+                    .join();
+
+            return Positioned(
+              left: index * overlap,
+              child: Container(
+                width: avatarSize,
+                height: avatarSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColor.cEEF1F5,
+                  border: Border.all(color: Colors.white, width: 1.5),
+                ),
+                child:
+                    hasImage
+                        ? ClipOval(
+                          child: CustomNetworkImage(
+                            height: 32.h,
+                            width: 32.w,
+                            urls: member.image!,
+                            borderRadius: 100.r,
+                          ),
+                        )
+                        : Center(
+                          child: Text(
+                            initials,
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColor.c2C3E50,
+                            ),
+                          ),
+                        ),
+              ),
+            );
+          }),
+          if (overflow > 0)
+            Positioned(
+              left: visibleCount * overlap,
+              child: Container(
+                width: avatarSize,
+                height: avatarSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColor.c2C3E50,
+                  border: Border.all(color: Colors.white, width: 1.5),
+                ),
+                child: Center(
+                  child: Text(
+                    '+$overflow',
+                    style: TextStyle(
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
