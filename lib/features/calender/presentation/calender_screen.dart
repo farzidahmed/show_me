@@ -213,7 +213,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: StreamBuilder(
           stream: calenderListRx.getTripDetailsStream,
           builder: (context, snapshot) {
@@ -239,7 +240,8 @@ class _CalenderScreenState extends State<CalenderScreen> {
               children: [
                 /// -------- CALENDAR ----------
                 Container(
-                  // height: 390.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // height: 392.h,
                   padding: EdgeInsets.all(24.sp),
                   decoration: BoxDecoration(
                     color: AppColor.cFFFFFF,
@@ -376,7 +378,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                 ),
 
                 /// -------- BOOKINGS LIST ----------
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
 
                 if (_selectedDay != null && selectedBookings.isNotEmpty) ...[
                   Text(
@@ -385,7 +387,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpaceMedium,
 
                   ListView.builder(
                     shrinkWrap: true,

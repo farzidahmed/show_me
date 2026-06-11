@@ -39,7 +39,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Text("Settings", style: TextFontStyle.headline20w600c1A1A1AsfPro),
           ],
@@ -47,7 +48,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -73,7 +75,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           //   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQuPfbzo4ZVuWBAr-zXFgaIAIqlwkAnrDkA&s",
                         ),
                       ),
-                      UIHelper.verticalSpace(8.h),
+                      UIHelper.verticalSpaceSmall,
                       Center(
                         child: Text(
                           response.data?.fullName ?? "",
@@ -87,7 +89,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 }
               },
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Edit Profile",
               img: Assets.icons.editIcon4,
@@ -96,7 +99,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.editProfileScreen);
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Change Password",
               img: Assets.icons.lockIcons,
@@ -105,7 +108,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.changePassword);
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Notifications",
               img: Assets.icons.notificationIcons,
@@ -114,7 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.notificationScreen);
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Help & Support",
               img: Assets.icons.headPhoneIcons,
@@ -123,16 +126,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.helpAndSupportScreen);
               },
             ),
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
             Divider(thickness: 1, color: AppColor.c87ADB7),
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
             Text(
               "Legal",
               style: TextFontStyle.headline18w600c1A1A1AsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Privacy Policy",
               img: Assets.icons.privacyPolicyIcons,
@@ -141,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.privecyPolicyScreen);
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Terms & Conditions",
               img: Assets.icons.teamrsIcons,
@@ -150,9 +154,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 NavigationService.navigateTo(Routes.termdAndConditionScreen);
               },
             ),
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
             Divider(thickness: 1, color: AppColor.c87ADB7),
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
             CustomProfileTileWidget(
               titile: "Log Out",
               img: Assets.icons.logOutIcons2,
@@ -186,7 +190,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 );
               },
             ),
-            UIHelper.verticalSpace(16.h),
+            UIHelper.verticalSpaceMedium,
             CustomProfileTileWidget(
               titile: "Delete Account",
               img: Assets.icons.deleteIcons,
@@ -224,7 +228,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 );
               },
             ),
-            UIHelper.verticalSpace(30.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSemiLarge,
           ],
         ),
       ),
@@ -254,7 +259,8 @@ class CustomProfileTileWidget extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.h),
         decoration: BoxDecoration(
           color: AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),

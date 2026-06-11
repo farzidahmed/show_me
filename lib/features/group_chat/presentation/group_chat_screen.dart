@@ -156,9 +156,11 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
           children: [
             GestureDetector(
               onTap: () => NavigationService.goBack(),
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text("Group Chat", style: TextFontStyle.headline20w600c1A1A1AsfPro),
           ],
         ),
@@ -205,7 +207,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                 children: [
                                   Container(
                                     margin: EdgeInsets.only(bottom: 8.h),
-                                    padding: EdgeInsets.all(12.sp),
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    padding: EdgeInsets.all(16.sp),
                                     constraints: BoxConstraints(
                                       maxWidth:
                                           MediaQuery.of(context).size.width *
@@ -245,7 +248,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                                   ),
                                     ),
                                   ),
-                                  UIHelper.verticalSpace(10.h),
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  UIHelper.verticalSpaceSmall,
                                 ],
                               ),
                             ],
@@ -256,7 +260,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
             // Input field
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               child: Row(
                 children: [
                   Expanded(
@@ -266,7 +271,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                       fillColor: AppColor.cFFFFFF,
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  UIHelper.horizontalSpaceSmall,
                   GestureDetector(
                     onTap: _sendMessage,
                     child: SvgPicture.asset(

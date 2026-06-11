@@ -40,7 +40,8 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.h),
         child: Column(
           children: [
             StreamBuilder(

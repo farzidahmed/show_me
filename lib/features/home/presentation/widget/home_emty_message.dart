@@ -15,10 +15,11 @@ class HomeEmtyMessageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        UIHelper.verticalSpace(70.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.verticalSpace(72.h),
         SvgPicture.asset(Assets.icons.plan, height: 88.h, width: 88.h),
 
-        UIHelper.verticalSpace(8.h),
+        UIHelper.verticalSpaceSmall,
         Text(
           "No Trip",
           style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
@@ -26,7 +27,8 @@ class HomeEmtyMessageWidget extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        UIHelper.verticalSpace(10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.verticalSpaceSmall,
         Text(
           "Tap the button below to plan",
           style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -39,7 +41,8 @@ class HomeEmtyMessageWidget extends StatelessWidget {
             color: AppColor.c2C3E50,
           ),
         ),
-        UIHelper.verticalSpace(60.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.verticalSpaceExtraLarge,
         CustomButton(
           borderRadius: 14.r,
           onTap: () {

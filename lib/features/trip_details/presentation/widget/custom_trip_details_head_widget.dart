@@ -47,18 +47,22 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.all(8.0),
                       child: CustomNetworkImage(
-                        height: 180.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        height: 176.h,
                         width: double.infinity,
                         urls: img,
                       ),
                     ),
                     Positioned(
-                      right: 10.w,
-                      top: 10.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      right: 8.w,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      top: 8.h,
                       child: GestureDetector(
                         onTap: onTap,
                         child: SvgPicture.asset(
-                          width: 36.h,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          width: 32.h,
                           Assets.icons.editTripIcon,
                         ),
                       ),
@@ -68,16 +72,18 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
 
                 Padding(
                   padding: EdgeInsetsGeometry.only(
-                    top: 12.h,
-                    bottom: 20.h,
-                    left: 12.w,
-                    right: 12.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    top: 16.h,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    bottom: 16.h,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    left: 16.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    right: 16.w,
                   ),
                   child: Text(
                     tile,
-                    style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline22w600c1A1A1AsfPro,
                   ),
                 ),
               ],

@@ -74,7 +74,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: StreamBuilder(
           stream: getTripDetailsRx.getTripDetailsStream,
           builder: (context, snapshot) {
@@ -121,25 +122,28 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     );
                   },
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
                 const CustomTripMemeberWidget(),
-                UIHelper.verticalSpace(28.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "Bookings",
-                  style: TextFontStyle.headline18w500c1A1A1AsfPro,
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
 
                 /// DATE LIST
                 // SizedBox(
-                //   height: 75.h,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                //   height: 72.h,
                 //   child: ListView.builder(
                 //     scrollDirection: Axis.horizontal,
                 //     itemCount: dates.length,
                 //     itemBuilder: (context, index) {
                 //       final isSelected = index == isSelectedDate;
                 //       return Padding(
-                //         padding: EdgeInsets.only(right: 11.w),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                //         padding: EdgeInsets.only(right: 8.w),
                 //         child: GestureDetector(
                 //           onTap: () {
                 //             setState(() {
@@ -179,7 +183,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 //   ),
                 // ),
 
-                // UIHelper.verticalSpace(16.h),
+                // UIHelper.verticalSpaceMedium,
 
                 /// BOOKING LIST
                 StreamBuilder(
@@ -193,7 +197,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                     return Column(
                       children: [
                         SizedBox(
-                          height: 75.h,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          height: 72.h,
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: dates.length,
@@ -213,7 +218,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               );
 
                               return Padding(
-                                padding: EdgeInsets.only(right: 11.w),
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                padding: EdgeInsets.only(right: 8.w),
                                 child: GestureDetector(
                                   onTap: () {
                                     setState(() {
@@ -252,8 +258,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       // ✅ Dot নিচে দেখাবে যদি booking থাকে
                                       SizedBox(height: 4.h),
                                       Container(
-                                        width: 6.w,
-                                        height: 6.h,
+                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                        width: 8.w,
+                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                        height: 8.h,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           color:
@@ -271,7 +279,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                           ),
                         ),
 
-                        UIHelper.verticalSpace(16.h),
+                        UIHelper.verticalSpaceMedium,
 
                         /// BOOKING LIST
                         if (snap.hasData)

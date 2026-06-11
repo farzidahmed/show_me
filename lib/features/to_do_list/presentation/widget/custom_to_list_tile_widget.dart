@@ -49,7 +49,8 @@ class CustomToDoListTileWidget extends StatelessWidget {
                 ),
                 SvgPicture.asset(
                   iconPath,
-                  width: 20.w,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  width: 16.w,
                   colorFilter:
                       isCompleted
                           ? null

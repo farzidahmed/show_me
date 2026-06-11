@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 
 class AppleStyleTimePicker extends StatefulWidget {
   final TimeOfDay initialTime;
@@ -62,7 +63,7 @@ class _AppleStyleTimePickerState extends State<AppleStyleTimePicker> {
             ],
           ),
 
-          SizedBox(height: 16.h),
+          UIHelper.verticalSpaceMedium,
 
           // Time Picker
           SizedBox(
@@ -147,7 +148,7 @@ class _AppleStyleTimePickerState extends State<AppleStyleTimePicker> {
             ),
           ),
 
-          SizedBox(height: 16.h),
+          UIHelper.verticalSpaceMedium,
 
           SizedBox(
             width: double.infinity,
@@ -163,7 +164,8 @@ class _AppleStyleTimePickerState extends State<AppleStyleTimePicker> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blue,
-                padding: EdgeInsets.symmetric(vertical: 12.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                padding: EdgeInsets.symmetric(vertical: 16.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.r),
                 ),

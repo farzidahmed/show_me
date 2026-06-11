@@ -21,13 +21,14 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Center(child: SvgPicture.asset(Assets.icons.confirmIcon)),
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
             Text(
               "Hello ${widget.nameText}!",
               style: TextFontStyle.headline18w600c1A1A1AsfPro,
@@ -37,7 +38,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             //   "Wellcome to ShowMeApp",
             //   style: TextFontStyle.headline18w600c1A1A1AsfPro,
             // ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
             Text(
               "You’re all set!",
               style: TextFontStyle.headline16w600C9A9A9AsfPro,

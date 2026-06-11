@@ -67,7 +67,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
             ),
           ],
         ),
-        height: 90.h,
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        height: 88.h,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -79,7 +80,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
               child: Container(
                 // margin: EdgeInsets.only(top: 4.h),
                 height: 2.h,
-                width: 65.w,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                width: 64.w,
                 decoration: BoxDecoration(
                   color: AppColor.c2C3E50,
                   borderRadius: BorderRadius.circular(2.r),
@@ -91,7 +93,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: EdgeInsets.only(bottom: 30.h, top: 10.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                padding: EdgeInsets.only(bottom: 32.h, top: 8.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -148,12 +151,17 @@ class _NavigationScreenState extends State<NavigationScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(isSelected ? selectedIcon : icon, width: 24.w),
+          SvgPicture.asset(
+            isSelected ? selectedIcon : icon,
+            width: 22.w,
+            height: 22.h,
+          ),
           SizedBox(height: 4.h),
           Text(
             label,
             style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
               color: isSelected ? AppColor.c2C3E50 : AppColor.c89949D,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
             ),
           ),
         ],

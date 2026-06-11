@@ -54,7 +54,8 @@ class ProfileImagePicker extends StatelessWidget {
                 child: GestureDetector(
                   onTap: onTap,
                   child: Container(
-                    padding: EdgeInsets.all(5.sp),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.all(8.sp),
                     decoration: BoxDecoration(
                       color: AppColor.cFFFFFF,
                       boxShadow: [

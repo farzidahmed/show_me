@@ -37,9 +37,11 @@ class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text(
               "Terms & Conditions",
               style: TextFontStyle.headline20w600c1A1A1AsfPro,
@@ -50,7 +52,8 @@ class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: StreamBuilder(
             stream: termsAndConditionRx.getTermsStream,
             builder: (context, snapShot) {
@@ -80,7 +83,8 @@ class _TermdAndConditionScreenState extends State<TermdAndConditionScreen> {
 
                       renderMode: RenderMode.column,
                     ),
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                   ],
                 );
               } else {

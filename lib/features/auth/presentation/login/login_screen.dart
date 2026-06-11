@@ -50,7 +50,8 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: AppColor.cF9FAFB,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Form(
               key: _formKey,
               child: Column(
@@ -65,9 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextFontStyle.headline32w600CFFFFFFsfPro,
                     ),
                   ),
-                  UIHelper.verticalSpace(130.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpace(128.h),
                   RequirTextWidget(text: "Email Address"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     controller: _emailController,
                     fillColor: AppColor.cFFFFFF,
@@ -84,9 +86,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   RequirTextWidget(text: "Password"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   Consumer<AuthProvider>(
                     builder: (context, provider, child) {
                       return CustomFormField(
@@ -101,7 +104,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             provider.togglePassword();
                           },
                           child: Padding(
-                            padding: EdgeInsets.all(12.sp),
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            padding: EdgeInsets.all(16.sp),
                             child: SvgPicture.asset(
                               provider.isPassVisible
                                   ? Assets.icons.hideEyeIcons
@@ -120,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       );
                     },
                   ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpaceMedium,
                   GestureDetector(
                     onTap: () {
                       NavigationService.navigateTo(Routes.forgetPasswordScreen);
@@ -143,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         btnName: "Log In",
                         borderRadius: 100.r,
                       ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpaceMedium,
 
                   CustomWhiteButtonWIdget(
                     onTap: () {
@@ -153,7 +157,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     text: 'Or Log In with',
                   ),
 
-                  UIHelper.verticalSpace(60.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceExtraLarge,
                   Center(
                     child: RichText(
                       textAlign: TextAlign.center,

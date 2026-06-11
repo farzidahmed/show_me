@@ -53,7 +53,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Text(
               "Edit Profile",
@@ -63,7 +64,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
         child: StreamBuilder(
           stream: getProfileRx.getProfileStream,
           builder: (context, snapShot) {
@@ -88,7 +90,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       showPickImageBottomSheet(context, imagePath);
                     },
                   ),
-                  UIHelper.verticalSpace(32.h),
+                  UIHelper.verticalSpaceSemiLarge,
                   // Text("name"),
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
@@ -97,7 +99,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
-                  UIHelper.verticalSpace(12.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   CustomFormField(
                     isRead: true,
                     fillColor: AppColor.cFFFFFF,
@@ -106,7 +109,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     hintTextStyle: TextFontStyle.headline16w200cA0A4B8sfPro
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
-                  UIHelper.verticalSpace(12.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _phoneController,
@@ -115,7 +119,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         .copyWith(fontSize: 14.sp, color: AppColor.c6C757D),
                   ),
 
-                  // UIHelper.verticalSpace(12.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // UIHelper.verticalSpaceMedium,
                   // CustomFormField(
                   //   fillColor: AppColor.cFFFFFF,
                   //   controller: _areaController,

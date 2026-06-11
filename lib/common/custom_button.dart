@@ -21,9 +21,11 @@ class CustomButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         width: double.infinity,
-        height: 54.h,
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        height: 56.h,
         alignment: Alignment.center,
         decoration: ShapeDecoration(
           // color: AppColor.primaryCOlor,

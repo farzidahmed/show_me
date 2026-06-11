@@ -46,14 +46,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               // mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
 
                 Center(
                   child: Text(
@@ -77,7 +78,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           provider.toggleResetPassword();
                         },
                         child: Padding(
-                          padding: EdgeInsets.all(12.sp),
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.all(16.sp),
                           child: SvgPicture.asset(
                             provider.resetPass
                                 ? Assets.icons.eyeClose
@@ -96,7 +98,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     );
                   },
                 ),
-                UIHelper.verticalSpace(12.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Consumer<ResetPassProvider>(
                   builder: (context, provider, child) {
                     return CustomFormField(
@@ -111,7 +114,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           provider.toggleResetConfirm();
                         },
                         child: Padding(
-                          padding: EdgeInsets.all(12.sp),
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.all(16.sp),
                           child: SvgPicture.asset(
                             provider.resetConfirmPass
                                 ? Assets.icons.eyeClose
@@ -132,7 +136,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     );
                   },
                 ),
-                UIHelper.verticalSpace(68.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceExtraLarge,
 
                 CustomButton(
                   onTap: () {
@@ -158,7 +163,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   btnName: "Continue",
                   borderRadius: 100.r,
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
               ],
             ),
           ),

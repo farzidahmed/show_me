@@ -65,7 +65,8 @@ class CustomDropdown extends StatelessWidget {
           },
           iconStyleData: IconStyleData(
             icon: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: SvgPicture.asset(Assets.icons.arrowDown),
             ),
           ),
@@ -86,7 +87,8 @@ class CustomDropdown extends StatelessWidget {
             ),
           ),
           menuItemStyleData: MenuItemStyleData(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           ),
           items: List.generate(
             items.length,

@@ -87,7 +87,8 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                 ],
               ),
 
-              UIHelper.verticalSpace(50.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceLarge,
 
               CustomBalanceRattingWidget(listData: response.detailed ?? []),
             ],
@@ -119,12 +120,14 @@ class CustomBalanceRattingWidget extends StatelessWidget {
         .reduce((a, b) => a > b ? a : b);
 
     return SizedBox(
-      height: 420.h, // total available chart height
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      height: 416.h, // total available chart height
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         itemCount: listData.length,
-        separatorBuilder: (_, __) => SizedBox(width: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        separatorBuilder: (_, __) => UIHelper.horizontalSpaceMedium,
         itemBuilder: (_, index) {
           final user = listData[index];
           final amount = (double.tryParse(user.amount.toString()) ?? 0.0);
@@ -175,7 +178,8 @@ class BalanceItem extends StatelessWidget {
         /// BAR
         Container(
           height: barHeight,
-          width: 70.w,
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          width: 72.w,
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100.r),
@@ -193,14 +197,17 @@ class BalanceItem extends StatelessWidget {
                 isPositive ? Alignment.bottomCenter : Alignment.topCenter,
             child: CustomNetworkImage(
               borderRadius: 100.r,
-              height: 44.h,
-              width: 44.w,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              height: 48.h,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              width: 48.w,
               urls: imageUrl,
             ),
           ),
         ),
 
-        SizedBox(height: 10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.verticalSpaceSmall,
 
         /// NAME
         Text(
@@ -210,7 +217,8 @@ class BalanceItem extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: 10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.verticalSpaceSmall,
 
         /// AMOUNT
         Text(

@@ -36,7 +36,8 @@ class CustomTripCardWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: margin ?? EdgeInsets.only(bottom: 10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        margin: margin ?? EdgeInsets.only(bottom: 8.h),
         padding: EdgeInsets.all(8.sp),
         decoration: BoxDecoration(
           border: Border.all(color: AppColor.cE2E5F0),
@@ -59,7 +60,8 @@ class CustomTripCardWidget extends StatelessWidget {
               child:
                   imageUrl.isEmpty
                       ? Container(
-                        padding: EdgeInsets.all(18.sp),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        padding: EdgeInsets.all(16.sp),
                         decoration: const BoxDecoration(
                           color: AppColor.cEEF1F5,
                           shape: BoxShape.circle,
@@ -113,7 +115,7 @@ class CustomTripCardWidget extends StatelessWidget {
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   Text(
                     dateRange,
                     style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(

@@ -36,6 +36,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
 
   @override
   void initState() {
+    getTripDetailsRx.getTripDetails(id: widget.id);
     expenseRx.expense(id: widget.id);
     getMemberListRx.getMember(id: widget.id);
     expenseBalanceRx.expenseBalance(id: widget.id);
@@ -58,7 +59,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Expanded(
               child: Center(
@@ -73,11 +75,12 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
       ),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(24.h),
+            UIHelper.verticalSpaceMediumLarge,
 
             CustomToggleRow(
               options: ['Expenses', 'Balance', 'Reimburse'],
@@ -89,7 +92,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
               },
             ),
 
-            UIHelper.verticalSpace(28.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
             selectedIndex == 0
                 ? StreamBuilder(
                   stream: expenseRx.getTripDetailsStream,
@@ -116,13 +120,13 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              UIHelper.verticalSpace(16.h),
+                              UIHelper.verticalSpaceMedium,
                               Text(
                                 date?.date ?? "",
                                 style: TextFontStyle.headline16w500C9A9A9AsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
-                              UIHelper.verticalSpace(16.h),
+                              UIHelper.verticalSpaceMedium,
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
@@ -130,7 +134,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                 itemBuilder: (context, index) {
                                   final expense = date?.expenses?[index];
                                   return Padding(
-                                    padding: EdgeInsets.only(top: 12.h),
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    padding: EdgeInsets.only(top: 16.h),
                                     child: CustomExpanse(
                                       title: expense?.title ?? "",
                                       // DESIGN DOC FIX — Issue #14:
@@ -183,7 +188,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                 child: Container(
                   height: 48.h,
                   width: 48.w,
-                  padding: EdgeInsets.all(10.sp),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.all(8.sp),
                   decoration: BoxDecoration(
                     color: AppColor.c3C4D5E,
                     shape: BoxShape.circle,

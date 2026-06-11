@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -29,9 +30,11 @@ class _MapScreenState extends State<MapScreen> {
           children: [
             GestureDetector(
               onTap: () => NavigationService.goBack,
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text("Map view", style: TextFontStyle.headline20w600c1A1A1AsfPro),
           ],
         ),
@@ -47,7 +50,8 @@ class _MapScreenState extends State<MapScreen> {
             zoomControlsEnabled: true,
           ),
           Padding(
-            padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
             child: CustomSearchTextField(padding: EdgeInsets.zero),
           ),
         ],

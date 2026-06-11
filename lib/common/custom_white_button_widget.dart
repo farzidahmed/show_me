@@ -15,7 +15,8 @@ class CustomWhiteButtonWIdget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h),
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(

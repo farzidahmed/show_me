@@ -32,7 +32,8 @@ class ReimburseCard extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             Container(
-              padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 54.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 56.w),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: AppColor.cFFFFFF,
@@ -53,7 +54,8 @@ class ReimburseCard extends StatelessWidget {
                     height: 48.h,
                     urls: imageUrl,
                   ),
-                  UIHelper.verticalSpace(12.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   // RichText(
                   //   text: TextSpan(
                   //     text: "$textPrefix ",
@@ -94,7 +96,8 @@ class ReimburseCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: 170.h,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              top: 168.h,
               left: 0,
               right: 0,
               child: Align(
@@ -104,8 +107,10 @@ class ReimburseCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14.r),
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      vertical: 18.h,
-                      horizontal: 30.w,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      vertical: 16.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      horizontal: 32.w,
                     ),
                     decoration: BoxDecoration(
                       color: AppColor.c2C3E50,

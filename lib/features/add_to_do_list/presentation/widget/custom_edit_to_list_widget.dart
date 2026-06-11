@@ -46,7 +46,8 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
               ),
             ],
           ),
-          UIHelper.verticalSpace(28.h),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          UIHelper.verticalSpaceMediumLarge,
           StreamBuilder(
             stream: getTodosListRx.getTripDetailsStream,
             builder: (context, snapShot) {
@@ -76,7 +77,8 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
                     //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
 
                     return Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.only(bottom: 8.h),
                       child: CustomAddToDoListTileWidget(
                         titile: allList?.title ?? '',
                         date: allList?.dueDate ?? "",

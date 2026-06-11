@@ -32,7 +32,8 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Text(
               "Help & Support",
@@ -42,7 +43,8 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -52,13 +54,16 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                 color: AppColor.c454F5B,
               ),
             ),
-            UIHelper.verticalSpace(30.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSemiLarge,
             Container(
-              width: 30.w,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              width: 32.w,
               height: 1.h,
               decoration: BoxDecoration(color: AppColor.c454F5B),
             ),
-            UIHelper.verticalSpace(26.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
             Text(
               " 💬 Chat on Messenger",
               style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
@@ -88,13 +93,16 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                 ),
               ),
             ),
-            UIHelper.verticalSpace(30.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSemiLarge,
             Container(
-              width: 30.w,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              width: 32.w,
               height: 1.h,
               decoration: BoxDecoration(color: AppColor.c454F5B),
             ),
-            UIHelper.verticalSpace(26.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
             Text(
               "📩 Email Us",
               style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
@@ -142,13 +150,16 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                 ),
               ),
             ),
-            UIHelper.verticalSpace(30.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSemiLarge,
             Container(
-              width: 30.w,
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              width: 32.w,
               height: 1.h,
               decoration: BoxDecoration(color: AppColor.c454F5B),
             ),
-            UIHelper.verticalSpace(26.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
             Text(
               "Availability",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -161,7 +172,8 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
                 color: AppColor.c454F5B,
               ),
             ),
-            UIHelper.verticalSpace(30.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSemiLarge,
             Text(
               "If Messenger isn’t available, please contact us by email.  ⸻  From the ShowMe team, with care 💛",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(

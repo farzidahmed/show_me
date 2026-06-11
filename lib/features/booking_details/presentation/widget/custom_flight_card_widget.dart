@@ -26,7 +26,8 @@ class CustomFlightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12.sp),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      padding: EdgeInsets.all(16.sp),
       decoration: BoxDecoration(
         color: AppColor.cFFFFFF,
         borderRadius: BorderRadius.circular(14.h),
@@ -39,7 +40,8 @@ class CustomFlightCard extends StatelessWidget {
           Row(
             spacing: 4.w,
             children: [
-              SvgPicture.asset(Assets.icons.bimanIcon, width: 29.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              SvgPicture.asset(Assets.icons.bimanIcon, width: 32.w),
               Flexible(
                 child: Text(
                   bookingType,
@@ -52,7 +54,7 @@ class CustomFlightCard extends StatelessWidget {
             ],
           ),
 
-          UIHelper.verticalSpace(24.h),
+          UIHelper.verticalSpaceMediumLarge,
 
           // 🕓 Date & time
           Row(
@@ -82,13 +84,14 @@ class CustomFlightCard extends StatelessWidget {
             ],
           ),
 
-          UIHelper.verticalSpace(16.h),
+          UIHelper.verticalSpaceMedium,
 
           // 📍 Airport name
           Row(
             spacing: 4.w,
             children: [
-              SvgPicture.asset(Assets.icons.tablerMapPin, width: 14.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
               Flexible(
                 child: Text(
                   airportName,
@@ -100,7 +103,7 @@ class CustomFlightCard extends StatelessWidget {
             ],
           ),
 
-          UIHelper.verticalSpace(16.h),
+          UIHelper.verticalSpaceMedium,
 
           // 🔢 Confirmation Code
           Row(

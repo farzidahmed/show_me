@@ -47,7 +47,8 @@ class _CustomSwitchState extends State<CustomSwitch>
       onTap: () => widget.onChanged(!widget.value),
       child: SizedBox(
         width: 40.w,
-        height: 22.h,
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        height: 24.h,
         child: AnimatedBuilder(
           animation: _animation,
           builder: (context, child) {
@@ -62,8 +63,10 @@ class _CustomSwitchState extends State<CustomSwitch>
               child: Align(
                 alignment: Alignment(_animation.value * 2 - 1, 0),
                 child: Container(
-                  width: 22.w,
-                  height: 22.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  width: 24.w,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  height: 24.h,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColor.cFFFFFF,

@@ -72,14 +72,15 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                   ),
                 ],
               ),
-              UIHelper.verticalSpace(28.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMediumLarge,
               Text(
                 "Trip Image",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
               ValueListenableBuilder(
                 valueListenable: imagePath,
                 builder: (BuildContext context, value, Widget? child) {
@@ -91,8 +92,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                         child: Container(
                           width: double.infinity,
                           padding: EdgeInsets.symmetric(
-                            vertical: 47.h,
-                            horizontal: 50.w,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            vertical: 48.h,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            horizontal: 48.w,
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.cFFFFFF,
@@ -108,7 +111,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Container(
-                                padding: EdgeInsets.all(12.sp),
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                padding: EdgeInsets.all(16.sp),
                                 decoration: const BoxDecoration(
                                   color: AppColor.cEEF1F5,
                                   shape: BoxShape.circle,
@@ -118,7 +122,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                   width: 24.w,
                                 ),
                               ),
-                              SizedBox(height: 8.h),
+                              UIHelper.verticalSpaceSmall,
                               // Helper label — tells users to tap to upload a photo
                               Text(
                                 "Tap to add a cover photo",
@@ -137,22 +141,25 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           borderRadius: BorderRadius.circular(14.r),
                           child: Image.file(
                             File(value.path),
-                            width: 300.w,
-                            height: 150.h,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            width: 304.w,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            height: 152.h,
                             fit: BoxFit.cover,
                           ),
                         ),
                       );
                 },
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               Text(
                 "Trip Name *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
               CustomFormField(
                 textInputAction: TextInputAction.next,
                 hintText: "Summer in Paris ",
@@ -164,14 +171,15 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                   return null;
                 },
               ),
-              UIHelper.verticalSpace(28.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMediumLarge,
               Text(
                 "Destination *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
               CustomFormField(
                 controller: _destinationController,
                 hintText: "Paris, France",
@@ -184,7 +192,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 },
               ),
 
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               Row(
                 spacing: 8.w,
                 children: [
@@ -197,7 +206,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
-                        UIHelper.verticalSpace(8.h),
+                        UIHelper.verticalSpaceSmall,
                         GestureDetector(
                           onTap: () {
                             DateTime initialDate = DateTime.now();
@@ -253,7 +262,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               isRead: true,
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal: 4.w,
-                                vertical: 14.h,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                vertical: 16.h,
                               ),
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
@@ -282,7 +292,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                           style: TextFontStyle.headline16w400c52595FsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
-                        UIHelper.verticalSpace(8.h),
+                        UIHelper.verticalSpaceSmall,
                         GestureDetector(
                           onTap: () {
                             DateTime minDate = DateTime(2020);
@@ -340,7 +350,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               isRead: true,
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal: 4.w,
-                                vertical: 14.h,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                vertical: 16.h,
                               ),
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
@@ -362,21 +373,24 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                   ),
                 ],
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               Text(
                 "Description",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               CustomFormField(
                 textInputAction: TextInputAction.done,
                 controller: _descriptionController,
                 hintText: "Add notes about your trip...",
                 maxline: 3,
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               CustomAddButtonWIdget(
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
@@ -444,11 +458,13 @@ class CustomAddButtonWIdget extends StatelessWidget {
           ),
         ),
 
-        UIHelper.horizontalSpace(28.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        UIHelper.horizontalSpace(24.w),
         GestureDetector(
           onTap: onTap,
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 20.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
             decoration: BoxDecoration(
               color: AppColor.c2C3E50,
               borderRadius: BorderRadius.circular(14.r),

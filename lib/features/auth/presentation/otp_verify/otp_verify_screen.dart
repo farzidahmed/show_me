@@ -38,14 +38,15 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               // mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
 
                 Center(
                   child: Text(
@@ -53,18 +54,20 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "We’ve sent a 6-digit verification code to your email address. Enter it below to continue",
                   style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
                     color: AppColor.c3D4040,
                   ),
                 ),
-                UIHelper.verticalSpace(50.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceLarge,
                 Pinput(
                   isCursorAnimationEnabled: true,
                   controller: _otpverifyController,
-                  separatorBuilder: (index) => SizedBox(width: 10.w),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  separatorBuilder: (index) => UIHelper.horizontalSpaceSmall,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Please enter the 6-digit code";
@@ -86,7 +89,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     children: [
                       Container(
                         alignment: Alignment.bottomCenter,
-                        margin: EdgeInsets.only(bottom: 20.h),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        margin: EdgeInsets.only(bottom: 16.h),
                         width: 16.w,
                         height: 2.h,
                         color: AppColor.cFFFFFF,
@@ -94,7 +98,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     ],
                   ),
                   defaultPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -107,7 +112,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     ),
                   ),
                   focusedPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -120,7 +126,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     ),
                   ),
                   submittedPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -134,7 +141,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   ),
 
                   errorPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(fontSize: 24.sp, color: Colors.red),
                     decoration: BoxDecoration(
@@ -144,7 +152,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     ),
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 // Text(
                 //   "Didn’t receive it? Check your spam folder or resend the code",
                 //   style: TextFontStyle.headline14w400c3D4040sfPro,
@@ -209,7 +217,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   btnName: "Continue",
                   borderRadius: 100.r,
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
               ],
             ),
           ),

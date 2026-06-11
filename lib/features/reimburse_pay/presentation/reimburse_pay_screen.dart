@@ -76,7 +76,8 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Expanded(
               child: Text(
@@ -100,8 +101,10 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                 children: [
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 10.h,
-                      vertical: 10.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      horizontal: 8.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      vertical: 8.h,
                     ),
                     decoration: BoxDecoration(
                       color: AppColor.c2C3E50,
@@ -145,12 +148,15 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                       ],
                     ),
                   ),
-                  UIHelper.verticalSpace(36.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSemiLarge,
                   if (response.data?.expense?.isReimbursement == true)
                     Container(
                       padding: EdgeInsets.symmetric(
-                        vertical: 12.h,
-                        horizontal: 10.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        vertical: 16.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        horizontal: 8.h,
                       ),
                       decoration: BoxDecoration(
                         color: AppColor.cFFFFFF,
@@ -160,7 +166,8 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                       child: Row(
                         spacing: 12.w,
                         children: [
-                          SvgPicture.asset(Assets.icons.okIcon, width: 28.w),
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          SvgPicture.asset(Assets.icons.okIcon, width: 24.w),
                           Text(
                             "Mark as already paid",
                             style: TextFontStyle.headline16w400c52595FsfPro
@@ -169,7 +176,8 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                         ],
                       ),
                     ),
-                  UIHelper.verticalSpace(36.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSemiLarge,
                   GestureDetector(
                     onTap: () async {
                       await paymentRx
@@ -189,8 +197,10 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        vertical: 12.h,
-                        horizontal: 10.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        vertical: 16.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        horizontal: 8.h,
                       ),
                       decoration: BoxDecoration(
                         color: AppColor.cFFFFFF,
@@ -201,7 +211,8 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                         spacing: 12.w,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SvgPicture.asset(Assets.icons.applePay, width: 28.w),
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          SvgPicture.asset(Assets.icons.applePay, width: 24.w),
                           Expanded(
                             child: Text(
                               "Pay",
@@ -211,7 +222,8 @@ class _ReimbursePayScreenState extends State<ReimbursePayScreen> {
                           ),
                           SvgPicture.asset(
                             Assets.icons.arrowRightIcons,
-                            width: 20.w,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            width: 16.w,
                           ),
                         ],
                       ),

@@ -120,19 +120,21 @@ class _CustomEditBookingCardWidgetState
                       ],
                     ),
 
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                     Text(
                       "Booking Name *",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
                     ),
-                    UIHelper.verticalSpace(8.h),
+                    UIHelper.verticalSpaceSmall,
                     CustomFormField(
                       hintText: "Aegean Airlines Flight A3 402",
                       controller: _bookingNameController,
                     ),
-                    UIHelper.verticalSpace(28.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMediumLarge,
                     Text(
                       "Date *",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -140,7 +142,7 @@ class _CustomEditBookingCardWidgetState
                       ),
                     ),
 
-                    UIHelper.verticalSpace(8.h),
+                    UIHelper.verticalSpaceSmall,
                     CustomFormField(
                       isRead: true,
                       controller: _dateController,
@@ -175,7 +177,8 @@ class _CustomEditBookingCardWidgetState
                       ),
                     ),
 
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                     Row(
                       spacing: 16.w,
                       children: [
@@ -189,7 +192,7 @@ class _CustomEditBookingCardWidgetState
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
 
-                              UIHelper.verticalSpace(8.h),
+                              UIHelper.verticalSpaceSmall,
                               GestureDetector(
                                 onTap: () {
                                   showAppleStyleTimePicker(
@@ -232,7 +235,7 @@ class _CustomEditBookingCardWidgetState
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
 
-                              UIHelper.verticalSpace(8.h),
+                              UIHelper.verticalSpaceSmall,
                               GestureDetector(
                                 onTap: () {
                                   showAppleStyleTimePicker(
@@ -267,7 +270,8 @@ class _CustomEditBookingCardWidgetState
                         ),
                       ],
                     ),
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
 
                     Text(
                       "Destination",
@@ -275,31 +279,33 @@ class _CustomEditBookingCardWidgetState
                         color: AppColor.c1A1A1A,
                       ),
                     ),
-                    UIHelper.verticalSpace(8.h),
+                    UIHelper.verticalSpaceSmall,
                     CustomFormField(
                       controller: _locationController,
                       hintText: "Athens International Airport (ATH)",
                     ),
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                     Text(
                       "Confirmation Number",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
                     ),
-                    UIHelper.verticalSpace(8.h),
+                    UIHelper.verticalSpaceSmall,
                     CustomFormField(
                       controller: _numberController,
                       hintText: "ABC123",
                     ),
-                    UIHelper.verticalSpace(20.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                     Text(
                       "Travel Notes",
                       style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                         color: AppColor.c1A1A1A,
                       ),
                     ),
-                    UIHelper.verticalSpace(8.h),
+                    UIHelper.verticalSpaceSmall,
                     CustomFormField(
                       hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
                           .copyWith(
@@ -311,7 +317,8 @@ class _CustomEditBookingCardWidgetState
                       maxline: 3,
                     ),
 
-                    UIHelper.verticalSpace(10.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceSmall,
                     CustomAddButtonWIdget(
                       buttonName: "Save Changes",
                       onTap: () {

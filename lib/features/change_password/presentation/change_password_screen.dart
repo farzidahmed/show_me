@@ -45,9 +45,11 @@ class _ChangePasswordState extends State<ChangePassword> {
           children: [
             GestureDetector(
               onTap: () => NavigationService.goBack,
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text(
               "Change Password",
               style: TextFontStyle.headline20w600c1A1A1AsfPro,
@@ -56,12 +58,14 @@ class _ChangePasswordState extends State<ChangePassword> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
-              UIHelper.verticalSpace(36.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceSemiLarge,
               Consumer<ChangePassProvider>(
                 builder: (context, provider, child) {
                   return CustomFormField(
@@ -74,7 +78,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                     textInputAction: TextInputAction.next,
                     prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
                     suffixIcon: Padding(
-                      padding: EdgeInsets.all(10.sp),
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.all(8.sp),
                       child: GestureDetector(
                         onTap: () => provider.toggleOldPassword(),
                         child: SvgPicture.asset(
@@ -96,7 +101,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                   );
                 },
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
               Consumer<ChangePassProvider>(
                 builder: (context, provider, child) {
                   return CustomFormField(
@@ -109,7 +114,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                     textInputAction: TextInputAction.next,
                     prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
                     suffixIcon: Padding(
-                      padding: EdgeInsets.all(10.sp),
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.all(8.sp),
                       child: GestureDetector(
                         onTap: () => provider.toggleCurrentPassword(),
                         child: SvgPicture.asset(
@@ -131,7 +137,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                   );
                 },
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
               Consumer<ChangePassProvider>(
                 builder: (context, provider, child) {
                   return CustomFormField(
@@ -144,7 +150,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                     textInputAction: TextInputAction.done,
                     prefixIcon: SvgPicture.asset(Assets.icons.lockIcons),
                     suffixIcon: Padding(
-                      padding: EdgeInsets.all(10.sp),
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.all(8.sp),
                       child: GestureDetector(
                         onTap: () => provider.toggleChangePassword(),
                         child: SvgPicture.asset(
@@ -166,7 +173,8 @@ class _ChangePasswordState extends State<ChangePassword> {
                   );
                 },
               ),
-              UIHelper.verticalSpace(36.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceSemiLarge,
               CustomButton(
                 onTap: () {
                   if (_formKey.currentState!.validate()) {

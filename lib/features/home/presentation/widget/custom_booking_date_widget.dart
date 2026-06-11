@@ -26,9 +26,12 @@ class CustomBookingDateWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.only(right: 12.w),
-        width: 50.w,
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        margin: EdgeInsets.only(right: 16.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        width: 48.w,
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
         decoration: BoxDecoration(
           color: bgColor ?? AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),

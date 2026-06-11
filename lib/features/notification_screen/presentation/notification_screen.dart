@@ -46,7 +46,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   itemCount: 5,
                   itemBuilder:
                       (context, index) => Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        padding: EdgeInsets.only(bottom: 16.h),
                         child: Shimmer.fromColors(
                           baseColor: Colors.grey.shade300,
                           highlightColor: Colors.grey.shade100,
@@ -74,7 +75,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Container(
-                                        height: 14.h,
+                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                        height: 16.h,
                                         width: 120.w,
                                         decoration: BoxDecoration(
                                           color: Colors.white,
@@ -84,7 +86,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         ),
                                       ),
                                       Container(
-                                        height: 12.h,
+                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                        height: 16.h,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
                                           color: Colors.white,
@@ -98,8 +101,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                         children: [
                                           Container(
                                             padding: EdgeInsets.symmetric(
-                                              horizontal: 10.w,
-                                              vertical: 5.h,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              horizontal: 8.w,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              vertical: 8.h,
                                             ),
                                             decoration: BoxDecoration(
                                               border: Border.all(
@@ -109,8 +114,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                   BorderRadius.circular(20.r),
                                             ),
                                             child: Container(
-                                              width: 30.w,
-                                              height: 12.h,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              width: 32.w,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              height: 16.h,
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                                 borderRadius:
@@ -120,8 +127,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                           ),
                                           Container(
                                             padding: EdgeInsets.symmetric(
-                                              horizontal: 10.w,
-                                              vertical: 5.h,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              horizontal: 8.w,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              vertical: 8.h,
                                             ),
                                             decoration: BoxDecoration(
                                               border: Border.all(
@@ -132,7 +141,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                             ),
                                             child: Container(
                                               width: 40.w,
-                                              height: 12.h,
+                                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                              height: 16.h,
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                                 borderRadius:
@@ -181,7 +191,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         final notificationData =
                             notificationResponse.data?[index];
                         return Padding(
-                          padding: EdgeInsets.only(bottom: 12.h),
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.only(bottom: 16.h),
                           child: Container(
                             padding: EdgeInsets.all(12.w),
                             decoration: BoxDecoration(
@@ -242,8 +253,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               },
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(
-                                                  horizontal: 10.w,
-                                                  vertical: 5.h,
+                                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                                  horizontal: 8.w,
+                                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                                  vertical: 8.h,
                                                 ),
                                                 decoration: BoxDecoration(
                                                   border: Border.all(
@@ -282,8 +295,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               },
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(
-                                                  horizontal: 10.w,
-                                                  vertical: 5.h,
+                                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                                  horizontal: 8.w,
+                                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                                  vertical: 8.h,
                                                 ),
                                                 decoration: BoxDecoration(
                                                   border: Border.all(

@@ -23,7 +23,8 @@ final class ToastUtil {
       message,
       backgroundColor: Colors.red,
       borderRadius: 26.r,
-      margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 8.h, bottom: 12.h),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      margin: EdgeInsets.only(left: 16.w, right: 16.w, top: 8.h, bottom: 16.h),
       snackPosition: SnackPosition.TOP,
     );
   }
@@ -42,7 +43,8 @@ final class ToastUtil {
       message,
       backgroundColor: AppColor.cFFFFFF,
       borderRadius: 26.r,
-      margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 8.h, bottom: 10.h),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      margin: EdgeInsets.only(left: 16.w, right: 16.w, top: 8.h, bottom: 8.h),
       snackPosition: SnackPosition.TOP,
     );
   }

@@ -12,7 +12,8 @@ class CustomTripMemeberWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 12.w),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
       decoration: BoxDecoration(
         color: AppColor.cFFFFFF,
         borderRadius: BorderRadius.circular(14.h),
@@ -24,8 +25,9 @@ class CustomTripMemeberWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Trip Members", style: TextFontStyle.headline18w500c1A1A1AsfPro),
-          UIHelper.verticalSpace(12.h),
+          Text("Trip Members", style: TextFontStyle.headline14w500c1A1A1AsfPro),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          UIHelper.verticalSpaceMedium,
           StreamBuilder(
             stream: getMemberListRx.getBookingStream,
             builder: (context, snapshot) {
@@ -95,7 +97,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
                             child: Icon(Icons.person, size: 20.sp),
                           ),
 
-                        UIHelper.horizontalSpace(8.w),
+                        UIHelper.horizontalSpaceSmall,
 
                         // Dynamic names
                         Expanded(

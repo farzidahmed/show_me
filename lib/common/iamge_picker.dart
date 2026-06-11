@@ -54,7 +54,8 @@ void showPickImageBottomSheet(
                   ],
                 ),
               ),
-              UIHelper.verticalSpace(12.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               InkWell(
                 splashColor: Colors.transparent,
@@ -136,8 +137,10 @@ imagePickerDialog(BuildContext context, ValueNotifier<File?> imageNotifier) {
     context: context,
     builder:
         (_) => Container(
-          height: 90.h,
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          height: 88.h,
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             children: [
               InkWell(
@@ -156,7 +159,7 @@ imagePickerDialog(BuildContext context, ValueNotifier<File?> imageNotifier) {
                   ],
                 ),
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
               InkWell(
                 onTap: () {
                   NavigationService.goBack;
