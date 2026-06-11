@@ -51,7 +51,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
               ReimburseCard(
                 imageUrl:
                     response.data?.yourDebt?.fromUserAvatar ??
@@ -79,18 +79,20 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                           );
                         },
               ),
-              UIHelper.verticalSpace(58.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpace(56.h),
               Text(
                 "Other Reimbursements ",
                 style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
               if (response.data?.otherReimbursements == null ||
                   response.data!.otherReimbursements!.isEmpty)
                 Padding(
-                  padding: EdgeInsets.only(top: 100.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.only(top: 96.h),
                   child: Center(
                     child: Text(
                       "No reimbursements yet",
@@ -109,8 +111,10 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                     return Container(
                       margin: EdgeInsets.only(bottom: 16.w),
                       padding: EdgeInsets.symmetric(
-                        vertical: 12.h,
-                        horizontal: 12.w,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        vertical: 16.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        horizontal: 16.w,
                       ),
                       decoration: BoxDecoration(
                         color: AppColor.cFFFFFF,
@@ -140,17 +144,22 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                             clipBehavior: Clip.none,
                             children: [
                               CustomNetworkImage(
-                                height: 36.h,
-                                width: 36.h,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                height: 32.h,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                width: 32.h,
                                 borderRadius: 100.r,
                                 urls: othersUser?.fromUserAvatar ?? "",
                                 // "https://www.georgetown.edu/wp-content/uploads/2022/02/Jkramerheadshot-scaled-e1645036825432-1050x1050-c-default.jpg",
                               ),
                               Positioned(
-                                left: 20.w,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                left: 16.w,
                                 child: CustomNetworkImage(
-                                  height: 36.h,
-                                  width: 36.h,
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  height: 32.h,
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  width: 32.h,
                                   borderRadius: 100.r,
                                   urls: othersUser?.toUserAvatar ?? "",
                                   //  "https://t3.ftcdn.net/jpg/02/43/12/34/360_F_243123463_zTooub557xEWABDLk0jJklDyLSGl2jrr.jpg",
@@ -176,7 +185,8 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                                     ),
                                     // SvgPicture.asset(
                                     //   Assets.icons.editIcon4,
-                                    //   width: 20.w,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    //   width: 16.w,
                                     // ),
                                   ],
                                 ),

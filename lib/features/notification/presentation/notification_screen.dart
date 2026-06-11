@@ -33,7 +33,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Text(
               "Notifications",
@@ -43,11 +44,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Column(
           children: [
             Divider(thickness: 1, color: AppColor.c87ADB7),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -67,9 +70,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Divider(thickness: 1, color: AppColor.cE6E6E6),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -89,9 +94,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Divider(thickness: 1, color: AppColor.cE6E6E6),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -111,10 +118,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Divider(thickness: 1, color: AppColor.cE6E6E6),
-            UIHelper.verticalSpace(14.h),
-            UIHelper.verticalSpace(14.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

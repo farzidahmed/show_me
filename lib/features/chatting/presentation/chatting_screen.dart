@@ -72,9 +72,11 @@ class _ChattingScreenState extends State<ChattingScreen> {
           children: [
             GestureDetector(
               onTap: () => NavigationService.goBack,
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text(
               "Chat on Messenger",
               style: TextFontStyle.headline20w600c1A1A1AsfPro,
@@ -159,7 +161,8 @@ class _ChattingScreenState extends State<ChattingScreen> {
                             children: [
                               Container(
                                 margin: EdgeInsets.only(bottom: 8.h),
-                                padding: EdgeInsets.all(12.sp),
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                padding: EdgeInsets.all(16.sp),
                                 constraints: BoxConstraints(
                                   maxWidth:
                                       MediaQuery.of(context).size.width * 0.7,
@@ -196,7 +199,8 @@ class _ChattingScreenState extends State<ChattingScreen> {
                                               ),
                                 ),
                               ),
-                              UIHelper.verticalSpace(10.h),
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              UIHelper.verticalSpaceSmall,
                             ],
                           ),
                         ],
@@ -209,7 +213,8 @@ class _ChattingScreenState extends State<ChattingScreen> {
 
             /// Input field (moves above keyboard automatically)
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               child: CustomFormField(
                 controller: messageController,
                 hintText: 'Ask a question...',

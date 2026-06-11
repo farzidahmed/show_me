@@ -57,13 +57,10 @@ class _TagFilterRowState extends State<TagFilterRow> {
               //   Inactive → white background + ghost outline border (#E2E5F0)
               // The Opacity wrapper has been removed entirely. Colour states now
               // match the spec correctly for all three tabs.
-              backgroundColor:
-                  isActive ? AppColor.c2C3E50 : AppColor.cFFFFFF,
-              textColor:
-                  isActive ? AppColor.cFFFFFF : AppColor.c2C3E50,
+              backgroundColor: isActive ? AppColor.c2C3E50 : AppColor.cFFFFFF,
+              textColor: isActive ? AppColor.cFFFFFF : AppColor.c2C3E50,
               // Active border matches the fill colour; inactive uses ghost outline
-              borderColor:
-                  isActive ? AppColor.c2C3E50 : AppColor.cE2E5F0,
+              borderColor: isActive ? AppColor.c2C3E50 : AppColor.cE2E5F0,
               onTap: () => _onTagTap(index),
             );
           }),

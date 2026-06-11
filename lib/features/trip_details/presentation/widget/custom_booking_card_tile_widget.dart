@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 
 class CustomBookingCardTileWidget extends StatelessWidget {
   final String title;
@@ -30,8 +31,10 @@ class CustomBookingCardTileWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.only(bottom: 14.h),
-        padding: EdgeInsets.all(12.sp),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        margin: EdgeInsets.only(bottom: 16.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.all(16.sp),
         decoration: BoxDecoration(
           border: Border.all(color: borderColor),
           borderRadius: BorderRadius.circular(14.r),
@@ -44,9 +47,11 @@ class CustomBookingCardTileWidget extends StatelessWidget {
                 color: iconBgColor,
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: SvgPicture.network(iconPath, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.network(iconPath, width: 16.w),
             ),
-            SizedBox(width: 10.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceSmall,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -56,7 +61,7 @@ class CustomBookingCardTileWidget extends StatelessWidget {
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                SizedBox(height: 8.h),
+                UIHelper.verticalSpaceSmall,
                 Row(
                   children: [
                     SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),

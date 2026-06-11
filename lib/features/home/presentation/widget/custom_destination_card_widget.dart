@@ -33,7 +33,8 @@ class CustomDestinationCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 335.w,
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        width: 336.w,
         decoration: BoxDecoration(
           color: AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),
@@ -55,16 +56,21 @@ class CustomDestinationCard extends StatelessWidget {
               ),
               child: CustomNetworkImage(
                 width: double.infinity,
-                height: 180.h,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                height: 176.h,
                 urls: imageUrl,
               ),
             ),
             Padding(
               padding: EdgeInsets.only(
-                top: 12.h,
-                right: 12.w,
-                left: 12.w,
-                bottom: 20.h,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                top: 16.h,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                right: 16.w,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                left: 16.w,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                bottom: 16.h,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,12 +109,14 @@ class CustomDestinationCard extends StatelessWidget {
                       color: AppColor.c6C757D,
                     ),
                   ),
-                  UIHelper.verticalSpace(10.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSmall,
                   Text(
                     dateRange,
                     style: TextFontStyle.headline14w400c6C757DsfPro,
                   ),
-                  UIHelper.verticalSpace(10.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSmall,
                   _buildMembersRow(data?.members ?? []),
                 ],
               ),

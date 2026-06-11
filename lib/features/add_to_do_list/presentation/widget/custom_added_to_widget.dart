@@ -84,22 +84,6 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Add To-Do",
-                    style: TextFontStyle.headline20w600c2C3E50fPro,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      NavigationService.goBack;
-                    },
-                    child: Icon(Icons.close),
-                  ),
-                ],
-              ),
-              UIHelper.verticalSpace(28.h),
 
               Text(
                 "Title *",
@@ -107,7 +91,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
 
               // ✅ Title validation
               CustomFormField(
@@ -121,7 +105,8 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   return null;
                 },
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               Text(
                 "Due Date",
@@ -129,7 +114,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
 
               GestureDetector(
                 onTap: () {
@@ -149,17 +134,16 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                 },
                 child: AbsorbPointer(
                   child: CustomFormField(
-                    hintTextStyle: TextFontStyle
-                        .headline16w300cA0A4B8sfPro
+                    hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
                         .copyWith(fontSize: 12.sp),
-                    style: TextFontStyle.headline14w400c52595FsfPro
-                        .copyWith(
-                          fontSize: 12.sp,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                    style: TextFontStyle.headline14w400c52595FsfPro.copyWith(
+                      fontSize: 12.sp,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     contentPadding: EdgeInsets.symmetric(
                       horizontal: 4.w,
-                      vertical: 14.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      vertical: 16.h,
                     ),
                     fillColor: AppColor.cFFFFFF,
                     isRead: true,
@@ -170,7 +154,8 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   ),
                 ),
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               Text(
                 "Assign To *",
@@ -178,7 +163,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
 
               // ✅ Assign To Dropdown + error message
               StreamBuilder(
@@ -242,7 +227,8 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   }
                 },
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               Text(
                 "Notes",
@@ -250,14 +236,15 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                   color: AppColor.c1A1A1A,
                 ),
               ),
-              UIHelper.verticalSpace(8.h),
+              UIHelper.verticalSpaceSmall,
               CustomFormField(
                 fillColor: AppColor.cFFFFFF,
                 controller: _descriptionController,
                 hintText: "Add Notes",
                 maxline: 3,
               ),
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               CustomAddButtonWIdget(
                 buttonName: 'Create To-Do',

@@ -38,21 +38,22 @@ class CustomAddDocumentsContainerWidget extends StatelessWidget {
               children: [
                 Container(
                   width: double.infinity,
-                  padding: EdgeInsets.all(15.sp),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.all(16.sp),
                   decoration: BoxDecoration(
                     color: AppColor.cEEF1F5,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(Icons.add, size: 18.h),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 Text(
                   "Add Document",
                   style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
                 Text(
                   "Upload passports, visas, insurance, or other travel documents",
                   style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(

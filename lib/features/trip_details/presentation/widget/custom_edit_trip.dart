@@ -116,14 +116,15 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       ),
                     ],
                   ),
-                  UIHelper.verticalSpace(28.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Trip Image",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
 
                   ValueListenableBuilder(
                     valueListenable: imagePath,
@@ -136,7 +137,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             child: SizedBox(
                               width: MediaQuery.of(context).size.width,
                               child: CustomNetworkImage(
-                                height: 180.h,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                height: 176.h,
                                 borderRadius: 12.r,
                                 urls: response.data?.image ?? "",
                               ),
@@ -150,13 +152,15 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                             child: Image.file(
                               File(value.path),
                               width: double.infinity,
-                              height: 180.h,
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              height: 176.h,
                               fit: BoxFit.cover,
                             ),
                           );
                     },
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Trip Name *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -164,12 +168,13 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
 
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     hintText: "Summer in Paris",
                     controller: _tripNameController,
                   ),
-                  UIHelper.verticalSpace(28.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Destination",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -177,12 +182,13 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
 
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     hintText: "Paris, France",
                     controller: _destinationController,
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Row(
                     spacing: 16.w,
                     children: [
@@ -196,7 +202,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
-                            UIHelper.verticalSpace(8.h),
+                            UIHelper.verticalSpaceSmall,
                             GestureDetector(
                               onTap: () {
                                 showAppleStyleDatePicker(
@@ -230,7 +236,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   isRead: true,
                                   contentPadding: EdgeInsets.symmetric(
                                     horizontal: 4.w,
-                                    vertical: 14.h,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    vertical: 16.h,
                                   ),
                                   textInputAction: TextInputAction.next,
                                   controller: _startDateController,
@@ -260,7 +267,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
-                            UIHelper.verticalSpace(8.h),
+                            UIHelper.verticalSpaceSmall,
                             GestureDetector(
                               onTap: () {
                                 showAppleStyleDatePicker(
@@ -294,7 +301,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   isRead: true,
                                   contentPadding: EdgeInsets.symmetric(
                                     horizontal: 4.w,
-                                    vertical: 14.h,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    vertical: 16.h,
                                   ),
                                   textInputAction: TextInputAction.next,
                                   controller: _endDateController,
@@ -316,20 +324,23 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       ),
                     ],
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Description",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   CustomFormField(
                     controller: _descriptionController,
                     hintText: "Add notes about your trip...",
                     maxline: 3,
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Invite Members",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -337,7 +348,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
 
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) {
@@ -373,7 +384,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       child: Container(
                         margin: EdgeInsets.all(4.sp),
                         padding: EdgeInsets.symmetric(
-                          vertical: 12.h,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          vertical: 16.h,
                           horizontal: 16.w,
                         ),
                         decoration: BoxDecoration(
@@ -388,7 +400,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       ),
                     ),
                   ),
-                  UIHelper.verticalSpace(10.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSmall,
 
                   StreamBuilder(
                     stream: getMemberListRx.getBookingStream,
@@ -403,8 +416,10 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           ) {
                             final data = response.data?[index];
                             return Container(
-                              margin: EdgeInsets.only(top: 12.h),
-                              padding: EdgeInsets.symmetric(horizontal: 12.w),
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              margin: EdgeInsets.only(top: 16.h),
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(12.r),
                                 color: AppColor.cFFFFFF,
@@ -475,7 +490,8 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       }
                     },
                   ),
-                  UIHelper.verticalSpace(10.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceSmall,
                   CustomProfileTileWidget(
                     titile: "Delete Trip",
                     img: Assets.icons.deleteIcons,
@@ -512,11 +528,13 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       );
                     },
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   // Row(
                   //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   //   children: [
-                  //     SizedBox(width: 50.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  //     SizedBox(width: 48.h),
                   //     Expanded(
                   //       child: GestureDetector(
                   //         onTap: () {

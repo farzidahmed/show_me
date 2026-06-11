@@ -123,7 +123,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       // ✅ Form widget দিয়ে wrap করা হয়েছে
       child: Form(
         key: _formKey,
@@ -145,7 +146,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(28.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
 
             Text(
               "Title *",
@@ -153,7 +155,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
 
             // ✅ Title validation
             CustomFormField(
@@ -167,7 +169,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 return null;
               },
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -186,7 +189,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
             Row(
               spacing: 12.w,
               children: [
@@ -225,7 +228,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                           children: [
                             // ✅ Currency Dropdown
                             CustomDropdown(
-                              height: 46.h,
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              height: 48.h,
                               selectedValue: currency,
                               hintText: 'Select',
                               items: currencyCodes,
@@ -263,7 +267,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             Text(
               "Date *",
@@ -271,16 +276,55 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
 
             // ✅ Date validation
             GestureDetector(
-              onTap: () {
+              onTap: () async {
+                DateTime minDate = DateTime(2020);
+                DateTime maxDate = DateTime(2030);
+                DateTime initialDate = DateTime.now();
+
+                try {
+                  if (!getTripDetailsRx.dataFetcher.hasValue || getTripDetailsRx.dataFetcher.value.data?.id != widget.id) {
+                    await getTripDetailsRx.getTripDetails(id: widget.id);
+                  }
+                  
+                  final tripData = getTripDetailsRx.dataFetcher.value.data;
+                  if (tripData != null) {
+                    if (tripData.startDate != null) {
+                      minDate = tripData.startDate!;
+                    }
+                    if (tripData.endDate != null) {
+                      maxDate = tripData.endDate!;
+                    }
+
+                    // Ensure initialDate is within bounds
+                    if (initialDate.isBefore(minDate)) {
+                      initialDate = minDate;
+                    }
+                    if (initialDate.isAfter(maxDate)) {
+                      initialDate = maxDate;
+                    }
+                  }
+                } catch (e) {
+                  log("Error fetching trip dates: $e");
+                }
+
+                if (_startDateController.text.isNotEmpty) {
+                  try {
+                    DateTime parsed = DateTime.parse(_startDateController.text);
+                    if (!parsed.isBefore(minDate) && !parsed.isAfter(maxDate)) {
+                      initialDate = parsed;
+                    }
+                  } catch (e) {}
+                }
+
                 showAppleStyleDatePicker(
                   context: context,
-                  initialDate: DateTime.now(),
-                  minimumDate: DateTime(2020),
-                  maximumDate: DateTime(2030),
+                  initialDate: initialDate,
+                  minimumDate: minDate,
+                  maximumDate: maxDate,
                   onDatePicked: (date) {
                     final formatted = DateFormat("yyyy-MM-dd").format(date);
                     setState(() {
@@ -300,7 +344,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   ),
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 4.w,
-                    vertical: 14.h,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    vertical: 16.h,
                   ),
                   fillColor: AppColor.cFFFFFF,
                   isRead: true,
@@ -317,7 +362,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 ),
               ),
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             Text(
               "Paid By *",
@@ -325,14 +371,15 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
 
             // ✅ Paid By Dropdown + error
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomDropdown(
-                  height: 46.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  height: 48.h,
                   selectedValue: selectedPersonId,
                   hintText: 'Select',
                   items:
@@ -365,7 +412,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                   ),
               ],
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -397,7 +445,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(10.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceSmall,
 
             StreamBuilder(
               stream: getMemberListRx.getBookingStream,
@@ -466,7 +515,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 }
               },
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             Text(
               "Description",
@@ -474,7 +524,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
             CustomFormField(
               controller: descriptionController,
               maxline: 3,
@@ -482,7 +532,8 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
               hintText: "Note here",
               fillColor: AppColor.cFFFFFF,
             ),
-            UIHelper.verticalSpace(28.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMediumLarge,
 
             CustomAddButtonWIdget(
               buttonName: 'Create Expense',

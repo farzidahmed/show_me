@@ -6,20 +6,20 @@ import 'navigation_service.dart';
 /// Contains useful consts to reduce boilerplate and duplicate code
 final class UIHelper {
   UIHelper._();
-  // Vertical spacing constants. Adjust to your liking.
-  static final double _verticalSpaceSmall = 10.0.w;
-  static final double _verticalSpaceMedium = 20.0.w;
+  // Vertical spacing constants (8pt grid)
+  static final double _verticalSpaceSmall = 8.0.h;
+  static final double _verticalSpaceMedium = 16.0.h;
   // ignore: unused_field
-  static final double _verticalSpaceMediumLarge = 25.0.w;
-  static final double _verticalSpaceSemiLarge = 40.0.w;
-  static final double _verticalSpaceLarge = 60.0.w;
-  static final double _verticalSpaceExtraLarge = 100.0.w;
+  static final double _verticalSpaceMediumLarge = 24.0.h;
+  static final double _verticalSpaceSemiLarge = 32.0.h;
+  static final double _verticalSpaceLarge = 48.0.h;
+  static final double _verticalSpaceExtraLarge = 64.0.h;
 
-  // Vertical spacing constants. Adjust to your liking.
-  static final double _horizontalSpaceSmall = 10.0.h;
-  static final double _horizontalSpaceMedium = 20.0.h;
-  static final double _horizontalSpaceSemiLarge = 40.0.h;
-  static final double _horizontalSpaceLarge = 60.0.h;
+  // Horizontal spacing constants (8pt grid)
+  static final double _horizontalSpaceSmall = 8.0.w;
+  static final double _horizontalSpaceMedium = 16.0.w;
+  static final double _horizontalSpaceSemiLarge = 32.0.w;
+  static final double _horizontalSpaceLarge = 48.0.w;
 
   static Widget verticalSpaceSmall = SizedBox(height: _verticalSpaceSmall);
   static Widget verticalSpaceMedium = SizedBox(height: _verticalSpaceMedium);

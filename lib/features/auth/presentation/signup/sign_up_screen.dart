@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/custom_white_button_widget.dart';
 import 'package:claradonaldson_app/common/requir_text_widget.dart';
+import 'package:claradonaldson_app/constants/app_spacing.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -58,22 +59,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: SafeArea(
           child: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            // Replaced 20.w with AppSpacing.lg.w (24.w) to adhere to 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lgW.w),
             child: Form(
               key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  UIHelper.verticalSpace(24.h),
+                  UIHelper.verticalSpace(AppSpacing.lgH.h),
                   Center(
                     child: Text(
                       "Sign Up",
                       style: TextFontStyle.headline32w600CFFFFFFsfPro,
                     ),
                   ),
-                  UIHelper.verticalSpace(100.h),
+                  UIHelper.verticalSpace(
+                    100.h,
+                  ), // Keeping custom massive space as is
                   RequirTextWidget(text: "Full Name"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpace(AppSpacing.smSp.h),
                   // Full Name
                   CustomFormField(
                     controller: _nameController,
@@ -87,9 +91,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return null;
                     },
                   ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpace(AppSpacing.mdH.h),
                   RequirTextWidget(text: "Email Address"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpace(AppSpacing.smSp.h),
                   CustomFormField(
                     controller: _emailController,
                     fillColor: AppColor.cFFFFFF,
@@ -106,9 +110,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return null;
                     },
                   ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpace(AppSpacing.mdH.h),
                   RequirTextWidget(text: "Phone Number"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpace(AppSpacing.smH.h),
                   // Phone Number
                   CustomFormField(
                     inputType: TextInputType.number,
@@ -128,9 +132,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
 
                   // Email
-                  UIHelper.verticalSpace(20.h),
+                  UIHelper.verticalSpace(
+                    AppSpacing.lgH.h,
+                  ), // Rounded 20 to 24 (lg)
                   RequirTextWidget(text: "Password"),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpace(AppSpacing.smH.h),
                   // Password
                   Consumer<SignUpProvider>(
                     builder: (context, provider, child) {
@@ -146,7 +152,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             provider.toggleNewPassword();
                           },
                           child: Padding(
-                            padding: EdgeInsets.all(12.sp),
+                            padding: EdgeInsets.all(
+                              AppSpacing.mdSp.sp,
+                            ), // Rounded 12 to 16 (md)
                             child: SvgPicture.asset(
                               provider.newPass
                                   ? Assets.icons.eyeClose
@@ -167,7 +175,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
 
                   // The rest of your UI (Checkbox, Buttons, RichText)
-                  UIHelper.verticalSpace(20.h),
+                  UIHelper.verticalSpace(
+                    AppSpacing.lgH.h,
+                  ), // Rounded 20 to 24 (lg)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -235,7 +245,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ],
                   ),
-                  UIHelper.verticalSpace(40.h),
+                  UIHelper.verticalSpace(AppSpacing.xsH.h),
 
                   CustomButton(
                     onTap: () {
@@ -280,7 +290,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     btnName: isLoading ? "Sign Up...." : "Sign Up",
                     borderRadius: 100.r,
                   ),
-                  UIHelper.verticalSpace(16.h),
+                  UIHelper.verticalSpace(AppSpacing.mdH.h),
                   CustomWhiteButtonWIdget(
                     onTap: () {
                       _authService.signInWithGoogle();

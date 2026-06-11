@@ -118,42 +118,28 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Edit To-Do",
-                        style: TextFontStyle.headline20w600c2C3E50fPro,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          NavigationService.goBack;
-                        },
-                        child: Icon(Icons.close),
-                      ),
-                    ],
-                  ),
-                  UIHelper.verticalSpace(28.h),
+
                   Text(
                     "Title *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     hintText: "Book travel insurance",
                     controller: titileController,
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Due Date",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   GestureDetector(
                     onTap: () {
                       showAppleStyleDatePicker(
@@ -184,7 +170,8 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                             ),
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 4.w,
-                          vertical: 14.h,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          vertical: 16.h,
                         ),
                         fillColor: AppColor.cFFFFFF,
                         isRead: true,
@@ -201,14 +188,15 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                       ),
                     ),
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Assign To *",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   StreamBuilder(
                     stream: getFatchPersonRx.getFatchPersonStream,
                     builder: (context, snapShot) {
@@ -246,21 +234,23 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                     },
                   ),
 
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Notes",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _descriptionController,
                     hintText: "Add Notes",
                     maxline: 3,
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                   CustomAddButtonWIdget(
                     buttonName: "Save Changes",
                     onTap: () {

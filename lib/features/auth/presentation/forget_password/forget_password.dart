@@ -35,14 +35,15 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               // mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
 
                 Center(
                   child: Text(
@@ -67,7 +68,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     return null;
                   },
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 Text(
                   "We’ll send you a code to confirm your email",
                   style: TextFontStyle.headline14w400c3D4040sfPro,
@@ -95,7 +96,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   btnName: "Next",
                   borderRadius: 100.r,
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
               ],
             ),
           ),

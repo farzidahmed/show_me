@@ -76,7 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -89,7 +90,8 @@ class _HomeScreenState extends State<HomeScreen> {
               //     style: TextFontStyle.headline28w600c2C3E50sfPro,
               //   ),
               // ),
-              // UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              // UIHelper.verticalSpaceMedium,
               StreamBuilder(
                 stream: getProfileRx.getProfileStream,
                 builder: (context, snapShot) {
@@ -106,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
 
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
 
               // ---------- SEARCH ----------
               CustomFormField(
@@ -120,7 +122,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 onChanged: _onSearchChanged,
               ),
 
-              UIHelper.verticalSpace(20.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               // ---------- STREAM BUILDER ----------
               _isSearching
@@ -143,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     size: 64.sp,
                                     color: AppColor.c6C757D.withOpacity(0.5),
                                   ),
-                                  UIHelper.verticalSpace(16.h),
+                                  UIHelper.verticalSpaceMedium,
                                   Text(
                                     "No trip found",
                                     style: TextFontStyle
@@ -202,7 +205,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   height: 48.h,
                   width: 48.w,
-                  padding: EdgeInsets.all(10.sp),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.all(8.sp),
                   decoration: BoxDecoration(
                     color: AppColor.c3C4D5E,
                     shape: BoxShape.circle,
@@ -264,10 +268,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Current Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
 
               buildCurrentTrip(currentTrips),
-              UIHelper.verticalSpace(24.h),
+              UIHelper.verticalSpaceMediumLarge,
             ],
             // ------------------- UPCOMING -------------------
             if (upcomingTrips.isNotEmpty) ...[
@@ -275,10 +279,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Upcoming Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              UIHelper.verticalSpace(12.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
               buildUpcomingMethod(upcomingTrips),
-              UIHelper.verticalSpace(32.h),
+              UIHelper.verticalSpaceSemiLarge,
             ],
 
             // ------------------- PAST -------------------
@@ -287,7 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Past Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
 
               buildPastTripMethod(pastTrips),
             ],
@@ -324,7 +329,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget buildUpcomingMethod(List<Datum> upcomingTrips) {
     return SizedBox(
-      height: 325.h,
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      height: 328.h,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         physics: BouncingScrollPhysics(),
@@ -333,7 +339,8 @@ class _HomeScreenState extends State<HomeScreen> {
           final trip = upcomingTrips[index];
 
           return Padding(
-            padding: EdgeInsets.only(right: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.only(right: 16.w),
             child: CustomDestinationCard(
               title: trip.tripName ?? "",
               location: trip.destination ?? "",

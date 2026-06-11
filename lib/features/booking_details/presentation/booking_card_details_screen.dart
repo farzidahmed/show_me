@@ -94,7 +94,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
             Expanded(
               child: Text(
@@ -117,7 +118,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
 
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: StreamBuilder(
           stream: getBookingDetailsRx.getTripDetailsStream,
           builder: (context, snapShot) {
@@ -144,14 +146,14 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                         response.data?.confirmationNumber ?? "N/A",
                     bookingType: response.data?.bookingName ?? "N/A",
                   ),
-                  UIHelper.verticalSpace(24.h),
+                  UIHelper.verticalSpaceMediumLarge,
                   // Text(
                   //   "Location",
                   //   style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                   //     color: AppColor.c1A1A1A,
                   //   ),
                   // ),
-                  // UIHelper.verticalSpace(8.h),
+                  // UIHelper.verticalSpaceSmall,
                   // Container(
                   //   height: 200.h,
                   //   decoration: BoxDecoration(
@@ -174,14 +176,14 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   //     ),
                   //   ),
                   // ),
-                  // UIHelper.verticalSpace(24.h),
+                  // UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Attachments",
                     style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
 
                   ListView.builder(
                     itemCount: response.data?.attachments?.length,
@@ -190,7 +192,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     itemBuilder: (context, index) {
                       final docs = response.data?.attachments?[index];
                       return Padding(
-                        padding: EdgeInsets.only(bottom: 12.h),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        padding: EdgeInsets.only(bottom: 16.h),
                         child: PassportCardWidget(
                           country: docs?.location ?? "",
                           number: docs?.number ?? "",
@@ -204,7 +207,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     },
                   ),
 
-                  UIHelper.verticalSpace(8.h),
+                  UIHelper.verticalSpaceSmall,
                   GestureDetector(
                     onTap: () {
                       showAttachnmentDocuments(context: context, id: widget.id);
@@ -234,7 +237,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               ),
 
                               Container(
-                                padding: EdgeInsets.all(12.sp),
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                padding: EdgeInsets.all(16.sp),
                                 decoration: BoxDecoration(
                                   color: AppColor.cEEF1F5,
                                   shape: BoxShape.circle,
@@ -255,7 +259,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   //     launchWebsite(response.data?.actions?.checkIn?.url ?? "");
                   //   },
                   // ),
-                  // UIHelper.verticalSpace(16.h),
+                  // UIHelper.verticalSpaceMedium,
                   // CustomCheckInButton(
                   //   text: 'Visit Website',
                   //   img: Assets.icons.earthIcons,
@@ -265,7 +269,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   //     );
                   //   },
                   // ),
-                  // UIHelper.verticalSpace(16.h),
+                  // UIHelper.verticalSpaceMedium,
                   // CustomCheckInButton(
                   //   text: 'Open in Maps',
                   //   img: Assets.icons.mapsIcons,
@@ -279,7 +283,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   //     //   NavigationService.navigateTo(Routes.mapScreen);
                   //   },
                   // ),
-                  // UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // UIHelper.verticalSpaceMedium,
                 ],
               );
             } else {
@@ -308,7 +313,8 @@ class CustomCheckInButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 18.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h),
 
         width: double.infinity,
         decoration: BoxDecoration(
@@ -320,7 +326,8 @@ class CustomCheckInButton extends StatelessWidget {
           spacing: 8.w,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(img, width: 18.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            SvgPicture.asset(img, width: 16.w),
             Text(text, style: TextFontStyle.headline16w400c52595FsfPro),
           ],
         ),

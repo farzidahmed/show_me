@@ -36,8 +36,10 @@ class CustomWalletItemWidget extends StatelessWidget {
       highlightColor: Colors.transparent,
       borderRadius: BorderRadius.circular(14.r),
       child: Container(
-        margin: EdgeInsets.only(bottom: 14.h),
-        padding: EdgeInsets.all(12.sp),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        margin: EdgeInsets.only(bottom: 16.h),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.all(16.sp),
         decoration: BoxDecoration(
           border: Border.all(color: AppColor.cE2E5F0),
           borderRadius: BorderRadius.circular(14.r),
@@ -52,9 +54,11 @@ class CustomWalletItemWidget extends StatelessWidget {
                 border: Border.all(color: AppColor.cBAE6FD),
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: SvgPicture.asset(iconPath, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(iconPath, width: 16.w),
             ),
-            SizedBox(width: 10.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceSmall,
 
             Expanded(
               child: Column(
@@ -113,7 +117,7 @@ class CustomWalletItemWidget extends StatelessWidget {
                     ],
                   ),
 
-                  SizedBox(height: 8.h),
+                  UIHelper.verticalSpaceSmall,
 
                   /// Number
                   Row(

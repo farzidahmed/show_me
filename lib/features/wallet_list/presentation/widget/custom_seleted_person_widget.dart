@@ -11,6 +11,9 @@ class CustomSeletedPersonWidget extends StatelessWidget {
   final Color textStyleColor;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
+  final bool? isCloseIcon;
+  final VoidCallback? closeTap;
+  final VoidCallback? editTap;
   const CustomSeletedPersonWidget({
     super.key,
     required this.title,
@@ -20,6 +23,9 @@ class CustomSeletedPersonWidget extends StatelessWidget {
     required this.charecter,
     required this.onTap,
     required this.onLongPress,
+    this.isCloseIcon,
+    this.closeTap,
+    this.editTap,
   });
 
   @override
@@ -32,9 +38,11 @@ class CustomSeletedPersonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(color: borderColor),
           color: bg,
-          borderRadius: BorderRadius.circular(24.r),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         child: Row(
+          mainAxisSize: isCloseIcon == true ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: isCloseIcon == true ? MainAxisAlignment.spaceBetween : MainAxisAlignment.start,
           spacing: 8.w,
           children: [
             Container(
@@ -51,12 +59,45 @@ class CustomSeletedPersonWidget extends StatelessWidget {
               ),
             ),
 
-            Text(
-              title,
-              style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
-                color: textStyleColor,
+            if (isCloseIcon == true)
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                    color: textStyleColor,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              )
+            else
+              Flexible(
+                child: Text(
+                  title,
+                  style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                    color: textStyleColor,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
+            isCloseIcon == true
+                ? Column(
+                  spacing: 6.h,
+                  children: [
+                    GestureDetector(
+                      onTap: closeTap,
+                      child: Icon(
+                        Icons.close,
+                        size: 20.sp,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: editTap,
+                      child: Icon(Icons.edit, size: 20.sp, color: Colors.black),
+                    ),
+                  ],
+                )
+                : SizedBox.shrink(),
           ],
         ),
       ),

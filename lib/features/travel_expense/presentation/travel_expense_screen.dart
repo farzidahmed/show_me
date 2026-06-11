@@ -173,7 +173,8 @@ class CustomEmptyScreenWidget extends StatelessWidget {
             //   textAlign: TextAlign.center,
             // ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 50.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.symmetric(horizontal: 48.w),
               child: Text(
                 textAlign: TextAlign.center,
                 subTitle,

@@ -20,8 +20,10 @@ class SplashScreen extends StatelessWidget {
             Center(
               child: Image.asset(
                 Assets.images.splashImg7.path,
-                width: 242.w,
-                height: 70.h,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                width: 240.w,
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                height: 72.h,
               ),
             ),
             Text(

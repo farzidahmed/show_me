@@ -32,8 +32,10 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 20.w),
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        margin: EdgeInsets.symmetric(horizontal: 16.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
         decoration: BoxDecoration(
           color: AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),
@@ -87,8 +89,10 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
                 onTap: onEdit,
                 child: SvgPicture.asset(
                   editIconPath,
-                  height: 20.h,
-                  width: 20.w,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  height: 16.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  width: 16.w,
                 ),
               ),
           ],

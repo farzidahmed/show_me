@@ -77,6 +77,7 @@ import 'package:claradonaldson_app/features/trip_details/model/member_list_respo
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_add_document/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_add_member/rx.dart';
+import 'package:claradonaldson_app/features/wallet_list/data/rx_edit_member/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_documents/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_delete_remove/rx.dart';
 import 'package:claradonaldson_app/features/wallet_list/data/rx_edit_documents/rx.dart';
@@ -255,6 +256,11 @@ GetSearchMemeberRx getSearchMemeberRx = GetSearchMemeberRx(
   dataFetcher: BehaviorSubject<MemberSearchResponse>(),
 );
 AddPersonRx addPersonRx = AddPersonRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
+);
+
+EditPersonRx editPersonRx = EditPersonRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );

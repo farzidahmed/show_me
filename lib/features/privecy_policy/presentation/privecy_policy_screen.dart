@@ -36,9 +36,11 @@ class _PrivecyPolicyScreenState extends State<PrivecyPolicyScreen> {
               onTap: () {
                 NavigationService.goBack;
               },
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Text(
               "Privacy Policy",
               style: TextFontStyle.headline20w600c1A1A1AsfPro,
@@ -48,7 +50,8 @@ class _PrivecyPolicyScreenState extends State<PrivecyPolicyScreen> {
       ),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: StreamBuilder(
           stream: privecyPolicyRx.getTermsStream,
           builder: (context, snapShot) {
@@ -79,7 +82,8 @@ class _PrivecyPolicyScreenState extends State<PrivecyPolicyScreen> {
 
                     renderMode: RenderMode.column,
                   ),
-                  UIHelper.verticalSpace(20.h),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
                 ],
               );
             } else {

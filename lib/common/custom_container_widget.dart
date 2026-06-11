@@ -9,7 +9,8 @@ class CustomContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12.sp),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      padding: EdgeInsets.all(16.sp),
       decoration: BoxDecoration(
         color: AppColor.cFFFFFF,
         borderRadius: BorderRadius.circular(14.h),

@@ -54,10 +54,12 @@ class _AddToListScreenState extends State<AddToListScreen> {
       ),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           children: [
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -81,7 +83,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   },
                 ),
                 CustomTagWidget(
-                  horizontal: 9.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  horizontal: 8.h,
                   vertivcal: 9.h,
                   borderRadius: 100.r,
                   isImg: true,
@@ -98,7 +101,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 ),
               ],
             ),
-            UIHelper.verticalSpace(12.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             if (_hasAllTodos && seletedIndex == 0)
               GestureDetector(
                 onTap: () {
@@ -111,7 +115,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 ),
               ),
 
-            UIHelper.verticalSpace(12.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             seletedIndex == 0
                 ? _buildAllMethod()
                 : seletedIndex == 1
@@ -130,7 +135,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 child: Container(
                   height: 48.h,
                   width: 48.w,
-                  padding: EdgeInsets.all(10.sp),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.all(8.sp),
                   decoration: BoxDecoration(
                     color: AppColor.c3C4D5E,
                     shape: BoxShape.circle,
@@ -170,7 +176,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
               final complete = response.data?[index];
               //   final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
-                padding: EdgeInsets.only(bottom: 10.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: CustomAddToDoListTileWidget(
                   titile: complete?.title ?? '',
                   date: complete?.dueDate ?? "",
@@ -222,7 +229,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   apiCompleted || _selectedIndexes.contains(mineTodo?.id);
               // final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
-                padding: EdgeInsets.only(bottom: 10.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: CustomAddToDoListTileWidget(
                   titile: mineTodo?.title ?? '',
                   date: mineTodo?.dueDate ?? "",
@@ -285,7 +293,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
               //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
 
               return Padding(
-                padding: EdgeInsets.only(bottom: 10.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                padding: EdgeInsets.only(bottom: 8.h),
                 child: Dismissible(
                   key: ValueKey(response.data?[index]),
                   onDismissed: (direction) {

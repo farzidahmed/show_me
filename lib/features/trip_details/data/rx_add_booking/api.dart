@@ -17,6 +17,7 @@ final class AddBookingApi {
     required String destination,
     required String startTime,
     String? endTime,
+    String? endDate,
     String? confirmationNumber,
     String? travelNotes,
     required int id,
@@ -28,6 +29,7 @@ final class AddBookingApi {
         "destination": destination,
         "start_time": startTime,
         "end_time": (endTime == null || endTime.isEmpty) ? null : endTime,
+        "end_date": (endDate == null || endDate.isEmpty) ? null : endDate,
         "confirmation_number": confirmationNumber,
         "travel_notes": travelNotes,
       };

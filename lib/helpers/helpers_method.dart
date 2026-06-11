@@ -18,9 +18,11 @@ import 'package:claradonaldson_app/features/trip_details/presentation/widget/cus
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_edit_trip.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_documents_widget.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_add_folder_member_widget.dart';
+import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_edit_folder_member_widget.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_edit_documents_widget.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
+import 'package:claradonaldson_app/common/custom_modal_shell_widget.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -236,10 +238,12 @@ void showAddtripDialog({required BuildContext context}) {
     builder:
         (context) => AlertDialog(
           // contentPadding: EdgeInsets.symmetric(
-          //   horizontal: 20.w,
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          //   horizontal: 16.w,
           //   vertical: 24.h,
           // ),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          //  insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
           backgroundColor: AppColor.cF9FAFB,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
@@ -348,29 +352,33 @@ void showCustomDialog({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
-                UIHelper.verticalSpace(12.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 Text(
                   subTitile,
                   style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
                     color: AppColor.c6C757D,
                   ),
                 ),
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
                 CustomButton(
                   onTap: yesTap,
                   btnName: confirmButtonName,
                   borderRadius: 100.r,
                 ),
-                UIHelper.verticalSpace(12.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   onTap: noTap,
                   child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 14.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
                     decoration: BoxDecoration(
                       color: Colors.transparent,
                       border: Border.all(color: AppColor.c667798),
@@ -395,21 +403,11 @@ void showCustomDialog({
 void showAddToListDialog({required BuildContext context, required int id}) {
   showDialog(
     context: context,
-
     barrierDismissible: true,
-
     builder:
-        (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomAddedToWidget(id: id),
+        (context) => CustomModalShellWidget(
+          title: "Add To-Do",
+          child: CustomAddedToWidget(id: id),
         ),
   );
 }
@@ -425,20 +423,9 @@ void showEditTodoDialog({
     builder: (context) {
       return StatefulBuilder(
         builder: (context, setState) {
-          return AlertDialog(
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 24.w,
-              vertical: 24.h,
-            ),
-            insetPadding: EdgeInsets.symmetric(
-              horizontal: 24.w,
-              vertical: 24.h,
-            ),
-            backgroundColor: AppColor.cF9FAFB,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            content: CustomEditTodoWidget(id: id, todosId: todosId),
+          return CustomModalShellWidget(
+            title: "Edit To-Do",
+            child: CustomEditTodoWidget(id: id, todosId: todosId),
           );
         },
       );
@@ -528,7 +515,11 @@ void showAddDocuments({required BuildContext context, required int id}) {
   );
 }
 
-void showEditDocumentes({required BuildContext context, required int id, VoidCallback? onSuccess}) {
+void showEditDocumentes({
+  required BuildContext context,
+  required int id,
+  VoidCallback? onSuccess,
+}) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -560,7 +551,8 @@ void shwoSeletedDialog({required BuildContext context}) {
             borderRadius: BorderRadius.circular(20.r),
           ),
           child: Padding(
-            padding: EdgeInsets.all(20.sp),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.all(16.sp),
             child: Text(
               "Expense simplification is available only when all expenses are in the same currency.• If multiple currencies are used, simplification will apply separately within each currency group.• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.• Once all expenses are converted into a single currency, all expenses can be simplified together.",
               style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
@@ -593,11 +585,43 @@ void showMember({required BuildContext context}) {
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Padding(
-              padding: EdgeInsets.all(20.sp),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              padding: EdgeInsets.all(16.sp),
               child: CustomAddFolderMemeberWidget(members: members),
             ),
           );
         },
+      );
+    },
+  );
+}
+
+void showEditMemberDialog({
+  required BuildContext context,
+  required String initialName,
+  required int memberId,
+}) {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) {
+      return Dialog(
+        alignment: Alignment.centerRight,
+        insetPadding: EdgeInsets.symmetric(
+          horizontal: 24.w,
+          vertical: 24.h,
+        ),
+        backgroundColor: AppColor.cF9FAFB,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(16.sp),
+          child: CustomEditFolderMemberWidget(
+            initialName: initialName,
+            memberId: memberId,
+          ),
+        ),
       );
     },
   );
@@ -636,8 +660,10 @@ void showMemberDialog({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // SvgPicture.asset(Assets.icons.warningIcons, width: 78.w),
-                // UIHelper.verticalSpace(12.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                // SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                // UIHelper.verticalSpaceMedium,
                 Center(
                   child: Text(
                     textAlign: TextAlign.center,
@@ -647,21 +673,23 @@ void showMemberDialog({
                     ),
                   ),
                 ),
-                // UIHelper.verticalSpace(8.h),
+                // UIHelper.verticalSpaceSmall,
                 // Text(
                 //   subTitile,
                 //   style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
                 //     color: AppColor.c6C757D,
                 //   ),
                 // ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
 
                 // InkWell(
                 //   splashColor: Colors.transparent,
                 //   highlightColor: Colors.transparent,
                 //   onTap: noTap,
                 //   child: Container(
-                //     padding: EdgeInsets.symmetric(vertical: 14.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                //     padding: EdgeInsets.symmetric(vertical: 16.h),
                 //     decoration: BoxDecoration(
                 //       color: Colors.transparent,
                 //       border: Border.all(color: AppColor.c667798),
@@ -687,14 +715,17 @@ void showMemberDialog({
                         ),
                       ),
                     ),
-                    UIHelper.verticalSpace(12.h),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    UIHelper.verticalSpaceMedium,
                     Expanded(
                       child: GestureDetector(
                         onTap: yesTap,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            vertical: 18.h,
-                            horizontal: 42.w,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            vertical: 16.h,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            horizontal: 40.w,
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.cEF4444,

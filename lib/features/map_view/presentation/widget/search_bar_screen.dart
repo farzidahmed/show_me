@@ -22,7 +22,8 @@ class CustomSearchTextField extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: 48.h,
-      margin: padding ?? EdgeInsets.symmetric(horizontal: 20.w),
+      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+      margin: padding ?? EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),

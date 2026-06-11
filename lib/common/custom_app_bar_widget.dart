@@ -18,7 +18,8 @@ class CustomAppBarWidget extends StatelessWidget {
           onTap: () {
             NavigationService.goBack;
           },
-          child: SvgPicture.asset(Assets.icons.arrowLeft, width: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
         ),
         Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
       ],

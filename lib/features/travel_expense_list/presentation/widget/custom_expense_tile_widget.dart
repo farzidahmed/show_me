@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 
 class CustomExpanse extends StatelessWidget {
   final String title;
@@ -31,7 +32,8 @@ class CustomExpanse extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
         decoration: BoxDecoration(
           color: AppColor.cFFFFFF,
           borderRadius: BorderRadius.circular(14.r),
@@ -48,9 +50,11 @@ class CustomExpanse extends StatelessWidget {
                 color: AppColor.cE0F2FE,
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: SvgPicture.asset(iconPath, width: 20.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              child: SvgPicture.asset(iconPath, width: 16.w),
             ),
-            SizedBox(width: 12.w),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.horizontalSpaceMedium,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,8 +75,10 @@ class CustomExpanse extends StatelessWidget {
                           onTap: onEdit,
                           child: SvgPicture.asset(
                             Assets.icons.editIcon4,
-                            height: 20.h,
-                            width: 20.w,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            height: 16.h,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            width: 16.w,
                           ),
                         ),
                     ],

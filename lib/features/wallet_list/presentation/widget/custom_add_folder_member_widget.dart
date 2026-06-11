@@ -4,6 +4,7 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/person_response_wallet.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/widget/custom_seleted_person_widget.dart';
+import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
@@ -51,19 +52,21 @@ class _CustomAddFolderMemeberWidgetState
               ),
             ),
 
-            UIHelper.verticalSpace(12.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
             Text(
               "Name",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
             ),
-            UIHelper.verticalSpace(8.h),
+            UIHelper.verticalSpaceSmall,
             CustomFormField(
               hintText: "Add new member",
               controller: _searchController,
             ),
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             StreamBuilder(
               stream: getPersonRx.getTripDetailsStream,
@@ -92,31 +95,85 @@ class _CustomAddFolderMemeberWidgetState
                       final data = response.data?[index];
                       final isSelected = selectedPersonId == data?.id;
 
-                      return Padding(
-                        padding: EdgeInsets.only(right: 12.w, bottom: 8.h),
-                        child: CustomSeletedPersonWidget(
-                          title: data?.name ?? "",
-                          // ✅ selected হলে আলাদা color
-                          bg: isSelected ? AppColor.c2C3E50 : AppColor.cEEF1F5,
-                          borderColor:
-                              isSelected
-                                  ? Colors.transparent
-                                  : AppColor.cE2E5F0,
-                          textStyleColor:
-                              isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
-                          charecter: data?.firstWord ?? "",
-                          onTap: () {
-                            setState(() {
-                              // ✅ আবার tap করলে deselect হবে
-                              if (selectedPersonId == data?.id) {
-                                selectedPersonId = null;
-                              } else {
-                                selectedPersonId = data?.id;
-                              }
-                            });
-                          },
-                          onLongPress: () {},
-                        ),
+                      return CustomSeletedPersonWidget(
+                        editTap: () {
+                          NavigationService.goBack;
+                          showEditMemberDialog(
+                            context: context,
+                            initialName: data?.name ?? "",
+                            memberId: data?.id ?? 0,
+                          );
+                        },
+                        closeTap: () {
+                          // showMemberDialog(
+                          //   context: context,
+                          //   titile:
+                          //       'Are you sure you want to remove this member from the wallet?',
+                          //   subTitile: '',
+                          //   confirmButtonName: '',
+                          //   cancleButtonName: 'Cancel',
+                          //   img: '',
+                          //   noTap: () {
+                          //     NavigationService.goBack;
+                          //   },
+                          //   yesTap: () {
+                          //     deleteMembersRx
+                          //         .deleteMembers(id: data?.id.toString() ?? "")
+                          //         .waitingForSucess()
+                          //         .then((success) {
+                          //           if (success) {
+                          //             NavigationService.goBack;
+                          //             ToastUtil.showLongToast("Remove Members");
+                          //             getMembersRx.getMembers();
+                          //           }
+                          //         });
+                          //   },
+                          // );
+                          NavigationService.goBack;
+                          showCustomDialog(
+                            context: context,
+                            titile: 'Remove member?',
+                            subTitile:
+                                'Are you sure you want to remove this member from the wallet?',
+                            confirmButtonName: 'Yes, Remove Member',
+                            cancleButtonName: 'No, Cancel',
+                            img: '',
+                            yesTap: () {
+                              deleteMembersRx
+                                  .deleteMembers(id: data?.id.toString() ?? "")
+                                  .waitingForSucess()
+                                  .then((success) {
+                                    if (success) {
+                                      NavigationService.goBack;
+                                      ToastUtil.showLongToast("Remove Members");
+                                      getMembersRx.getMembers();
+                                    }
+                                  });
+                            },
+                            noTap: () {
+                              NavigationService.goBack;
+                            },
+                          );
+                        },
+                        title: data?.name ?? "",
+
+                        bg: isSelected ? AppColor.c2C3E50 : AppColor.cEEF1F5,
+                        borderColor:
+                            isSelected ? Colors.transparent : AppColor.cE2E5F0,
+                        textStyleColor:
+                            isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
+                        charecter: data?.firstWord ?? "",
+                        onTap: () {
+                          setState(() {
+                            if (selectedPersonId == data?.id) {
+                              selectedPersonId = null;
+                            } else {
+                              selectedPersonId = data?.id;
+                            }
+                          });
+                        },
+                        onLongPress: () {},
+                        isCloseIcon: true,
                       );
                     },
                   );
@@ -126,7 +183,8 @@ class _CustomAddFolderMemeberWidgetState
               },
             ),
 
-            UIHelper.verticalSpace(20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            UIHelper.verticalSpaceMedium,
 
             // SAVE BUTTON
             // GestureDetector(
@@ -151,11 +209,13 @@ class _CustomAddFolderMemeberWidgetState
             //   child: Align(
             //     alignment: Alignment.centerRight,
             //     child: Container(
-            //       width: 174.w,
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            //       width: 176.w,
             //       alignment: Alignment.center,
             //       padding: EdgeInsets.symmetric(
             //         horizontal: 32.w,
-            //         vertical: 18.h,
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            //         vertical: 16.h,
             //       ),
             //       decoration: BoxDecoration(
             //         color: AppColor.c2C3E50,

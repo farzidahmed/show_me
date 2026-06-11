@@ -12,6 +12,7 @@ import 'package:claradonaldson_app/features/wallet_list/presentation/widget/cust
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/loading_helper.dart';
+import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
@@ -77,7 +78,8 @@ class _WalletListScreenState extends State<WalletListScreen> {
         },
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             children: [
               Row(
@@ -87,9 +89,11 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       showMember(context: context);
                     },
                     child: Padding(
-                      padding: EdgeInsets.only(right: 12.w),
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.only(right: 16.w),
                       child: Container(
-                        padding: EdgeInsets.all(15.sp),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        padding: EdgeInsets.all(16.sp),
                         decoration: const BoxDecoration(
                           color: Color(0xFF3C4D5E),
                           shape: BoxShape.circle,
@@ -112,7 +116,8 @@ class _WalletListScreenState extends State<WalletListScreen> {
                         } else if (snapShot.hasData) {
                           PersonResponseWallet response = snapShot.data;
                           return SizedBox(
-                            height: 60.h,
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            height: 64.h,
                             child: ListView.builder(
                               physics: BouncingScrollPhysics(),
                               //   shrinkWrap: true,
@@ -122,7 +127,8 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                 final bool isSelected = selectedIndex == index;
                                 final data = response.data?[index];
                                 return Padding(
-                                  padding: EdgeInsets.only(right: 12.w),
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  padding: EdgeInsets.only(right: 16.w),
                                   child: CustomSeletedPersonWidget(
                                     title: data?.name ?? "",
                                     bg:
@@ -148,34 +154,34 @@ class _WalletListScreenState extends State<WalletListScreen> {
                                       );
                                     },
                                     onLongPress: () {
-                                      // showMemberDialog(
-                                      //   context: context,
-                                      //   titile:
-                                      //       'Are you sure you want to remove this member from the wallet?',
-                                      //   subTitile: '',
-                                      //   confirmButtonName: '',
-                                      //   cancleButtonName: 'Cancel',
-                                      //   img: '',
-                                      //   noTap: () {
-                                      //     NavigationService.goBack;
-                                      //   },
-                                      //   yesTap: () {
-                                      //     // deleteMembersRx
-                                      //     //     .deleteMembers(
-                                      //     //       id: data?.id.toString() ?? "",
-                                      //     //     )
-                                      //     //     .waitingForSucess()
-                                      //     //     .then((success) {
-                                      //     //       if (success) {
-                                      //     //         NavigationService.goBack;
-                                      //     //         ToastUtil.showLongToast(
-                                      //     //           "Remove Members",
-                                      //     //         );
-                                      //     //         getMembersRx.getMembers();
-                                      //     //       }
-                                      //     //     });
-                                      //   },
-                                      // );
+                                      showMemberDialog(
+                                        context: context,
+                                        titile:
+                                            'Are you sure you want to remove this member from the wallet?',
+                                        subTitile: '',
+                                        confirmButtonName: '',
+                                        cancleButtonName: 'Cancel',
+                                        img: '',
+                                        noTap: () {
+                                          NavigationService.goBack;
+                                        },
+                                        yesTap: () {
+                                          // deleteMembersRx
+                                          //     .deleteMembers(
+                                          //       id: data?.id.toString() ?? "",
+                                          //     )
+                                          //     .waitingForSucess()
+                                          //     .then((success) {
+                                          //       if (success) {
+                                          //         NavigationService.goBack;
+                                          //         ToastUtil.showLongToast(
+                                          //           "Remove Members",
+                                          //         );
+                                          //         getMembersRx.getMembers();
+                                          //       }
+                                          //     });
+                                        },
+                                      );
                                     },
                                   ),
                                 );
@@ -190,13 +196,14 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   ),
                 ],
               ),
-              UIHelper.verticalSpace(18.h),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
               _buidSearchFiledMethod(),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
 
               // ✅ SEARCH LIST OR NORMAL LIST
               _isSearching ? _searchList() : _allDocumentsList(),
-              UIHelper.verticalSpace(16.h),
+              UIHelper.verticalSpaceMedium,
 
               // ✅ ADD DOCUMENT BUTTON
 

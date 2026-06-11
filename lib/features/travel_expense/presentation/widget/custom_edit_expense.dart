@@ -148,7 +148,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
 
           return SingleChildScrollView(
             physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -167,20 +168,22 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     ),
                   ],
                 ),
-                UIHelper.verticalSpace(28.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "Title*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 CustomFormField(
                   hintText: "Summer in Paris",
                   controller: titile,
                   fillColor: AppColor.cFFFFFF,
                 ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -201,7 +204,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     ),
                   ],
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 Row(
                   spacing: 12.w,
                   children: [
@@ -227,7 +230,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
 
                           return Expanded(
                             child: CustomDropdown(
-                              height: 46.h,
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              height: 48.h,
                               selectedValue:
                                   currencyCodes.contains(currency)
                                       ? currency
@@ -251,46 +255,79 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     ),
                   ],
                 ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Text(
                   "Date*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
-                CustomFormField(
+                UIHelper.verticalSpaceSmall,
+            GestureDetector(
+              onTap: () async {
+                DateTime minDate = DateTime(2000);
+                DateTime maxDate = DateTime(2100);
+                
+                try {
+                  if (!getTripDetailsRx.dataFetcher.hasValue || getTripDetailsRx.dataFetcher.value.data?.id != widget.tripId) {
+                    await getTripDetailsRx.getTripDetails(id: widget.tripId);
+                  }
+
+                  final tripData = getTripDetailsRx.dataFetcher.value.data;
+                  if (tripData != null) {
+                    if (tripData.startDate != null) {
+                      minDate = tripData.startDate!;
+                    }
+                    if (tripData.endDate != null) {
+                      maxDate = tripData.endDate!;
+                    }
+                  }
+                } catch (e) {
+                  log("Error fetching trip dates: $e");
+                }
+                
+                if (selectedDate.isBefore(minDate)) {
+                  selectedDate = minDate;
+                }
+                if (selectedDate.isAfter(maxDate)) {
+                  selectedDate = maxDate;
+                }
+
+                showAppleStyleDatePicker(
+                  context: context,
+                  initialDate: selectedDate,
+                  minimumDate: minDate,
+                  maximumDate: maxDate,
+                  onDatePicked: (date) {
+                    setState(() {
+                      selectedDate = date;
+                      _startDateController.text = formatDateYear(
+                        selectedDate,
+                      );
+                    });
+                    log("Picked Date: ${formatDateYear(date)}");
+                  },
+                );
+              },
+              child: AbsorbPointer(
+                child: CustomFormField(
                   fillColor: AppColor.cFFFFFF,
                   controller: _startDateController,
                   hintText: "Select Date",
-                  prefixIcon: GestureDetector(
-                    onTap: () async {
-                      final DateTime? picked = await showDatePicker(
-                        context: context,
-                        initialDate: selectedDate,
-                        firstDate: DateTime(2000),
-                        lastDate: DateTime(2100),
-                      );
-                      if (picked != null) {
-                        setState(() {
-                          selectedDate = picked;
-                          _startDateController.text = formatDateYear(
-                            selectedDate,
-                          );
-                        });
-                      }
-                    },
-                    child: SvgPicture.asset(Assets.icons.dateIcon),
-                  ),
+                  prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
                 ),
-                UIHelper.verticalSpace(20.h),
+              ),
+            ),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Text(
                   "Paid By*",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 StreamBuilder(
                   stream: getMemberListRx.getBookingStream,
                   builder: (context, memberSnapshot) {
@@ -298,7 +335,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                       memberResponse = memberSnapshot.data;
 
                       return CustomDropdown(
-                        height: 46.h,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        height: 48.h,
                         selectedValue: selectedPersonId,
                         hintText: 'Select',
                         items:
@@ -322,7 +360,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                       );
                     }
                     return CustomDropdown(
-                      height: 46.h,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      height: 48.h,
                       selectedValue: null,
                       hintText: 'Loading...',
                       items: [],
@@ -333,7 +372,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     );
                   },
                 ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -363,7 +403,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     ),
                   ],
                 ),
-                UIHelper.verticalSpace(10.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceSmall,
                 StreamBuilder(
                   stream: getMemberListRx.getBookingStream,
                   builder: (context, memberSnapshot) {
@@ -417,14 +458,15 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     }
                   },
                 ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 Text(
                   "Description",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpaceSmall,
                 CustomFormField(
                   controller: _descriptionController,
                   maxline: 3,
@@ -432,7 +474,8 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   hintText: "Add notes about your trip...",
                   fillColor: AppColor.cFFFFFF,
                 ),
-                UIHelper.verticalSpace(28.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMediumLarge,
                 CustomAddButtonWIdget(
                   buttonName: 'Save Changes',
                   onTap: () {

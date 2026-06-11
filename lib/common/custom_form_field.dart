@@ -102,9 +102,10 @@ final class CustomFormField extends StatelessWidget {
           isDense: true,
           suffixIcon: suffixIcon,
           prefixIcon:
-              prefixIcon != null
-                  ? Padding(padding: EdgeInsets.all(12.sp), child: prefixIcon)
-                  : null,
+              prefixIcon == null
+                  ? null
+                  : Padding(padding: EdgeInsets.all(10.sp), child: prefixIcon),
+
           hintText: hintText,
           hintStyle:
               hintTextStyle ??

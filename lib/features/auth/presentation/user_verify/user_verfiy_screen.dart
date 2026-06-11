@@ -42,14 +42,15 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
       backgroundColor: AppColor.cF9FAFB,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               // mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
 
                 Center(
                   child: Text(
@@ -58,17 +59,19 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   ),
                 ),
 
-                UIHelper.verticalSpace(24.h),
+                UIHelper.verticalSpaceMediumLarge,
                 Text(
                   textAlign: TextAlign.center,
                   "Enter confirmation code sent to your email address ${widget.email}",
                   style: TextFontStyle.headline14w400c3D4040sfPro,
                 ),
-                UIHelper.verticalSpace(50.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceLarge,
                 Pinput(
                   isCursorAnimationEnabled: true,
                   controller: _otpverifyController,
-                  separatorBuilder: (index) => SizedBox(width: 10.w),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  separatorBuilder: (index) => UIHelper.horizontalSpaceSmall,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Enter your 8 digit otp code";
@@ -91,7 +94,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     children: [
                       Container(
                         alignment: Alignment.bottomCenter,
-                        margin: EdgeInsets.only(bottom: 20.h),
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        margin: EdgeInsets.only(bottom: 16.h),
                         width: 16.w,
                         height: 2.h,
                         color: AppColor.primaryCOlor,
@@ -99,7 +103,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     ],
                   ),
                   defaultPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -112,7 +117,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     ),
                   ),
                   focusedPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -125,7 +131,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     ),
                   ),
                   submittedPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
@@ -139,7 +146,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   ),
 
                   errorPinTheme: PinTheme(
-                    width: 47.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    width: 48.w,
                     height: 56.h,
                     textStyle: TextStyle(fontSize: 24.sp, color: Colors.red),
                     decoration: BoxDecoration(
@@ -149,7 +157,8 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                     ),
                   ),
                 ),
-                UIHelper.verticalSpace(20.h),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
                 RichText(
                   text: TextSpan(
                     text: "Didn’t receive it? Try again  ",
@@ -205,7 +214,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   btnName: "Next",
                   borderRadius: 100.r,
                 ),
-                UIHelper.verticalSpace(16.h),
+                UIHelper.verticalSpaceMedium,
               ],
             ),
           ),
