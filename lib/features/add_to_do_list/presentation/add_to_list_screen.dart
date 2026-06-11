@@ -152,9 +152,13 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
+            // DESIGN DOC FIX — Issue #17 (Completed tab):
+            // Previously all three tabs showed the same generic message.
+            // Per spec each tab needs its own contextual empty-state copy.
+            // Completed tab: users expect to see finished items here.
             return CustomEmptyScreenWidget(
-              title: ' No To-Do’s',
-              subTitle: 'Here you’ll see all completed To-Do’s',
+              title: 'No completed To-Do’s',
+              subTitle: 'No completed To-Do’s yet.',
               icon: Assets.icons.toDoBoldIcon,
             );
           }
@@ -197,9 +201,11 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
+            // DESIGN DOC FIX — Issue #17 (Mine tab):
+            // Mine tab: tells the user they haven't personally added anything yet.
             return CustomEmptyScreenWidget(
-              title: ' No To-Do’s',
-              subTitle: 'Here you’ll see all completed To-Do’s',
+              title: 'No To-Do’s yet',
+              subTitle: 'You haven’t added any To-Do’s yet.',
               icon: Assets.icons.toDoBoldIcon,
             );
           }
@@ -249,13 +255,12 @@ class _AddToListScreenState extends State<AddToListScreen> {
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
           if (response.data == null || response.data!.isEmpty) {
-            return Padding(
-              padding: EdgeInsetsGeometry.only(top: 10.r),
-              child: CustomEmptyScreenWidget(
-                title: ' No To-Do’s',
-                subTitle: 'Here you’ll see all completed To-Do’s',
-                icon: Assets.icons.toDoBoldIcon,
-              ),
+            // DESIGN DOC FIX — Issue #17 (All tab):
+            // All tab: prompts users to create their first to-do using the + button.
+            return CustomEmptyScreenWidget(
+              title: 'No To-Do’s yet',
+              subTitle: 'No To-Do’s yet. Tap + to add one.',
+              icon: Assets.icons.toDoBoldIcon,
             );
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {

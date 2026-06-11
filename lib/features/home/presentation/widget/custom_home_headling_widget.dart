@@ -35,7 +35,12 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Hi, ${profileData.fullName ?? ""}",
+                // DESIGN DOC FIX — Issue #4:
+                // The API returns the full name in all-lowercase (e.g. "clara donaldson").
+                // The design spec requires title-case display throughout the app
+                // (e.g. "Hi, Clara Donaldson"). We apply _toTitleCase() at render
+                // time so the API value itself is never mutated.
+                "Hi, ${_toTitleCase(profileData.fullName ?? "")}",
                 style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                   color: AppColor.c454545,
                 ),
@@ -64,4 +69,17 @@ class CustomHomeHeadlingWidget extends StatelessWidget {
       ],
     );
   }
+}
+
+// DESIGN DOC FIX — Issue #4 (helper):
+// Converts a string like "clara donaldson" → "Clara Donaldson".
+// Capitalises the first letter of every space-separated word.
+String _toTitleCase(String input) {
+  if (input.isEmpty) return input;
+  return input
+      .split(' ')
+      .map((word) => word.isEmpty
+          ? word
+          : '${word[0].toUpperCase()}${word.substring(1)}')
+      .join(' ');
 }

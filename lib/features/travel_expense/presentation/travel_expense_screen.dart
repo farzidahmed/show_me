@@ -150,7 +150,14 @@ class CustomEmptyScreenWidget extends StatelessWidget {
             //   width: 64.w,
             //   height: 64.h,
             // ),
-            SvgPicture.asset(icon, width: 64.w),
+            // DESIGN DOC FIX — Issues #12 & #15:
+            // The empty-state icon was rendered at 64.w in both the Expenses screen
+            // (Issue #12) and the To-Do screen (Issue #15).
+            // The design spec mandates Empty State icons = Regular, 56 pt.
+            // Corrected to 56.w here — this widget is shared by both screens,
+            // so the fix applies globally to all empty-state usages.
+            SvgPicture.asset(icon, width: 56.w),
+
             Text(
               title,
               style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
@@ -209,7 +216,10 @@ class CustonNoTextResponseWIdget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(icon, width: 64.w),
+            // DESIGN DOC FIX — Issues #12 & #15 (secondary widget):
+            // Same 64.w → 56.w fix applied here for consistency.
+            SvgPicture.asset(icon, width: 56.w),
+
             Text(
               title,
               style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(

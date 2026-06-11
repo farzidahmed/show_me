@@ -57,13 +57,13 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                       ),
                       RichText(
                         text: TextSpan(
-                          text: "And you are owed  ",
+                          text: "And you are owed ",
                           style: TextFontStyle.headline16w600C9A9A9AsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                           children: [
                             TextSpan(
                               text:
-                                  "${response.currencyIcon ?? ""} ${response.youAreOwed}",
+                                  "${response.currencyIcon ?? ""}${response.youAreOwed}",
                               style: TextFontStyle.headline16w500C9A9A9AsfPro
                                   .copyWith(color: AppColor.c2ECC71),
                             ),
