@@ -90,22 +90,42 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                         },
                         child: Container(
                           width: double.infinity,
-                          padding: EdgeInsets.symmetric(vertical: 47.h),
+                          padding: EdgeInsets.symmetric(
+                            vertical: 47.h,
+                            horizontal: 50.w,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColor.cFFFFFF,
                             borderRadius: BorderRadius.circular(14.r),
                             border: Border.all(color: AppColor.cE2E5F0),
                           ),
-                          child: Container(
-                            padding: EdgeInsets.all(12.sp),
-                            decoration: const BoxDecoration(
-                              color: AppColor.cEEF1F5,
-                              shape: BoxShape.circle,
-                            ),
-                            child: SvgPicture.asset(
-                              Assets.icons.albumsIcon2,
-                              width: 24.w,
-                            ),
+                          child: Column(
+                            // DESIGN DOC FIX — Issue #5:
+                            // Previously the image upload area only showed an icon
+                            // with no helper text. The design spec (matching Add Expense
+                            // modal) requires a label "Tap to add a cover photo" beneath
+                            // the icon so the action is self-evident to users.
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.all(12.sp),
+                                decoration: const BoxDecoration(
+                                  color: AppColor.cEEF1F5,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: SvgPicture.asset(
+                                  Assets.icons.albumsIcon2,
+                                  width: 24.w,
+                                ),
+                              ),
+                              SizedBox(height: 8.h),
+                              // Helper label — tells users to tap to upload a photo
+                              Text(
+                                "Tap to add a cover photo",
+                                style: TextFontStyle.headline14w400c6C757DsfPro
+                                    .copyWith(color: AppColor.c6C757D),
+                              ),
+                            ],
                           ),
                         ),
                       )

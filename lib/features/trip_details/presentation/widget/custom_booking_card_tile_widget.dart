@@ -69,13 +69,19 @@ class CustomBookingCardTileWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 4.h),
-                Text(
-                  confirmation,
-                  style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
-                    color: AppColor.c6C757D,
+                // DESIGN DOC FIX — Issue #10 (booking card tile):
+                // Previously the Confirmation row always rendered, even when
+                // the value was null/empty — showing an empty line or "null".
+                // Per spec, the row is hidden entirely when confirmation is absent.
+                if (confirmation.isNotEmpty) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    confirmation,
+                    style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                      color: AppColor.c6C757D,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ],

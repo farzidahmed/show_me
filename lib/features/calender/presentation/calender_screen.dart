@@ -394,12 +394,38 @@ class _CalenderScreenState extends State<CalenderScreen> {
                     itemBuilder: (context, index) {
                       final booking = selectedBookings[index];
 
+                      // DESIGN DOC FIX — Issue #10 (time guard):
+                      // Previously, if endTimeFormatted was null the display would be
+                      // "3:50 PM - null". Per spec, show only the start time when
+                      // end time is absent (no dash, no "null" string).
+                      final String startTime =
+                          booking.startTimeFormatted ?? '';
+                      final String? endTime =
+                          (booking.endTimeFormatted != null &&
+                                  booking.endTimeFormatted!.isNotEmpty)
+                              ? booking.endTimeFormatted
+                              : null;
+                      final String timeDisplay = endTime != null
+                          ? '$startTime - $endTime'
+                          : startTime;
+
+                      // DESIGN DOC FIX — Issue #10 (confirmation guard):
+                      // Previously rendered as "Confirmation: null" when the field
+                      // was absent. Per spec the entire Confirmation row must be
+                      // hidden when the value is null or an empty string.
+                      final String? confirmationNumber =
+                          (booking.confirmationNumber != null &&
+                                  booking.confirmationNumber!.isNotEmpty)
+                              ? 'Confirmation: ${booking.confirmationNumber}'
+                              : null;
+
                       return CustomBookingCardTileWidget(
                         title: booking.bookingName ?? '',
-                        time:
-                            '${booking.startTimeFormatted} - ${booking.endTimeFormatted}',
-                        confirmation:
-                            'Confirmation: ${booking.confirmationNumber}',
+                        time: timeDisplay,
+                        // Pass empty string when confirmation is absent so the
+                        // widget renders nothing — the tile widget already skips
+                        // empty confirmation strings.
+                        confirmation: confirmationNumber ?? '',
                         iconPath: Assets.icons.planIcon,
                         onTap: () {
                           log("booking title :${booking.bookingName}");

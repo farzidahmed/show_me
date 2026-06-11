@@ -46,41 +46,28 @@ class _TagFilterRowState extends State<TagFilterRow> {
         Row(
           spacing: 12.w,
           children: List.generate(widget.tags.length, (index) {
-            bool isSecondary = widget.tags[index] == "Mine" || widget.tags[index] == "Completed";
-            return Opacity(
-              opacity: isSecondary ? 0.6 : 1.0,
-              child: CustomTagWidget(
-                text: widget.tags[index],
-                backgroundColor:
-                    selectedIndex == index ? AppColor.c2C3E50 : AppColor.cFFFFFF,
-                textColor:
-                    selectedIndex == index ? AppColor.cFFFFFF : AppColor.c2C3E50,
-                borderColor:
-                    selectedIndex == index
-                        ? AppColor.cE2E5F0
-                        : Colors.transparent,
-                onTap: () => _onTagTap(index),
-              ),
+            final bool isActive = selectedIndex == index;
+            return CustomTagWidget(
+              text: widget.tags[index],
+              // DESIGN DOC FIX — Issue #13:
+              // Previously "Mine" and "Completed" tabs were wrapped in
+              // Opacity(0.6), making them look faded and unbalanced.
+              // The spec says all filter tabs must share one identical style:
+              //   Active   → dark navy fill (#2C3E50) + white text
+              //   Inactive → white background + ghost outline border (#E2E5F0)
+              // The Opacity wrapper has been removed entirely. Colour states now
+              // match the spec correctly for all three tabs.
+              backgroundColor:
+                  isActive ? AppColor.c2C3E50 : AppColor.cFFFFFF,
+              textColor:
+                  isActive ? AppColor.cFFFFFF : AppColor.c2C3E50,
+              // Active border matches the fill colour; inactive uses ghost outline
+              borderColor:
+                  isActive ? AppColor.c2C3E50 : AppColor.cE2E5F0,
+              onTap: () => _onTagTap(index),
             );
           }),
         ),
-
-        // CustomTagWidget(
-        //   horizontal: 9.h,
-        //   vertivcal: 9.h,
-        //   borderRadius: 100.r,
-        //   isImg: true,
-        //   backgroundColor: AppColor.cFFFFFF,
-        //   textColor:
-        //       selectedIndex == widget.tags.length
-        //           ? AppColor.cFFFFFF
-        //           : AppColor.c2C3E50,
-        //   borderColor:
-        //       selectedIndex == widget.tags.length
-        //           ? AppColor.cE2E5F0
-        //           : Colors.transparent,
-        //   onTap: () {},
-        // ),
       ],
     );
   }

@@ -133,8 +133,14 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                     padding: EdgeInsets.only(top: 12.h),
                                     child: CustomExpanse(
                                       title: expense?.title ?? "",
+                                      // DESIGN DOC FIX — Issue #14:
+                                      // Currency formatting was inconsistent — a space was
+                                      // being interpolated between the symbol and amount
+                                      // (e.g. "€ 0.0" instead of "€0.0").
+                                      // Per spec, currency symbol and value must be
+                                      // concatenated directly with no whitespace separator.
                                       amount:
-                                          "${expense?.currencyIcon ?? ""} ${expense?.amount ?? ""}",
+                                          "${expense?.currencyIcon ?? ""}${expense?.amount ?? ""}",
                                       subtitle: expense?.paidByName ?? "",
                                       iconPath: Assets.icons.planIcon,
                                       onTap: () {

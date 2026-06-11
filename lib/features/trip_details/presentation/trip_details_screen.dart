@@ -312,7 +312,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   return CustomBookingCardTileWidget(
                                     title: data.bookingName ?? "",
                                     time:
-                                        "${formatTime(data.startTime ?? "")} - ${formatTime(data.endTime ?? "")}",
+                                        data.endTimeFormatted == null
+                                            ? data.startTimeFormatted
+                                            : "${data.startTimeFormatted} - ${data.endTimeFormatted}",
                                     confirmation: data.destination ?? "",
                                     iconPath: data.icon ?? "",
                                     onTap: () {

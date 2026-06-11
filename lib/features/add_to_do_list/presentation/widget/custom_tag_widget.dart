@@ -38,6 +38,15 @@ class CustomTagWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        // DESIGN DOC FIX — Issue #16:
+        // Without a fixed height the pill resizes based on content/active state,
+        // causing the label text to shift vertically when switching between tabs
+        // (All → Mine → Completed). Per spec, all three pills must be identically
+        // sized at all times, with the text vertically centred.
+        // Adding BoxConstraints(minHeight: 36.h) enforces a stable minimum height
+        // and prevents the layout from shifting under any active pill state.
+        constraints: BoxConstraints(minHeight: 36.h),
+        alignment: Alignment.center,
         padding:
             padding ??
             EdgeInsets.symmetric(
@@ -70,3 +79,4 @@ class CustomTagWidget extends StatelessWidget {
     );
   }
 }
+
