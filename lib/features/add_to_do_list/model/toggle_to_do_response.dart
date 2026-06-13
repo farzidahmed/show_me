@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class ToggleTodoResponse {
     int? status;
@@ -60,7 +61,7 @@ class Data {
         tripName: json["trip_name"],
         title: json["title"],
         dueDate: json["due_date"],
-        assignedToUsername: json["assigned_to_username"],
+        assignedToUsername: json["assigned_to_username"]?.toString().toTitleCase(),
         notes: json["notes"],
         isCompleted: json["is_completed"],
     );

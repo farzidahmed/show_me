@@ -25,7 +25,7 @@ final class AddBookingApi {
     try {
       Map data = {
         "booking_name": bookingName,
-        'date': date,
+        "start_date": date,
         "destination": destination,
         "start_time": startTime,
         "end_time": (endTime == null || endTime.isEmpty) ? null : endTime,

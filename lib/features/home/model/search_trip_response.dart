@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class SearchTripResponse {
     int? status;
@@ -131,7 +132,7 @@ class Member {
 
     factory Member.fromJson(Map<String, dynamic> json) => Member(
         userId: json["user_id"],
-        fullName: json["full_name"],
+        fullName: json["full_name"]?.toString().toTitleCase(),
         image: json["image"],
         permission: json["permission"],
     );

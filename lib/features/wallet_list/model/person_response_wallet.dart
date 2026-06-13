@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class PersonResponseWallet {
     int? status;
@@ -49,7 +50,7 @@ class Datum {
 
     factory Datum.fromJson(Map<String, dynamic> json) => Datum(
         id: json["id"],
-        name: json["name"],
+        name: json["name"]?.toString().toTitleCase(),
         firstWord: json["first_word"],
     );
 

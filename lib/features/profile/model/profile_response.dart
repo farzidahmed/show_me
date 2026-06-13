@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class ProfileResponse {
     int? status;
@@ -93,7 +94,7 @@ class Data {
 
     factory Data.fromJson(Map<String, dynamic> json) => Data(
         id: json["id"],
-        fullName: json["full_name"],
+        fullName: json["full_name"]?.toString().toTitleCase(),
         email: json["email"],
         phoneNumber: json["phone_number"],
         avatar: json["avatar"],

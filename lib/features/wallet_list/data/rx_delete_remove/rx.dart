@@ -30,20 +30,15 @@ final class DeleteMembersRx extends RxResponseInt<Map> {
   }
 
   @override
-  void handleSuccessWithReturn(data) {
-    appData.write(kKeyIsLoggedIn, false);
-    totalDataClean();
-    dataFetcher.sink.add(data);
-  }
-
-  @override
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
-      if (error.response!.statusCode == 401) {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
-      } else {
-        ToastUtil.showErrorMessage(error.response!.data["message"]);
+      String errorMessage = "Something went wrong";
+      if (error.response?.data != null && error.response!.data is Map) {
+        errorMessage = error.response!.data["message"] ?? errorMessage;
+      } else if (error.response?.statusMessage != null) {
+        errorMessage = error.response!.statusMessage!;
       }
+      ToastUtil.showErrorMessage(errorMessage);
     }
     log(error.toString());
     dataFetcher.sink.addError(error);

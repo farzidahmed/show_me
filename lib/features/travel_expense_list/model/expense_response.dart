@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class ExpenseResponse {
   int? status;
@@ -109,7 +110,7 @@ class Expense {
     currency: json["currency"],
     date: json["date"] == null ? null : DateTime.parse(json["date"]),
     paidBy: json["paid_by"],
-    paidByName: json["paid_by_name"],
+    paidByName: json["paid_by_name"]?.toString().toTitleCase(),
     splits:
         json["splits"] == null
             ? []

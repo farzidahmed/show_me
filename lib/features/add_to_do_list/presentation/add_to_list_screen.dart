@@ -60,46 +60,39 @@ class _AddToListScreenState extends State<AddToListScreen> {
           children: [
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TagFilterRow(
-                  tags: ["All", "Mine", "Completed"],
-                  onSelected: (index) {
-                    setState(() {
-                      seletedIndex = index;
+            TagFilterRow(
+              tags: ["All", "Mine", "Completed"],
+              trailing: CustomTagWidget(
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                horizontal: 8.h,
+                vertivcal: 9.h,
+                borderRadius: 100.r,
+                isImg: true,
+                backgroundColor: AppColor.cFFFFFF,
+                borderColor: AppColor.cE2E5F0,
+                onTap: () {
+                  NavigationService.navigateToWithArgs(
+                    Routes.groupChatScreen,
+                    {"tripId": widget.id},
+                  );
+                },
+              ),
+              onSelected: (index) {
+                setState(() {
+                  seletedIndex = index;
 
-                      if (index == 0) {
-                        getTodosListRx.getTOdos(id: widget.id, status: "all");
-                      } else if (index == 1) {
-                        getTodosListRx.getTOdos(id: widget.id, status: "mine");
-                      } else if (index == 2) {
-                        getTodosListRx.getTOdos(
-                          id: widget.id,
-                          status: "completed",
-                        );
-                      }
-                    });
-                  },
-                ),
-                CustomTagWidget(
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  horizontal: 8.h,
-                  vertivcal: 9.h,
-                  borderRadius: 100.r,
-                  isImg: true,
-                  backgroundColor: AppColor.cFFFFFF,
-
-                  borderColor: AppColor.cE2E5F0,
-
-                  onTap: () {
-                    NavigationService.navigateToWithArgs(
-                      Routes.groupChatScreen,
-                      {"tripId": widget.id},
+                  if (index == 0) {
+                    getTodosListRx.getTOdos(id: widget.id, status: "all");
+                  } else if (index == 1) {
+                    getTodosListRx.getTOdos(id: widget.id, status: "mine");
+                  } else if (index == 2) {
+                    getTodosListRx.getTOdos(
+                      id: widget.id,
+                      status: "completed",
                     );
-                  },
-                ),
-              ],
+                  }
+                });
+              },
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
@@ -292,19 +285,44 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
               //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
 
-              return Padding(
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                padding: EdgeInsets.only(bottom: 8.h),
-                child: Dismissible(
-                  key: ValueKey(response.data?[index]),
-                  onDismissed: (direction) {
-                    deleteTodoRx
-                        .deleteTodo(id: allList?.id ?? 0)
+              return Dismissible(
+                key: ValueKey(response.data?[index]),
+                onDismissed: (direction) {
+                  deleteTodoRx
+                      .deleteTodo(id: allList?.id ?? 0)
+                      .waitingForSucess()
+                      .then((sucess) {
+                        if (sucess) {
+                          ToastUtil.showLongToast("To-Do remove successfully");
+                          getTodosListRx.getTOdos(id: widget.id, status: "all");
+                          getTodosListRx.getTOdos(
+                            id: widget.id,
+                            status: "mine",
+                          );
+                          getTodosListRx.getTOdos(
+                            id: widget.id,
+                            status: "complete",
+                          );
+                        }
+                      });
+                },
+                child: CustomAddToDoListTileWidget(
+                  titile: allList?.title ?? '',
+                  date: allList?.dueDate ?? "",
+                  name: allList?.assignedToUsername.toString() ?? "",
+                  icons:
+                      isSelected
+                          ? Assets.icons.selectedRation
+                          : Assets.icons.unselectedRatio,
+                  isIcons: true,
+                  onTap: () {
+                    toggleTodoRx
+                        .toggleTodo(id: allList?.id ?? 0)
                         .waitingForSucess()
-                        .then((sucess) {
-                          if (sucess) {
+                        .then((success) {
+                          if (success) {
                             ToastUtil.showLongToast(
-                              "To-Do remove successfully",
+                              "Todo is complete successfully",
                             );
                             getTodosListRx.getTOdos(
                               id: widget.id,
@@ -318,55 +336,21 @@ class _AddToListScreenState extends State<AddToListScreen> {
                               id: widget.id,
                               status: "complete",
                             );
+                            // getTodosListRx.getTOdos(
+                            //   id: widget.id,
+                            //   status: 'complete',
+                            // );
+                            setState(() {
+                              if (_selectedIndexes.contains(allList?.id)) {
+                                _selectedIndexes.remove(allList?.id);
+                              } else {
+                                _selectedIndexes.add(allList!.id!);
+                              }
+                            });
                           }
                         });
                   },
-                  child: CustomAddToDoListTileWidget(
-                    titile: allList?.title ?? '',
-                    date: allList?.dueDate ?? "",
-                    name: allList?.assignedToUsername.toString() ?? "",
-                    icons:
-                        isSelected
-                            ? Assets.icons.selectedRation
-                            : Assets.icons.unselectedRatio,
-                    isIcons: true,
-                    onTap: () {
-                      toggleTodoRx
-                          .toggleTodo(id: allList?.id ?? 0)
-                          .waitingForSucess()
-                          .then((success) {
-                            if (success) {
-                              ToastUtil.showLongToast(
-                                "Todo is complete successfully",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "all",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "mine",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "complete",
-                              );
-                              // getTodosListRx.getTOdos(
-                              //   id: widget.id,
-                              //   status: 'complete',
-                              // );
-                              setState(() {
-                                if (_selectedIndexes.contains(allList?.id)) {
-                                  _selectedIndexes.remove(allList?.id);
-                                } else {
-                                  _selectedIndexes.add(allList!.id!);
-                                }
-                              });
-                            }
-                          });
-                    },
-                    iconTap: () {},
-                  ),
+                  iconTap: () {},
                 ),
               );
             },

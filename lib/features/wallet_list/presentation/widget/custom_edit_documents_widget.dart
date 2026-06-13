@@ -226,6 +226,14 @@ class _CustomEditDocumentesWidgetState
 
                             UIHelper.verticalSpaceSmall,
                             CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline16w300cA0A4B8sfPro
+                                  .copyWith(fontSize: 12.sp),
+                              style: TextFontStyle.headline14w400c52595FsfPro
+                                  .copyWith(
+                                    fontSize: 12.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                               controller: _startDateController,
                               hintText: "Paris, France",
                               prefixIcon: GestureDetector(
@@ -266,6 +274,14 @@ class _CustomEditDocumentesWidgetState
 
                             UIHelper.verticalSpaceSmall,
                             CustomFormField(
+                              hintTextStyle: TextFontStyle
+                                  .headline16w300cA0A4B8sfPro
+                                  .copyWith(fontSize: 12.sp),
+                              style: TextFontStyle.headline14w400c52595FsfPro
+                                  .copyWith(
+                                    fontSize: 12.sp,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                               controller: _endDateController,
                               hintText: "Paris, France",
                               prefixIcon: GestureDetector(
@@ -422,9 +438,7 @@ class _CustomEditDocumentesWidgetState
                             notes: _descriptionController.text,
                             id: widget.id,
                             file:
-                                _apiFileUrl != null
-                                    ? File(_apiFileUrl!)
-                                    : null,
+                                _apiFileUrl != null ? File(_apiFileUrl!) : null,
                           )
                           .waitingForSucess()
                           .then((success) {

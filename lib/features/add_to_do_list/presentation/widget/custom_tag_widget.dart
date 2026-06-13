@@ -43,14 +43,13 @@ class CustomTagWidget extends StatelessWidget {
         // causing the label text to shift vertically when switching between tabs
         // (All → Mine → Completed). Per spec, all three pills must be identically
         // sized at all times, with the text vertically centred.
-        // Adding BoxConstraints(minHeight: 36.h) enforces a stable minimum height
+        // Adding height: 36.h enforces a stable fixed height
         // and prevents the layout from shifting under any active pill state.
-        constraints: BoxConstraints(minHeight: 36.h),
+        height: 36.h,
         alignment: Alignment.center,
         padding:
             padding ??
             EdgeInsets.symmetric(
-              vertical: vertivcal ?? 10.h,
               horizontal: horizontal ?? 18.w,
             ),
         decoration: BoxDecoration(

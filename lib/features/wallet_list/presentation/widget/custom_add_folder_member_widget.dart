@@ -95,85 +95,95 @@ class _CustomAddFolderMemeberWidgetState
                       final data = response.data?[index];
                       final isSelected = selectedPersonId == data?.id;
 
-                      return CustomSeletedPersonWidget(
-                        editTap: () {
-                          NavigationService.goBack;
-                          showEditMemberDialog(
-                            context: context,
-                            initialName: data?.name ?? "",
-                            memberId: data?.id ?? 0,
-                          );
-                        },
-                        closeTap: () {
-                          // showMemberDialog(
-                          //   context: context,
-                          //   titile:
-                          //       'Are you sure you want to remove this member from the wallet?',
-                          //   subTitile: '',
-                          //   confirmButtonName: '',
-                          //   cancleButtonName: 'Cancel',
-                          //   img: '',
-                          //   noTap: () {
-                          //     NavigationService.goBack;
-                          //   },
-                          //   yesTap: () {
-                          //     deleteMembersRx
-                          //         .deleteMembers(id: data?.id.toString() ?? "")
-                          //         .waitingForSucess()
-                          //         .then((success) {
-                          //           if (success) {
-                          //             NavigationService.goBack;
-                          //             ToastUtil.showLongToast("Remove Members");
-                          //             getMembersRx.getMembers();
-                          //           }
-                          //         });
-                          //   },
-                          // );
-                          NavigationService.goBack;
-                          showCustomDialog(
-                            context: context,
-                            titile: 'Remove member?',
-                            subTitile:
-                                'Are you sure you want to remove this member from the wallet?',
-                            confirmButtonName: 'Yes, Remove Member',
-                            cancleButtonName: 'No, Cancel',
-                            img: '',
-                            yesTap: () {
-                              deleteMembersRx
-                                  .deleteMembers(id: data?.id.toString() ?? "")
-                                  .waitingForSucess()
-                                  .then((success) {
-                                    if (success) {
-                                      NavigationService.goBack;
-                                      ToastUtil.showLongToast("Remove Members");
-                                      getMembersRx.getMembers();
-                                    }
-                                  });
-                            },
-                            noTap: () {
-                              NavigationService.goBack;
-                            },
-                          );
-                        },
-                        title: data?.name ?? "",
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 8.h),
+                        child: CustomSeletedPersonWidget(
+                          editTap: () {
+                            NavigationService.goBack;
+                            showEditMemberDialog(
+                              context: context,
+                              initialName: data?.name ?? "",
+                              memberId: data?.id ?? 0,
+                            );
+                          },
+                          closeTap: () {
+                            // showMemberDialog(
+                            //   context: context,
+                            //   titile:
+                            //       'Are you sure you want to remove this member from the wallet?',
+                            //   subTitile: '',
+                            //   confirmButtonName: '',
+                            //   cancleButtonName: 'Cancel',
+                            //   img: '',
+                            //   noTap: () {
+                            //     NavigationService.goBack;
+                            //   },
+                            //   yesTap: () {
+                            //     deleteMembersRx
+                            //         .deleteMembers(id: data?.id.toString() ?? "")
+                            //         .waitingForSucess()
+                            //         .then((success) {
+                            //           if (success) {
+                            //             NavigationService.goBack;
+                            //             ToastUtil.showLongToast("Remove Members");
+                            //             getMembersRx.getMembers();
+                            //           }
+                            //         });
+                            //   },
+                            // );
+                            NavigationService.goBack;
+                            showCustomDialog(
+                              context: context,
+                              titile: 'Remove member?',
+                              subTitile:
+                                  'Are you sure you want to remove this member from the wallet?',
+                              confirmButtonName: 'Yes, Remove Member',
+                              cancleButtonName: 'No, Cancel',
+                              img: '',
+                              yesTap: () {
+                                deleteMembersRx
+                                    .deleteMembers(
+                                      id: data?.id.toString() ?? "",
+                                    )
+                                    .waitingForSucess()
+                                    .then((success) {
+                                      if (success) {
+                                        NavigationService.goBack;
+                                        ToastUtil.showLongToast(
+                                          "Remove Members",
+                                        );
+                                        getPersonRx.getPerson();
+                                        //   getMembersRx.getMembers();
+                                      }
+                                    });
+                              },
+                              noTap: () {
+                                NavigationService.goBack;
+                              },
+                            );
+                          },
+                          title: data?.name ?? "",
 
-                        bg: isSelected ? AppColor.c2C3E50 : AppColor.cEEF1F5,
-                        borderColor:
-                            isSelected ? Colors.transparent : AppColor.cE2E5F0,
-                        textStyleColor:
-                            isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
-                        charecter: data?.firstWord ?? "",
-                        onTap: () {
-                          setState(() {
-                            if (selectedPersonId == data?.id) {
-                              selectedPersonId = null;
-                            } else {
-                              selectedPersonId = data?.id;
-                            }
-                          });
-                        },
-                        onLongPress: () {},
-                        isCloseIcon: true,
+                          bg: isSelected ? AppColor.c2C3E50 : AppColor.cEEF1F5,
+                          borderColor:
+                              isSelected
+                                  ? Colors.transparent
+                                  : AppColor.cE2E5F0,
+                          textStyleColor:
+                              isSelected ? AppColor.cFFFFFF : AppColor.c1A1A1A,
+                          charecter: data?.firstWord ?? "",
+                          onTap: () {
+                            setState(() {
+                              if (selectedPersonId == data?.id) {
+                                selectedPersonId = null;
+                              } else {
+                                selectedPersonId = data?.id;
+                              }
+                            });
+                          },
+                          onLongPress: () {},
+                          isCloseIcon: true,
+                        ),
                       );
                     },
                   );
