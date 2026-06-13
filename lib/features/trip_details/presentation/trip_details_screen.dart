@@ -213,8 +213,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               );
                               final hasBooking = bookingData.any(
                                 (b) =>
-                                    b.date != null &&
-                                    isSameDay(b.date!, thisDate),
+                                    b.startDate != null &&
+                                    isSameDay(b.startDate!, thisDate),
                               );
 
                               return Padding(
@@ -289,8 +289,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   bookingData
                                       .where(
                                         (b) =>
-                                            b.date != null &&
-                                            isSameDay(b.date!, selectedDate),
+                                            b.startDate != null &&
+                                            isSameDay(b.startDate!, selectedDate),
                                       )
                                       .toList();
 

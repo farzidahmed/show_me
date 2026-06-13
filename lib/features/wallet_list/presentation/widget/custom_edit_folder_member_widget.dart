@@ -2,6 +2,7 @@ import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
+import 'package:claradonaldson_app/helpers/loading_helper.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
@@ -60,14 +61,14 @@ class _CustomEditFolderMemberWidgetState
 
             UIHelper.verticalSpaceMedium,
             Text(
-              "Name/Email",
+              "Name",
               style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                 color: AppColor.c1A1A1A,
               ),
             ),
             UIHelper.verticalSpaceSmall,
             CustomFormField(
-              hintText: "Edit member name or email",
+              hintText: "Edit member name",
               controller: _searchController,
             ),
             UIHelper.verticalSpaceMedium,
@@ -84,13 +85,14 @@ class _CustomEditFolderMemberWidgetState
                       id: widget.memberId,
                       name: _searchController.text.trim(),
                     )
+                    .waitingForSucess()
                     .then((success) {
-                  if (success) {
-                    ToastUtil.showLongToast("Member updated successfully");
-                    getPersonRx.getPerson();
-                    NavigationService.goBack;
-                  }
-                });
+                      if (success) {
+                        ToastUtil.showLongToast("Member updated successfully");
+                        getPersonRx.getPerson();
+                        NavigationService.goBack;
+                      }
+                    });
               },
               buttonName: "Save Member",
             ),

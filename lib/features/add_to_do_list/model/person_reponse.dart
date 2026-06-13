@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:claradonaldson_app/helpers/string_extension.dart';
 
 class PersonResponse {
   int? status;
@@ -70,7 +71,7 @@ class Datum {
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
     userId: json["user_id"]?.toString(),
-    fullName: json["full_name"]?.toString(),
+    fullName: json["full_name"]?.toString().toTitleCase(),
     image: json["image"]?.toString(),
     permission: json["permission"]?.toString(),
     joinedAt:

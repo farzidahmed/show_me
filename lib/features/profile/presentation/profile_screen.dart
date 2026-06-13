@@ -26,6 +26,8 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       UIHelper.verticalSpaceSmall,
                       Center(
                         child: Text(
-                          response.data?.fullName ?? "",
+                          "  ${response.data?.fullName ?? ""}",
                           style: TextFontStyle.headline18w600c1A1A1AsfPro,
                         ),
                       ),

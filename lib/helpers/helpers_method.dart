@@ -235,21 +235,10 @@ void showAddtripDialog({required BuildContext context}) {
 
     barrierDismissible: true,
 
-    builder:
-        (context) => AlertDialog(
-          // contentPadding: EdgeInsets.symmetric(
-          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-          //   horizontal: 16.w,
-          //   vertical: 24.h,
-          // ),
-          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomAddTripWidget(),
-        ),
+    builder: (context) => CustomModalShellWidget(
+      title: "Add New Trip",
+      child: const CustomAddTripWidget(),
+    ),
   );
 }
 
@@ -260,17 +249,9 @@ void showAddbookingDialog({required BuildContext context, required int id}) {
     barrierDismissible: true,
 
     builder:
-        (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomAddBookingWidget(id: id),
+        (context) => CustomModalShellWidget(
+          title: "Add Booking",
+          child: CustomAddBookingWidget(id: id),
         ),
   );
 }

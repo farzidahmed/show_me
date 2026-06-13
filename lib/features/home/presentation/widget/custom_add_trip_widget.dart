@@ -57,23 +57,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Add New Trip",
-                    style: TextFontStyle.headline20w600c2C3E50fPro,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      NavigationService.goBack;
-                    },
-                    child: const Icon(Icons.close),
-                  ),
-                ],
-              ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMediumLarge,
               Text(
                 "Trip Image",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -164,6 +148,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 textInputAction: TextInputAction.next,
                 hintText: "Summer in Paris ",
                 controller: _tripNameController,
+                fillColor: AppColor.cFFFFFF,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return "Trip name is required";
@@ -183,6 +168,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               CustomFormField(
                 controller: _destinationController,
                 hintText: "Paris, France",
+                fillColor: AppColor.cFFFFFF,
                 textInputAction: TextInputAction.next,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -265,6 +251,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                 vertical: 16.h,
                               ),
+                              fillColor: AppColor.cFFFFFF,
                               textInputAction: TextInputAction.next,
                               controller: _startDateController,
                               hintText: "Start Date",
@@ -353,6 +340,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                 vertical: 16.h,
                               ),
+                              fillColor: AppColor.cFFFFFF,
                               textInputAction: TextInputAction.next,
                               controller: _endDateController,
                               hintText: "End Date",
@@ -387,6 +375,8 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 textInputAction: TextInputAction.done,
                 controller: _descriptionController,
                 hintText: "Add notes about your trip...",
+                fillColor: AppColor.cFFFFFF,
+                fieldHeight: 56.h,
                 maxline: 3,
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid

@@ -37,7 +37,13 @@ final class GetPersonRx extends RxResponseInt<PersonResponseWallet> {
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);
       } else {
-        ToastUtil.showLongToast(error.response!.data["message"]);
+        String errorMessage = "Something went wrong";
+        if (error.response?.data != null && error.response!.data is Map) {
+          errorMessage = error.response!.data["message"] ?? errorMessage;
+        } else if (error.response?.statusMessage != null) {
+          errorMessage = error.response!.statusMessage!;
+        }
+        ToastUtil.showErrorMessage(errorMessage);
       }
     }
     log(error.toString());

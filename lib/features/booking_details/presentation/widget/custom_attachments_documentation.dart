@@ -19,6 +19,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CustomAttachmentsDocumentation extends StatefulWidget {
   final int id;
@@ -275,73 +276,104 @@ class _CustomAttachmentsDocumentationState
               ),
             ),
             UIHelper.verticalSpaceSmall,
-
-            GestureDetector(
-              onTap: () {
-                getFile();
-              },
-              child:
-                  _file == null
-                      ? ClipRRect(
-                        borderRadius: BorderRadius.circular(14.r),
-                        child: DottedBorder(
-                          options: RectDottedBorderOptions(
-                            dashPattern: [5, 3],
-                            strokeWidth: 1.5,
-
-                            color: AppColor.cE2E5F0,
-                          ),
-                          child: Container(
-                            padding: EdgeInsets.all(16.sp),
-                            decoration: BoxDecoration(
-                              color: AppColor.cFFFFFF,
-                              borderRadius: BorderRadius.circular(14.r),
-                            ),
-                            child: Column(
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                  padding: EdgeInsets.all(16.sp),
-                                  decoration: BoxDecoration(
-                                    color: AppColor.cEEF1F5,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(Icons.add, size: 18.h),
-                                ),
-                                UIHelper.verticalSpaceSmall,
-                                Text(
-                                  "Add Document",
-                                  style: TextFontStyle
-                                      .headline16w500C9A9A9AsfPro
-                                      .copyWith(color: AppColor.c1A1A1A),
-                                ),
-                                UIHelper.verticalSpaceMedium,
-                                Text(
-                                  "Upload passports, visas, insurance, or other travel documents",
-                                  style: TextFontStyle
-                                      .headline14w400c3D4040sfPro
-                                      .copyWith(
-                                        fontWeight: FontWeight.w200,
-                                        color: AppColor.c6C757D,
-                                      ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      )
-                      : Container(
-                        width: double.infinity,
-                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            _file == null
+                ? GestureDetector(
+                  onTap: () {
+                    getFile();
+                  },
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14.r),
+                    child: DottedBorder(
+                      options: RectDottedBorderOptions(
+                        dashPattern: [5, 3],
+                        strokeWidth: 1.5,
+                        color: AppColor.cE2E5F0,
+                      ),
+                      child: Container(
                         padding: EdgeInsets.all(16.sp),
-                        decoration: BoxDecoration(color: AppColor.cEEF1F5),
-                        child: Text(
-                          _file != null ? _file!.path.split("/").last : "",
+                        decoration: BoxDecoration(
+                          color: AppColor.cFFFFFF,
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              width: double.infinity,
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              padding: EdgeInsets.all(16.sp),
+                              decoration: BoxDecoration(
+                                color: AppColor.cEEF1F5,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.add, size: 18.h),
+                            ),
+                            UIHelper.verticalSpaceSmall,
+                            Text(
+                              "Add Document",
+                              style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                  .copyWith(color: AppColor.c1A1A1A),
+                            ),
+                            UIHelper.verticalSpaceMedium,
+                            Text(
+                              "Upload passports, visas, insurance, or other travel documents",
+                              style: TextFontStyle.headline14w400c3D4040sfPro
+                                  .copyWith(
+                                    fontWeight: FontWeight.w200,
+                                    color: AppColor.c6C757D,
+                                  ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
                       ),
-            ),
+                    ),
+                  ),
+                )
+                : GestureDetector(
+                  onTap: () async {
+                    if (_file != null) {
+                      final uri = Uri.file(_file!.path);
+                      if (await canLaunchUrl(uri)) {
+                        await launchUrl(uri);
+                      } else {
+                        ToastUtil.showShortToast("Could not open document");
+                      }
+                    }
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.all(16.sp),
+                    decoration: BoxDecoration(
+                      color: AppColor.cEEF1F5,
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.insert_drive_file, size: 20.h),
+                        UIHelper.horizontalSpaceSmall,
+                        Expanded(
+                          child: Text(
+                            _file!.path.split("/").last,
+                            style: TextFontStyle.headline14w400c3D4040sfPro,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            getFile(); // replace/edit
+                          },
+                          child: Icon(
+                            Icons.edit,
+                            size: 24.h,
+                            color: AppColor.c2C3E50,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
             Text(

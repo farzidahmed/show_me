@@ -70,23 +70,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Add Booking",
-                      style: TextFontStyle.headline20w600c2C3E50fPro,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Icon(Icons.close),
-                    ),
-                  ],
-                ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMediumLarge,
 
                 Text(
                   "Booking Title *",
@@ -102,6 +86,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 CustomFormField(
                   hintText: "Flight to Paris",
                   controller: _bookingName,
+                  fillColor: AppColor.cFFFFFF,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -214,6 +199,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                   vertical: 16.h,
                                 ),
                                 isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
                                 controller: _startDateController,
                                 hintText: "Start Date",
@@ -331,6 +317,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                   vertical: 16.h,
                                 ),
                                 isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
                                 hintText: "End Date",
@@ -362,6 +349,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 CustomFormField(
                   textInputAction: TextInputAction.next,
                   hintText: "Paris",
+                  fillColor: AppColor.cFFFFFF,
                   controller: _destinationController,
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -411,6 +399,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                     ),
                                 textInputAction: TextInputAction.next,
                                 isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 controller: _startTimeController,
                                 hintText: "Select Time",
                                 validator: (value) {
@@ -468,6 +457,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                       fontSize: 13,
                                     ),
                                 isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
                                 controller: _endTimeController,
                                 hintText: "Select Time",
@@ -499,6 +489,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 CustomFormField(
                   textInputAction: TextInputAction.next,
                   controller: _confirmationController,
+                  fillColor: AppColor.cFFFFFF,
                   hintText: "ABC123",
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -517,6 +508,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   textInputAction: TextInputAction.next,
                   maxline: 3,
                   controller: _notesController,
+                  fillColor: AppColor.cFFFFFF,
+                  fieldHeight: 56.h,
                   hintText: "Add Notes",
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -603,6 +596,9 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   onTap: () {
                     if (_formKey.currentState!.validate()) {
                       log("end time>>>>>>>>>>>>: ${_endTimeController.text}");
+                      log(
+                        "start time>>>>>>>>>>>>: ${_startDateController.text}",
+                      );
                       addBookingRx
                           .addBooking(
                             bookingName: _bookingName.text,
