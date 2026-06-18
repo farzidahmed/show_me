@@ -286,10 +286,12 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
                 DateTime initialDate = DateTime.now();
 
                 try {
-                  if (!getTripDetailsRx.dataFetcher.hasValue || getTripDetailsRx.dataFetcher.value.data?.id != widget.id) {
+                  if (!getTripDetailsRx.dataFetcher.hasValue ||
+                      getTripDetailsRx.dataFetcher.value.data?.id !=
+                          widget.id) {
                     await getTripDetailsRx.getTripDetails(id: widget.id);
                   }
-                  
+
                   final tripData = getTripDetailsRx.dataFetcher.value.data;
                   if (tripData != null) {
                     if (tripData.startDate != null) {
