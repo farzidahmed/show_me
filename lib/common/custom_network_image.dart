@@ -54,14 +54,15 @@ class CustomNetworkImage extends StatelessWidget {
                 ),
                 child: Center(
                   child: Container(
-                    padding: EdgeInsets.all(24.sp),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.all(16.sp),
                     decoration: const BoxDecoration(
                       color: AppColor.cEEF1F5,
                       shape: BoxShape.circle,
                     ),
                     child: SvgPicture.asset(
                       Assets.icons.albumsIcon2,
-                      width: 32.w,
+                      width: 24.w,
                     ),
                   ),
                 ),

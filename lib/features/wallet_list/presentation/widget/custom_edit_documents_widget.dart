@@ -226,16 +226,21 @@ class _CustomEditDocumentesWidgetState
 
                             UIHelper.verticalSpaceSmall,
                             CustomFormField(
-                              hintTextStyle: TextFontStyle
-                                  .headline16w300cA0A4B8sfPro
-                                  .copyWith(fontSize: 12.sp),
+                              // hintTextStyle: TextFontStyle
+                              //     .headline16w300cA0A4B8sfPro
+                              //     .copyWith(fontSize: 12.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
                                   .copyWith(
                                     fontSize: 12.sp,
-                                    overflow: TextOverflow.ellipsis,
+                                    // overflow: TextOverflow.ellipsis,
                                   ),
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 4.w,
+                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                vertical: 16.h,
+                              ),
                               controller: _startDateController,
-                              hintText: "Paris, France",
+                              hintText: "Issue Date",
                               prefixIcon: GestureDetector(
                                 onTap: () async {
                                   final DateTime? picked = await showDatePicker(
@@ -256,7 +261,14 @@ class _CustomEditDocumentesWidgetState
                                     log("Date $selectedDate");
                                   }
                                 },
-                                child: SvgPicture.asset(Assets.icons.dateIcon),
+                                child: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                    height: 12.h,
+                                    width: 12.w,
+                                  ),
+                                ),
                               ),
                             ),
                           ],
@@ -274,16 +286,16 @@ class _CustomEditDocumentesWidgetState
 
                             UIHelper.verticalSpaceSmall,
                             CustomFormField(
-                              hintTextStyle: TextFontStyle
-                                  .headline16w300cA0A4B8sfPro
-                                  .copyWith(fontSize: 12.sp),
+                              // hintTextStyle: TextFontStyle
+                              //     .headline16w300cA0A4B8sfPro
+                              //     .copyWith(fontSize: 14.sp),
                               style: TextFontStyle.headline14w400c52595FsfPro
                                   .copyWith(
                                     fontSize: 12.sp,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                               controller: _endDateController,
-                              hintText: "Paris, France",
+                              hintText: "Expiry Date",
                               prefixIcon: GestureDetector(
                                 onTap: () async {
                                   final DateTime? picked = await showDatePicker(
@@ -305,7 +317,14 @@ class _CustomEditDocumentesWidgetState
                                     log("Date $endDate");
                                   }
                                 },
-                                child: SvgPicture.asset(Assets.icons.dateIcon),
+                                child: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                    height: 12.h,
+                                    width: 12.w,
+                                  ),
+                                ),
                               ),
                             ),
                           ],

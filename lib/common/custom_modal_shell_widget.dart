@@ -20,11 +20,14 @@ class CustomModalShellWidget extends StatelessWidget {
     return Dialog(
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
       backgroundColor: AppColor.cF9FAFB,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
       child: Container(
-        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 16.h, bottom: 8.h),
+        padding: EdgeInsets.only(
+          left: 16.w,
+          right: 16.w,
+          top: 16.h,
+          bottom: 29.h,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,10 +35,7 @@ class CustomModalShellWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  title,
-                  style: TextFontStyle.headline20w600c2C3E50fPro,
-                ),
+                Text(title, style: TextFontStyle.headline20w600c2C3E50fPro),
                 GestureDetector(
                   onTap: () {
                     NavigationService.goBack;
@@ -45,9 +45,7 @@ class CustomModalShellWidget extends StatelessWidget {
               ],
             ),
             UIHelper.verticalSpaceMediumLarge,
-            Flexible(
-              child: child,
-            ),
+            Flexible(child: child),
           ],
         ),
       ),

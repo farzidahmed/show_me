@@ -290,7 +290,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       .where(
                                         (b) =>
                                             b.startDate != null &&
-                                            isSameDay(b.startDate!, selectedDate),
+                                            isSameDay(
+                                              b.startDate!,
+                                              selectedDate,
+                                            ),
                                       )
                                       .toList();
 
@@ -323,7 +326,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         data.endTimeFormatted == null
                                             ? data.startTimeFormatted
                                             : "${data.startTimeFormatted} - ${data.endTimeFormatted}",
-                                    confirmation: data.destination ?? "",
+                                    confirmation:
+                                        "Location : ${data.destination ?? ""}",
                                     iconPath: data.icon ?? "",
                                     onTap: () {
                                       NavigationService.navigateToWithArgs(

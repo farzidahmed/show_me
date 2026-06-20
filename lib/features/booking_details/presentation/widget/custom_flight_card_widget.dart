@@ -84,45 +84,51 @@ class CustomFlightCard extends StatelessWidget {
             ],
           ),
 
-          UIHelper.verticalSpaceMedium,
+          if (airportName.isNotEmpty) ...[
+            UIHelper.verticalSpaceMedium,
+            // 📍 Airport name
+            Row(
+              spacing: 4.w,
+              children: [
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
+                Flexible(
+                  child: Text(
+                    airportName,
+                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                      color: AppColor.c1A1A1A,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ] else ...[
+            const SizedBox(),
+          ],
 
-          // 📍 Airport name
-          Row(
-            spacing: 4.w,
-            children: [
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
-              Flexible(
-                child: Text(
-                  airportName,
+          // 🔢 Confirmation Code
+          if (confirmationCode.isNotEmpty) ...[
+            UIHelper.verticalSpaceMedium,
+            Row(
+              spacing: 4.w,
+              children: [
+                Text(
+                  "Confirmation: ",
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    color: AppColor.c6C757D,
+                  ),
+                ),
+                Text(
+                  confirmationCode,
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
                   ),
                 ),
-              ),
-            ],
-          ),
-
-          UIHelper.verticalSpaceMedium,
-
-          // 🔢 Confirmation Code
-          Row(
-            spacing: 4.w,
-            children: [
-              Text(
-                "Confirmation: ",
-                style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                  color: AppColor.c6C757D,
-                ),
-              ),
-              Text(
-                confirmationCode,
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ] else ...[
+            const SizedBox(),
+          ],
         ],
       ),
     );

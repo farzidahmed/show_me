@@ -128,17 +128,19 @@ class CustomEmptyScreenWidget extends StatelessWidget {
   final String title;
   final String subTitle;
   final String icon;
+  final double? topHeight;
   const CustomEmptyScreenWidget({
     super.key,
     required this.title,
     required this.subTitle,
     required this.icon,
+    this.topHeight,
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsGeometry.only(top: 230.r),
+      padding: EdgeInsetsGeometry.only(top: topHeight ?? 230.r),
       child: Center(
         child: Column(
           spacing: 8.h,

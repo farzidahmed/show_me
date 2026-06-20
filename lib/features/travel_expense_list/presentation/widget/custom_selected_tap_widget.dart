@@ -26,7 +26,8 @@ class CustomSelectedTapWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: borderColor),
         ),
         child: Text(
           titile,

@@ -122,6 +122,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
 
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
+                  fillColor: AppColor.cFFFFFF,
                   hintText: "US Passport",
                   controller: _tripNameController,
                   validator: (value) {
@@ -142,6 +143,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
 
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
+                  fillColor: AppColor.cFFFFFF,
                   controller: _numberController,
                   hintText: "123456789",
                 ),
@@ -156,6 +158,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
 
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
+                  fillColor: AppColor.cFFFFFF,
                   controller: _locationController,
                   hintText: "Location",
                 ),
@@ -197,14 +200,12 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline16w300cA0A4B8sfPro
-                                    .copyWith(fontSize: 12.sp),
+                                fillColor: AppColor.cFFFFFF,
+                                // hintTextStyle: TextFontStyle
+                                //     .headline16w300cA0A4B8sfPro
+                                //     .copyWith(fontSize: 12.sp),
                                 style: TextFontStyle.headline14w400c52595FsfPro
-                                    .copyWith(
-                                      fontSize: 12.sp,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                    .copyWith(fontSize: 12.sp),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -220,8 +221,11 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 //   }
                                 //   return null;
                                 // },
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.dateIcon,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                  ),
                                 ),
                               ),
                             ),
@@ -261,19 +265,16 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline16w300cA0A4B8sfPro
-                                    .copyWith(fontSize: 12.sp),
+                                // hintTextStyle: TextFontStyle
+                                //     .headline16w300cA0A4B8sfPro
+                                //     .copyWith(fontSize: 12.sp),
                                 style: TextFontStyle.headline14w400c52595FsfPro
-                                    .copyWith(
-                                      fontSize: 12.sp,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 4.w,
-                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                  vertical: 16.h,
-                                ),
+                                    .copyWith(fontSize: 12.sp),
+                                // contentPadding: EdgeInsets.symmetric(
+                                //   horizontal: 4.w,
+                                //   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                //   vertical: 16.h,
+                                // ),
                                 isRead: true,
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
@@ -284,8 +285,12 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 //   }
                                 //   return null;
                                 // },
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.dateIcon,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                    width: 12.w,
+                                  ),
                                 ),
                               ),
                             ),
@@ -389,7 +394,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
                 CustomAddButtonWIdget(
-                  fontSize: 12,
+                  // fontSize: 12,
                   buttonName: "Add Document",
                   onTap: () {
                     if (!_formKey.currentState!.validate()) return;

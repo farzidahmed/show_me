@@ -128,7 +128,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                             width: 304.w,
                             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                            height: 152.h,
+                            height: 176.h,
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -157,7 +157,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 },
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMediumLarge,
+              UIHelper.verticalSpaceMedium,
               Text(
                 "Destination *",
                 style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -370,7 +370,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                 ),
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMedium,
+              UIHelper.verticalSpaceSmall,
               CustomFormField(
                 textInputAction: TextInputAction.done,
                 controller: _descriptionController,

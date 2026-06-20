@@ -71,10 +71,9 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 backgroundColor: AppColor.cFFFFFF,
                 borderColor: AppColor.cE2E5F0,
                 onTap: () {
-                  NavigationService.navigateToWithArgs(
-                    Routes.groupChatScreen,
-                    {"tripId": widget.id},
-                  );
+                  NavigationService.navigateToWithArgs(Routes.groupChatScreen, {
+                    "tripId": widget.id,
+                  });
                 },
               ),
               onSelected: (index) {
@@ -86,16 +85,13 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   } else if (index == 1) {
                     getTodosListRx.getTOdos(id: widget.id, status: "mine");
                   } else if (index == 2) {
-                    getTodosListRx.getTOdos(
-                      id: widget.id,
-                      status: "completed",
-                    );
+                    getTodosListRx.getTOdos(id: widget.id, status: "completed");
                   }
                 });
               },
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            UIHelper.verticalSpaceMedium,
+            // UIHelper.verticalSpaceMedium,
             if (_hasAllTodos && seletedIndex == 0)
               GestureDetector(
                 onTap: () {
@@ -156,6 +152,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             // Per spec each tab needs its own contextual empty-state copy.
             // Completed tab: users expect to see finished items here.
             return CustomEmptyScreenWidget(
+              topHeight: 140.h,
               title: 'No completed To-Do’s',
               subTitle: 'No completed To-Do’s yet.',
               icon: Assets.icons.toDoBoldIcon,
@@ -204,6 +201,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             // DESIGN DOC FIX — Issue #17 (Mine tab):
             // Mine tab: tells the user they haven't personally added anything yet.
             return CustomEmptyScreenWidget(
+              topHeight: 140.h,
               title: 'No To-Do’s yet',
               subTitle: 'You haven’t added any To-Do’s yet.',
               icon: Assets.icons.toDoBoldIcon,
@@ -259,6 +257,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             // DESIGN DOC FIX — Issue #17 (All tab):
             // All tab: prompts users to create their first to-do using the + button.
             return CustomEmptyScreenWidget(
+              topHeight: 140.h,
               title: 'No To-Do’s yet',
               subTitle: 'No To-Do’s yet. Tap + to add one.',
               icon: Assets.icons.toDoBoldIcon,

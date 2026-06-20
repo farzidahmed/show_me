@@ -105,6 +105,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
 
                       if (response.data == null || response.data!.isEmpty) {
                         return CustomEmptyScreenWidget(
+                          topHeight: 141.h,
                           title: "No Expenses",
                           subTitle:
                               "Create your first expense to start tracking trip spending",

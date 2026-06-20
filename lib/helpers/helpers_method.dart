@@ -235,10 +235,11 @@ void showAddtripDialog({required BuildContext context}) {
 
     barrierDismissible: true,
 
-    builder: (context) => CustomModalShellWidget(
-      title: "Add New Trip",
-      child: const CustomAddTripWidget(),
-    ),
+    builder:
+        (context) => CustomModalShellWidget(
+          title: "Add New Trip",
+          child: const CustomAddTripWidget(),
+        ),
   );
 }
 
@@ -263,17 +264,9 @@ void showEditTripDialog({required BuildContext context, required int id}) {
     barrierDismissible: true,
 
     builder:
-        (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomEditTripWidget(id: id),
+        (context) => CustomModalShellWidget(
+          title: "Edit Trip Details",
+          child: CustomEditTripWidget(id: id),
         ),
   );
 }
@@ -285,20 +278,56 @@ void showEditBookingDialog({required BuildContext context, required int id}) {
     barrierDismissible: true,
 
     builder:
-        (context) => AlertDialog(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 24.h,
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          content: CustomEditBookingCardWidget(id: id),
+        (context) => CustomModalShellWidget(
+          title: "Edit Booking Details",
+          child: CustomEditBookingCardWidget(id: id),
         ),
   );
 }
+
+// void showEditTripDialog({required BuildContext context, required int id}) {
+//   showDialog(
+//     context: context,
+
+//     barrierDismissible: true,
+
+//     builder:
+//         (context) => AlertDialog(
+//           contentPadding: EdgeInsets.symmetric(
+//             horizontal: 24.w,
+//             vertical: 24.h,
+//           ),
+//           insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+//           backgroundColor: AppColor.cF9FAFB,
+//           shape: RoundedRectangleBorder(
+//             borderRadius: BorderRadius.circular(20.r),
+//           ),
+//           content: CustomEditTripWidget(id: id),
+//         ),
+//   );
+// }
+
+// void showEditBookingDialog({required BuildContext context, required int id}) {
+//   showDialog(
+//     context: context,
+
+//     barrierDismissible: true,
+
+//     builder:
+//         (context) => AlertDialog(
+//           contentPadding: EdgeInsets.symmetric(
+//             horizontal: 24.w,
+//             vertical: 24.h,
+//           ),
+//           insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+//           backgroundColor: AppColor.cF9FAFB,
+//           shape: RoundedRectangleBorder(
+//             borderRadius: BorderRadius.circular(20.r),
+//           ),
+//           content: CustomEditBookingCardWidget(id: id),
+//         ),
+//   );
+// }
 
 void showCustomDialog({
   required BuildContext context,
@@ -588,10 +617,7 @@ void showEditMemberDialog({
     builder: (context) {
       return Dialog(
         alignment: Alignment.centerRight,
-        insetPadding: EdgeInsets.symmetric(
-          horizontal: 24.w,
-          vertical: 24.h,
-        ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
         backgroundColor: AppColor.cF9FAFB,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.r),

@@ -1,6 +1,7 @@
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
+import 'package:claradonaldson_app/gen/colors.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,6 +42,7 @@ class CustomWalletItemWidget extends StatelessWidget {
         // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
         padding: EdgeInsets.all(16.sp),
         decoration: BoxDecoration(
+          color: AppColor.cFFFFFF,
           border: Border.all(color: AppColor.cE2E5F0),
           borderRadius: BorderRadius.circular(14.r),
         ),
@@ -120,52 +122,62 @@ class CustomWalletItemWidget extends StatelessWidget {
                   UIHelper.verticalSpaceSmall,
 
                   /// Number
-                  Row(
-                    children: [
-                      Text(
-                        "Number: ",
-                        style: TextFontStyle.headline14w500c52595FsfPro
-                            .copyWith(color: AppColor.c1A1A1A),
+                  if (number.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 4.h),
+                      child: Row(
+                        children: [
+                          Text(
+                            "Number: ",
+                            style: TextFontStyle.headline14w500c52595FsfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            number,
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 4.w),
-                      Text(
-                        number,
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D),
+                    ),
+
+                  if (country.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 4.h),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            Assets.icons.locationIcons,
+                            width: 16.w,
+                            height: 16.h, // height add করা ভালো
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            country,
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-
-                  SizedBox(height: 4.h),
-
-                  Row(
-                    children: [
-                      SvgPicture.asset(Assets.icons.locationIcons, width: 16.w),
-                      SizedBox(width: 4.w),
-                      Text(
-                        country,
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                    ],
-                  ),
-
-                  UIHelper.verticalSpace(4.h),
+                    ),
 
                   /// Expiry
-                  Row(
-                    children: [
-                      SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
-                      SizedBox(width: 4.w),
-                      Expanded(
-                        child: Text(
-                          "Expires $expiryDate",
-                          style: TextFontStyle.headline14w400c3D4040sfPro
-                              .copyWith(color: AppColor.c6C757D),
+                  if (expiryDate.isNotEmpty)
+                    Row(
+                      children: [
+                        SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
+                        SizedBox(width: 4.w),
+                        Expanded(
+                          child: Text(
+                            "Expires : $expiryDate",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
             ),
