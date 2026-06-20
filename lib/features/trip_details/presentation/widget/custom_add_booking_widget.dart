@@ -71,7 +71,6 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-
                 Text(
                   "Booking Title *",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -186,9 +185,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline16w300cA0A4B8sfPro
-                                    .copyWith(fontSize: 12.sp),
+                                // hintTextStyle:
+                                //     TextFontStyle.headline16w300cA0A4B8sfPro,
                                 style: TextFontStyle.headline14w400c52595FsfPro
                                     .copyWith(
                                       fontSize: 12.sp,
