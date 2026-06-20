@@ -98,13 +98,13 @@ final class CustomFormField extends StatelessWidget {
         decoration: InputDecoration(
           contentPadding: contentPadding,
           filled: true,
-          fillColor: fillColor,
+          fillColor: fillColor ?? AppColor.cFFFFFF,
           isDense: true,
           suffixIcon: suffixIcon,
           prefixIcon:
               prefixIcon == null
                   ? null
-                  : Padding(padding: EdgeInsets.all(10.sp), child: prefixIcon),
+                  : Padding(padding: EdgeInsets.all(8.sp), child: prefixIcon),
 
           hintText: hintText,
           hintStyle:
@@ -119,29 +119,29 @@ final class CustomFormField extends StatelessWidget {
             // color: AppColors.cD12E34,
           ),
           focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
             borderSide: BorderSide(color: AppColor.c2C3E50, width: 1.w),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
             borderSide: BorderSide(
               color: focusBorderColor ?? AppColor.c2C3E50,
               width: 1.w,
             ),
           ),
           disabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
             borderSide: BorderSide(
               // color: disableColor ?? AppColors.c6D6D6D.withOpacity(0.19),
               width: 1.w,
             ),
           ),
           errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
             borderSide: const BorderSide(color: Colors.red, width: 1),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+            borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
             borderSide: BorderSide(
               color: enableBorderColor ?? AppColor.cE2E5F0,
               width: 0.2.w,

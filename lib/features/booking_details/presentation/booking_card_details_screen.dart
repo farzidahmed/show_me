@@ -140,7 +140,16 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   CustomFlightCard(
                     date: response.data?.dateFormatted.toString() ?? "N/A",
                     timeRange:
-                        "${formatTime(response.data?.startTime ?? "")} - ${formatTime(response.data?.endTime ?? "")}",
+                        (response.data?.startTimeFormatted == null ||
+                                response.data!.startTimeFormatted!.isEmpty)
+                            ? (response.data?.endTimeFormatted == null ||
+                                    response.data!.endTimeFormatted!.isEmpty
+                                ? "N/A"
+                                : response.data!.endTimeFormatted!)
+                            : (response.data?.endTimeFormatted == null ||
+                                response.data!.endTimeFormatted!.isEmpty)
+                            ? response.data!.startTimeFormatted!
+                            : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}",
                     airportName: response.data?.destination ?? "N/A",
                     confirmationCode:
                         response.data?.confirmationNumber ?? "N/A",
@@ -183,8 +192,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                       color: AppColor.c1A1A1A,
                     ),
                   ),
-                  UIHelper.verticalSpaceSmall,
 
+                  //  UIHelper.verticalSpaceSmall,
                   ListView.builder(
                     itemCount: response.data?.attachments?.length,
                     shrinkWrap: true,
@@ -207,7 +216,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     },
                   ),
 
-                  UIHelper.verticalSpaceSmall,
+                  //  UIHelper.verticalSpaceSmall,
                   GestureDetector(
                     onTap: () {
                       showAttachnmentDocuments(context: context, id: widget.id);

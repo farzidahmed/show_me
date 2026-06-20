@@ -101,23 +101,18 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Edit Trip Details",
-                        style: TextFontStyle.headline20w600c2C3E50fPro,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          NavigationService.goBack;
-                        },
-                        child: Icon(Icons.close),
-                      ),
-                    ],
-                  ),
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceMediumLarge,
+                  // Text(
+                  //   "Edit Trip Details",
+                  //   style: TextFontStyle.headline20w600c2C3E50fPro,
+                  // ),
+                  // GestureDetector(
+                  //   onTap: () {
+                  //     NavigationService.goBack;
+                  //   },
+                  //   child: Icon(Icons.close),
+                  // ),
+                  // // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Trip Image",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -174,7 +169,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     controller: _tripNameController,
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceMediumLarge,
+                  UIHelper.verticalSpaceMedium,
                   Text(
                     "Destination",
                     style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
@@ -333,7 +328,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                     ),
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceMedium,
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     controller: _descriptionController,
                     hintText: "Add notes about your trip...",

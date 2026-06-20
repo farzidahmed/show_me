@@ -48,19 +48,16 @@ class CustomTagWidget extends StatelessWidget {
         height: 36.h,
         alignment: Alignment.center,
         padding:
-            padding ??
-            EdgeInsets.symmetric(
-              horizontal: horizontal ?? 18.w,
-            ),
+            padding ?? EdgeInsets.symmetric(horizontal: horizontal ?? 18.w),
         decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x14000000),
-              blurRadius: 4,
-              offset: Offset(0, 0),
-              spreadRadius: 0,
-            ),
-          ],
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: Color(0x14000000),
+          //     blurRadius: 4,
+          //     offset: Offset(0, 0),
+          //     spreadRadius: 0,
+          //   ),
+          // ],
           color: backgroundColor,
           border: Border.all(color: borderColor),
           borderRadius: BorderRadius.circular(borderRadius ?? 14.r),
@@ -78,4 +75,3 @@ class CustomTagWidget extends StatelessWidget {
     );
   }
 }
-

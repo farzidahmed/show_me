@@ -38,15 +38,20 @@ class CustomSeletedPersonWidget extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(color: borderColor),
           color: bg,
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(16.r),
         ),
         child: Row(
-          mainAxisSize: isCloseIcon == true ? MainAxisSize.max : MainAxisSize.min,
-          mainAxisAlignment: isCloseIcon == true ? MainAxisAlignment.spaceBetween : MainAxisAlignment.start,
+          mainAxisSize:
+              isCloseIcon == true ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment:
+              isCloseIcon == true
+                  ? MainAxisAlignment.spaceBetween
+                  : MainAxisAlignment.start,
           spacing: 8.w,
           children: [
             Container(
-              padding: EdgeInsets.all(8.h),
+              padding: EdgeInsets.all(9.sp),
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColor.c0D9488,
                 shape: BoxShape.circle,
@@ -56,6 +61,7 @@ class CustomSeletedPersonWidget extends StatelessWidget {
                 style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
                   color: AppColor.cFFFFFF,
                 ),
+                textAlign: TextAlign.center,
               ),
             ),
 

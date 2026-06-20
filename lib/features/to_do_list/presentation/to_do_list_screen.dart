@@ -54,8 +54,8 @@ class _ToDoListScreenState extends State<ToDoListScreen> {
 
                   if (response.data == null || response.data!.isEmpty) {
                     return CustomEmptyScreenWidget(
-                      title: "No To-Dos",
-                      subTitle: "Create a trip to start adding your to-dos",
+                      title: "No To-Do's",
+                      subTitle: "Create a trip to start adding your To-Do's",
                       icon: Assets.icons.toDoBoldIcon,
                     );
                   }

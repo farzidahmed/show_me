@@ -39,6 +39,8 @@ class _CustomEditBookingCardWidgetState
 
   final _startTimeController = TextEditingController();
   final _endTimeController = TextEditingController();
+  final _startDateController = TextEditingController();
+  final _endDateController = TextEditingController();
 
   final _descriptionController = TextEditingController();
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
@@ -86,13 +88,15 @@ class _CustomEditBookingCardWidgetState
             }
 
             _bookingNameController.text = response.data?.bookingName ?? "";
-            _dateController.text = formatDate(
-              response.data?.date.toString() ?? "",
+            _startDateController.text = formatDate(
+              response.data?.tripStartDate.toString() ?? "",
             );
             _startTimeController.text = formatTime(
-              response.data?.startTime ?? "",
+              response.data?.startTime.toString() ?? "",
             );
-            _endTimeController.text = formatTime(response.data?.endTime ?? "");
+            _endTimeController.text = formatTime(
+              response.data?.tripEndDate.toString() ?? "",
+            );
             _locationController.text = response.data?.destination ?? "";
             _numberController.text = response.data?.confirmationNumber ?? "";
             _descriptionController.text = response.data?.travelNotes ?? "";
@@ -104,21 +108,21 @@ class _CustomEditBookingCardWidgetState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Edit Booking Details",
-                          style: TextFontStyle.headline20w600c2C3E50fPro,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            NavigationService.goBack;
-                          },
-                          child: Icon(Icons.close),
-                        ),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: [
+                    //     Text(
+                    //       "Edit Booking Details",
+                    //       style: TextFontStyle.headline20w600c2C3E50fPro,
+                    //     ),
+                    //     GestureDetector(
+                    //       onTap: () {
+                    //         NavigationService.goBack;
+                    //       },
+                    //       child: Icon(Icons.close),
+                    //     ),
+                    //   ],
+                    // ),
 
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     UIHelper.verticalSpaceMedium,
@@ -135,46 +139,245 @@ class _CustomEditBookingCardWidgetState
                     ),
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     UIHelper.verticalSpaceMediumLarge,
-                    Text(
-                      "Date *",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
-                    ),
 
-                    UIHelper.verticalSpaceSmall,
-                    CustomFormField(
-                      isRead: true,
-                      controller: _dateController,
-                      hintText: "Date",
-                      prefixIcon: GestureDetector(
-                        onTap: () async {
-                          final DateTime? picked = await showDatePicker(
-                            context: context,
-                            initialDate: selectedDate,
-                            firstDate: DateTime.now(),
-                            lastDate: DateTime(2100),
-                          );
+                    Row(
+                      spacing: 16.w,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Start Date *",
+                                style: TextFontStyle.headline16w400c52595FsfPro
+                                    .copyWith(
+                                      color: AppColor.c1A1A1A,
+                                      // fontSize: 14.sp,
+                                      // fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                              UIHelper.verticalSpaceSmall,
+                              GestureDetector(
+                                onTap: () {
+                                  DateTime minDate = DateTime(2020);
+                                  DateTime maxDate = DateTime(2030);
+                                  DateTime initialDate = DateTime.now();
 
-                          if (picked != null) {
-                            setState(() {
-                              selectedDate = DateTime(
-                                picked.year,
-                                picked.month,
-                                picked.day,
-                              );
+                                  try {
+                                    final tripData =
+                                        getTripDetailsRx.dataFetcher.value.data;
+                                    if (tripData != null) {
+                                      if (tripData.startDate != null) {
+                                        minDate = tripData.startDate!;
+                                      }
+                                      if (tripData.endDate != null) {
+                                        maxDate = tripData.endDate!;
+                                      }
 
-                              // ✅ ONLY DATE (NO TIME)
-                              _dateController.text = DateFormat(
-                                'yyyy-MM-dd',
-                              ).format(picked);
-                            });
+                                      // Ensure initialDate is within bounds
+                                      if (initialDate.isBefore(minDate)) {
+                                        initialDate = minDate;
+                                      }
+                                      if (initialDate.isAfter(maxDate)) {
+                                        initialDate = maxDate;
+                                      }
+                                    }
+                                  } catch (e) {
+                                    log("Error fetching trip dates: $e");
+                                  }
 
-                            log("Date: ${_dateController.text}");
-                          }
-                        },
-                        child: SvgPicture.asset(Assets.icons.dateIcon),
-                      ),
+                                  if (_startDateController.text.isNotEmpty) {
+                                    try {
+                                      DateTime parsed = DateTime.parse(
+                                        _startDateController.text,
+                                      );
+                                      if (!parsed.isBefore(minDate) &&
+                                          !parsed.isAfter(maxDate)) {
+                                        initialDate = parsed;
+                                      }
+                                    } catch (e) {}
+                                  }
+
+                                  if (_endDateController.text.isNotEmpty) {
+                                    try {
+                                      DateTime parsedEnd = DateTime.parse(
+                                        _endDateController.text,
+                                      );
+                                      maxDate = parsedEnd;
+                                      if (initialDate.isAfter(maxDate)) {
+                                        initialDate = maxDate;
+                                      }
+                                    } catch (e) {}
+                                  }
+
+                                  showAppleStyleDatePicker(
+                                    context: context,
+                                    initialDate: initialDate,
+                                    minimumDate: minDate,
+                                    maximumDate: maxDate,
+                                    onDatePicked: (date) {
+                                      final formatted = DateFormat(
+                                        "yyyy-MM-dd",
+                                      ).format(date);
+                                      setState(() {
+                                        _startDateController.text = formatted;
+                                      });
+                                      log("Picked Start Date: $formatted");
+                                    },
+                                  );
+                                },
+                                child: AbsorbPointer(
+                                  child: CustomFormField(
+                                    // hintTextStyle: TextFontStyle
+                                    //     .headline16w300cA0A4B8sfPro
+                                    //     .copyWith(fontSize: 12.sp),
+                                    style: TextFontStyle
+                                        .headline14w400c52595FsfPro
+                                        .copyWith(
+                                          fontSize: 12.sp,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 4.w,
+                                      vertical: 16.h,
+                                    ),
+                                    isRead: true,
+                                    fillColor: AppColor.cFFFFFF,
+                                    textInputAction: TextInputAction.next,
+                                    controller: _startDateController,
+                                    hintText: "Start Date",
+                                    validator: (value) {
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
+                                        return "Start date is required";
+                                      }
+                                      return null;
+                                    },
+                                    prefixIcon: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                      width: 14.w,
+                                      height: 14.h,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "End Date",
+                                style: TextFontStyle.headline16w400c52595FsfPro
+                                    .copyWith(
+                                      color: AppColor.c1A1A1A,
+                                      // fontSize: 14.sp,
+                                      // fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                              UIHelper.verticalSpaceSmall,
+                              GestureDetector(
+                                onTap: () {
+                                  DateTime minDate = DateTime(2020);
+                                  DateTime maxDate = DateTime(2030);
+                                  DateTime initialDate = DateTime.now();
+
+                                  try {
+                                    final tripData =
+                                        getTripDetailsRx.dataFetcher.value.data;
+                                    if (tripData != null) {
+                                      if (tripData.startDate != null) {
+                                        minDate = tripData.startDate!;
+                                      }
+                                      if (tripData.endDate != null) {
+                                        maxDate = tripData.endDate!;
+                                      }
+
+                                      // Ensure initialDate is within bounds
+                                      if (initialDate.isBefore(minDate)) {
+                                        initialDate = minDate;
+                                      }
+                                      if (initialDate.isAfter(maxDate)) {
+                                        initialDate = maxDate;
+                                      }
+                                    }
+                                  } catch (e) {
+                                    log("Error fetching trip dates: $e");
+                                  }
+
+                                  if (_startDateController.text.isNotEmpty) {
+                                    try {
+                                      minDate = DateTime.parse(
+                                        _startDateController.text,
+                                      );
+                                      if (initialDate.isBefore(minDate)) {
+                                        initialDate = minDate;
+                                      }
+                                    } catch (e) {}
+                                  }
+
+                                  if (_endDateController.text.isNotEmpty) {
+                                    try {
+                                      DateTime parsedEnd = DateTime.parse(
+                                        _endDateController.text,
+                                      );
+                                      if (!parsedEnd.isBefore(minDate) &&
+                                          !parsedEnd.isAfter(maxDate)) {
+                                        initialDate = parsedEnd;
+                                      }
+                                    } catch (e) {}
+                                  }
+
+                                  showAppleStyleDatePicker(
+                                    context: context,
+                                    initialDate: initialDate,
+                                    minimumDate: minDate,
+                                    maximumDate: maxDate,
+                                    onDatePicked: (date) {
+                                      final formatted = DateFormat(
+                                        "yyyy-MM-dd",
+                                      ).format(date);
+                                      setState(() {
+                                        _endDateController.text = formatted;
+                                      });
+                                      log("Picked End Date: $formatted");
+                                    },
+                                  );
+                                },
+                                child: AbsorbPointer(
+                                  child: CustomFormField(
+                                    // hintTextStyle: TextFontStyle
+                                    //     .headline16w300cA0A4B8sfPro
+                                    //     .copyWith(fontSize: 12.sp),
+                                    style: TextFontStyle
+                                        .headline14w400c52595FsfPro
+                                        .copyWith(
+                                          fontSize: 12.sp,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 4.w,
+                                      vertical: 16.h,
+                                    ),
+                                    isRead: true,
+                                    fillColor: AppColor.cFFFFFF,
+                                    textInputAction: TextInputAction.next,
+                                    controller: _endDateController,
+                                    hintText: "End Date",
+                                    prefixIcon: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                      width: 14.w,
+                                      height: 14.h,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
 
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -309,8 +512,8 @@ class _CustomEditBookingCardWidgetState
                     CustomFormField(
                       hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
                           .copyWith(
-                            fontSize: 16.sp,
-                            fontStyle: FontStyle.italic,
+                            // fontSize: 16.sp,
+                            // fontStyle: FontStyle.italic,
                           ),
                       controller: _descriptionController,
                       hintText: "Notes here",
@@ -318,7 +521,7 @@ class _CustomEditBookingCardWidgetState
                     ),
 
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    UIHelper.verticalSpaceSmall,
+                    UIHelper.verticalSpaceMedium,
                     CustomAddButtonWIdget(
                       buttonName: "Save Changes",
                       onTap: () {
@@ -340,9 +543,7 @@ class _CustomEditBookingCardWidgetState
                                 ToastUtil.showLongToast(
                                   "Booking updated successfully",
                                 );
-                                getBookingDetailsRx.getBooking(
-                                  id: widget.id,
-                                );
+                                getBookingDetailsRx.getBooking(id: widget.id);
                                 getBookingRx.getBooking(id: widget.id);
                                 NavigationService.goBack;
                               }

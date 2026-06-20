@@ -72,11 +72,11 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
               children: [
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 Text(
-                  "Booking Title *",
+                  "Booking Name *",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                    // fontSize: 14.sp,
+                    // fontWeight: FontWeight.w500,
                   ),
                 ),
                 UIHelper.verticalSpaceSmall,
@@ -109,8 +109,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             style: TextFontStyle.headline16w400c52595FsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
+                                  // fontSize: 14.sp,
+                                  // fontWeight: FontWeight.w500,
                                 ),
                           ),
                           UIHelper.verticalSpaceSmall,
@@ -185,8 +185,9 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                // hintTextStyle:
-                                //     TextFontStyle.headline16w300cA0A4B8sfPro,
+                                hintTextStyle: TextFontStyle
+                                    .headline16w300cA0A4B8sfPro
+                                    .copyWith(fontSize: 12.sp),
                                 style: TextFontStyle.headline14w400c52595FsfPro
                                     .copyWith(
                                       fontSize: 12.sp,
@@ -227,8 +228,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             style: TextFontStyle.headline16w400c52595FsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
+                                  // fontSize: 14.sp,
+                                  // fontWeight: FontWeight.w500,
                                 ),
                           ),
                           UIHelper.verticalSpaceSmall,
@@ -339,8 +340,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   "Destination",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                    // fontSize: 14.sp,
+                    // fontWeight: FontWeight.w500,
                   ),
                 ),
                 UIHelper.verticalSpaceSmall,
@@ -365,8 +366,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             style: TextFontStyle.headline16w400c52595FsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
+                                  // fontSize: 14.sp,
+                                  // fontWeight: FontWeight.w500,
                                 ),
                           ),
                           UIHelper.verticalSpaceSmall,
@@ -426,8 +427,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             style: TextFontStyle.headline16w400c52595FsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
+                                  // fontSize: 14.sp,
+                                  // fontWeight: FontWeight.w500,
                                 ),
                           ),
                           UIHelper.verticalSpaceSmall,
@@ -479,8 +480,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   "Confirmation Number ",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                    // fontSize: 14.sp,
+                    // fontWeight: FontWeight.w500,
                   ),
                 ),
                 UIHelper.verticalSpaceSmall,
@@ -497,8 +498,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                   "Travel Notes",
                   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                    // fontSize: 14.sp,
+                    // fontWeight: FontWeight.w500,
                   ),
                 ),
                 UIHelper.verticalSpaceSmall,
@@ -513,83 +514,8 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
 
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //   children: [
-                //     Expanded(
-                //       child: GestureDetector(
-                //         onTap: () {
-                //           NavigationService.goBack;
-                //         },
-                //         child: Text(
-                //           "Cancel",
-                //           style: TextFontStyle.headline16w500C9A9A9AsfPro
-                //               .copyWith(color: AppColor.c2C3E50, fontSize: 14),
-                //         ),
-                //       ),
-                //     ),
-                //     Expanded(
-                //       child: GestureDetector(
-                //         onTap: () {
-                //           log("end time ${_endTimeController.text}");
-
-                //           if (_formKey.currentState!.validate()) {
-                //             log(
-                //               "end time>>>>>>>>>>>>: ${_endTimeController.text}",
-                //             );
-                //             addBookingRx
-                //                 .addBooking(
-                //                   bookingName: _bookingName.text,
-                //                   date: _dateController.text,
-                //                   destination: _destinationController.text,
-                //                   startTime: _startTimeController.text,
-                //                   endTime: _endTimeController.text,
-                //                   confirmationNumber:
-                //                       _confirmationController.text,
-                //                   travelNotes: _notesController.text,
-                //                   id: widget.id,
-                //                 )
-                //                 .waitingForSucess()
-                //                 .then((success) {
-                //                   if (success) {
-                //                     getBookingRx.getBooking(id: widget.id);
-                //                     ToastUtil.showLongToast(
-                //                       'Booking Added Successfully',
-                //                     );
-                //                     NavigationService.goBack;
-                //                   }
-                //                 });
-                //           }
-                //         },
-                //         child: Container(
-                //           padding: EdgeInsets.symmetric(
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                //             vertical: 16.h,
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                //             horizontal: 16.w,
-                //           ),
-                //           decoration: BoxDecoration(
-                //             color: AppColor.c2C3E50,
-                //             borderRadius: BorderRadius.circular(14.r),
-                //           ),
-                //           child: Center(
-                //             child: Text(
-                //               textAlign: TextAlign.center,
-                //               "Create Booking",
-                //               style: TextFontStyle.headline16w500C9A9A9AsfPro
-                //                   .copyWith(
-                //                     color: AppColor.cFFFFFF,
-                //                     fontSize: 14,
-                //                   ),
-                //             ),
-                //           ),
-                //         ),
-                //       ),
-                //     ),
-                //   ],
-                // ),
                 CustomAddButtonWIdget(
-                  fontSize: 13,
+                  //  fontSize: 13,
                   buttonName: "Create Booking",
                   onTap: () {
                     if (_formKey.currentState!.validate()) {

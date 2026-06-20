@@ -18,6 +18,7 @@ import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class WalletListScreen extends StatefulWidget {
   const WalletListScreen({super.key});
@@ -60,250 +61,258 @@ class _WalletListScreenState extends State<WalletListScreen> {
   int selectedIndex = -1;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.cF9FAFB,
-      appBar: AppBar(
-        centerTitle: true,
-        automaticallyImplyLeading: false,
-        title: Text(
-          "Travel Wallet",
-          style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
-            color: AppColor.c2C3E50,
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
+        backgroundColor: AppColor.cF9FAFB,
+        appBar: AppBar(
+          centerTitle: true,
+          automaticallyImplyLeading: false,
+          title: Text(
+            "Travel Wallet",
+            style: TextFontStyle.headline24w600cA0A4B8sfPro.copyWith(
+              color: AppColor.c2C3E50,
+            ),
           ),
         ),
-      ),
-      body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).unfocus();
-        },
-        child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      showMember(context: context);
-                    },
-                    child: Padding(
-                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                      padding: EdgeInsets.only(right: 16.w),
-                      child: Container(
+        body: GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          child: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        showMember(context: context);
+                      },
+                      child: Padding(
                         // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                        padding: EdgeInsets.all(16.sp),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF3C4D5E),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.add,
-                          color: Colors.white,
-                          size: 28,
+                        padding: EdgeInsets.only(right: 16.w),
+                        child: Container(
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.all(14.sp),
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF3C4D5E),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 28,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: StreamBuilder(
-                      stream: getPersonRx.getTripDetailsStream,
-                      builder: (context, snapShot) {
-                        if (snapShot.connectionState ==
-                            ConnectionState.waiting) {
-                          return SizedBox.shrink();
-                        } else if (snapShot.hasData) {
-                          PersonResponseWallet response = snapShot.data;
-                          return SizedBox(
-                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                            height: 64.h,
-                            child: ListView.builder(
-                              physics: BouncingScrollPhysics(),
-                              //   shrinkWrap: true,
-                              scrollDirection: Axis.horizontal,
-                              itemCount: response.data?.length,
-                              itemBuilder: (context, index) {
-                                final bool isSelected = selectedIndex == index;
-                                final data = response.data?[index];
-                                return Padding(
-                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                  padding: EdgeInsets.only(right: 16.w),
-                                  child: CustomSeletedPersonWidget(
-                                    title: data?.name ?? "",
-                                    bg:
-                                        isSelected
-                                            ? AppColor.c2C3E50
-                                            : AppColor.cFFFFFF,
-                                    borderColor:
-                                        isSelected
-                                            ? Colors.transparent
-                                            : AppColor.cE2E5F0,
-                                    textStyleColor:
-                                        isSelected
-                                            ? AppColor.cFFFFFF
-                                            : AppColor.c1A1A1A,
-                                    charecter: data?.firstWord ?? "",
-                                    onTap: () {
-                                      setState(() {
-                                        selectedIndex = index;
-                                        selectedPersonId = data?.id ?? 0;
-                                      });
-                                      getdocumentsPersonRx.getDocuments(
-                                        id: data?.id ?? 0,
-                                      );
-                                    },
-                                    onLongPress: () {
-                                      showMemberDialog(
-                                        context: context,
-                                        titile:
-                                            'Are you sure you want to remove this member from the wallet?',
-                                        subTitile: '',
-                                        confirmButtonName: '',
-                                        cancleButtonName: 'Cancel',
-                                        img: '',
-                                        noTap: () {
-                                          NavigationService.goBack;
-                                        },
-                                        yesTap: () {
-                                          // deleteMembersRx
-                                          //     .deleteMembers(
-                                          //       id: data?.id.toString() ?? "",
-                                          //     )
-                                          //     .waitingForSucess()
-                                          //     .then((success) {
-                                          //       if (success) {
-                                          //         NavigationService.goBack;
-                                          //         ToastUtil.showLongToast(
-                                          //           "Remove Members",
-                                          //         );
-                                          //         getMembersRx.getMembers();
-                                          //       }
-                                          //     });
-                                        },
-                                      );
-                                    },
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        } else {
-                          return SizedBox.shrink();
-                        }
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMedium,
-              _buidSearchFiledMethod(),
-              UIHelper.verticalSpaceMedium,
-
-              // ✅ SEARCH LIST OR NORMAL LIST
-              _isSearching ? _searchList() : _allDocumentsList(),
-              UIHelper.verticalSpaceMedium,
-
-              // ✅ ADD DOCUMENT BUTTON
-
-              // ✅ ADD DOCUMENT BUTTON - Auto creates "My Documents" if none selected
-              StreamBuilder(
-                stream: getPersonRx.getTripDetailsStream,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData) {
-                    PersonResponseWallet response = snapshot.data;
-                    final bool isMemberSelected = selectedPersonId != null;
-
-                    return GestureDetector(
-                      onTap: () async {
-                        if (!isMemberSelected) {
-                          final dataList = response.data ?? [];
-                          int foundIndex = -1;
-                          for (int i = 0; i < dataList.length; i++) {
-                            if (dataList[i].name?.trim().toLowerCase() ==
-                                "my documents") {
-                              foundIndex = i;
-                              break;
-                            }
-                          }
-
-                          if (foundIndex != -1) {
-                            setState(() {
-                              selectedIndex = foundIndex;
-                              selectedPersonId = dataList[foundIndex].id ?? 0;
-                            });
-                            getdocumentsPersonRx.getDocuments(
-                              id: selectedPersonId ?? 0,
+                    Expanded(
+                      child: StreamBuilder(
+                        stream: getPersonRx.getTripDetailsStream,
+                        builder: (context, snapShot) {
+                          if (snapShot.connectionState ==
+                              ConnectionState.waiting) {
+                            return SizedBox.shrink();
+                          } else if (snapShot.hasData) {
+                            PersonResponseWallet response = snapShot.data;
+                            return SizedBox(
+                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                              height: 50.h,
+                              child: ListView.builder(
+                                physics: BouncingScrollPhysics(),
+                                //   shrinkWrap: true,
+                                scrollDirection: Axis.horizontal,
+                                itemCount: response.data?.length,
+                                itemBuilder: (context, index) {
+                                  final bool isSelected =
+                                      selectedIndex == index;
+                                  final data = response.data?[index];
+                                  return Padding(
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    padding: EdgeInsets.only(right: 16.w),
+                                    child: CustomSeletedPersonWidget(
+                                      title: data?.name ?? "",
+                                      bg:
+                                          isSelected
+                                              ? AppColor.c2C3E50
+                                              : AppColor.cFFFFFF,
+                                      borderColor:
+                                          isSelected
+                                              ? Colors.transparent
+                                              : AppColor.cE2E5F0,
+                                      textStyleColor:
+                                          isSelected
+                                              ? AppColor.cFFFFFF
+                                              : AppColor.c1A1A1A,
+                                      charecter: data?.firstWord ?? "",
+                                      onTap: () {
+                                        setState(() {
+                                          selectedIndex = index;
+                                          selectedPersonId = data?.id ?? 0;
+                                        });
+                                        getdocumentsPersonRx.getDocuments(
+                                          id: data?.id ?? 0,
+                                        );
+                                      },
+                                      onLongPress: () {
+                                        showMemberDialog(
+                                          context: context,
+                                          titile:
+                                              'Are you sure you want to remove this member from the wallet?',
+                                          subTitile: '',
+                                          confirmButtonName: '',
+                                          cancleButtonName: 'Cancel',
+                                          img: '',
+                                          noTap: () {
+                                            NavigationService.goBack;
+                                          },
+                                          yesTap: () {
+                                            // deleteMembersRx
+                                            //     .deleteMembers(
+                                            //       id: data?.id.toString() ?? "",
+                                            //     )
+                                            //     .waitingForSucess()
+                                            //     .then((success) {
+                                            //       if (success) {
+                                            //         NavigationService.goBack;
+                                            //         ToastUtil.showLongToast(
+                                            //           "Remove Members",
+                                            //         );
+                                            //         getMembersRx.getMembers();
+                                            //       }
+                                            //     });
+                                          },
+                                        );
+                                      },
+                                    ),
+                                  );
+                                },
+                              ),
                             );
+                          } else {
+                            return SizedBox.shrink();
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
+                _buidSearchFiledMethod(),
+                UIHelper.verticalSpaceMedium,
+
+                // ✅ SEARCH LIST OR NORMAL LIST
+                _isSearching ? _searchList() : _allDocumentsList(),
+                //  UIHelper.verticalSpaceMedium,
+
+                // ✅ ADD DOCUMENT BUTTON
+
+                // ✅ ADD DOCUMENT BUTTON - Auto creates "My Documents" if none selected
+                StreamBuilder(
+                  stream: getPersonRx.getTripDetailsStream,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData) {
+                      PersonResponseWallet response = snapshot.data;
+                      final bool isMemberSelected = selectedPersonId != null;
+
+                      return GestureDetector(
+                        onTap: () async {
+                          if (!isMemberSelected) {
+                            final dataList = response.data ?? [];
+                            int foundIndex = -1;
+                            for (int i = 0; i < dataList.length; i++) {
+                              if (dataList[i].name?.trim().toLowerCase() ==
+                                  "my documents") {
+                                foundIndex = i;
+                                break;
+                              }
+                            }
+
+                            if (foundIndex != -1) {
+                              setState(() {
+                                selectedIndex = foundIndex;
+                                selectedPersonId = dataList[foundIndex].id ?? 0;
+                              });
+                              getdocumentsPersonRx.getDocuments(
+                                id: selectedPersonId ?? 0,
+                              );
+                              showAddDocuments(
+                                context: context,
+                                id: selectedPersonId!,
+                              );
+                            } else {
+                              showLoadingDialog(context);
+                              bool success = await addPersonRx.addMember(
+                                name: "My Documents",
+                              );
+                              if (success) {
+                                await getPersonRx.getPerson();
+                                if (mounted) {
+                                  Navigator.pop(
+                                    context,
+                                  ); // Close loading dialog
+                                }
+                                final updatedData =
+                                    getPersonRx.dataFetcher.value.data ?? [];
+                                if (updatedData.isNotEmpty) {
+                                  int newIndex = updatedData.length - 1;
+                                  for (int i = 0; i < updatedData.length; i++) {
+                                    if (updatedData[i].name
+                                            ?.trim()
+                                            .toLowerCase() ==
+                                        "my documents") {
+                                      newIndex = i;
+                                    }
+                                  }
+                                  setState(() {
+                                    selectedIndex = newIndex;
+                                    selectedPersonId =
+                                        updatedData[newIndex].id ?? 0;
+                                  });
+                                  getdocumentsPersonRx.getDocuments(
+                                    id: selectedPersonId ?? 0,
+                                  );
+                                  if (mounted) {
+                                    showAddDocuments(
+                                      context: context,
+                                      id: selectedPersonId!,
+                                    );
+                                  }
+                                }
+                              } else {
+                                if (mounted) {
+                                  Navigator.pop(
+                                    context,
+                                  ); // Close loading dialog on fail
+                                }
+                              }
+                            }
+                          } else {
                             showAddDocuments(
                               context: context,
                               id: selectedPersonId!,
                             );
-                          } else {
-                            showLoadingDialog(context);
-                            bool success = await addPersonRx.addMember(
-                              name: "My Documents",
-                            );
-                            if (success) {
-                              await getPersonRx.getPerson();
-                              if (mounted) {
-                                Navigator.pop(context); // Close loading dialog
-                              }
-                              final updatedData =
-                                  getPersonRx.dataFetcher.value.data ?? [];
-                              if (updatedData.isNotEmpty) {
-                                int newIndex = updatedData.length - 1;
-                                for (int i = 0; i < updatedData.length; i++) {
-                                  if (updatedData[i].name
-                                          ?.trim()
-                                          .toLowerCase() ==
-                                      "my documents") {
-                                    newIndex = i;
-                                  }
-                                }
-                                setState(() {
-                                  selectedIndex = newIndex;
-                                  selectedPersonId =
-                                      updatedData[newIndex].id ?? 0;
-                                });
-                                getdocumentsPersonRx.getDocuments(
-                                  id: selectedPersonId ?? 0,
-                                );
-                                if (mounted) {
-                                  showAddDocuments(
-                                    context: context,
-                                    id: selectedPersonId!,
-                                  );
-                                }
-                              }
-                            } else {
-                              if (mounted) {
-                                Navigator.pop(
-                                  context,
-                                ); // Close loading dialog on fail
-                              }
-                            }
                           }
-                        } else {
-                          showAddDocuments(
-                            context: context,
-                            id: selectedPersonId!,
-                          );
-                        }
-                      },
-                      child: AbsorbPointer(
-                        child: CustomAddDocumentsContainerWidget(
-                          id: selectedPersonId ?? 0,
+                        },
+                        child: AbsorbPointer(
+                          child: CustomAddDocumentsContainerWidget(
+                            id: selectedPersonId ?? 0,
+                          ),
                         ),
-                      ),
-                    );
-                  } else {
-                    return const SizedBox.shrink(); // hide button if no data yet
-                  }
-                },
-              ),
-            ],
+                      );
+                    } else {
+                      return const SizedBox.shrink(); // hide button if no data yet
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -312,9 +321,13 @@ class _WalletListScreenState extends State<WalletListScreen> {
 
   Widget _buidSearchFiledMethod() {
     return CustomFormField(
+      fillColor: AppColor.cFFFFFF,
       controller: _searchController,
       hintText: "Search documents",
-      prefixIcon: Icon(Icons.search, size: 20.w),
+      prefixIcon: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: SvgPicture.asset(Assets.icons.searchIcon, width: 20.w),
+      ),
       onChanged: _onSearchChanged,
     );
   }
@@ -349,7 +362,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
               final data = response.data?[index];
               return CustomWalletItemWidget(
                 title: data?.title ?? "",
-                number: data?.number ?? "",
+                number: data?.number == null ? "" : "#${data?.number}",
                 country: data?.location ?? "",
                 expiryDate: data?.expiryDate ?? "",
                 iconPath: Assets.icons.passIcon,
@@ -442,7 +455,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
               final data = response.data?[index];
               return CustomWalletItemWidget(
                 title: data?.title ?? "",
-                number: data?.number ?? "",
+                number: data?.number == null ? "" : "${data?.number}",
                 country: data?.location ?? "",
                 expiryDate: data?.expiryDate ?? "",
                 iconPath: Assets.icons.passIcon,
