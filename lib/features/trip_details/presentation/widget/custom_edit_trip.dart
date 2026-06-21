@@ -97,6 +97,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
           return SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -115,9 +116,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   // UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Trip Image",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
 
@@ -158,9 +157,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Trip Name *",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -172,9 +169,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Destination",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -193,7 +188,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           children: [
                             Text(
                               "Start Date *",
-                              style: TextFontStyle.headline16w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
@@ -258,7 +253,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           children: [
                             Text(
                               "End Date *",
-                              style: TextFontStyle.headline16w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
@@ -323,9 +318,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Description",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceSmall,
@@ -338,9 +331,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Invite Members",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -378,10 +369,12 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       },
                       child: Container(
                         margin: EdgeInsets.all(4.sp),
-                        padding: EdgeInsets.symmetric(
+                        padding: EdgeInsets.only(
                           // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                          vertical: 16.h,
-                          horizontal: 16.w,
+                          top: 13.h,
+                          bottom: 12.w,
+                          right: 17.w,
+                          left: 23.w,
                         ),
                         decoration: BoxDecoration(
                           color: AppColor.c2C3E50,
@@ -395,9 +388,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                       ),
                     ),
                   ),
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceSmall,
 
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // UIHelper.verticalSpaceSmall,
                   StreamBuilder(
                     stream: getMemberListRx.getBookingStream,
                     builder: (context, snapShot) {
@@ -411,8 +404,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           ) {
                             final data = response.data?[index];
                             return Container(
+                              height: 52.h,
                               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                              margin: EdgeInsets.only(top: 16.h),
+                              margin: EdgeInsets.only(top: 8.h),
                               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
                               decoration: BoxDecoration(
@@ -487,12 +481,44 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceSmall,
-                  CustomProfileTileWidget(
-                    titile: "Delete Trip",
-                    img: Assets.icons.deleteIcons,
-                    color: AppColor.cFF5C5C,
-                    ontap: () {
-                      // NavigationService.goBack;
+                  // CustomProfileTileWidget(
+                  //   titile: "Delete Trip",
+                  //   img: Assets.icons.deleteIcons,
+                  //   color: AppColor.cFF5C5C,
+                  //   ontap: () {
+                  //     // NavigationService.goBack;
+                  //     showCustomDialog(
+                  //       context: context,
+                  //       titile: 'Delete?',
+                  //       subTitile: 'Are you sure you want to delete this trip?',
+                  //       confirmButtonName: 'Yes, Delete Trip',
+                  //       cancleButtonName: 'No, Cancel',
+                  //       img: '',
+                  //       yesTap: () {
+                  //         deleleteTripRx
+                  //             .deleteTrip(id: widget.id)
+                  //             .waitingForSucess()
+                  //             .then((success) {
+                  //               if (success) {
+                  //                 getTripRx.getTrip(status: "current");
+                  //                 getTripRx.getTrip(status: "upcoming");
+                  //                 getTripRx.getTrip(status: "past");
+                  //                 ToastUtil.showLongToast("Remove Trip");
+                  //                 getExpenseRx.getExpense();
+                  //                 NavigationService.navigateToReplacementUntil(
+                  //                   Routes.navigationScreen,
+                  //                 );
+                  //               }
+                  //             });
+                  //       },
+                  //       noTap: () {
+                  //         NavigationService.goBack;
+                  //       },
+                  //     );
+                  //   },
+                  // ),
+                  InkWell(
+                    onTap: () {
                       showCustomDialog(
                         context: context,
                         titile: 'Delete?',
@@ -522,6 +548,37 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                         },
                       );
                     },
+                    child: Container(
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 16.h,
+                      ),
+                      width: double.infinity,
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      height: 52.h,
+                      alignment: Alignment.center,
+                      decoration: ShapeDecoration(
+                        // color: AppColor.primaryCOlor,
+                        color: AppColor.c2C3E50,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                      ),
+                      child: Row(
+                        spacing: 12.w,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(Assets.icons.deleteIcons),
+                          Text(
+                            "Delete Trip",
+                            style: TextFontStyle.headline16w500cFFFFFFsfPro
+                                .copyWith(color: AppColor.cFF5C5C),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,

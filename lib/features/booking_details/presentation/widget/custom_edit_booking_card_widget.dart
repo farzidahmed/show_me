@@ -46,6 +46,7 @@ class _CustomEditBookingCardWidgetState
   final ValueNotifier<XFile?> imagePath = ValueNotifier<XFile?>(null);
   DateTime selectedDate = DateTime.now();
   TimeOfDay selectedTime = TimeOfDay.now();
+  bool _isInitialized = false;
 
   @override
   void dispose() {
@@ -76,30 +77,42 @@ class _CustomEditBookingCardWidgetState
             // BookingResponse response = snapShot.data;
             GetBookingDetailsResponse response = snapShot.data;
             String formatTime(String time) {
-              if (time.isEmpty) return "";
+              if (time.isEmpty || time == "null") return "";
 
-              final parsedTime = DateFormat("HH:mm:ss").parse(time);
-              return DateFormat("HH:mm").format(parsedTime);
+              try {
+                final parsedTime = DateFormat("HH:mm:ss").parse(time);
+                return DateFormat("HH:mm").format(parsedTime);
+              } catch (e) {
+                return time;
+              }
             }
 
             String formatDate(String date) {
-              if (date.isEmpty) return "";
+              if (date.isEmpty || date == "null") return "";
               return date.split(' ').first;
             }
 
-            _bookingNameController.text = response.data?.bookingName ?? "";
-            _startDateController.text = formatDate(
-              response.data?.tripStartDate.toString() ?? "",
-            );
-            _startTimeController.text = formatTime(
-              response.data?.startTime.toString() ?? "",
-            );
-            _endTimeController.text = formatTime(
-              response.data?.tripEndDate.toString() ?? "",
-            );
-            _locationController.text = response.data?.destination ?? "";
-            _numberController.text = response.data?.confirmationNumber ?? "";
-            _descriptionController.text = response.data?.travelNotes ?? "";
+            if (!_isInitialized) {
+              _bookingNameController.text = response.data?.bookingName ?? "";
+              _startDateController.text = formatDate(
+                response.data?.startDate?.toString() ?? "",
+              );
+              _endDateController.text = formatDate(
+                response.data?.endDate?.toString() ?? "",
+              );
+              _startTimeController.text = formatTime(
+                response.data?.startTime?.toString() ?? "",
+              );
+              _endTimeController.text = formatTime(
+                response.data?.endTime?.toString() ?? "",
+              );
+              _locationController.text = response.data?.destination ?? "";
+              _numberController.text = response.data?.confirmationNumber ?? "";
+              _descriptionController.text = response.data?.travelNotes ?? "";
+
+              // We need to defer setting it to true so that it doesn't cause any race condition, but since this is just assignments, it's fine.
+              _isInitialized = true;
+            }
             return SizedBox(
               width: double.infinity,
               child: SingleChildScrollView(
@@ -125,12 +138,10 @@ class _CustomEditBookingCardWidgetState
                     // ),
 
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    UIHelper.verticalSpaceMedium,
+                    // UIHelper.verticalSpaceMedium,
                     Text(
                       "Booking Name *",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     UIHelper.verticalSpaceSmall,
                     CustomFormField(
@@ -149,7 +160,7 @@ class _CustomEditBookingCardWidgetState
                             children: [
                               Text(
                                 "Start Date *",
-                                style: TextFontStyle.headline16w400c52595FsfPro
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(
                                       color: AppColor.c1A1A1A,
                                       // fontSize: 14.sp,
@@ -234,8 +245,8 @@ class _CustomEditBookingCardWidgetState
                                     style: TextFontStyle
                                         .headline14w400c52595FsfPro
                                         .copyWith(
-                                          fontSize: 12.sp,
-                                          overflow: TextOverflow.ellipsis,
+                                          // fontSize: 12.sp,
+                                          // overflow: TextOverflow.ellipsis,
                                         ),
                                     contentPadding: EdgeInsets.symmetric(
                                       horizontal: 4.w,
@@ -270,7 +281,7 @@ class _CustomEditBookingCardWidgetState
                             children: [
                               Text(
                                 "End Date",
-                                style: TextFontStyle.headline16w400c52595FsfPro
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(
                                       color: AppColor.c1A1A1A,
                                       // fontSize: 14.sp,
@@ -354,8 +365,8 @@ class _CustomEditBookingCardWidgetState
                                     style: TextFontStyle
                                         .headline14w400c52595FsfPro
                                         .copyWith(
-                                          fontSize: 12.sp,
-                                          overflow: TextOverflow.ellipsis,
+                                          // fontSize: 12.sp,
+                                          // overflow: TextOverflow.ellipsis,
                                         ),
                                     contentPadding: EdgeInsets.symmetric(
                                       horizontal: 4.w,
@@ -391,7 +402,7 @@ class _CustomEditBookingCardWidgetState
                             children: [
                               Text(
                                 "Start Time *",
-                                style: TextFontStyle.headline16w400c52595FsfPro
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
 
@@ -434,7 +445,7 @@ class _CustomEditBookingCardWidgetState
                             children: [
                               Text(
                                 "End Time",
-                                style: TextFontStyle.headline16w400c52595FsfPro
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
 
@@ -478,9 +489,7 @@ class _CustomEditBookingCardWidgetState
 
                     Text(
                       "Destination",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     UIHelper.verticalSpaceSmall,
                     CustomFormField(
@@ -491,9 +500,7 @@ class _CustomEditBookingCardWidgetState
                     UIHelper.verticalSpaceMedium,
                     Text(
                       "Confirmation Number",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     UIHelper.verticalSpaceSmall,
                     CustomFormField(
@@ -504,9 +511,7 @@ class _CustomEditBookingCardWidgetState
                     UIHelper.verticalSpaceMedium,
                     Text(
                       "Travel Notes",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     UIHelper.verticalSpaceSmall,
                     CustomFormField(
@@ -529,7 +534,11 @@ class _CustomEditBookingCardWidgetState
                         editBookingRx
                             .editBookingTrip(
                               bookingName: _bookingNameController.text,
-                              date: _dateController.text,
+                              date: _startDateController.text,
+                              endDate:
+                                  _endDateController.text.isEmpty
+                                      ? null
+                                      : _endDateController.text,
                               destination: _destinationController.text,
                               startTime: _startTimeController.text,
                               endTime: _endTimeController.text,
@@ -544,7 +553,13 @@ class _CustomEditBookingCardWidgetState
                                   "Booking updated successfully",
                                 );
                                 getBookingDetailsRx.getBooking(id: widget.id);
-                                getBookingRx.getBooking(id: widget.id);
+                                getBookingRx.getBooking(
+                                  id: getBookingDetailsRx.tripId ?? 0,
+                                );
+
+                                log(
+                                  "Trip id><><><><><><><><><><><><><><><><>${getBookingDetailsRx.tripId}",
+                                );
                                 NavigationService.goBack;
                               }
                             });

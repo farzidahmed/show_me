@@ -172,9 +172,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "Title*",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
@@ -189,9 +187,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   children: [
                     Text(
                       "Expenses*",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     GestureDetector(
                       onTap: () {
@@ -259,9 +255,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 UIHelper.verticalSpaceMedium,
                 Text(
                   "Date*",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
             GestureDetector(
@@ -323,9 +317,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 UIHelper.verticalSpaceMedium,
                 Text(
                   "Paid By*",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 StreamBuilder(
@@ -379,9 +371,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                   children: [
                     Text(
                       "Split By*",
-                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                        color: AppColor.c1A1A1A,
-                      ),
+                      style: TextFontStyle.headline14w500c1A1A1AsfPro,
                     ),
                     GestureDetector(
                       onTap: () {
@@ -397,7 +387,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                       },
                       child: Text(
                         "Select All",
-                        style: TextFontStyle.headline14w400c52595FsfPro
+                        style: TextFontStyle.headline14w500c1A1A1AsfPro
                             .copyWith(color: AppColor.c2C57AA),
                       ),
                     ),
@@ -462,9 +452,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 UIHelper.verticalSpaceMedium,
                 Text(
                   "Description",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(

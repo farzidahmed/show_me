@@ -41,7 +41,7 @@ class CustomDropdown extends StatelessWidget {
       height: height ?? 50.h,
       decoration: BoxDecoration(
         color: backgroundColor ?? Colors.transparent,
-        borderRadius: BorderRadius.circular(4.r),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: AppColor.cFFFFFF),
       ),
       child: DropdownButtonHideUnderline(
@@ -75,7 +75,7 @@ class CustomDropdown extends StatelessWidget {
             hintText,
             style: TextStyle(
               color: AppColor.c6C757D,
-              fontSize: 16.sp,
+              fontSize: 13.sp,
               fontWeight: FontWeight.w400,
             ),
           ),

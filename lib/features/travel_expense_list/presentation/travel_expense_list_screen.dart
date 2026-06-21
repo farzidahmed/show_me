@@ -127,7 +127,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                 style: TextFontStyle.headline16w500C9A9A9AsfPro
                                     .copyWith(color: AppColor.c1A1A1A),
                               ),
-                              UIHelper.verticalSpaceMedium,
+                              // UIHelper.verticalSpaceMedium,
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
@@ -147,7 +147,8 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                       // concatenated directly with no whitespace separator.
                                       amount:
                                           "${expense?.currencyIcon ?? ""}${expense?.amount ?? ""}",
-                                      subtitle: expense?.paidByName ?? "",
+                                      subtitle:
+                                          "Paid By ${expense?.paidByName ?? ""} ",
                                       iconPath: Assets.icons.planIcon,
                                       onTap: () {
                                         log("Card tapped");

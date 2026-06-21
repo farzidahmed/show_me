@@ -84,13 +84,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-
-              Text(
-                "Title *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
+              Text("Title *", style: TextFontStyle.headline14w500c1A1A1AsfPro),
               UIHelper.verticalSpaceSmall,
 
               // ✅ Title validation
@@ -108,12 +102,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
 
-              Text(
-                "Due Date",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
+              Text("Due Date", style: TextFontStyle.headline14w500c1A1A1AsfPro),
               UIHelper.verticalSpaceSmall,
 
               GestureDetector(
@@ -134,11 +123,10 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                 },
                 child: AbsorbPointer(
                   child: CustomFormField(
-                    hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
-                        .copyWith(fontSize: 12.sp),
-                    style: TextFontStyle.headline14w400c52595FsfPro.copyWith(
-                      fontSize: 12.sp,
-                      overflow: TextOverflow.ellipsis,
+                    // hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro,
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
+                      // fontSize: 12.sp,
+                      // overflow: TextOverflow.ellipsis,
                     ),
                     contentPadding: EdgeInsets.symmetric(
                       horizontal: 4.w,
@@ -159,9 +147,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
 
               Text(
                 "Assign To *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
+                style: TextFontStyle.headline14w500c1A1A1AsfPro,
               ),
               UIHelper.verticalSpaceSmall,
 
@@ -230,12 +216,7 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
 
-              Text(
-                "Notes",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
-              ),
+              Text("Notes", style: TextFontStyle.headline14w500c1A1A1AsfPro),
               UIHelper.verticalSpaceSmall,
               CustomFormField(
                 fillColor: AppColor.cFFFFFF,

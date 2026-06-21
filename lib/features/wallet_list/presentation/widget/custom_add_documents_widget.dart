@@ -88,36 +88,34 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
           FocusScope.of(context).unfocus();
         },
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(24.w),
+          physics: BouncingScrollPhysics(),
+          //    padding: EdgeInsets.all(24.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Add Document",
-                      style: TextFontStyle.headline20w600c2C3E50fPro,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Icon(Icons.close),
-                    ),
-                  ],
-                ),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     Text(
+                //       "Add Document",
+                //       style: TextFontStyle.headline20w600c2C3E50fPro,
+                //     ),
+                //     GestureDetector(
+                //       onTap: () {
+                //         NavigationService.goBack;
+                //       },
+                //       child: Icon(Icons.close),
+                //     ),
+                //   ],
+                // ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMediumLarge,
-
+                //   UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "Title *",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
 
                 UIHelper.verticalSpaceSmall,
@@ -134,12 +132,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
-                Text(
-                  "Number",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
-                ),
+                Text("Number", style: TextFontStyle.headline14w500c1A1A1AsfPro),
 
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
@@ -151,9 +144,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 UIHelper.verticalSpaceMedium,
                 Text(
                   "Location",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
 
                 UIHelper.verticalSpaceSmall,
@@ -174,7 +165,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                         children: [
                           Text(
                             "Issue Date",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(color: AppColor.c1A1A1A),
                           ),
 
@@ -204,8 +195,8 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 // hintTextStyle: TextFontStyle
                                 //     .headline16w300cA0A4B8sfPro
                                 //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w400c52595FsfPro
-                                    .copyWith(fontSize: 12.sp),
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                                // .copyWith(fontSize: 12.sp),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -239,7 +230,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                         children: [
                           Text(
                             "Expiry Date",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(color: AppColor.c1A1A1A),
                           ),
 
@@ -268,13 +259,13 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 // hintTextStyle: TextFontStyle
                                 //     .headline16w300cA0A4B8sfPro
                                 //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w400c52595FsfPro
-                                    .copyWith(fontSize: 12.sp),
-                                // contentPadding: EdgeInsets.symmetric(
-                                //   horizontal: 4.w,
-                                //   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                //   vertical: 16.h,
-                                // ),
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                                // .copyWith(fontSize: 12.sp),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 4.w,
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  vertical: 16.h,
+                                ),
                                 isRead: true,
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
@@ -304,9 +295,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 UIHelper.verticalSpaceMedium,
                 Text(
                   "Upload Document",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
 
@@ -378,12 +367,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
-                Text(
-                  "Notes",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
-                ),
+                Text("Notes", style: TextFontStyle.headline14w500c1A1A1AsfPro),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
                 CustomFormField(

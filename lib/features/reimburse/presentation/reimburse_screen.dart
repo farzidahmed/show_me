@@ -57,7 +57,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                     response.data?.yourDebt?.fromUserAvatar ??
                     "https://curieoncology.com.sg/wp-content/uploads/21-214439_free-high-quality-person-icon-default-profile-picture.png",
                 textPrefix:
-                    response.data?.yourDebt?.sentence ?? "Nothing to reimburse",
+                    response.data?.yourDebt?.sentence ?? "Nothing to Reimburse",
                 // personName: "Clara",
                 // amount: "\$ ${response.data?.yourDebt?.amount ?? 0}",
                 buttonText: "Reimburse",

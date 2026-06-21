@@ -15,7 +15,12 @@ import '../../../../../../networks/rx_base.dart';
 
 final class GetBookingDetailsRx
     extends RxResponseInt<GetBookingDetailsResponse> {
-  GetBookingDetailsRx({required super.empty, required super.dataFetcher});
+  int? tripId;
+  GetBookingDetailsRx({
+    required super.empty,
+    required super.dataFetcher,
+    this.tripId,
+  });
 
   ValueStream get getTripDetailsStream => dataFetcher.stream;
   final api = GetBookingDetailsApi.instance;
@@ -24,6 +29,7 @@ final class GetBookingDetailsRx
     try {
       final data = await api.getBooking(id: id);
       handleSuccessWithReturn(data);
+      tripId = data.data?.trip ?? 0;
       return true;
     } catch (error) {
       return handleErrorWithReturn(error);

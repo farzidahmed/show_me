@@ -85,34 +85,16 @@ class _CustomAttachmentsDocumentationState
     return SizedBox(
       width: double.infinity,
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(24.w),
+        //  padding: EdgeInsets.all(24.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Add Document",
-                  style: TextFontStyle.headline20w600c2C3E50fPro,
-                ),
-                GestureDetector(
-                  onTap: () {
-                    NavigationService.goBack;
-                  },
-                  child: Icon(Icons.close),
-                ),
-              ],
-            ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            UIHelper.verticalSpaceMediumLarge,
-
+            // UIHelper.verticalSpaceMediumLarge,
             Text(
               "Title *",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
+              style: TextFontStyle.headline14w500c1A1A1AsfPro,
             ),
 
             UIHelper.verticalSpaceSmall,
@@ -124,7 +106,7 @@ class _CustomAttachmentsDocumentationState
             // UIHelper.verticalSpaceMedium,
             // Text(
             //   "Number",
-            //   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+            //   style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
             //     color: AppColor.c1A1A1A,
             //   ),
             // ),
@@ -138,7 +120,7 @@ class _CustomAttachmentsDocumentationState
             // UIHelper.verticalSpaceMedium,
             // Text(
             //   "Location",
-            //   style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+            //   style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
             //     color: AppColor.c1A1A1A,
             //   ),
             // ),
@@ -160,7 +142,7 @@ class _CustomAttachmentsDocumentationState
             //         children: [
             //           Text(
             //             "Issue Date",
-            //             style: TextFontStyle.headline16w400c52595FsfPro
+            //             style: TextFontStyle.headline14w500c1A1A1AsfPro
             //                 .copyWith(color: AppColor.c1A1A1A),
             //           ),
 
@@ -215,7 +197,7 @@ class _CustomAttachmentsDocumentationState
             //         children: [
             //           Text(
             //             "Expiry Date",
-            //             style: TextFontStyle.headline16w400c52595FsfPro
+            //             style: TextFontStyle.headline14w500c1A1A1AsfPro
             //                 .copyWith(color: AppColor.c1A1A1A),
             //           ),
 
@@ -271,9 +253,7 @@ class _CustomAttachmentsDocumentationState
             UIHelper.verticalSpaceMedium,
             Text(
               "Upload Document",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
+              style: TextFontStyle.headline14w500c1A1A1AsfPro,
             ),
             UIHelper.verticalSpaceSmall,
             _file == null
@@ -378,9 +358,7 @@ class _CustomAttachmentsDocumentationState
             UIHelper.verticalSpaceMedium,
             Text(
               "Notes",
-              style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                color: AppColor.c1A1A1A,
-              ),
+              style: TextFontStyle.headline14w500c1A1A1AsfPro,
             ),
             UIHelper.verticalSpaceSmall,
             CustomFormField(

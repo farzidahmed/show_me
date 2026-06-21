@@ -52,9 +52,7 @@ class CustomTravelExpenseTIleWidget extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   Text(

@@ -42,9 +42,7 @@ class CustomToDoListTileWidget extends StatelessWidget {
                 Expanded(
                   child: Text(
                     tripTitle,
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                 ),
                 SvgPicture.asset(
@@ -58,7 +56,7 @@ class CustomToDoListTileWidget extends StatelessWidget {
                 ),
                 Text(
                   progressText,
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
                     color: AppColor.c6C757D,
                   ),
                 ),

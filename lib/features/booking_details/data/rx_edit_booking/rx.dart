@@ -24,6 +24,7 @@ final class EditBookingRx extends RxResponseInt<Map> {
     required String destination,
     required String startTime,
     required String endTime,
+    String? endDate,
     required String confirmationNumber,
     required String travelNotes,
     required int id,
@@ -31,10 +32,11 @@ final class EditBookingRx extends RxResponseInt<Map> {
     try {
       final data = await api.editBookingTrip(
         bookingName: bookingName,
-        date: date,
+        startDate: date,
         destination: destination,
         startTime: startTime,
         endTime: endTime,
+        endDate: endDate,
         confirmationNumber: confirmationNumber,
         travelNotes: travelNotes,
         id: id,
