@@ -54,6 +54,7 @@ dependencies:
   google_sign_in: ^7.2.0
   flutter_widget_from_html: ^0.17.1
   flutter_stripe: ^12.6.0
+  syncfusion_flutter_pdfviewer: ^33.2.13
 
 dev_dependencies:
   dependency_validator: ^5.0.5

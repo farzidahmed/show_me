@@ -112,7 +112,8 @@ class _CustomEditDocumentesWidgetState
     return SizedBox(
       width: double.infinity,
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(24.w),
+        physics: BouncingScrollPhysics(),
+        // padding: EdgeInsets.all(24.w),
         child: StreamBuilder(
           stream: getdocumentsPersonRx.getTripDetailsStream,
           builder: (context, snapShot) {
@@ -150,29 +151,26 @@ class _CustomEditDocumentesWidgetState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Edit Document",
-                        style: TextFontStyle.headline20w600c2C3E50fPro,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          NavigationService.goBack;
-                        },
-                        child: Icon(Icons.close),
-                      ),
-                    ],
-                  ),
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceMediumLarge,
-
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //   children: [
+                  //     Text(
+                  //       "Edit Document",
+                  //       style: TextFontStyle.headline20w600c2C3E50fPro,
+                  //     ),
+                  //     GestureDetector(
+                  //       onTap: () {
+                  //         NavigationService.goBack;
+                  //       },
+                  //       child: Icon(Icons.close),
+                  //     ),
+                  //   ],
+                  // ),
+                  // // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  // UIHelper.verticalSpaceMediumLarge,
                   Text(
                     "Title *",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -184,9 +182,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Number",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -198,9 +194,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Location",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
 
                   UIHelper.verticalSpaceSmall,
@@ -220,7 +214,7 @@ class _CustomEditDocumentesWidgetState
                           children: [
                             Text(
                               "Issue Date",
-                              style: TextFontStyle.headline16w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
@@ -229,11 +223,11 @@ class _CustomEditDocumentesWidgetState
                               // hintTextStyle: TextFontStyle
                               //     .headline16w300cA0A4B8sfPro
                               //     .copyWith(fontSize: 12.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro
-                                  .copyWith(
-                                    fontSize: 12.sp,
-                                    // overflow: TextOverflow.ellipsis,
-                                  ),
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                              // .copyWith(
+                              //   fontSize: 12.sp,
+                              //   // overflow: TextOverflow.ellipsis,
+                              // ),
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal: 4.w,
                                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -280,7 +274,7 @@ class _CustomEditDocumentesWidgetState
                           children: [
                             Text(
                               "Expiry Date",
-                              style: TextFontStyle.headline16w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
 
@@ -289,11 +283,11 @@ class _CustomEditDocumentesWidgetState
                               // hintTextStyle: TextFontStyle
                               //     .headline16w300cA0A4B8sfPro
                               //     .copyWith(fontSize: 14.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro
-                                  .copyWith(
-                                    fontSize: 12.sp,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                              // .copyWith(
+                              //   fontSize: 12.sp,
+                              //   overflow: TextOverflow.ellipsis,
+                              // ),
                               controller: _endDateController,
                               hintText: "Expiry Date",
                               prefixIcon: GestureDetector(
@@ -336,9 +330,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Upload Document",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
 
@@ -431,9 +423,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Notes",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,

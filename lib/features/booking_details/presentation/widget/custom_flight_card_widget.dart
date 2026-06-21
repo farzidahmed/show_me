@@ -95,9 +95,7 @@ class CustomFlightCard extends StatelessWidget {
                 Flexible(
                   child: Text(
                     airportName,
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                 ),
               ],
@@ -120,9 +118,7 @@ class CustomFlightCard extends StatelessWidget {
                 ),
                 Text(
                   confirmationCode,
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
               ],
             ),

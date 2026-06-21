@@ -26,101 +26,98 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
   int? selectedTodoId;
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Select a To-Do",
-                style: TextFontStyle.headline20w600c2C3E50fPro,
-              ),
-              GestureDetector(
-                onTap: () {
-                  NavigationService.goBack;
-                },
-                child: Icon(Icons.close),
-              ),
-            ],
-          ),
-          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-          UIHelper.verticalSpaceMediumLarge,
-          StreamBuilder(
-            stream: getTodosListRx.getTripDetailsStream,
-            builder: (context, snapShot) {
-              if (snapShot.connectionState == ConnectionState.waiting) {
-                return Center(child: Lottie.asset(Assets.lottie.loading));
-              } else if (snapShot.hasData) {
-                TodosResponse response = snapShot.data;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Row(
+        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //   children: [
+        //     Text(
+        //       "Select a To-Do",
+        //       style: TextFontStyle.headline20w600c2C3E50fPro,
+        //     ),
+        //     GestureDetector(
+        //       onTap: () {
+        //         NavigationService.goBack;
+        //       },
+        //       child: Icon(Icons.close),
+        //     ),
+        //   ],
+        // ),
+        // // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+        // UIHelper.verticalSpaceMediumLarge,
+        StreamBuilder(
+          stream: getTodosListRx.getTripDetailsStream,
+          builder: (context, snapShot) {
+            if (snapShot.connectionState == ConnectionState.waiting) {
+              return Center(child: Lottie.asset(Assets.lottie.loading));
+            } else if (snapShot.hasData) {
+              TodosResponse response = snapShot.data;
 
-                if (response.data == null || response.data!.isEmpty) {
+              if (response.data == null || response.data!.isEmpty) {
+                return Padding(
+                  padding: EdgeInsets.only(top: 200.h),
+                  child: Center(
+                    child: Text(
+                      "Todo not found",
+                      style: TextFontStyle.headline24w600cA0A4B8sfPro,
+                    ),
+                  ),
+                );
+              }
+              return ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: response.data?.length,
+                itemBuilder: (context, index) {
+                  final allList = response.data?[index];
+
+                  //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
+
                   return Padding(
-                    padding: EdgeInsets.only(top: 200.h),
-                    child: Center(
-                      child: Text(
-                        "Todo not found",
-                        style: TextFontStyle.headline24w600cA0A4B8sfPro,
-                      ),
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.only(bottom: 8.h),
+                    child: CustomAddToDoListTileWidget(
+                      titile: allList?.title ?? '',
+                      date: allList?.dueDate ?? "",
+                      name: allList?.assignedToUsername.toString() ?? "",
+                      icons:
+                          (selectedTodoId == allList?.id)
+                              ? Assets.icons.selectedRation
+                              : Assets.icons.unselectedRatio,
+                      isIcons: true,
+                      onTap: () {
+                        setState(() {
+                          selectedTodoId = allList?.id; // store selected id
+                        });
+                      },
+                      iconTap: () {},
                     ),
                   );
-                }
-                return ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: response.data?.length,
-                  itemBuilder: (context, index) {
-                    final allList = response.data?[index];
-
-                    //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
-
-                    return Padding(
-                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                      padding: EdgeInsets.only(bottom: 8.h),
-                      child: CustomAddToDoListTileWidget(
-                        titile: allList?.title ?? '',
-                        date: allList?.dueDate ?? "",
-                        name: allList?.assignedToUsername.toString() ?? "",
-                        icons:
-                            (selectedTodoId == allList?.id)
-                                ? Assets.icons.selectedRation
-                                : Assets.icons.unselectedRatio,
-                        isIcons: true,
-                        onTap: () {
-                          setState(() {
-                            selectedTodoId = allList?.id; // store selected id
-                          });
-                        },
-                        iconTap: () {},
-                      ),
-                    );
-                  },
-                );
-              } else {
-                return SizedBox.shrink();
-              }
-            },
-          ),
-
-          CustomAddButtonWIdget(
-            buttonName: "Edit",
-            onTap: () {
-              if (selectedTodoId != null) {
-                NavigationService.goBack;
-                showEditTodoDialog(
-                  context: context,
-                  id: widget.tripId,
-                  todosId: selectedTodoId ?? 0,
-                );
-              } else {
-                ToastUtil.showLongToast("Please select a to-do");
-              }
-            },
-          ),
-        ],
-      ),
+                },
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
+        ),
+        UIHelper.verticalSpaceSmall,
+        CustomAddButtonWIdget(
+          buttonName: "     Edit    ",
+          onTap: () {
+            if (selectedTodoId != null) {
+              NavigationService.goBack;
+              showEditTodoDialog(
+                context: context,
+                id: widget.tripId,
+                todosId: selectedTodoId ?? 0,
+              );
+            } else {
+              ToastUtil.showLongToast("Please select a to-do");
+            }
+          },
+        ),
+      ],
     );
   }
 }

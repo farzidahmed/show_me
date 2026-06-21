@@ -13,10 +13,11 @@ final class EditBookingApi {
 
   Future<Map> editBookingTrip({
     required String bookingName,
-    required String date,
+    required String startDate,
     required String destination,
     required String startTime,
     required String endTime,
+    String? endDate,
     required String confirmationNumber,
     required String travelNotes,
     required int id,
@@ -24,10 +25,12 @@ final class EditBookingApi {
     try {
       FormData data = FormData.fromMap({
         "booking_name": bookingName,
-        "date": date,
+        "date": startDate,
         "destination": destination,
         "start_time": startTime,
         "end_time": endTime,
+        if (endDate != null)
+          "end_date": (endDate == null || endDate.isEmpty) ? null : endDate,
         "confirmation_number": confirmationNumber,
         "travel_notes": travelNotes,
       });

@@ -176,8 +176,9 @@ class _CalenderScreenState extends State<CalenderScreen> {
   }) {
     final tripInfo = _getTripRangeForDay(day);
     final inRange = tripInfo != null;
-    final isStart = inRange && _isRangeStart(day);
-    final isEnd = inRange && _isRangeEnd(day);
+    final d = DateTime(day.year, day.month, day.day);
+    final isStart = inRange && d.isAtSameMomentAs(tripInfo.$1);
+    final isEnd = inRange && d.isAtSameMomentAs(tripInfo.$2);
     final hasBooking = _hasBooking(day);
 
     BorderRadius bandRadius;
@@ -225,36 +226,53 @@ class _CalenderScreenState extends State<CalenderScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Day number
-              Container(
-                width: 32.w,
-                height: 32.w,
-                decoration:
-                    isSelected
-                        ? BoxDecoration(
-                          color: AppColor.c2C3E50,
-                          shape: BoxShape.circle,
-                        )
-                        : null,
-                alignment: Alignment.center,
-                child: Text(
-                  '${day.day}',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight:
-                        isToday || isSelected
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                    color:
-                        isOutside
-                            ? AppColor.cA0A4B8
-                            : (isSelected
-                                ? AppColor.cFFFFFF
-                                : (isToday
-                                    ? AppColor.c2C57AA
-                                    : AppColor.c1A1A1A)),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Day number
+                  Container(
+                    width: 32.w,
+                    height: 32.w,
+                    decoration:
+                        isSelected
+                            ? BoxDecoration(
+                              color: AppColor.c2C3E50,
+                              shape: BoxShape.circle,
+                            )
+                            : null,
+                    alignment: Alignment.center,
+                    child: Text(
+                      '${day.day}',
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight:
+                            isToday || isSelected
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                        color:
+                            isOutside
+                                ? AppColor.cA0A4B8
+                                : (isSelected
+                                    ? AppColor.cFFFFFF
+                                    : (isToday
+                                        ? AppColor.c2C57AA
+                                        : AppColor.c1A1A1A)),
+                      ),
+                    ),
                   ),
-                ),
+                  SizedBox(height: 2.h),
+                  if (hasBooking)
+                    Container(
+                      width: 4.w,
+                      height: 4.w,
+                      decoration: BoxDecoration(
+                        color: AppColor.c2C57AA,
+                        shape: BoxShape.circle,
+                      ),
+                    )
+                  else
+                    SizedBox(height: 4.h),
+                ],
               ),
 
               // The Pill
@@ -265,18 +283,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
                   decoration: BoxDecoration(
                     color: AppColor.cF0F9FF,
                     borderRadius: bandRadius,
-                    // border: Border(
-                    //   top: BorderSide(color: AppColor.cD9F2FF),
-                    //   bottom: BorderSide(color: AppColor.cD9F2FF),
-                    //   left:
-                    //       isStart
-                    //           ? BorderSide.none
-                    //           : BorderSide(color: AppColor.cD9F2FF),
-                    //   right:
-                    //       isEnd
-                    //           ? BorderSide.none
-                    //           : BorderSide(color: AppColor.cD9F2FF),
-                    // ),
                   ),
                   alignment: Alignment.center,
                   child:
@@ -298,19 +304,6 @@ class _CalenderScreenState extends State<CalenderScreen> {
                             ),
                           )
                           : null,
-                )
-              else if (hasBooking)
-                Container(
-                  height: 20.h,
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: 4.w,
-                    height: 4.w,
-                    decoration: BoxDecoration(
-                      color: AppColor.c2C57AA,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
                 )
               else
                 SizedBox(height: 20.h),
@@ -533,6 +526,10 @@ class _CalenderScreenState extends State<CalenderScreen> {
                                       booking.confirmationNumber!.isNotEmpty)
                                   ? 'Confirmation: ${booking.confirmationNumber}'
                                   : null;
+                          final String? icon =
+                              (booking.icon != null && booking.icon!.isNotEmpty)
+                                  ? booking.icon
+                                  : null;
 
                           return CustomBookingCardTileWidget(
                             title: booking.bookingName ?? '',
@@ -541,7 +538,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                             // widget renders nothing — the tile widget already skips
                             // empty confirmation strings.
                             confirmation: confirmationNumber ?? '',
-                            iconPath: Assets.icons.planIcon,
+                            iconPath: icon ?? "",
                             onTap: () {
                               log("booking title :${booking.bookingName}");
                               log("booking id :${booking.id}");

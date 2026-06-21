@@ -42,11 +42,11 @@ class CustomBookingDateWidget extends StatelessWidget {
           children: [
             Text(
               day,
-              style: textStyle ?? TextFontStyle.headline14w400c52595FsfPro,
+              style: textStyle ?? TextFontStyle.headline14w500c1A1A1AsfPro,
             ),
             Text(
               date,
-              style: textStyle ?? TextFontStyle.headline14w400c52595FsfPro,
+              style: textStyle ?? TextFontStyle.headline14w500c1A1A1AsfPro,
             ),
           ],
         ),

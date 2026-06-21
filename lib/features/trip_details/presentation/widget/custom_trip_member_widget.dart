@@ -105,7 +105,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
                             namesText.isNotEmpty
                                 ? namesText
                                 : "No participants",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(color: AppColor.c6C757D),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,

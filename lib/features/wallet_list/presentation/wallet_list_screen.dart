@@ -458,7 +458,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                 number: data?.number == null ? "" : "${data?.number}",
                 country: data?.location ?? "",
                 expiryDate: data?.expiryDate ?? "",
-                iconPath: Assets.icons.passIcon,
+                iconPath: data?.icon ?? "",
                 onTap: () {
                   final fileUrl = data?.file?.toString() ?? "";
                   if (fileUrl.isEmpty) {

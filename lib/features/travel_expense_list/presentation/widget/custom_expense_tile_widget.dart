@@ -93,7 +93,7 @@ class CustomExpanse extends StatelessWidget {
                   SizedBox(height: 4.h),
                   Text(
                     subtitle,
-                    style: TextFontStyle.headline14w400c52595FsfPro.copyWith(
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
                       fontWeight: FontWeight.w200,
                       color: AppColor.c6C757D,
                     ),

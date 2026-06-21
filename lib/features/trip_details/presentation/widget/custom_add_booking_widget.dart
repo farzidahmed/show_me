@@ -66,6 +66,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -73,11 +74,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 Text(
                   "Booking Name *",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                    // fontSize: 14.sp,
-                    // fontWeight: FontWeight.w500,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
 
@@ -106,7 +103,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                         children: [
                           Text(
                             "Start Date *",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
                                   // fontSize: 14.sp,
@@ -185,13 +182,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline16w300cA0A4B8sfPro
-                                    .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w400c52595FsfPro
+                                // hintTextStyle: TextFontStyle
+                                //     .headline16w300cA0A4B8sfPro
+                                //     .copyWith(fontSize: 12.sp),
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(
-                                      fontSize: 12.sp,
-                                      overflow: TextOverflow.ellipsis,
+                                      // fontSize: 12.sp,
+                                      // overflow: TextOverflow.ellipsis,
                                     ),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
@@ -225,7 +222,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                         children: [
                           Text(
                             "End Date",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
                                   // fontSize: 14.sp,
@@ -303,13 +300,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline16w300cA0A4B8sfPro
-                                    .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w400c52595FsfPro
+                                // hintTextStyle: TextFontStyle
+                                //     .headline16w300cA0A4B8sfPro
+                                //     .copyWith(fontSize: 12.sp),
+                                style: TextFontStyle.headline14w500c1A1A1AsfPro
                                     .copyWith(
-                                      fontSize: 12.sp,
-                                      overflow: TextOverflow.ellipsis,
+                                      // fontSize: 12.sp,
+                                      // overflow: TextOverflow.ellipsis,
                                     ),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
@@ -338,11 +335,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
                 Text(
                   "Destination",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                    // fontSize: 14.sp,
-                    // fontWeight: FontWeight.w500,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
@@ -363,7 +356,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                         children: [
                           Text(
                             "Start Time *",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
                                   // fontSize: 14.sp,
@@ -390,12 +383,12 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline14w400c52595FsfPro
-                                    .copyWith(
-                                      color: AppColor.cA0A4B8,
-                                      fontSize: 13,
-                                    ),
+                                // hintTextStyle: TextFontStyle
+                                //     .headline14w400c52595FsfPro
+                                //     .copyWith(
+                                //       color: AppColor.cA0A4B8,
+                                //       fontSize: 13,
+                                //     ),
                                 textInputAction: TextInputAction.next,
                                 isRead: true,
                                 fillColor: AppColor.cFFFFFF,
@@ -424,7 +417,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                         children: [
                           Text(
                             "End Time",
-                            style: TextFontStyle.headline16w400c52595FsfPro
+                            style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(
                                   color: AppColor.c1A1A1A,
                                   // fontSize: 14.sp,
@@ -449,12 +442,12 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                hintTextStyle: TextFontStyle
-                                    .headline14w400c52595FsfPro
-                                    .copyWith(
-                                      color: AppColor.cA0A4B8,
-                                      fontSize: 13,
-                                    ),
+                                // hintTextStyle: TextFontStyle
+                                //     .headline14w400c52595FsfPro
+                                //     .copyWith(
+                                //       color: AppColor.cA0A4B8,
+                                //       fontSize: 13,
+                                //     ),
                                 isRead: true,
                                 fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
@@ -478,11 +471,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
                 Text(
                   "Confirmation Number ",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                    // fontSize: 14.sp,
-                    // fontWeight: FontWeight.w500,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
@@ -496,11 +485,7 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
 
                 Text(
                   "Travel Notes",
-                  style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                    // fontSize: 14.sp,
-                    // fontWeight: FontWeight.w500,
-                  ),
+                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(

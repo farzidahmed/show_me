@@ -326,8 +326,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         data.endTimeFormatted == null
                                             ? data.startTimeFormatted
                                             : "${data.startTimeFormatted} - ${data.endTimeFormatted}",
-                                    confirmation:
-                                        "Location : ${data.destination ?? ""}",
+                                    confirmation: "${data.destination ?? ""}",
                                     iconPath: data.icon ?? "",
                                     onTap: () {
                                       NavigationService.navigateToWithArgs(

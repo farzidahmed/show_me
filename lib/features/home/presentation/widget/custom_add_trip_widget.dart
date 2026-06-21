@@ -51,6 +51,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
     return SizedBox(
       width: double.infinity,
       child: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
         child: Form(
           key: _formKey,
           child: Column(
@@ -60,9 +61,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               Text(
                 "Trip Image",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
+                style: TextFontStyle.headline14w500c1A1A1AsfPro,
               ),
               UIHelper.verticalSpaceSmall,
               ValueListenableBuilder(
@@ -139,9 +138,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               UIHelper.verticalSpaceMedium,
               Text(
                 "Trip Name *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
+                style: TextFontStyle.headline14w500c1A1A1AsfPro,
               ),
               UIHelper.verticalSpaceSmall,
               CustomFormField(
@@ -160,9 +157,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               UIHelper.verticalSpaceMedium,
               Text(
                 "Destination *",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
+                style: TextFontStyle.headline14w500c1A1A1AsfPro,
               ),
               UIHelper.verticalSpaceSmall,
               CustomFormField(
@@ -189,7 +184,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                       children: [
                         Text(
                           "Start Date *",
-                          style: TextFontStyle.headline16w400c52595FsfPro
+                          style: TextFontStyle.headline14w500c1A1A1AsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
                         UIHelper.verticalSpaceSmall,
@@ -240,10 +235,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               // hintTextStyle: TextFontStyle
                               //     .headline16w300cA0A4B8sfPro
                               //     .copyWith(fontSize: 12.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(
-                                    fontSize: 12.sp,
-                                    overflow: TextOverflow.ellipsis,
+                                    // fontSize: 12.sp,
+                                    // overflow: TextOverflow.ellipsis,
                                   ),
                               isRead: true,
                               contentPadding: EdgeInsets.symmetric(
@@ -276,7 +271,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                       children: [
                         Text(
                           "End Date *",
-                          style: TextFontStyle.headline16w400c52595FsfPro
+                          style: TextFontStyle.headline14w500c1A1A1AsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                         ),
                         UIHelper.verticalSpaceSmall,
@@ -329,10 +324,10 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                               // hintTextStyle: TextFontStyle
                               //     .headline16w300cA0A4B8sfPro
                               //     .copyWith(fontSize: 12.sp),
-                              style: TextFontStyle.headline14w400c52595FsfPro
+                              style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(
-                                    fontSize: 12.sp,
-                                    overflow: TextOverflow.ellipsis,
+                                    // fontSize: 12.sp,
+                                    // overflow: TextOverflow.ellipsis,
                                   ),
                               isRead: true,
                               contentPadding: EdgeInsets.symmetric(
@@ -365,9 +360,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
               UIHelper.verticalSpaceMedium,
               Text(
                 "Description",
-                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                  color: AppColor.c1A1A1A,
-                ),
+                style: TextFontStyle.headline14w500c1A1A1AsfPro,
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceSmall,

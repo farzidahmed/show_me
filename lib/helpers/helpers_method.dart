@@ -343,68 +343,52 @@ void showCustomDialog({
     context: context,
 
     builder:
-        (context) => Dialog(
-          backgroundColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Container(
-            width: double.infinity,
-
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
-            padding: EdgeInsets.all(16.sp),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFFFF),
-              border: Border.all(color: Colors.white.withAlpha(41), width: 1.5),
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMedium,
-                Text(titile, style: TextFontStyle.headline20w600c1A1A1AsfPro),
-                UIHelper.verticalSpaceSmall,
-                Text(
-                  subTitile,
-                  style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
-                    color: AppColor.c6C757D,
+        (context) => CustomModalShellWidget(
+          title: titile,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
+              Text(
+                subTitile,
+                style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+                  color: AppColor.c6C757D,
+                ),
+              ),
+              UIHelper.verticalSpaceMediumLarge,
+              CustomButton(
+                onTap: yesTap,
+                btnName: confirmButtonName,
+                borderRadius: 100.r,
+              ),
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
+              InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: noTap,
+                child: Container(
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  decoration: BoxDecoration(
+                    color: Colors.transparent,
+                    border: Border.all(color: AppColor.c667798),
+                    borderRadius: BorderRadius.circular(100.r),
                   ),
-                ),
-                UIHelper.verticalSpaceMediumLarge,
-                CustomButton(
-                  onTap: yesTap,
-                  btnName: confirmButtonName,
-                  borderRadius: 100.r,
-                ),
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMedium,
-                InkWell(
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  onTap: noTap,
-                  child: Container(
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    padding: EdgeInsets.symmetric(vertical: 16.h),
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      border: Border.all(color: AppColor.c667798),
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
-                    child: Center(
-                      child: Text(
-                        cancleButtonName,
-                        style: TextFontStyle.headline16w400c52595FsfPro
-                            .copyWith(color: AppColor.c2C3E50),
+                  child: Center(
+                    child: Text(
+                      cancleButtonName,
+                      style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                        color: AppColor.c2C3E50,
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
   );
@@ -443,6 +427,23 @@ void showEditTodoDialog({
   );
 }
 
+void showAddDocuments({required BuildContext context, required int id}) {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) {
+      return StatefulBuilder(
+        builder: (context, setState) {
+          return CustomModalShellWidget(
+            title: "Add Document",
+            child: CustomAddDocumentsWidget(id: id),
+          );
+        },
+      );
+    },
+  );
+}
+
 void showEditTodoList({required BuildContext context, required int tripId}) {
   log("trip Id $tripId");
   showDialog(
@@ -451,13 +452,8 @@ void showEditTodoList({required BuildContext context, required int tripId}) {
     barrierDismissible: true,
 
     builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
+        (context) => CustomModalShellWidget(
+          title: "Select a To-Do",
           child: CustomEditToListWidget(tripId: tripId),
         ),
   );
@@ -470,13 +466,8 @@ void showAddExpense({required BuildContext context, required int id}) {
     barrierDismissible: true,
 
     builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
+        (context) => CustomModalShellWidget(
+          title: "Add Expense",
           child: CustomAddExpense(id: id),
         ),
   );
@@ -493,37 +484,32 @@ void showEditExpense({
     barrierDismissible: true,
 
     builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
+        (context) => CustomModalShellWidget(
+          title: "Edit Expense",
           child: CustomEditExpense(tripId: tripId, expenseId: expenseId),
         ),
   );
 }
 
-void showAddDocuments({required BuildContext context, required int id}) {
-  log("Memberid>>>>>>>>>>>>>$id");
-  showDialog(
-    context: context,
+// void showAddDocuments({required BuildContext context, required int id}) {
+//   log("Memberid>>>>>>>>>>>>>$id");
+//   showDialog(
+//     context: context,
 
-    barrierDismissible: true,
+//     barrierDismissible: true,
 
-    builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          child: CustomAddDocumentsWidget(id: id),
-        ),
-  );
-}
+//     builder:
+//         (context) => Dialog(
+//           insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+//           //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+//           backgroundColor: AppColor.cF9FAFB,
+//           shape: RoundedRectangleBorder(
+//             borderRadius: BorderRadius.circular(20.r),
+//           ),
+//           child: CustomAddDocumentsWidget(id: id),
+//         ),
+//   );
+// }
 
 void showEditDocumentes({
   required BuildContext context,
@@ -534,12 +520,8 @@ void showEditDocumentes({
     context: context,
     barrierDismissible: true,
     builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
+        (context) => CustomModalShellWidget(
+          title: "Edit Document",
           child: CustomEditDocumentesWidget(id: id, onSuccess: onSuccess),
         ),
   );
@@ -552,23 +534,13 @@ void shwoSeletedDialog({required BuildContext context}) {
     barrierDismissible: true,
 
     builder:
-        (context) => Dialog(
-          alignment: Alignment.centerRight,
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          child: Padding(
-            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            padding: EdgeInsets.all(16.sp),
-            child: Text(
-              "Expense simplification is available only when all expenses are in the same currency.• If multiple currencies are used, simplification will apply separately within each currency group.• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.• Once all expenses are converted into a single currency, all expenses can be simplified together.",
-              style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
-                fontWeight: FontWeight.w400,
-                color: AppColor.c6C757D,
-              ),
+        (context) => CustomModalShellWidget(
+          title: "Information",
+          child: Text(
+            "Expense simplification is available only when all expenses are in the same currency.• If multiple currencies are used, simplification will apply separately within each currency group.• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.• Once all expenses are converted into a single currency, all expenses can be simplified together.",
+            style: TextFontStyle.headline12w300cA0A4B8sfPro.copyWith(
+              fontWeight: FontWeight.w400,
+              color: AppColor.c6C757D,
             ),
           ),
         ),
@@ -584,21 +556,9 @@ void showMember({required BuildContext context}) {
 
       return StatefulBuilder(
         builder: (context, setState) {
-          return Dialog(
-            alignment: Alignment.centerRight,
-            insetPadding: EdgeInsets.symmetric(
-              horizontal: 24.w,
-              vertical: 24.h,
-            ),
-            backgroundColor: AppColor.cF9FAFB,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Padding(
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              padding: EdgeInsets.all(16.sp),
-              child: CustomAddFolderMemeberWidget(members: members),
-            ),
+          return CustomModalShellWidget(
+            title: "Add Member",
+            child: CustomAddFolderMemeberWidget(members: members),
           );
         },
       );
@@ -615,19 +575,11 @@ void showEditMemberDialog({
     context: context,
     barrierDismissible: true,
     builder: (context) {
-      return Dialog(
-        alignment: Alignment.centerRight,
-        insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-        backgroundColor: AppColor.cF9FAFB,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(16.sp),
-          child: CustomEditFolderMemberWidget(
-            initialName: initialName,
-            memberId: memberId,
-          ),
+      return CustomModalShellWidget(
+        title: "Edit Member",
+        child: CustomEditFolderMemberWidget(
+          initialName: initialName,
+          memberId: memberId,
         ),
       );
     },
@@ -648,117 +600,65 @@ void showMemberDialog({
     context: context,
 
     builder:
-        (context) => Dialog(
-          backgroundColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Container(
-            width: double.infinity,
+        (context) => CustomModalShellWidget(
+          title: titile,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceMedium,
 
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
-            padding: EdgeInsets.all(24.sp),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFFFF),
-              border: Border.all(color: Colors.white.withAlpha(41), width: 1.5),
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                // SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                // UIHelper.verticalSpaceMedium,
-                Center(
-                  child: Text(
-                    textAlign: TextAlign.center,
-                    titile,
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c000000,
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: noTap,
+                      child: Text(
+                        cancleButtonName,
+                        style: TextFontStyle.headline16w200cA0A4B8sfPro
+                            .copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: AppColor.c2C3E50,
+                            ),
+                      ),
                     ),
                   ),
-                ),
-                // UIHelper.verticalSpaceSmall,
-                // Text(
-                //   subTitile,
-                //   style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
-                //     color: AppColor.c6C757D,
-                //   ),
-                // ),
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMedium,
-
-                // InkWell(
-                //   splashColor: Colors.transparent,
-                //   highlightColor: Colors.transparent,
-                //   onTap: noTap,
-                //   child: Container(
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                //     padding: EdgeInsets.symmetric(vertical: 16.h),
-                //     decoration: BoxDecoration(
-                //       color: Colors.transparent,
-                //       border: Border.all(color: AppColor.c667798),
-                //       borderRadius: BorderRadius.circular(100.r),
-                //     ),
-                //     child: Center(
-                //       child:
-                //     ),
-                //   ),
-                // ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: noTap,
-                        child: Text(
-                          cancleButtonName,
-                          style: TextFontStyle.headline16w200cA0A4B8sfPro
-                              .copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: AppColor.c2C3E50,
-                              ),
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  UIHelper.verticalSpaceMedium,
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: yesTap,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          vertical: 16.h,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          horizontal: 40.w,
                         ),
-                      ),
-                    ),
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    UIHelper.verticalSpaceMedium,
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: yesTap,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                            vertical: 16.h,
-                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                            horizontal: 40.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColor.cEF4444,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Color(0x28000000),
-                                blurRadius: 4,
-                                offset: Offset(0, 4),
-                                spreadRadius: 0,
-                              ),
-                            ],
-                            borderRadius: BorderRadius.circular(14.h),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "Delete",
-                              style: TextFontStyle.headline16w500cFFFFFFsfPro,
+                        decoration: BoxDecoration(
+                          color: AppColor.cEF4444,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0x28000000),
+                              blurRadius: 4,
+                              offset: Offset(0, 4),
+                              spreadRadius: 0,
                             ),
+                          ],
+                          borderRadius: BorderRadius.circular(14.h),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "Delete",
+                            style: TextFontStyle.headline16w500cFFFFFFsfPro,
                           ),
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
   );
@@ -845,13 +745,8 @@ void showAttachnmentDocuments({
     barrierDismissible: true,
 
     builder:
-        (context) => Dialog(
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          //  insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          backgroundColor: AppColor.cF9FAFB,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20.r),
-          ),
+        (context) => CustomModalShellWidget(
+          title: "Attachments Documentation",
           child: CustomAttachmentsDocumentation(id: id),
         ),
   );
@@ -861,41 +756,25 @@ void showInfoDialog(BuildContext context) {
   showDialog(
     context: context,
     builder:
-        (_) => Dialog(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(height: 10),
-                      Text(
-                        "Expense simplification is available only when all expenses are in the same currency.\n\n"
-                        "• If multiple currencies are used, simplification will apply separately within each currency group.\n"
-                        "• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.\n"
-                        "• Once all expenses are converted into a single currency, all expenses can be simplified together.",
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D, height: 1.5),
-                      ),
-                    ],
+        (_) => CustomModalShellWidget(
+          title: "Information",
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: 10),
+                Text(
+                  "Expense simplification is available only when all expenses are in the same currency.\n\n"
+                  "• If multiple currencies are used, simplification will apply separately within each currency group.\n"
+                  "• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.\n"
+                  "• Once all expenses are converted into a single currency, all expenses can be simplified together.",
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    color: AppColor.c6C757D,
+                    height: 1.5,
                   ),
                 ),
-              ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: IconButton(
-                  icon: Icon(Icons.close),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
   );

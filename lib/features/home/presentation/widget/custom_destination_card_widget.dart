@@ -105,7 +105,7 @@ class CustomDestinationCard extends StatelessWidget {
                   UIHelper.verticalSpace(4.h),
                   Text(
                     location,
-                    style: TextFontStyle.headline14w400c52595FsfPro.copyWith(
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
                       color: AppColor.c6C757D,
                     ),
                   ),

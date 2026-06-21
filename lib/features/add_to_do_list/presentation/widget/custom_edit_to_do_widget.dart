@@ -121,9 +121,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
 
                   Text(
                     "Title *",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
                   CustomFormField(
@@ -135,9 +133,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Due Date",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
                   GestureDetector(
@@ -163,7 +159,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                       child: CustomFormField(
                         hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
                             .copyWith(fontSize: 12.sp),
-                        style: TextFontStyle.headline14w400c52595FsfPro
+                        style: TextFontStyle.headline14w500c1A1A1AsfPro
                             .copyWith(
                               fontSize: 12.sp,
                               overflow: TextOverflow.ellipsis,
@@ -192,9 +188,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Assign To *",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
                   StreamBuilder(
@@ -238,9 +232,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   UIHelper.verticalSpaceMedium,
                   Text(
                     "Notes",
-                    style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
-                    ),
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
                   ),
                   UIHelper.verticalSpaceSmall,
                   CustomFormField(

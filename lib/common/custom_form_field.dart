@@ -110,7 +110,7 @@ final class CustomFormField extends StatelessWidget {
           hintStyle:
               hintTextStyle ??
               TextFontStyle.headline16w300cA0A4B8sfPro.copyWith(
-                fontSize: hintFontSize ?? 16.sp,
+                fontSize: hintFontSize ?? 13.sp,
               ),
           labelText: labelText,
           errorStyle: TextStyle(

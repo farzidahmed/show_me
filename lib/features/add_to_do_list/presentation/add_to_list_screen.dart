@@ -91,7 +91,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               },
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            // UIHelper.verticalSpaceMedium,
+            UIHelper.verticalSpaceMedium,
             if (_hasAllTodos && seletedIndex == 0)
               GestureDetector(
                 onTap: () {
