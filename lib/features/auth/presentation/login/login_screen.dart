@@ -177,7 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   },
                             text: "Sign Up",
                             style: TextFontStyle.headline16w500C9A9A9AsfPro
-                                .copyWith(color: AppColor.c60AEE1),
+                                .copyWith(color: AppColor.c2852A4),
                           ),
                         ],
                       ),

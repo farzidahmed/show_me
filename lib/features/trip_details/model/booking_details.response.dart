@@ -69,7 +69,7 @@ class Data {
   dynamic providerWebsite;
   dynamic bookingUrl;
   dynamic checkInUrl;
-  List<dynamic>? attachments;
+  List<Attachment>? attachments;
   String? icon;
   Actions? actions;
 
@@ -124,7 +124,7 @@ class Data {
     dynamic providerWebsite,
     dynamic bookingUrl,
     dynamic checkInUrl,
-    List<dynamic>? attachments,
+    List<Attachment>? attachments,
     String? icon,
     Actions? actions,
   }) => Data(
@@ -192,7 +192,9 @@ class Data {
     attachments:
         json["attachments"] == null
             ? []
-            : List<dynamic>.from(json["attachments"]!.map((x) => x)),
+            : List<Attachment>.from(
+                json["attachments"]!.map((x) => Attachment.fromJson(x)),
+              ),
     icon: json["icon"],
     actions: json["actions"] == null ? null : Actions.fromJson(json["actions"]),
   );
@@ -226,7 +228,7 @@ class Data {
     "attachments":
         attachments == null
             ? []
-            : List<dynamic>.from(attachments!.map((x) => x)),
+            : List<dynamic>.from(attachments!.map((x) => x.toJson())),
     "icon": icon,
     "actions": actions?.toJson(),
   };
@@ -279,5 +281,49 @@ class OpenMap {
     "available": available,
     "url": url,
     "label": label,
+  };
+}
+
+class Attachment {
+  int? id;
+  String? title;
+  String? number;
+  String? issueDate;
+  String? expiryDate;
+  String? location;
+  String? notes;
+  String? file;
+
+  Attachment({
+    this.id,
+    this.title,
+    this.number,
+    this.issueDate,
+    this.expiryDate,
+    this.location,
+    this.notes,
+    this.file,
+  });
+
+  factory Attachment.fromJson(Map<String, dynamic> json) => Attachment(
+    id: json["id"],
+    title: json["title"],
+    number: json["number"],
+    issueDate: json["issue_date"],
+    expiryDate: json["expiry_date"],
+    location: json["location"],
+    notes: json["notes"],
+    file: json["file"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "title": title,
+    "number": number,
+    "issue_date": issueDate,
+    "expiry_date": expiryDate,
+    "location": location,
+    "notes": notes,
+    "file": file,
   };
 }

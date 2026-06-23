@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:claradonaldson_app/common/custom_button.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
@@ -50,16 +52,15 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
                 Center(
                   child: Text(
-                    "Check your email",
+                    "Enter Your Code",
                     style: TextFontStyle.headline32w600CFFFFFFsfPro,
                   ),
                 ),
                 UIHelper.verticalSpaceMediumLarge,
                 Text(
-                  "We’ve sent a 6-digit verification code to your email address. Enter it below to continue",
-                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                    color: AppColor.c3D4040,
-                  ),
+                  textAlign: TextAlign.center,
+                  "Enter confirmation code sent to your email address ${widget.email}",
+                  style: TextFontStyle.headline14w400c3D4040sfPro,
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceLarge,
@@ -100,7 +101,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   defaultPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -114,7 +115,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   focusedPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -128,7 +129,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   submittedPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -143,7 +144,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   errorPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(fontSize: 24.sp, color: Colors.red),
                     decoration: BoxDecoration(
                       color: AppColor.cFFFFFF,
@@ -153,39 +154,72 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   ),
                 ),
                 UIHelper.verticalSpaceSmall,
+
                 // Text(
                 //   "Didn’t receive it? Check your spam folder or resend the code",
                 //   style: TextFontStyle.headline14w400c3D4040sfPro,
                 // ),
+                // RichText(
+                //   textAlign: TextAlign.start,
+                //   text: TextSpan(
+                //     text:
+                //         "Didn’t receive it? Check your spam folder or resend the code ",
+                //     style: TextFontStyle.headline14w400c3D4040sfPro,
+                //     children: [
+                //       TextSpan(
+                //         recognizer:
+                //             TapGestureRecognizer()
+                //               ..onTap = () {
+                //                 // NavigationService.navigateTo(
+                //                 //   Routes.termdAndConditionScreen,
+                //                 // );
+                //                 resendRx
+                //                     .resendOtp(
+                //                       email: widget.email,
+                //                       otpType: "otp_verify",
+                //                     )
+                //                     .waitingForSucess()
+                //                     .then((success) {
+                //                       if (success) {
+                //                         ToastUtil.showLongToast(
+                //                           "Otp Resend successfully",
+                //                         );
+                //                       }
+                //                     });
+                //               },
+                //         text: "Resend code",
+                //         style: TextFontStyle.headline14w400c3D4040sfPro
+                //             .copyWith(decoration: TextDecoration.underline),
+                //       ),
+                //     ],
+                //   ),
+                // ),
                 RichText(
-                  textAlign: TextAlign.start,
                   text: TextSpan(
-                    text:
-                        "Didn’t receive it? Check your spam folder or resend the code ",
+                    text: "Didn’t receive it? Try again  ",
                     style: TextFontStyle.headline14w400c3D4040sfPro,
                     children: [
                       TextSpan(
+                        text: "Resend",
                         recognizer:
                             TapGestureRecognizer()
                               ..onTap = () {
                                 // NavigationService.navigateTo(
-                                //   Routes.termdAndConditionScreen,
+                                //   Routes.signupScreen,
                                 // );
                                 resendRx
                                     .resendOtp(
                                       email: widget.email,
-                                      otpType: "otp_verify",
+                                      otpType: 'otp_verify',
                                     )
                                     .waitingForSucess()
                                     .then((success) {
                                       if (success) {
-                                        ToastUtil.showLongToast(
-                                          "Otp Resend successfully",
-                                        );
+                                        ToastUtil.showLongToast("Resend Otp");
+                                        log("Api call hobe");
                                       }
                                     });
                               },
-                        text: "Resend code",
                         style: TextFontStyle.headline14w400c3D4040sfPro
                             .copyWith(decoration: TextDecoration.underline),
                       ),

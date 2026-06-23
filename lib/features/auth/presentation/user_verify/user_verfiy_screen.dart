@@ -105,7 +105,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   defaultPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -119,7 +119,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   focusedPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -133,7 +133,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   submittedPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(
                       fontSize: 24.sp,
                       color: AppColor.c52595F,
@@ -148,7 +148,7 @@ class _UserVerifyScreenState extends State<UserVerifyScreen> {
                   errorPinTheme: PinTheme(
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                     width: 48.w,
-                    height: 56.h,
+                    height: 48.h,
                     textStyle: TextStyle(fontSize: 24.sp, color: Colors.red),
                     decoration: BoxDecoration(
                       color: AppColor.cFFFFFF,

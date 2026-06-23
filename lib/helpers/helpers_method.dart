@@ -757,7 +757,8 @@ void showInfoDialog(BuildContext context) {
     context: context,
     builder:
         (_) => CustomModalShellWidget(
-          title: "Information",
+          istitile: false,
+          title: "",
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,

@@ -1,7 +1,7 @@
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:intl/intl.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
-import 'package:claradonaldson_app/gen/colors.gen.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,8 +29,43 @@ class CustomWalletItemWidget extends StatelessWidget {
     this.onDelete,
   });
 
+  DateTime? _parseExpiryDate(String dateStr) {
+    // Try default parse (ISO 8601)
+    DateTime? parsed = DateTime.tryParse(dateStr);
+    if (parsed != null) return parsed;
+
+    // Try custom formats
+    final formats = [
+      "d MMMM, yyyy",  // e.g. "22 June, 2026"
+      "d MMM, yyyy",   // e.g. "22 Jun, 2026"
+      "MMMM d, yyyy",  // e.g. "June 22, 2026"
+      "MMM d, yyyy",   // e.g. "Jun 22, 2026"
+      "yyyy-MM-dd",
+    ];
+
+    for (var format in formats) {
+      try {
+        parsed = DateFormat(format).parse(dateStr);
+        return parsed;
+      } catch (_) {}
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
+    bool isExpired = false;
+    if (expiryDate.isNotEmpty) {
+      try {
+        final parsedDate = _parseExpiryDate(expiryDate);
+        if (parsedDate != null) {
+          final now = DateTime.now();
+          final today = DateTime(now.year, now.month, now.day);
+          final exp = DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
+          isExpired = exp.isBefore(today);
+        }
+      } catch (_) {}
+    }
     return InkWell(
       onTap: onTap,
       splashColor: Colors.transparent,
@@ -173,13 +208,22 @@ class CustomWalletItemWidget extends StatelessWidget {
                   if (expiryDate.isNotEmpty)
                     Row(
                       children: [
-                        SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
+                        SvgPicture.asset(
+                          Assets.icons.tablerClock,
+                          width: 16.w,
+                          colorFilter: isExpired
+                              ? const ColorFilter.mode(AppColor.cFF4842, BlendMode.srcIn)
+                              : null,
+                        ),
                         SizedBox(width: 4.w),
                         Expanded(
                           child: Text(
-                            "Expires : $expiryDate",
+                            isExpired ? "Expired : $expiryDate" : "Expires : $expiryDate",
                             style: TextFontStyle.headline14w400c3D4040sfPro
-                                .copyWith(color: AppColor.c6C757D),
+                                .copyWith(
+                                    color: isExpired
+                                        ? AppColor.cFF4842
+                                        : AppColor.c6C757D),
                           ),
                         ),
                       ],

@@ -55,6 +55,7 @@ class PassportCardWidget extends StatelessWidget {
                         color: AppColor.c1A1A1A,
                       ),
                     ),
+
                     Text(
                       status,
                       style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
@@ -63,46 +64,48 @@ class PassportCardWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                RichText(
-                  text: TextSpan(
-                    text: 'Number: ',
-                    style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
-                      color: AppColor.c6C757D,
+                if (number.isNotEmpty)
+                  RichText(
+                    text: TextSpan(
+                      text: 'Number: ',
+                      style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: number,
+                          style: TextFontStyle.headline14w400c3D4040sfPro
+                              .copyWith(color: AppColor.c6C757D),
+                        ),
+                      ],
                     ),
+                  ),
+                if (number.isNotEmpty)
+                  Row(
+                    spacing: 4.w,
                     children: [
-                      TextSpan(
-                        text: number,
+                      SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
+                      Text(
+                        country,
                         style: TextFontStyle.headline14w400c3D4040sfPro
                             .copyWith(color: AppColor.c6C757D),
                       ),
                     ],
                   ),
-                ),
-                Row(
-                  spacing: 4.w,
-                  children: [
-                    SvgPicture.asset(Assets.icons.tablerMapPin, width: 16.w),
-                    Text(
-                      country,
-                      style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                        color: AppColor.c6C757D,
+                if (number.isNotEmpty)
+                  Row(
+                    spacing: 4.w,
+                    children: [
+                      SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
+                      Expanded(
+                        child: Text(
+                          "Expires $expiryDate",
+                          style: TextFontStyle.headline14w400c3D4040sfPro
+                              .copyWith(color: AppColor.c6C757D),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                Row(
-                  spacing: 4.w,
-                  children: [
-                    SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
-                    Expanded(
-                      child: Text(
-                        "Expires $expiryDate",
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
               ],
             ),
           ),

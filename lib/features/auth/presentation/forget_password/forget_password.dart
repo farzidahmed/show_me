@@ -63,7 +63,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     } else if (!RegExp(
                       r'^[^@]+@[^@]+\.[^@]+',
                     ).hasMatch(value)) {
-                      return "Use a different email";
+                      return "Enter a valid Email address";
                     }
                     return null;
                   },

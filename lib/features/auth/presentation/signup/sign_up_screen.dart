@@ -60,25 +60,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
           child: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
             // Replaced 20.w with AppSpacing.lg.w (24.w) to adhere to 8pt grid
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lgW.w),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Form(
               key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  UIHelper.verticalSpace(AppSpacing.lgH.h),
+                  //   UIHelper.verticalSpace(AppSpacing.lgH.h),
                   Center(
                     child: Text(
                       "Sign Up",
                       style: TextFontStyle.headline32w600CFFFFFFsfPro,
                     ),
                   ),
-                  UIHelper.verticalSpace(
-                    100.h,
-                  ), // Keeping custom massive space as is
+                  // UIHelper.verticalSpace(
+                  //   100.h,
+                  // ), // Keeping custom massive space as is
+                  UIHelper.verticalSpace(36.h),
                   RequirTextWidget(text: "Full Name"),
-                  UIHelper.verticalSpace(AppSpacing.smSp.h),
-                  // Full Name
+                  UIHelper.verticalSpaceSmall, // Full Name
                   CustomFormField(
                     controller: _nameController,
                     fillColor: AppColor.cFFFFFF,
@@ -91,9 +91,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return null;
                     },
                   ),
-                  UIHelper.verticalSpace(AppSpacing.mdH.h),
+                  UIHelper.verticalSpaceMediumLarge,
                   RequirTextWidget(text: "Email Address"),
-                  UIHelper.verticalSpace(AppSpacing.smSp.h),
+                  UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     controller: _emailController,
                     fillColor: AppColor.cFFFFFF,
@@ -110,9 +110,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return null;
                     },
                   ),
-                  UIHelper.verticalSpace(AppSpacing.mdH.h),
+                  UIHelper.verticalSpaceMediumLarge,
                   RequirTextWidget(text: "Phone Number"),
-                  UIHelper.verticalSpace(AppSpacing.smH.h),
+                  UIHelper.verticalSpaceSmall,
                   // Phone Number
                   CustomFormField(
                     inputType: TextInputType.number,
@@ -132,11 +132,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
 
                   // Email
-                  UIHelper.verticalSpace(
-                    AppSpacing.lgH.h,
-                  ), // Rounded 20 to 24 (lg)
+                  UIHelper.verticalSpaceMediumLarge, // Rounded 20 to 24 (lg)
                   RequirTextWidget(text: "Password"),
-                  UIHelper.verticalSpace(AppSpacing.smH.h),
+                  UIHelper.verticalSpaceSmall,
                   // Password
                   Consumer<SignUpProvider>(
                     builder: (context, provider, child) {
@@ -153,12 +151,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           },
                           child: Padding(
                             padding: EdgeInsets.all(
-                              AppSpacing.mdSp.sp,
+                              10.sp,
                             ), // Rounded 12 to 16 (md)
                             child: SvgPicture.asset(
                               provider.newPass
                                   ? Assets.icons.eyeClose
                                   : Assets.icons.eyeClose,
+                              width: 20.w,
                             ),
                           ),
                         ),
@@ -175,14 +174,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
 
                   // The rest of your UI (Checkbox, Buttons, RichText)
-                  UIHelper.verticalSpace(
-                    AppSpacing.lgH.h,
-                  ), // Rounded 20 to 24 (lg)
+                  UIHelper.verticalSpaceMediumLarge, // Rounded 20 to 24 (lg)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Checkbox(
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         value: isChecked,
                         onChanged: (val) {
                           setState(() {
@@ -192,60 +190,59 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         side: const BorderSide(color: Colors.black),
                         activeColor: Colors.black,
                         checkColor: Colors.white,
+                        visualDensity: VisualDensity.compact,
                       ),
                       Expanded(
-                        child: GestureDetector(
-                          onTap: () {},
-                          child: RichText(
-                            textAlign: TextAlign.start,
-                            text: TextSpan(
-                              text:
-                                  "By registering, I confirm that I accept ShowMe’s ",
-                              style: TextFontStyle.headline14w400c3D4040sfPro,
-                              children: [
-                                TextSpan(
-                                  recognizer:
-                                      TapGestureRecognizer()
-                                        ..onTap = () {
-                                          NavigationService.navigateTo(
-                                            Routes.termdAndConditionScreen,
-                                          );
-                                        },
-                                  text: "Terms & Conditions",
-                                  style: TextFontStyle
-                                      .headline14w400c3D4040sfPro
-                                      .copyWith(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                ),
-                                TextSpan(
-                                  text: " and",
-                                  style:
-                                      TextFontStyle.headline14w400c3D4040sfPro,
-                                ),
-                                TextSpan(
-                                  recognizer:
-                                      TapGestureRecognizer()
-                                        ..onTap = () {
-                                          NavigationService.navigateTo(
-                                            Routes.privecyPolicyScreen,
-                                          );
-                                        },
-                                  text: " Privacy Policy.",
-                                  style: TextFontStyle
-                                      .headline14w400c3D4040sfPro
-                                      .copyWith(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                ),
-                              ],
-                            ),
+                        child: RichText(
+                          textAlign: TextAlign.start,
+                          text: TextSpan(
+                            text:
+                                "By registering, I confirm that I accept ShowMe’s ",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(fontSize: 13.sp),
+                            children: [
+                              TextSpan(
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        NavigationService.navigateTo(
+                                          Routes.termdAndConditionScreen,
+                                        );
+                                      },
+                                text: "Terms & Conditions",
+                                style: TextFontStyle.headline14w400c3D4040sfPro
+                                    .copyWith(
+                                      decoration: TextDecoration.underline,
+                                      fontSize: 13.sp,
+                                    ),
+                              ),
+                              TextSpan(
+                                text: " and",
+                                style: TextFontStyle.headline14w400c3D4040sfPro
+                                    .copyWith(fontSize: 13.sp),
+                              ),
+                              TextSpan(
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        NavigationService.navigateTo(
+                                          Routes.privecyPolicyScreen,
+                                        );
+                                      },
+                                text: " Privacy Policy.",
+                                style: TextFontStyle.headline14w400c3D4040sfPro
+                                    .copyWith(
+                                      decoration: TextDecoration.underline,
+                                      fontSize: 13.sp,
+                                    ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ],
                   ),
-                  UIHelper.verticalSpace(AppSpacing.xsH.h),
+                  UIHelper.verticalSpace(72.h),
 
                   CustomButton(
                     onTap: () {
@@ -315,7 +312,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   },
                             text: " Log In",
                             style: TextFontStyle.headline16w400c52595FsfPro
-                                .copyWith(color: AppColor.c60AEE1),
+                                .copyWith(color: AppColor.c2852A4),
                           ),
                         ],
                       ),

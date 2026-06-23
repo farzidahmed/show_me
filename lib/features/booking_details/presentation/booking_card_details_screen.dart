@@ -193,8 +193,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     ),
                   ),
 
-                  //  UIHelper.verticalSpaceSmall,
+                  UIHelper.verticalSpaceSmall,
                   ListView.builder(
+                    padding: EdgeInsets.zero,
                     itemCount: response.data?.attachments?.length,
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
