@@ -5,6 +5,7 @@ import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CustomTripMemeberWidget extends StatelessWidget {
   const CustomTripMemeberWidget({super.key});
@@ -32,7 +33,40 @@ class CustomTripMemeberWidget extends StatelessWidget {
             stream: getMemberListRx.getBookingStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator());
+                return Shimmer.fromColors(
+                  baseColor: Colors.grey.shade300,
+                  highlightColor: Colors.grey.shade100,
+                  child: Row(
+                    spacing: 8.w,
+                    children: [
+                      Container(
+                        width: 32.w,
+                        height: 32.h,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Container(
+                        width: 32.w,
+                        height: 32.h,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                        ),
+                      ),
+                      UIHelper.horizontalSpaceSmall,
+                      Container(
+                        width: 100.w,
+                        height: 16.h,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4.r),
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
               } else if (snapshot.hasData) {
                 final MemberListResponse response = snapshot.data;
                 final members = response.data ?? [];

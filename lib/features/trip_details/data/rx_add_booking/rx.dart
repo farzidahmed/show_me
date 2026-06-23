@@ -53,7 +53,15 @@ final class AddBookingRx extends RxResponseInt<Map> {
   handleErrorWithReturn(error) {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
-        ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
+        final errorData = error.response!.data['data'];
+        if (errorData != null && errorData is Map) {
+          final message = errorData.values
+              .expand((v) => v is List ? v : [v])
+              .join('\n');
+          ToastUtil.showLongToast(errorMessage = message);
+        } else {
+          ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
+        }
       } else if (error.response!.data['code'] == 403) {
         ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
       } else {

@@ -88,10 +88,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             );
                           }
                         });
-                    NavigationService.navigateToWithArgs(
-                      Routes.otpVerifyScreen,
-                      {'email': _emailController.text},
-                    );
                   },
                   btnName: "Next",
                   borderRadius: 100.r,

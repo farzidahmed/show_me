@@ -36,6 +36,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    getBookingRx.clean();
+    getTripDetailsRx.clean();
     getBookingRx.getBooking(id: widget.id);
     getTripDetailsRx.getTripDetails(id: widget.id);
 
@@ -79,49 +81,85 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         child: StreamBuilder(
           stream: getTripDetailsRx.getTripDetailsStream,
           builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Shimmer.fromColors(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
-                child: CustomTripDetailsHeadWidget(
-                  img: "",
-                  tile: "Loading...",
-                  onTap: () {},
-                ),
-              );
-            }
+            final hasTripData = snapshot.hasData &&
+                snapshot.data?.data != null &&
+                snapshot.data?.data?.startDate != null &&
+                snapshot.data?.data?.endDate != null;
 
-            if (!snapshot.hasData) return const SizedBox();
+            TripDetailsResponse? tripDetails = hasTripData ? snapshot.data : null;
+            DateTime? startDate;
+            DateTime? endDate;
 
-            TripDetailsResponse tripDetails = snapshot.data;
+            if (hasTripData) {
+              startDate = tripDetails!.data!.startDate!;
+              endDate = tripDetails.data!.endDate!;
 
-            final startDate = DateTime.parse(
-              tripDetails.data!.startDate.toString(),
-            );
-            final endDate = DateTime.parse(
-              tripDetails.data!.endDate.toString(),
-            );
-
-            if (!datesInitialized) {
-              dates = getDatesBetween(startDate, endDate);
-              selectedDate = startDate;
-              isSelectedDate = 0;
-              datesInitialized = true;
+              if (!datesInitialized) {
+                dates = getDatesBetween(startDate, endDate);
+                selectedDate = startDate;
+                isSelectedDate = 0;
+                datesInitialized = true;
+              }
             }
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomTripDetailsHeadWidget(
-                  img: tripDetails.data?.image ?? "",
-                  tile: tripDetails.data?.tripName ?? "",
-                  onTap: () {
-                    showEditTripDialog(
-                      context: context,
-                      id: tripDetails.data?.id ?? 0,
-                    );
-                  },
-                ),
+                // Header section
+                if (!hasTripData)
+                  Shimmer.fromColors(
+                    baseColor: Colors.grey.shade300,
+                    highlightColor: Colors.grey.shade100,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14.r),
+                        color: Colors.white,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Container(
+                              height: 176.h,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.r),
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(
+                              top: 16.h,
+                              bottom: 16.h,
+                              left: 16.w,
+                              right: 16.w,
+                            ),
+                            child: Container(
+                              height: 24.h,
+                              width: 180.w,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.r),
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  CustomTripDetailsHeadWidget(
+                    img: tripDetails?.data?.image ?? "",
+                    tile: tripDetails?.data?.tripName ?? "",
+                    onTap: () {
+                      showEditTripDialog(
+                        context: context,
+                        id: tripDetails?.data?.id ?? 0,
+                      );
+                    },
+                  ),
                 UIHelper.verticalSpaceMedium,
                 const CustomTripMemeberWidget(),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -132,60 +170,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 ),
                 UIHelper.verticalSpaceMedium,
 
-                /// DATE LIST
-                // SizedBox(
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                //   height: 72.h,
-                //   child: ListView.builder(
-                //     scrollDirection: Axis.horizontal,
-                //     itemCount: dates.length,
-                //     itemBuilder: (context, index) {
-                //       final isSelected = index == isSelectedDate;
-                //       return Padding(
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                //         padding: EdgeInsets.only(right: 8.w),
-                //         child: GestureDetector(
-                //           onTap: () {
-                //             setState(() {
-                //               isSelectedDate = index;
-                //               selectedDate = DateTime(
-                //                 startDate.year,
-                //                 startDate.month,
-                //                 int.parse(dates[index]['date']!),
-                //               );
-                //             });
-                //           },
-                //           child: CustomDateSelected(
-                //             day: dates[index]['day']!,
-                //             date: dates[index]['date']!,
-                //             backgroundColor:
-                //                 isSelected
-                //                     ? AppColor.c2C3E50
-                //                     : AppColor.cFFFFFF,
-                //             textStyle: TextFontStyle.headline14w400c52595FsfPro
-                //                 .copyWith(
-                //                   color:
-                //                       isSelected
-                //                           ? AppColor.cFFFFFF
-                //                           : AppColor.c52595F,
-                //                 ),
-                //             dayStytle: TextFontStyle.headline14w400c52595FsfPro
-                //                 .copyWith(
-                //                   color:
-                //                       isSelected
-                //                           ? AppColor.cFFFFFF
-                //                           : AppColor.c52595F,
-                //                 ),
-                //           ),
-                //         ),
-                //       );
-                //     },
-                //   ),
-                // ),
-
-                // UIHelper.verticalSpaceMedium,
-
-                /// BOOKING LIST
+                /// BOOKING LIST StreamBuilder
                 StreamBuilder(
                   stream: getBookingRx.getBookingStream,
                   builder: (context, snap) {
@@ -194,95 +179,191 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             ? (snap.data as BookingResponse).data ?? []
                             : [];
 
+                    final isBookingLoading =
+                        snap.connectionState == ConnectionState.waiting ||
+                        !snap.hasData;
+
                     return Column(
                       children: [
-                        SizedBox(
-                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                          height: 72.h,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: dates.length,
-                            itemBuilder: (context, index) {
-                              final isSelected = index == isSelectedDate;
-
-                              // ✅ Check if this date has any booking
-                              final thisDate = DateTime(
-                                startDate.year,
-                                startDate.month,
-                                int.parse(dates[index]['date']!),
-                              );
-                              final hasBooking = bookingData.any(
-                                (b) =>
-                                    b.startDate != null &&
-                                    isSameDay(b.startDate!, thisDate),
-                              );
-
-                              return Padding(
-                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                padding: EdgeInsets.only(right: 8.w),
-                                child: GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      isSelectedDate = index;
-                                      selectedDate = thisDate;
-                                    });
-                                  },
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      CustomDateSelected(
-                                        day: dates[index]['day']!,
-                                        date: dates[index]['date']!,
-                                        backgroundColor:
-                                            isSelected
-                                                ? AppColor.c2C3E50
-                                                : AppColor.cFFFFFF,
-                                        textStyle: TextFontStyle
-                                            .headline14w400c52595FsfPro
-                                            .copyWith(
-                                              color:
-                                                  isSelected
-                                                      ? AppColor.cFFFFFF
-                                                      : AppColor.c52595F,
-                                            ),
-                                        dayStytle: TextFontStyle
-                                            .headline14w400c52595FsfPro
-                                            .copyWith(
-                                              color:
-                                                  isSelected
-                                                      ? AppColor.cFFFFFF
-                                                      : AppColor.c52595F,
-                                            ),
+                        if (!hasTripData)
+                          // Date selector Shimmer while trip details load
+                          Shimmer.fromColors(
+                            baseColor: Colors.grey.shade300,
+                            highlightColor: Colors.grey.shade100,
+                            child: SizedBox(
+                              height: 74.h,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: 5,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(right: 8.w),
+                                    child: Container(
+                                      width: 48.w,
+                                      height: 56.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8.r),
+                                        color: Colors.white,
                                       ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          )
+                        else
+                          SizedBox(
+                            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                            height: 74.h,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: dates.length,
+                              itemBuilder: (context, index) {
+                                final isSelected = index == isSelectedDate;
 
-                                      // ✅ Dot নিচে দেখাবে যদি booking থাকে
-                                      SizedBox(height: 4.h),
-                                      Container(
-                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                        width: 8.w,
-                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                        height: 8.h,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color:
-                                              hasBooking
-                                                  ? AppColor
-                                                      .c2C3E50 // dot color
-                                                  : Colors.transparent,
+                                // ✅ Check if this date has any booking
+                                final thisDate = DateTime(
+                                  startDate!.year,
+                                  startDate.month,
+                                  int.parse(dates[index]['date']!),
+                                );
+                                final hasBooking = bookingData.any(
+                                  (b) =>
+                                      b.startDate != null &&
+                                      isSameDay(b.startDate!, thisDate),
+                                );
+
+                                return Padding(
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  padding: EdgeInsets.only(right: 8.w),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        isSelectedDate = index;
+                                        selectedDate = thisDate;
+                                      });
+                                    },
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CustomDateSelected(
+                                          day: dates[index]['day']!,
+                                          date: dates[index]['date']!,
+                                          backgroundColor:
+                                              isSelected
+                                                  ? AppColor.c2C3E50
+                                                  : AppColor.cFFFFFF,
+                                          textStyle: TextFontStyle
+                                              .headline14w400c52595FsfPro
+                                              .copyWith(
+                                                color:
+                                                    isSelected
+                                                        ? AppColor.cFFFFFF
+                                                        : AppColor.c52595F,
+                                              ),
+                                          dayStytle: TextFontStyle
+                                              .headline14w400c52595FsfPro
+                                              .copyWith(
+                                                color:
+                                                    isSelected
+                                                        ? AppColor.cFFFFFF
+                                                        : AppColor.c52595F,
+                                              ),
                                         ),
-                                      ),
-                                    ],
+
+                                        // ✅ Dot নিচে দেখাবে যদি booking থাকে
+                                        SizedBox(height: 4.h),
+                                        Container(
+                                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                          width: 8.w,
+                                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                          height: 8.h,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color:
+                                                hasBooking
+                                                    ? AppColor
+                                                        .c2C3E50 // dot color
+                                                    : Colors.transparent,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
-                        ),
 
                         UIHelper.verticalSpaceMedium,
 
                         /// BOOKING LIST
-                        if (snap.hasData)
+                        if (isBookingLoading)
+                          Shimmer.fromColors(
+                            baseColor: Colors.grey.shade300,
+                            highlightColor: Colors.grey.shade100,
+                            child: Column(
+                              children: List.generate(2, (index) {
+                                return Container(
+                                  margin: EdgeInsets.only(bottom: 16.h),
+                                  padding: EdgeInsets.all(16.sp),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: Colors.white),
+                                    borderRadius: BorderRadius.circular(14.r),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 32.w,
+                                        height: 32.h,
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(8.r),
+                                        ),
+                                      ),
+                                      UIHelper.horizontalSpaceSmall,
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            height: 16.h,
+                                            width: 150.w,
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(4.r),
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          UIHelper.verticalSpaceSmall,
+                                          Row(
+                                            children: [
+                                              Container(
+                                                width: 16.w,
+                                                height: 16.h,
+                                                decoration: const BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              Container(
+                                                height: 14.h,
+                                                width: 80.w,
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(4.r),
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }),
+                            ),
+                          )
+                        else
                           Builder(
                             builder: (context) {
                               final filtered =
@@ -312,13 +393,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 itemCount: filtered.length,
                                 itemBuilder: (context, index) {
                                   final data = filtered[index];
-
-                                  String formatTime(String time) {
-                                    if (time.isEmpty) return "";
-                                    return DateFormat("HH:mm").format(
-                                      DateFormat("HH:mm:ss").parse(time),
-                                    );
-                                  }
 
                                   return CustomBookingCardTileWidget(
                                     title: data.bookingName ?? "",
