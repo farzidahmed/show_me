@@ -60,6 +60,7 @@ final class AddBookingRx extends RxResponseInt<Map> {
         ToastUtil.showLongToast(errorMessage = error.response!.data['message']);
       }
     }
+    
     // log(error.toString());
     dataFetcher.sink.addError(error);
     return false;
