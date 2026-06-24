@@ -345,6 +345,7 @@ void showCustomDialog({
     builder:
         (context) => CustomModalShellWidget(
           title: titile,
+          istitile: false,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -352,9 +353,17 @@ void showCustomDialog({
               SvgPicture.asset(Assets.icons.warningIcons, width: 80.w),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
+
+              Text(
+                titile,
+                style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
+                  color: AppColor.c1A1A1A,
+                ),
+              ),
+              UIHelper.verticalSpace(8.h),
               Text(
                 subTitile,
-                style: TextFontStyle.headline12w400c6C757DsfPro.copyWith(
+                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
                   color: AppColor.c6C757D,
                 ),
               ),
@@ -778,5 +787,87 @@ void showInfoDialog(BuildContext context) {
             ),
           ),
         ),
+  );
+}
+
+void showRemoveMemberConfirmDialog({
+  required BuildContext context,
+  required String memberName,
+  required VoidCallback onConfirm,
+}) {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return Dialog(
+        backgroundColor: const Color(0xFFF9FAFB),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.sp),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                memberName,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF1C1B1F),
+                  fontFamily: 'SfPro',
+                ),
+              ),
+              UIHelper.verticalSpaceMediumLarge,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text(
+                      "Cancel",
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF2C3E50),
+                        fontFamily: 'SfPro',
+                      ),
+                    ),
+                  ),
+                  UIHelper.horizontalSpaceMedium,
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onConfirm();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 42.w,
+                        vertical: 18.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEF4444),
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      child: Text(
+                        "Delete",
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          fontFamily: 'SfPro',
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }

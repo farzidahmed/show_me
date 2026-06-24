@@ -400,16 +400,23 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   );
                 },
                 onDelete: () {
-                  deletedDocumentsRx
-                      .deleteDocuments(id: data?.id ?? 0)
-                      .waitingForSucess()
-                      .then((success) {
-                        if (success) {
-                          ToastUtil.showLongToast("Deleted Documents");
-                          getdocumentsRx.getDocuments(id: data?.id ?? 0);
-                          _onSearchChanged(_searchController.text);
-                        }
-                      });
+                  showRemoveMemberConfirmDialog(
+                    context: context,
+                    memberName:
+                        "Are you sure you want to delete ${data?.title ?? ""}?",
+                    onConfirm: () {
+                      deletedDocumentsRx
+                          .deleteDocuments(id: data?.id ?? 0)
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast("Deleted Documents");
+                              getdocumentsRx.getDocuments(id: data?.id ?? 0);
+                              _onSearchChanged(_searchController.text);
+                            }
+                          });
+                    },
+                  );
                 },
               );
             },
@@ -492,18 +499,35 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   );
                 },
                 onDelete: () {
-                  deletedDocumentsRx
-                      .deleteDocuments(id: data?.id ?? 0)
-                      .waitingForSucess()
-                      .then((success) {
-                        if (success) {
-                          ToastUtil.showLongToast("Deleted Documents");
-                          getdocumentsPersonRx.getDocuments(
-                            id: selectedPersonId ?? 0,
-                          );
-                          _onSearchChanged(_searchController.text);
-                        }
-                      });
+                  // deletedDocumentsRx
+                  //     .deleteDocuments(id: data?.id ?? 0)
+                  //     .waitingForSucess()
+                  //     .then((success) {
+                  //       if (success) {
+                  //         ToastUtil.showLongToast("Deleted Documents");
+                  //         getdocumentsPersonRx.getDocuments(
+                  //           id: selectedPersonId ?? 0,
+                  //         );
+                  //         _onSearchChanged(_searchController.text);
+                  //       }
+                  //     });
+                  showRemoveMemberConfirmDialog(
+                    context: context,
+                    memberName:
+                        "Are you sure you want to delete ${data?.title ?? ""}?",
+                    onConfirm: () {
+                      deletedDocumentsRx
+                          .deleteDocuments(id: data?.id ?? 0)
+                          .waitingForSucess()
+                          .then((success) {
+                            if (success) {
+                              ToastUtil.showLongToast("Deleted Documents");
+                              getdocumentsRx.getDocuments(id: data?.id ?? 0);
+                              _onSearchChanged(_searchController.text);
+                            }
+                          });
+                    },
+                  );
                   log("data?.id >>>> ${data?.id}");
                 },
               );

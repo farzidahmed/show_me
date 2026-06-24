@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:intl/intl.dart';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/common/socket_service.dart';
 import 'package:claradonaldson_app/constants/app_constants.dart';
@@ -144,6 +145,11 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     super.dispose();
   }
 
+  String _formatTime(DateTime? dateTime) {
+    final dt = dateTime ?? DateTime.now();
+    return DateFormat.jm().format(dt.toLocal());
+  }
+
   @override
   Widget build(BuildContext context) {
     log("user id>>>>>>>>>$userId");
@@ -155,7 +161,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
         title: Row(
           children: [
             GestureDetector(
-              onTap: () => NavigationService.goBack(),
+              onTap: () => NavigationService.goBack,
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
             ),
@@ -206,7 +212,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                         : CrossAxisAlignment.start,
                                 children: [
                                   Container(
-                                    margin: EdgeInsets.only(bottom: 8.h),
+                                    margin: EdgeInsets.only(bottom: 4.h),
                                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                     padding: EdgeInsets.all(16.sp),
                                     constraints: BoxConstraints(
@@ -219,17 +225,8 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                           isSent
                                               ? AppColor.c2C3E50
                                               : AppColor.cE6E6E6,
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(10.r),
-                                        topRight: Radius.circular(10.r),
-                                        bottomLeft:
-                                            isSent
-                                                ? Radius.circular(10.r)
-                                                : Radius.circular(0),
-                                        bottomRight:
-                                            isSent
-                                                ? Radius.circular(0)
-                                                : Radius.circular(10.r),
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(30.r),
                                       ),
                                     ),
                                     child: Text(
@@ -248,6 +245,19 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                                                   ),
                                     ),
                                   ),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                      left: isSent ? 0 : 12.w,
+                                      right: isSent ? 12.w : 0,
+                                      bottom: 8.h,
+                                    ),
+                                    child: Text(
+                                      _formatTime(msg.timestamp),
+                                      style: TextFontStyle
+                                          .headline12w400c6C757DsfPro
+                                          .copyWith(fontSize: 10.sp),
+                                    ),
+                                  ),
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                   UIHelper.verticalSpaceSmall,
                                 ],
@@ -260,28 +270,25 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
             // Input field
             Padding(
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CustomFormField(
-                      controller: textController,
-                      hintText: 'Ask a question...',
-                      fillColor: AppColor.cFFFFFF,
-                    ),
-                  ),
-                  UIHelper.horizontalSpaceSmall,
-                  GestureDetector(
-                    onTap: _sendMessage,
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: CustomFormField(
+                borderRadius: 40.r,
+                controller: textController,
+                hintText: 'Message',
+                fillColor: AppColor.cFFFFFF,
+                suffixIcon: GestureDetector(
+                  onTap: _sendMessage,
+                  child: Padding(
+                    padding: EdgeInsets.all(4.0),
                     child: SvgPicture.asset(
                       Assets.icons.sendIcons,
-                      width: 40.w,
+                      width: 30.w,
                     ),
                   ),
-                ],
+                ),
               ),
             ),
+            UIHelper.horizontalSpaceSmall,
           ],
         ),
       ),

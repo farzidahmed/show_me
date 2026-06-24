@@ -170,7 +170,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               onTap: () {
                                 NavigationService.navigateToWithArgs(
                                   Routes.tripDetailsScreen,
-                                  {'id': trip?.id ?? 0},
+                                  {
+                                    'id': trip?.id ?? 0,
+                                    'title': trip?.tripName,
+                                  },
                                 );
                               },
                               title: trip?.tripName ?? "",
@@ -314,6 +317,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onTap: () {
             NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
               'id': trip.id,
+              'title': trip.tripName,
             });
           },
           title: trip.tripName ?? "",
@@ -352,6 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
                   'id': trip.id,
+                  'title': trip.tripName,
                 });
               },
             ),
@@ -373,6 +378,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onTap: () {
             NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
               'id': trip.id,
+              'title': trip.tripName,
             });
           },
           title: trip.tripName ?? "",

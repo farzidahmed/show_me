@@ -14,7 +14,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 12.w),
       decoration: BoxDecoration(
         color: AppColor.cFFFFFF,
         borderRadius: BorderRadius.circular(14.h),
@@ -26,7 +26,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Trip Members", style: TextFontStyle.headline14w500c1A1A1AsfPro),
+          Text("Trip Members", style: TextFontStyle.headline18w500c1A1A1AsfPro),
           // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
           UIHelper.verticalSpaceMedium,
           StreamBuilder(
@@ -96,7 +96,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
                 return Column(
                   children: [
                     Row(
-                      spacing: 8.w,
+                      // spacing: 8.w,
                       children: [
                         if (participantImages.isNotEmpty)
                           SizedBox(

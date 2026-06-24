@@ -44,6 +44,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
   }
 
   bool _hasAllTodos = false;
+  bool _hasMineTodos = false;
   @override
   Widget build(BuildContext context) {
     log("id is >>>>>>>>${widget.id}");
@@ -92,7 +93,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
-            if (_hasAllTodos && seletedIndex == 0)
+            if (_hasAllTodos && seletedIndex == 0 ||
+                _hasMineTodos && seletedIndex == 1)
               GestureDetector(
                 onTap: () {
                   //     showEditTodoDialog(context: context);
@@ -105,7 +107,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               ),
 
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            //   UIHelper.verticalSpaceMedium,
+            // UIHelper.verticalSpaceMedium,
             seletedIndex == 0
                 ? _buildAllMethod()
                 : seletedIndex == 1
@@ -114,26 +116,24 @@ class _AddToListScreenState extends State<AddToListScreen> {
           ],
         ),
       ),
-      floatingActionButton:
-          seletedIndex == 0
-              ? GestureDetector(
-                onTap: () {
-                  //  showPickImageBottomSheet(context, imagePath);
-                  showAddToListDialog(context: context, id: widget.id);
-                },
-                child: Container(
-                  height: 48.h,
-                  width: 48.w,
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  padding: EdgeInsets.all(8.sp),
-                  decoration: BoxDecoration(
-                    color: AppColor.c3C4D5E,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
-                ),
-              )
-              : const SizedBox.shrink(),
+      floatingActionButton: GestureDetector(
+        onTap: () {
+          //  showPickImageBottomSheet(context, imagePath);
+          showAddToListDialog(context: context, id: widget.id);
+        },
+        child: Container(
+          height: 48.h,
+          width: 48.w,
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.all(8.sp),
+          decoration: BoxDecoration(
+            color: AppColor.c3C4D5E,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
+        ),
+      ),
+      // : const SizedBox.shrink(),
     );
   }
 
@@ -167,7 +167,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               //   final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                padding: EdgeInsets.only(bottom: 8.h),
+                padding: EdgeInsets.only(bottom: 16.h),
                 child: CustomAddToDoListTileWidget(
                   titile: complete?.title ?? '',
                   date: complete?.dueDate ?? "",
@@ -221,7 +221,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               // final bool isSelected = _selectedIndexes.contains(index);
               return Padding(
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                padding: EdgeInsets.only(bottom: 8.h),
+                padding: EdgeInsets.only(bottom: 16.h),
                 child: CustomAddToDoListTileWidget(
                   titile: mineTodo?.title ?? '',
                   date: mineTodo?.dueDate ?? "",
