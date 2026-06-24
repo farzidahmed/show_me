@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomDateSelected extends StatelessWidget {
   final String day;
@@ -23,7 +24,7 @@ class CustomDateSelected extends StatelessWidget {
       height: 65,
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14.r),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

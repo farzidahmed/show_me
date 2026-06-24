@@ -80,7 +80,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
                         },
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpace(56.h),
+              UIHelper.verticalSpace(28.h),
               Text(
                 "Other Reimbursements ",
                 style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(

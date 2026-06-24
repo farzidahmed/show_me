@@ -118,7 +118,6 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-
                   Text(
                     "Title *",
                     style: TextFontStyle.headline14w500c1A1A1AsfPro,

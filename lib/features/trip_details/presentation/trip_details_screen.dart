@@ -21,7 +21,8 @@ import 'package:shimmer/shimmer.dart';
 
 class TripDetailsScreen extends StatefulWidget {
   final int id;
-  const TripDetailsScreen({super.key, required this.id});
+  final String title;
+  const TripDetailsScreen({super.key, required this.id, required this.title});
 
   @override
   State<TripDetailsScreen> createState() => _TripDetailsScreenState();
@@ -72,7 +73,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
       appBar: AppBar(
         backgroundColor: AppColor.cF9FAFB,
         automaticallyImplyLeading: false,
-        title: const CustomAppBarWidget(titile: 'Trip Details'),
+        title: CustomAppBarWidget(titile: widget.title),
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
@@ -81,12 +82,14 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
         child: StreamBuilder(
           stream: getTripDetailsRx.getTripDetailsStream,
           builder: (context, snapshot) {
-            final hasTripData = snapshot.hasData &&
+            final hasTripData =
+                snapshot.hasData &&
                 snapshot.data?.data != null &&
                 snapshot.data?.data?.startDate != null &&
                 snapshot.data?.data?.endDate != null;
 
-            TripDetailsResponse? tripDetails = hasTripData ? snapshot.data : null;
+            TripDetailsResponse? tripDetails =
+                hasTripData ? snapshot.data : null;
             DateTime? startDate;
             DateTime? endDate;
 
@@ -166,7 +169,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 UIHelper.verticalSpaceMediumLarge,
                 Text(
                   "Bookings",
-                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                  style: TextFontStyle.headline18w500c1A1A1AsfPro,
                 ),
                 UIHelper.verticalSpaceMedium,
 
@@ -202,7 +205,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       width: 48.w,
                                       height: 56.h,
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8.r),
+                                        borderRadius: BorderRadius.circular(
+                                          14.r,
+                                        ),
                                         color: Colors.white,
                                       ),
                                     ),
@@ -294,8 +299,18 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               },
                             ),
                           ),
-
-                        UIHelper.verticalSpaceMedium,
+                        if (hasTripData) ...[
+                          //UIHelper.verticalSpaceMediumLarge,
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              DateFormat('EEEE, MMMM d').format(selectedDate),
+                              style: TextFontStyle.headline16w500C9A9A9AsfPro
+                                  .copyWith(color: AppColor.c1A1A1A),
+                            ),
+                          ),
+                        ],
+                        //  UIHelper.verticalSpaceMedium,
 
                         /// BOOKING LIST
                         if (isBookingLoading)
@@ -318,18 +333,22 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         height: 32.h,
                                         decoration: BoxDecoration(
                                           color: Colors.white,
-                                          borderRadius: BorderRadius.circular(8.r),
+                                          borderRadius: BorderRadius.circular(
+                                            8.r,
+                                          ),
                                         ),
                                       ),
                                       UIHelper.horizontalSpaceSmall,
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Container(
                                             height: 16.h,
                                             width: 150.w,
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(4.r),
+                                              borderRadius:
+                                                  BorderRadius.circular(4.r),
                                               color: Colors.white,
                                             ),
                                           ),
@@ -349,7 +368,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                                 height: 14.h,
                                                 width: 80.w,
                                                 decoration: BoxDecoration(
-                                                  borderRadius: BorderRadius.circular(4.r),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        4.r,
+                                                      ),
                                                   color: Colors.white,
                                                 ),
                                               ),

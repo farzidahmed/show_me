@@ -44,20 +44,17 @@ class _CustomAddFolderMemeberWidgetState
           mainAxisSize: MainAxisSize.min,
           children: [
             // CLOSE ICON
-            Align(
-              alignment: Alignment.topRight,
-              child: GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Icon(Icons.close),
-              ),
-            ),
+            // Align(
+            //   alignment: Alignment.topRight,
+            //   child: GestureDetector(
+            //     onTap: () => Navigator.pop(context),
+            //     child: Icon(Icons.close),
+            //   ),
+            // ),
 
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            UIHelper.verticalSpaceMedium,
-            Text(
-              "Name",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            // UIHelper.verticalSpaceMedium,
+            Text("Name", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
             CustomFormField(
               hintText: "Add new member",
@@ -105,40 +102,12 @@ class _CustomAddFolderMemeberWidgetState
                             );
                           },
                           closeTap: () {
-                            // showMemberDialog(
-                            //   context: context,
-                            //   titile:
-                            //       'Are you sure you want to remove this member from the wallet?',
-                            //   subTitile: '',
-                            //   confirmButtonName: '',
-                            //   cancleButtonName: 'Cancel',
-                            //   img: '',
-                            //   noTap: () {
-                            //     NavigationService.goBack;
-                            //   },
-                            //   yesTap: () {
-                            //     deleteMembersRx
-                            //         .deleteMembers(id: data?.id.toString() ?? "")
-                            //         .waitingForSucess()
-                            //         .then((success) {
-                            //           if (success) {
-                            //             NavigationService.goBack;
-                            //             ToastUtil.showLongToast("Remove Members");
-                            //             getMembersRx.getMembers();
-                            //           }
-                            //         });
-                            //   },
-                            // );
                             NavigationService.goBack;
-                            showCustomDialog(
+                            showRemoveMemberConfirmDialog(
                               context: context,
-                              titile: 'Remove member?',
-                              subTitile:
-                                  'Are you sure you want to remove this member from the wallet?',
-                              confirmButtonName: 'Yes, Remove Member',
-                              cancleButtonName: 'No, Cancel',
-                              img: '',
-                              yesTap: () {
+                              memberName:
+                                  "Are you sure you want to remove ${data?.name} from this wallet?",
+                              onConfirm: () {
                                 deleteMembersRx
                                     .deleteMembers(
                                       id: data?.id.toString() ?? "",
@@ -146,17 +115,12 @@ class _CustomAddFolderMemeberWidgetState
                                     .waitingForSucess()
                                     .then((success) {
                                       if (success) {
-                                        NavigationService.goBack;
                                         ToastUtil.showLongToast(
                                           "Remove Members",
                                         );
                                         getPersonRx.getPerson();
-                                        //   getMembersRx.getMembers();
                                       }
                                     });
-                              },
-                              noTap: () {
-                                NavigationService.goBack;
                               },
                             );
                           },

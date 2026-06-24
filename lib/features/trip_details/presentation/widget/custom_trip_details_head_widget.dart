@@ -34,60 +34,60 @@ class CustomTripDetailsHeadWidget extends StatelessWidget {
       ),
       child: Column(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadiusGeometry.only(
-              topLeft: Radius.circular(14.r),
-              topRight: Radius.circular(14.r),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: CustomNetworkImage(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadiusGeometry.only(
+                      topLeft: Radius.circular(14.r),
+                      topRight: Radius.circular(14.r),
+                    ),
+                    child: CustomNetworkImage(
+                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                      height: 176.h,
+                      width: double.infinity,
+                      urls: img,
+                      //  borderRadius: 14.r,
+                    ),
+                  ),
+                  Positioned(
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    right: 8.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    top: 8.h,
+                    child: GestureDetector(
+                      onTap: onTap,
+                      child: SvgPicture.asset(
                         // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                        height: 176.h,
-                        width: double.infinity,
-                        urls: img,
+                        width: 32.h,
+                        Assets.icons.editTripIcon,
                       ),
                     ),
-                    Positioned(
-                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                      right: 8.w,
-                      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                      top: 8.h,
-                      child: GestureDetector(
-                        onTap: onTap,
-                        child: SvgPicture.asset(
-                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                          width: 32.h,
-                          Assets.icons.editTripIcon,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
 
-                Padding(
-                  padding: EdgeInsetsGeometry.only(
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    top: 16.h,
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    bottom: 16.h,
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    left: 16.w,
-                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                    right: 16.w,
-                  ),
-                  child: Text(
-                    tile,
-                    style: TextFontStyle.headline22w600c1A1A1AsfPro,
+              Padding(
+                padding: EdgeInsetsGeometry.only(
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  top: 16.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  bottom: 16.h,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  left: 16.w,
+                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                  right: 16.w,
+                ),
+                child: Text(
+                  tile,
+                  style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
+                    color: AppColor.c1A1A1A,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),
