@@ -119,6 +119,10 @@ class _CustomAddFolderMemeberWidgetState
                                           "Remove Members",
                                         );
                                         getPersonRx.getPerson();
+                                        // getdocumentsRx.getDocuments(
+                                        //   id: data?.id ?? 0,
+                                        // );
+                                        // getSearchDocumentsRx.searchDocuments(searchQuery: searchQuery)//
                                       }
                                     });
                               },

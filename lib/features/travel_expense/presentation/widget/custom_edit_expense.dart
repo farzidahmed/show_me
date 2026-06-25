@@ -149,31 +149,28 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
           return SingleChildScrollView(
             physics: BouncingScrollPhysics(),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            //padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Edit Expenses",
-                      style: TextFontStyle.headline20w600c2C3E50fPro,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        NavigationService.goBack;
-                      },
-                      child: Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMediumLarge,
-                Text(
-                  "Title*",
-                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                ),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     Text(
+                //       "Edit Expenses",
+                //       style: TextFontStyle.headline20w600c2C3E50fPro,
+                //     ),
+                //     GestureDetector(
+                //       onTap: () {
+                //         NavigationService.goBack;
+                //       },
+                //       child: Icon(Icons.close),
+                //     ),
+                //   ],
+                // ),
+                // // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                // UIHelper.verticalSpaceMediumLarge,
+                Text("Title*", style: TextFontStyle.headline14w500c1A1A1AsfPro),
                 UIHelper.verticalSpaceSmall,
                 CustomFormField(
                   hintText: "Summer in Paris",
@@ -191,7 +188,7 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        shwoSeletedDialog(context: context);
+                        showInfoDialog(context);
                       },
                       child: SvgPicture.asset(
                         Assets.icons.infoIcons,
@@ -253,66 +250,67 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
-                Text(
-                  "Date*",
-                  style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                ),
+                Text("Date*", style: TextFontStyle.headline14w500c1A1A1AsfPro),
                 UIHelper.verticalSpaceSmall,
-            GestureDetector(
-              onTap: () async {
-                DateTime minDate = DateTime(2000);
-                DateTime maxDate = DateTime(2100);
-                
-                try {
-                  if (!getTripDetailsRx.dataFetcher.hasValue || getTripDetailsRx.dataFetcher.value.data?.id != widget.tripId) {
-                    await getTripDetailsRx.getTripDetails(id: widget.tripId);
-                  }
+                GestureDetector(
+                  onTap: () async {
+                    DateTime minDate = DateTime(2000);
+                    DateTime maxDate = DateTime(2100);
 
-                  final tripData = getTripDetailsRx.dataFetcher.value.data;
-                  if (tripData != null) {
-                    if (tripData.startDate != null) {
-                      minDate = tripData.startDate!;
-                    }
-                    if (tripData.endDate != null) {
-                      maxDate = tripData.endDate!;
-                    }
-                  }
-                } catch (e) {
-                  log("Error fetching trip dates: $e");
-                }
-                
-                if (selectedDate.isBefore(minDate)) {
-                  selectedDate = minDate;
-                }
-                if (selectedDate.isAfter(maxDate)) {
-                  selectedDate = maxDate;
-                }
+                    try {
+                      if (!getTripDetailsRx.dataFetcher.hasValue ||
+                          getTripDetailsRx.dataFetcher.value.data?.id !=
+                              widget.tripId) {
+                        await getTripDetailsRx.getTripDetails(
+                          id: widget.tripId,
+                        );
+                      }
 
-                showAppleStyleDatePicker(
-                  context: context,
-                  initialDate: selectedDate,
-                  minimumDate: minDate,
-                  maximumDate: maxDate,
-                  onDatePicked: (date) {
-                    setState(() {
-                      selectedDate = date;
-                      _startDateController.text = formatDateYear(
-                        selectedDate,
-                      );
-                    });
-                    log("Picked Date: ${formatDateYear(date)}");
+                      final tripData = getTripDetailsRx.dataFetcher.value.data;
+                      if (tripData != null) {
+                        if (tripData.startDate != null) {
+                          minDate = tripData.startDate!;
+                        }
+                        if (tripData.endDate != null) {
+                          maxDate = tripData.endDate!;
+                        }
+                      }
+                    } catch (e) {
+                      log("Error fetching trip dates: $e");
+                    }
+
+                    if (selectedDate.isBefore(minDate)) {
+                      selectedDate = minDate;
+                    }
+                    if (selectedDate.isAfter(maxDate)) {
+                      selectedDate = maxDate;
+                    }
+
+                    showAppleStyleDatePicker(
+                      context: context,
+                      initialDate: selectedDate,
+                      minimumDate: minDate,
+                      maximumDate: maxDate,
+                      onDatePicked: (date) {
+                        setState(() {
+                          selectedDate = date;
+                          _startDateController.text = formatDateYear(
+                            selectedDate,
+                          );
+                        });
+                        log("Picked Date: ${formatDateYear(date)}");
+                      },
+                    );
                   },
-                );
-              },
-              child: AbsorbPointer(
-                child: CustomFormField(
-                  fillColor: AppColor.cFFFFFF,
-                  controller: _startDateController,
-                  hintText: "Select Date",
-                  prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                  child: AbsorbPointer(
+                    child: CustomFormField(
+                      fillColor: AppColor.cFFFFFF,
+                      controller: _startDateController,
+                      hintText: "Select Date",
+                      prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                    ),
+                  ),
                 ),
-              ),
-            ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
                 Text(

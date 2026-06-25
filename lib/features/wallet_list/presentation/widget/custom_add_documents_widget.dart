@@ -373,7 +373,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 CustomFormField(
                   maxline: 3,
                   controller: _descriptionController,
-                  hintText: "Add Notes",
+                  hintText: "Add your notes here",
                 ),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
@@ -391,14 +391,16 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                           expiryDate: _endDateController.text,
                           notes: _descriptionController.text,
                           location: _locationController.text,
+                          folderId: widget.id,
                           file: _file,
-                          id: widget.id,
                         )
                         .waitingForSucess()
                         .then((success) {
                           if (success) {
-                            getdocumentsPersonRx.getDocuments(id: widget.id);
-                            // getdocumentsRx.getDocuments();
+                            if (widget.id > 0) {
+                              getdocumentsPersonRx.getDocuments(id: widget.id);
+                            }
+                            getPersonRx.getPerson();
                             NavigationService.goBack;
                             ToastUtil.showLongToast(
                               "Documents added successfully",

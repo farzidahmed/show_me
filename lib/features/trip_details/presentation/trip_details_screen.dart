@@ -166,7 +166,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 UIHelper.verticalSpaceMedium,
                 const CustomTripMemeberWidget(),
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                UIHelper.verticalSpaceMediumLarge,
+                UIHelper.verticalSpaceMedium,
                 Text(
                   "Bookings",
                   style: TextFontStyle.headline18w500c1A1A1AsfPro,
@@ -254,6 +254,8 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         CustomDateSelected(
                                           day: dates[index]['day']!,
                                           date: dates[index]['date']!,
+                                          hasBooking: hasBooking,
+                                          isSelected: isSelected,
                                           backgroundColor:
                                               isSelected
                                                   ? AppColor.c2C3E50
@@ -277,21 +279,6 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         ),
 
                                         // ✅ Dot নিচে দেখাবে যদি booking থাকে
-                                        SizedBox(height: 4.h),
-                                        Container(
-                                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                          width: 8.w,
-                                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                          height: 8.h,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color:
-                                                hasBooking
-                                                    ? AppColor
-                                                        .c2C3E50 // dot color
-                                                    : Colors.transparent,
-                                          ),
-                                        ),
                                       ],
                                     ),
                                   ),
@@ -300,7 +287,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             ),
                           ),
                         if (hasTripData) ...[
-                          UIHelper.verticalSpaceMediumLarge,
+                          // UIHelper.verticalSpaceMediumLarge,
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
@@ -402,7 +389,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
 
                               if (filtered.isEmpty) {
                                 return Padding(
-                                  padding: EdgeInsets.all(20.h),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 20.h,
+                                  ),
                                   child: Image.asset(
                                     Assets.images.noBooking.path,
                                   ),

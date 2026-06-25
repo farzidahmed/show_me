@@ -90,7 +90,8 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceLarge,
 
-              CustomBalanceRattingWidget(listData: response.detailed ?? []),
+              if (response.detailed!.isEmpty)
+                CustomBalanceRattingWidget(listData: response.detailed ?? []),
             ],
           );
         } else {

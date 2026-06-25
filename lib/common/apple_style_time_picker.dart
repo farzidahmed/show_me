@@ -1,3 +1,5 @@
+import 'package:claradonaldson_app/common/custom_button.dart';
+import 'package:claradonaldson_app/gen/colors.gen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -150,35 +152,48 @@ class _AppleStyleTimePickerState extends State<AppleStyleTimePicker> {
 
           UIHelper.verticalSpaceMedium,
 
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () {
-                int hour24 = _selectedHour == 12 ? 0 : _selectedHour;
-                if (_selectedPeriod == 1) {
-                  hour24 += 12;
-                }
-                widget.onTimePicked(
-                  TimeOfDay(hour: hour24, minute: _selectedMinute),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                padding: EdgeInsets.symmetric(vertical: 16.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-              ),
-              child: Text(
-                'Done',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ),
+          // SizedBox(
+          //   width: double.infinity,
+          //   child: ElevatedButton(
+          //     onPressed: () {
+          //       int hour24 = _selectedHour == 12 ? 0 : _selectedHour;
+          //       if (_selectedPeriod == 1) {
+          //         hour24 += 12;
+          //       }
+          //       widget.onTimePicked(
+          //         TimeOfDay(hour: hour24, minute: _selectedMinute),
+          //       );
+          //     },
+          //     style: ElevatedButton.styleFrom(
+          //       backgroundColor: AppColors.,
+          //       // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          //       padding: EdgeInsets.symmetric(vertical: 16.h),
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(8.r),
+          //       ),
+          //     ),
+          //     child: Text(
+          //       'Done',
+          //       style: TextStyle(
+          //         fontSize: 16.sp,
+          //         fontWeight: FontWeight.w600,
+          //         color: Colors.white,
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          CustomButton(
+            onTap: () {
+              int hour24 = _selectedHour == 12 ? 0 : _selectedHour;
+              if (_selectedPeriod == 1) {
+                hour24 += 12;
+              }
+              widget.onTimePicked(
+                TimeOfDay(hour: hour24, minute: _selectedMinute),
+              );
+            },
+            btnName: "Done",
+            borderRadius: 40.r,
           ),
         ],
       ),

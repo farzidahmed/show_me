@@ -169,7 +169,7 @@ class CustomWalletItemWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           Text(
-                            "Number: ",
+                            "Number:",
                             style: TextFontStyle.headline14w500c52595FsfPro
                                 .copyWith(color: AppColor.c6C757D),
                           ),

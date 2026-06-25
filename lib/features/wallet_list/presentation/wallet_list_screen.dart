@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:claradonaldson_app/common/custom_form_field.dart';
+import 'package:claradonaldson_app/common/document_viewer_screen.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/wallet_list/model/person_docs_response.dart';
@@ -120,6 +121,30 @@ class _WalletListScreenState extends State<WalletListScreen> {
                             return SizedBox.shrink();
                           } else if (snapShot.hasData) {
                             PersonResponseWallet response = snapShot.data;
+
+                            bool personExists = false;
+                            if (selectedPersonId != null &&
+                                response.data != null) {
+                              for (var person in response.data!) {
+                                if (person.id == selectedPersonId) {
+                                  personExists = true;
+                                  break;
+                                }
+                              }
+                              if (!personExists) {
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  if (mounted) {
+                                    setState(() {
+                                      selectedPersonId = null;
+                                      selectedIndex = -1;
+                                    });
+                                  }
+                                });
+                              }
+                            }
+
                             return SizedBox(
                               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                               height: 50.h,
@@ -224,75 +249,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                       return GestureDetector(
                         onTap: () async {
                           if (!isMemberSelected) {
-                            final dataList = response.data ?? [];
-                            int foundIndex = -1;
-                            for (int i = 0; i < dataList.length; i++) {
-                              if (dataList[i].name?.trim().toLowerCase() ==
-                                  "my documents") {
-                                foundIndex = i;
-                                break;
-                              }
-                            }
-
-                            if (foundIndex != -1) {
-                              setState(() {
-                                selectedIndex = foundIndex;
-                                selectedPersonId = dataList[foundIndex].id ?? 0;
-                              });
-                              getdocumentsPersonRx.getDocuments(
-                                id: selectedPersonId ?? 0,
-                              );
-                              showAddDocuments(
-                                context: context,
-                                id: selectedPersonId!,
-                              );
-                            } else {
-                              showLoadingDialog(context);
-                              bool success = await addPersonRx.addMember(
-                                name: "My Documents",
-                              );
-                              if (success) {
-                                await getPersonRx.getPerson();
-                                if (mounted) {
-                                  Navigator.pop(
-                                    context,
-                                  ); // Close loading dialog
-                                }
-                                final updatedData =
-                                    getPersonRx.dataFetcher.value.data ?? [];
-                                if (updatedData.isNotEmpty) {
-                                  int newIndex = updatedData.length - 1;
-                                  for (int i = 0; i < updatedData.length; i++) {
-                                    if (updatedData[i].name
-                                            ?.trim()
-                                            .toLowerCase() ==
-                                        "my documents") {
-                                      newIndex = i;
-                                    }
-                                  }
-                                  setState(() {
-                                    selectedIndex = newIndex;
-                                    selectedPersonId =
-                                        updatedData[newIndex].id ?? 0;
-                                  });
-                                  getdocumentsPersonRx.getDocuments(
-                                    id: selectedPersonId ?? 0,
-                                  );
-                                  if (mounted) {
-                                    showAddDocuments(
-                                      context: context,
-                                      id: selectedPersonId!,
-                                    );
-                                  }
-                                }
-                              } else {
-                                if (mounted) {
-                                  Navigator.pop(
-                                    context,
-                                  ); // Close loading dialog on fail
-                                }
-                              }
-                            }
+                            showAddDocuments(context: context, id: 0);
                           } else {
                             showAddDocuments(
                               context: context,
@@ -375,15 +332,16 @@ class _WalletListScreenState extends State<WalletListScreen> {
                     return;
                   }
                   // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder:
-                  //         (_) => DocumentViewerScreen(
-                  //           fileUrl: fileUrl,
-                  //           title: data?.title ?? "Document",
-                  //         ),
-                  //   ),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (_) => DocumentViewerScreen(
+                            fileUrl: fileUrl,
+                            title: data?.title ?? "Document",
+                          ),
+                    ),
+                  );
                 },
                 onEdit: () {
                   showEditDocumentes(
@@ -410,8 +368,14 @@ class _WalletListScreenState extends State<WalletListScreen> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                              ToastUtil.showLongToast("Deleted Documents");
-                              getdocumentsRx.getDocuments(id: data?.id ?? 0);
+                              ToastUtil.showLongToast(
+                                "Document Deleted Successfully",
+                              );
+                              if (selectedPersonId != null) {
+                                getdocumentsPersonRx.getDocuments(
+                                  id: selectedPersonId ?? 0,
+                                );
+                              }
                               _onSearchChanged(_searchController.text);
                             }
                           });
@@ -474,15 +438,15 @@ class _WalletListScreenState extends State<WalletListScreen> {
                     );
                     return;
                   }
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (_) => DocumentViewerScreen(
-                  //       fileUrl: fileUrl,
-                  //       title: data?.title ?? "Document",
-                  //     ),
-                  //   ),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => DocumentViewerScreen(
+                        fileUrl: fileUrl,
+                        title: data?.title ?? "Document",
+                      ),
+                    ),
+                  );
                 },
                 onEdit: () {
                   showEditDocumentes(
@@ -521,8 +485,14 @@ class _WalletListScreenState extends State<WalletListScreen> {
                           .waitingForSucess()
                           .then((success) {
                             if (success) {
-                              ToastUtil.showLongToast("Deleted Documents");
-                              getdocumentsRx.getDocuments(id: data?.id ?? 0);
+                              ToastUtil.showLongToast(
+                                "Document Deleted Successfully",
+                              );
+                              if (selectedPersonId != null) {
+                                getdocumentsPersonRx.getDocuments(
+                                  id: selectedPersonId ?? 0,
+                                );
+                              }
                               _onSearchChanged(_searchController.text);
                             }
                           });

@@ -20,6 +20,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
+import 'package:claradonaldson_app/common/document_viewer_screen.dart';
 
 class CustomEditDocumentesWidget extends StatefulWidget {
   final int id;
@@ -334,42 +335,71 @@ class _CustomEditDocumentesWidgetState
                   ),
                   UIHelper.verticalSpaceSmall,
 
-                  GestureDetector(
-                    onTap: () {
-                      getFile(); // replace/edit
-                    },
-                    child:
-                        _apiFileUrl != null
-                            ? Container(
-                              width: double.infinity,
-                              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                              padding: EdgeInsets.all(16.sp),
-                              decoration: BoxDecoration(
-                                color: AppColor.cEEF1F5,
-                                borderRadius: BorderRadius.circular(10.r),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.insert_drive_file, size: 20.h),
-                                  UIHelper.horizontalSpaceSmall,
-                                  Expanded(
-                                    child: Text(
-                                      _apiFileUrl!.split('/').last,
-                                      style:
-                                          TextFontStyle
+                  _apiFileUrl != null
+                      ? Container(
+                          width: double.infinity,
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.all(16.sp),
+                          decoration: BoxDecoration(
+                            color: AppColor.cEEF1F5,
+                            borderRadius: BorderRadius.circular(10.r),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    // Open Preview
+                                    final fileUrl = _apiFileUrl ?? "";
+                                    if (fileUrl.isNotEmpty) {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder:
+                                              (_) => DocumentViewerScreen(
+                                                fileUrl: fileUrl,
+                                                title: _titileController.text.isNotEmpty 
+                                                    ? _titileController.text 
+                                                    : "Document",
+                                              ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.insert_drive_file, size: 20.h),
+                                      UIHelper.horizontalSpaceSmall,
+                                      Expanded(
+                                        child: Text(
+                                          _apiFileUrl!.split('/').last,
+                                          style: TextFontStyle
                                               .headline14w400c3D4040sfPro,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  Icon(
-                                    Icons.edit,
-                                    size: 18.h,
-                                    color: AppColor.c2C3E50,
-                                  ),
-                                ],
+                                ),
                               ),
-                            )
-                            : ClipRRect(
+                              GestureDetector(
+                                onTap: () {
+                                  getFile(); // replace/edit
+                                },
+                                child: Icon(
+                                  Icons.edit,
+                                  size: 18.h,
+                                  color: AppColor.c2C3E50,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : GestureDetector(
+                          onTap: () {
+                            getFile(); // upload new
+                          },
+                          child: ClipRRect(
                               borderRadius: BorderRadius.circular(14.r),
                               child: DottedBorder(
                                 options: RectDottedBorderOptions(
