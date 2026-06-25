@@ -300,7 +300,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             ),
                           ),
                         if (hasTripData) ...[
-                          //UIHelper.verticalSpaceMediumLarge,
+                          UIHelper.verticalSpaceMediumLarge,
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
@@ -310,7 +310,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             ),
                           ),
                         ],
-                        //  UIHelper.verticalSpaceMedium,
+                        UIHelper.verticalSpaceMedium,
 
                         /// BOOKING LIST
                         if (isBookingLoading)
