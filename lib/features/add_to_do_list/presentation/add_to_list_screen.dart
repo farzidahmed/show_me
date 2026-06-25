@@ -324,7 +324,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                           .then((success) {
                             if (success) {
                               ToastUtil.showLongToast(
-                                "Todo is complete successfully",
+                                "To-Do completed successfully",
                               );
                               getTodosListRx.getTOdos(
                                 id: widget.id,

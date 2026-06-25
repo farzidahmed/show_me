@@ -93,7 +93,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
             ),
 
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            UIHelper.verticalSpaceMediumLarge,
+            UIHelper.verticalSpaceSmall,
             selectedIndex == 0
                 ? StreamBuilder(
                   stream: expenseRx.getTripDetailsStream,
@@ -149,7 +149,7 @@ class _TravelExpenseListScreenState extends State<TravelExpenseListScreen> {
                                           "${expense?.currencyIcon ?? ""}${expense?.amount ?? ""}",
                                       subtitle:
                                           "Paid By ${expense?.paidByName ?? ""} ",
-                                      iconPath: Assets.icons.planIcon,
+                                      iconPath: expense?.icon ?? "",
                                       onTap: () {
                                         log("Card tapped");
                                       },

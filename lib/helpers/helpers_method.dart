@@ -755,7 +755,7 @@ void showAttachnmentDocuments({
 
     builder:
         (context) => CustomModalShellWidget(
-          title: "Attachments Documentation",
+          title: "Documents",
           child: CustomAttachmentsDocumentation(id: id),
         ),
   );
@@ -774,7 +774,7 @@ void showInfoDialog(BuildContext context) {
               children: [
                 SizedBox(height: 10),
                 Text(
-                  "Expense simplification is available only when all expenses are in the same currency.\n\n"
+                  "Expense simplification is available only when all expenses are in the same currency.\n"
                   "• If multiple currencies are used, simplification will apply separately within each currency group.\n"
                   "• For example, if there are two expenses in euros and two in dollars, the euro expenses will be simplified together, and the dollar expenses will be simplified together.\n"
                   "• Once all expenses are converted into a single currency, all expenses can be simplified together.",

@@ -19,7 +19,7 @@ final class AddDocumentsApi {
     required String expiryDate,
     required String notes,
     required String location,
-    required int id,
+    int? folderId,
     File? file
   }) async {
     try {
@@ -30,14 +30,15 @@ final class AddDocumentsApi {
         "expiry_date": expiryDate,
         "location": location,
         "notes": notes,
-
+        if (folderId != null && folderId > 0) "folder": folderId,
+        if (folderId != null && folderId > 0) "folder_id": folderId,
       });
       if (file != null && await File(file.path).exists()) {
         data.files.add(
           MapEntry('file', await MultipartFile.fromFile(file.path)),
         );
       }
-      Response response = await postHttp(EndPoints.addDocuments(id), data);
+      Response response = await postHttp(EndPoints.addDocuments(), data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(json.encode(response.data));

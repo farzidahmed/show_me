@@ -26,7 +26,7 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
     required String expiryDate,
     required String notes,
     required String location,
-    required int id,
+    int? folderId,
     File? file,
   }) async {
     try {
@@ -37,8 +37,8 @@ final class AddDocumentsRx extends RxResponseInt<Map> {
         expiryDate: expiryDate,
         notes: notes,
         location: location,
+        folderId: folderId,
         file: file,
-        id: id,
       );
       handleSuccessWithReturn(data);
       return true;

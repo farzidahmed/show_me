@@ -92,10 +92,7 @@ class _CustomAttachmentsDocumentationState
           children: [
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             // UIHelper.verticalSpaceMediumLarge,
-            Text(
-              "Title *",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            Text("Title *", style: TextFontStyle.headline14w500c1A1A1AsfPro),
 
             UIHelper.verticalSpaceSmall,
             CustomFormField(
@@ -356,15 +353,12 @@ class _CustomAttachmentsDocumentationState
 
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
-            Text(
-              "Notes",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            Text("Notes", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
             CustomFormField(
               maxline: 3,
               controller: _descriptionController,
-              hintText: "Note here",
+              hintText: "Add your notes here",
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,

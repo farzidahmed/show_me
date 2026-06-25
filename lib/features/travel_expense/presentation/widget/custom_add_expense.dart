@@ -148,10 +148,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             // ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             // UIHelper.verticalSpaceMediumLarge,
-            Text(
-              "Title *",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            Text("Title *", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
 
             // ✅ Title validation
@@ -265,10 +262,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
 
-            Text(
-              "Date *",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            Text("Date *", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
 
             // ✅ Date validation
@@ -331,12 +325,12 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
               },
               child: AbsorbPointer(
                 child: CustomFormField(
-                  hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
-                      .copyWith(fontSize: 12.sp),
-                  style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
-                    // fontSize: 12.sp,
-                    // overflow: TextOverflow.ellipsis,
-                  ),
+                  // hintTextStyle: TextFontStyle.headline16w300cA0A4B8sfPro
+                  //     .copyWith(fontSize: 12.sp),
+                  // style: TextFontStyle.headline14w500c1A1A1AsfPro.copyWith(
+                  //   // fontSize: 12.sp,
+                  //   // overflow: TextOverflow.ellipsis,
+                  // ),
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 4.w,
                     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -360,10 +354,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
 
-            Text(
-              "Paid By *",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            Text("Paid By *", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
 
             // ✅ Paid By Dropdown + error

@@ -214,15 +214,15 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
-                                  hintTextStyle: TextFontStyle
-                                      .headline16w300cA0A4B8sfPro
-                                      .copyWith(fontSize: 12.sp),
-                                  style: TextFontStyle
-                                      .headline14w400c52595FsfPro
-                                      .copyWith(
-                                        fontSize: 12.sp,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
+                                  // hintTextStyle: TextFontStyle
+                                  //     .headline16w300cA0A4B8sfPro
+                                  //     .copyWith(fontSize: 12.sp),
+                                  // style: TextFontStyle
+                                  //     .headline14w400c52595FsfPro
+                                  //     .copyWith(
+                                  //       fontSize: 12.sp,
+                                  //       overflow: TextOverflow.ellipsis,
+                                  //     ),
                                   isRead: true,
                                   contentPadding: EdgeInsets.symmetric(
                                     horizontal: 4.w,
@@ -279,15 +279,15 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                               },
                               child: AbsorbPointer(
                                 child: CustomFormField(
-                                  hintTextStyle: TextFontStyle
-                                      .headline16w300cA0A4B8sfPro
-                                      .copyWith(fontSize: 12.sp),
-                                  style: TextFontStyle
-                                      .headline14w400c52595FsfPro
-                                      .copyWith(
-                                        fontSize: 12.sp,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
+                                  hintTextStyle:
+                                      TextFontStyle.headline16w300cA0A4B8sfPro,
+                                  // .copyWith(fontSize: 12.sp),
+                                  // style: TextFontStyle
+                                  //     .headline14w400c52595FsfPro
+                                  //     .copyWith(
+                                  //       fontSize: 12.sp,
+                                  //       overflow: TextOverflow.ellipsis,
+                                  //     ),
                                   isRead: true,
                                   contentPadding: EdgeInsets.symmetric(
                                     horizontal: 4.w,

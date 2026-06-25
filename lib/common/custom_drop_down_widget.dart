@@ -1,4 +1,5 @@
 import 'package:claradonaldson_app/constants/color.dart';
+import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -54,11 +55,8 @@ class CustomDropdown extends StatelessWidget {
                 displayItems != null && displayItems!.length > index
                     ? displayItems![index]
                     : item,
-                style: TextStyle(
-                  color:
-                      AppColor.c1A1A1A, // ✅ Visible on light button background
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w400,
+                style: TextFontStyle.headline16w400c52595FsfPro.copyWith(
+                  fontSize: 13.w,
                 ),
               );
             }).toList();

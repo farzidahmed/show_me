@@ -51,7 +51,9 @@ class CustomExpanse extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              child: SvgPicture.asset(iconPath, width: 16.w),
+              child: iconPath.startsWith('http')
+                  ? SvgPicture.network(iconPath, width: 16.w)
+                  : SvgPicture.asset(iconPath, width: 16.w),
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.horizontalSpaceMedium,

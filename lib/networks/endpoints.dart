@@ -80,7 +80,7 @@ final class EndPoints {
   static String editTodo(int id) => "todos/$id/";
 
   //wallet
-  static String addDocuments(int id) => "wallet/folder/$id/documents/create/";
+  static String addDocuments() => "wallet/documents/create/";
   static String editDocuments(int id) => "wallet/documents/$id/edit/";
   static String getDocuments(int id) => "wallet/folder/$id/documents/";
   static String getMemnbers() => "wallet/members/";

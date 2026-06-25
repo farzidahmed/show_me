@@ -148,7 +148,9 @@ final class CustomFormField extends StatelessWidget {
             ),
           ),
         ),
-        style: style ?? TextFontStyle.headline16w400c52595FsfPro,
+        style:
+            style ??
+            TextFontStyle.headline16w400c52595FsfPro.copyWith(fontSize: 13.sp),
         keyboardType: inputType,
       ),
     );

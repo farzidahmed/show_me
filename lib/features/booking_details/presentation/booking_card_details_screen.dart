@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:claradonaldson_app/common/document_viewer_screen.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/booking_details/presentation/widget/custom_flight_card_widget.dart';
@@ -8,6 +9,7 @@ import 'package:claradonaldson_app/features/trip_details/model/booking_details.r
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/toast.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -92,7 +94,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
           children: [
             GestureDetector(
               onTap: () {
-                NavigationService.goBack;
+                Navigator.pop(context);
               },
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
@@ -100,6 +102,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             Expanded(
               child: Text(
                 widget.titile,
+                textAlign: TextAlign.center,
                 style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
                   fontWeight: FontWeight.w400,
                 ),
@@ -203,15 +206,35 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                       final docs = response.data?.attachments?[index];
                       return Padding(
                         // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                        padding: EdgeInsets.only(bottom: 16.h),
-                        child: PassportCardWidget(
-                          country: docs?.location ?? "",
-                          number: docs?.number ?? "",
-                          expiryDate:
-                              "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
-                          status: "",
-                          iconPath: Assets.icons.pass,
-                          tile: docs?.title ?? "",
+                        padding: EdgeInsets.only(bottom: 8.h),
+                        child: GestureDetector(
+                          onTap: () {
+                            final fileUrl = docs?.file?.toString() ?? "";
+                            if (fileUrl.isEmpty) {
+                              ToastUtil.showLongToast(
+                                "No file uploaded for this document",
+                              );
+                              return;
+                            }
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DocumentViewerScreen(
+                                  fileUrl: fileUrl,
+                                  title: docs?.title ?? "Document",
+                                ),
+                              ),
+                            );
+                          },
+                          child: PassportCardWidget(
+                            country: docs?.location ?? "",
+                            number: docs?.number ?? "",
+                            expiryDate:
+                                "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
+                            status: "",
+                            iconPath: Assets.icons.pass,
+                            tile: docs?.title ?? "",
+                          ),
                         ),
                       );
                     },

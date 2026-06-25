@@ -113,7 +113,7 @@ class _CustomEditToListWidgetState extends State<CustomEditToListWidget> {
                 todosId: selectedTodoId ?? 0,
               );
             } else {
-              ToastUtil.showLongToast("Please select a to-do");
+              ToastUtil.showLongToast("Please select a To-Do");
             }
           },
         ),

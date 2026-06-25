@@ -67,157 +67,173 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.cF9FAFB,
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("ShowMe", style: TextFontStyle.headline28w600c2C3E50sfPro),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              UIHelper.verticalSpace(4.h),
-
-              // ---------- HEADER ----------
-              // Center(
-              //   child: Text(
-              //     "ShowMe",
-              //     style: TextFontStyle.headline28w600c2C3E50sfPro,
-              //   ),
-              // ),
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              // UIHelper.verticalSpaceMedium,
-              StreamBuilder(
-                stream: getProfileRx.getProfileStream,
-                builder: (context, snapShot) {
-                  if (snapShot.connectionState == ConnectionState.waiting) {
-                    return SizedBox.shrink();
-                  } else if (snapShot.hasData) {
-                    ProfileResponse response = snapShot.data;
-                    return CustomHomeHeadlingWidget(
-                      profileData: response.data!,
-                    );
-                  } else {
-                    return SizedBox.shrink();
-                  }
-                },
-              ),
-
-              UIHelper.verticalSpaceMedium,
-
-              // ---------- SEARCH ----------
-              CustomFormField(
-                prefixIcon: Padding(
-                  padding: EdgeInsets.all(4.sp),
-                  child: SvgPicture.asset(Assets.icons.searchIcon, width: 16.w),
-                ),
-                hintText: "Search trips",
-                fillColor: AppColor.cFFFFFF,
-                borderRadius: 14.r,
-                onChanged: _onSearchChanged,
-              ),
-
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMedium,
-
-              // ---------- STREAM BUILDER ----------
-              _isSearching
-                  ? StreamBuilder(
-                    stream: getSearchTripRx.getTripDetailsStream,
-                    builder: (context, snapShot) {
-                      if (snapShot.connectionState == ConnectionState.waiting) {
-                        return SizedBox.shrink();
-                      } else if (snapShot.hasData) {
-                        SearchTripResponse response = snapShot.data;
-                        if (response.data == null || response.data!.isEmpty) {
-                          return Center(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 40.h),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.search_off,
-                                    size: 64.sp,
-                                    color: AppColor.c6C757D.withOpacity(0.5),
-                                  ),
-                                  UIHelper.verticalSpaceMedium,
-                                  Text(
-                                    "No trip found",
-                                    style: TextFontStyle
-                                        .headline14w400c3D4040sfPro
-                                        .copyWith(color: AppColor.c6C757D),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        }
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: response.data?.length,
-                          itemBuilder: (context, index) {
-                            //  final trip = currentTrips[index];
-                            final trip = response.data?[index];
-
-                            return CustomTripCardWidget(
-                              onTap: () {
-                                NavigationService.navigateToWithArgs(
-                                  Routes.tripDetailsScreen,
-                                  {
-                                    'id': trip?.id ?? 0,
-                                    'title': trip?.tripName,
-                                  },
-                                );
-                              },
-                              title: trip?.tripName ?? "",
-                              location: trip?.destination ?? "",
-                              dateRange: trip?.dateRange ?? "",
-                              imageUrl: trip?.image ?? "",
-                              statusLabel: trip?.status ?? "",
-                            );
-                          },
-                        );
-                      } else {
-                        return SizedBox.shrink();
-                      }
-                    },
-                  )
-                  : buildStramBuilderWidget(),
-            ],
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
+        backgroundColor: AppColor.cF9FAFB,
+        appBar: AppBar(
+          centerTitle: true,
+          title: Text(
+            "ShowMe",
+            style: TextFontStyle.headline28w600c2C3E50sfPro,
           ),
         ),
-      ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            physics: BouncingScrollPhysics(),
+            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UIHelper.verticalSpace(4.h),
 
-      // ---------------- FAB BUTTON ----------------
-      floatingActionButton:
-          _hasTripData
-              ? GestureDetector(
-                onTap: () async {
-                  showLoadingDialog(context);
-                  await Future.delayed(Duration(milliseconds: 500));
-                  NavigationService.goBack;
-                  showAddtripDialog(context: context);
-                },
-                child: Container(
-                  height: 48.h,
-                  width: 48.w,
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  padding: EdgeInsets.all(8.sp),
-                  decoration: BoxDecoration(
-                    color: AppColor.c3C4D5E,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(Icons.add, size: 28.sp, color: AppColor.cFFFFFF),
+                // ---------- HEADER ----------
+                // Center(
+                //   child: Text(
+                //     "ShowMe",
+                //     style: TextFontStyle.headline28w600c2C3E50sfPro,
+                //   ),
+                // ),
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                // UIHelper.verticalSpaceMedium,
+                StreamBuilder(
+                  stream: getProfileRx.getProfileStream,
+                  builder: (context, snapShot) {
+                    if (snapShot.connectionState == ConnectionState.waiting) {
+                      return SizedBox.shrink();
+                    } else if (snapShot.hasData) {
+                      ProfileResponse response = snapShot.data;
+                      return CustomHomeHeadlingWidget(
+                        profileData: response.data!,
+                      );
+                    } else {
+                      return SizedBox.shrink();
+                    }
+                  },
                 ),
-              )
-              : null,
+
+                UIHelper.verticalSpaceMedium,
+
+                // ---------- SEARCH ----------
+                CustomFormField(
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.all(4.sp),
+                    child: SvgPicture.asset(
+                      Assets.icons.searchIcon,
+                      width: 16.w,
+                    ),
+                  ),
+                  hintText: "Search trips",
+                  fillColor: AppColor.cFFFFFF,
+                  borderRadius: 14.r,
+                  onChanged: _onSearchChanged,
+                ),
+
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                UIHelper.verticalSpaceMedium,
+
+                // ---------- STREAM BUILDER ----------
+                _isSearching
+                    ? StreamBuilder(
+                      stream: getSearchTripRx.getTripDetailsStream,
+                      builder: (context, snapShot) {
+                        if (snapShot.connectionState ==
+                            ConnectionState.waiting) {
+                          return SizedBox.shrink();
+                        } else if (snapShot.hasData) {
+                          SearchTripResponse response = snapShot.data;
+                          if (response.data == null || response.data!.isEmpty) {
+                            return Center(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 40.h),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.search_off,
+                                      size: 64.sp,
+                                      color: AppColor.c6C757D.withOpacity(0.5),
+                                    ),
+                                    UIHelper.verticalSpaceMedium,
+                                    Text(
+                                      "No trip found",
+                                      style: TextFontStyle
+                                          .headline14w400c3D4040sfPro
+                                          .copyWith(color: AppColor.c6C757D),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: response.data?.length,
+                            itemBuilder: (context, index) {
+                              //  final trip = currentTrips[index];
+                              final trip = response.data?[index];
+
+                              return CustomTripCardWidget(
+                                onTap: () {
+                                  NavigationService.navigateToWithArgs(
+                                    Routes.tripDetailsScreen,
+                                    {
+                                      'id': trip?.id ?? 0,
+                                      'title': trip?.tripName,
+                                    },
+                                  );
+                                },
+                                title: trip?.tripName ?? "",
+                                location: trip?.destination ?? "",
+                                dateRange: trip?.dateRange ?? "",
+                                imageUrl: trip?.image ?? "",
+                                statusLabel: trip?.status ?? "",
+                              );
+                            },
+                          );
+                        } else {
+                          return SizedBox.shrink();
+                        }
+                      },
+                    )
+                    : buildStramBuilderWidget(),
+              ],
+            ),
+          ),
+        ),
+
+        // ---------------- FAB BUTTON ----------------
+        floatingActionButton:
+            _hasTripData
+                ? GestureDetector(
+                  onTap: () async {
+                    showLoadingDialog(context);
+                    await Future.delayed(Duration(milliseconds: 500));
+                    NavigationService.goBack;
+                    showAddtripDialog(context: context);
+                  },
+                  child: Container(
+                    height: 48.h,
+                    width: 48.w,
+                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                    padding: EdgeInsets.all(8.sp),
+                    decoration: BoxDecoration(
+                      color: AppColor.c3C4D5E,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.add,
+                      size: 28.sp,
+                      color: AppColor.cFFFFFF,
+                    ),
+                  ),
+                )
+                : null,
+      ),
     );
   }
 
