@@ -113,8 +113,8 @@ class _HomeScreenState extends State<HomeScreen> {
               // ---------- SEARCH ----------
               CustomFormField(
                 prefixIcon: Padding(
-                  padding: EdgeInsets.all(2.sp),
-                  child: SvgPicture.asset(Assets.icons.searchIcon),
+                  padding: EdgeInsets.all(4.sp),
+                  child: SvgPicture.asset(Assets.icons.searchIcon, width: 16.w),
                 ),
                 hintText: "Search trips",
                 fillColor: AppColor.cFFFFFF,

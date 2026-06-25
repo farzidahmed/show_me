@@ -3,7 +3,6 @@ import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
 import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomModalShellWidget extends StatelessWidget {
@@ -44,7 +43,7 @@ class CustomModalShellWidget extends StatelessWidget {
                   Text(title, style: TextFontStyle.headline20w600c2C3E50fPro),
                   GestureDetector(
                     onTap: () {
-                      NavigationService.goBack();
+                      NavigationService.goBack;
                     },
                     child: const Icon(Icons.close),
                   ),
