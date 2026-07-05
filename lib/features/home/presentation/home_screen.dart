@@ -290,7 +290,7 @@ class _HomeScreenState extends State<HomeScreen> {
               UIHelper.verticalSpaceMedium,
 
               buildCurrentTrip(currentTrips),
-              UIHelper.verticalSpaceMediumLarge,
+              UIHelper.verticalSpaceMedium,
             ],
             // ------------------- UPCOMING -------------------
             if (upcomingTrips.isNotEmpty) ...[
@@ -302,7 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
               UIHelper.verticalSpaceMedium,
 
               buildUpcomingMethod(upcomingTrips),
-              UIHelper.verticalSpaceSemiLarge,
+              UIHelper.verticalSpaceMedium,
             ],
 
             // ------------------- PAST -------------------
@@ -348,37 +348,29 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget buildUpcomingMethod(List<Datum> upcomingTrips) {
-    return SizedBox(
-      // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-      height: 328.h,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        physics: BouncingScrollPhysics(),
-        itemCount: upcomingTrips.length,
-        itemBuilder: (context, index) {
-          final trip = upcomingTrips[index];
+    return ListView.builder(
+      //  scrollDirection: Axis.horizontal,
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: upcomingTrips.length,
+      itemBuilder: (context, index) {
+        final trip = upcomingTrips[index];
 
-          return Padding(
-            // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            padding: EdgeInsets.only(right: 16.w),
-            child: CustomDestinationCard(
-              title: trip.tripName ?? "",
-              location: trip.destination ?? "",
-              dateRange:
-                  "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
-              imageUrl: trip.image ?? "",
-              statusLabel: trip.status ?? "",
-              data: trip,
-              onTap: () {
-                NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
-                  'id': trip.id,
-                  'title': trip.tripName,
-                });
-              },
-            ),
-          );
-        },
-      ),
+        return CustomTripCardWidget(
+          onTap: () {
+            NavigationService.navigateToWithArgs(Routes.tripDetailsScreen, {
+              'id': trip.id,
+              'title': trip.tripName,
+            });
+          },
+          title: trip.tripName ?? "",
+          location: trip.destination ?? "",
+          dateRange:
+              "${formatDate(trip.startDate.toString())} - ${formatDate(trip.endDate.toString())}",
+          imageUrl: trip.image ?? "",
+          statusLabel: trip.status ?? "",
+        );
+      },
     );
   }
 

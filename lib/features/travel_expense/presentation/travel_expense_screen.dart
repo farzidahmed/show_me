@@ -7,6 +7,7 @@ import 'package:claradonaldson_app/features/travel_expense_list/presentation/wid
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/all_routes.dart';
 import 'package:claradonaldson_app/helpers/navigation_service.dart';
+import 'package:claradonaldson_app/helpers/ui_helpers.dart';
 import 'package:claradonaldson_app/networks/api_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,57 +61,64 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
                     icon: Assets.icons.expensiveBoldIcon,
                   );
                 }
+                final currentTrips =
+                    response.data
+                        ?.where((e) => e.status == "current")
+                        .toList() ??
+                    [];
+                final upcomingTrips =
+                    response.data
+                        ?.where((e) => e.status == "upcoming")
+                        .toList() ??
+                    [];
+                final pastTrips =
+                    response.data?.where((e) => e.status == "past").toList() ??
+                    [];
+
                 return Expanded(
-                  child: ListView.builder(
+                  child: SingleChildScrollView(
                     physics: BouncingScrollPhysics(),
-                    itemCount: response.data?.length,
-                    itemBuilder: (context, index) {
-                      final data = response.data?[index];
-                      String formatDate(String? dateString) {
-                        if (dateString == null || dateString.isEmpty) {
-                          return "";
-                        }
-
-                        try {
-                          DateTime date = DateTime.parse(dateString);
-                          return DateFormat(
-                            'MMM dd, yyyy',
-                          ).format(date); // Jul 15, 2025
-                        } catch (e) {
-                          return dateString; // Parse na hole original string return korbe
-                        }
-                      }
-
-                      String travelers =
-                          data?.members
-                              ?.map((member) => member.fullName ?? "")
-                              .where((name) => name.isNotEmpty)
-                              .join(", ") ??
-                          "No travelers";
-                      return Padding(
-                        padding: EdgeInsets.only(bottom: 16.h),
-                        child: CustomTravelExpenseTIleWidget(
-                          title: data?.tripName ?? "",
-                          dateRange:
-                              "${formatDate(data?.startDate.toString() ?? "")} - ${formatDate(data?.endDate.toString())}",
-                          participants: travelers,
-                          peopleIconPath: Assets.icons.peopleIcon,
-                          editIconPath: Assets.icons.editIcon4,
-                          onEdit: () {
-                            log("Edit tapped!");
-                          },
-                          onTap: () {
-                            NavigationService.navigateToWithArgs(
-                              Routes.travelExpenseListScreen,
-                              {
-                                "id": data?.id ?? "",
-                                "appBarTitle": data?.tripName ?? "",
-                              },
-                            );
-                          },
-                        ),
-                      );
-                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (currentTrips.isNotEmpty) ...[
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: Text(
+                              "Current Trips",
+                              style: TextFontStyle.headline20w600c1A1A1AsfPro,
+                            ),
+                          ),
+                          UIHelper.verticalSpaceMedium,
+                          buildTripList(currentTrips),
+                          //  UIHelper.verticalSpaceMediumLarge,
+                        ],
+                        if (upcomingTrips.isNotEmpty) ...[
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: Text(
+                              "Upcoming Trips",
+                              style: TextFontStyle.headline20w600c1A1A1AsfPro,
+                            ),
+                          ),
+                          UIHelper.verticalSpaceMedium,
+                          buildTripList(upcomingTrips),
+                          // UIHelper.verticalSpaceMediumLarge,
+                        ],
+                        if (pastTrips.isNotEmpty) ...[
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: Text(
+                              "Past Trips",
+                              style: TextFontStyle.headline20w600c1A1A1AsfPro,
+                            ),
+                          ),
+                          UIHelper.verticalSpaceMedium,
+                          buildTripList(pastTrips),
+                          // UIHelper.verticalSpaceMediumLarge,
+                        ],
+                      ],
+                    ),
                   ),
                 );
               } else {
@@ -120,6 +128,56 @@ class _TravelExpenseScreenState extends State<TravelExpenseScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget buildTripList(List<Datum> trips) {
+    return ListView.builder(
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: trips.length,
+      itemBuilder: (context, index) {
+        final data = trips[index];
+        String formatDate(String? dateString) {
+          if (dateString == null || dateString.isEmpty) {
+            return "";
+          }
+
+          try {
+            DateTime date = DateTime.parse(dateString);
+            return DateFormat('MMM dd, yyyy').format(date); // Jul 15, 2025
+          } catch (e) {
+            return dateString; // Parse na hole original string return korbe
+          }
+        }
+
+        String travelers =
+            data.members
+                ?.map((member) => member.fullName ?? "")
+                .where((name) => name.isNotEmpty)
+                .join(", ") ??
+            "No travelers";
+        return Padding(
+          padding: EdgeInsets.only(bottom: 16.h),
+          child: CustomTravelExpenseTIleWidget(
+            title: data.tripName ?? "",
+            dateRange:
+                "${formatDate(data.startDate?.toString())} - ${formatDate(data.endDate?.toString())}",
+            participants: travelers,
+            peopleIconPath: Assets.icons.peopleIcon,
+            editIconPath: Assets.icons.editIcon4,
+            onEdit: () {
+              log("Edit tapped!");
+            },
+            onTap: () {
+              NavigationService.navigateToWithArgs(
+                Routes.travelExpenseListScreen,
+                {"id": data.id ?? "", "appBarTitle": data.tripName ?? ""},
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }

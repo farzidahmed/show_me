@@ -157,6 +157,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     confirmationCode:
                         response.data?.confirmationNumber ?? "N/A",
                     bookingType: response.data?.bookingName ?? "N/A",
+                    iconPath: response.data?.icon ?? "",
                   ),
                   UIHelper.verticalSpaceMediumLarge,
                   // Text(
@@ -219,10 +220,11 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => DocumentViewerScreen(
-                                  fileUrl: fileUrl,
-                                  title: docs?.title ?? "Document",
-                                ),
+                                builder:
+                                    (_) => DocumentViewerScreen(
+                                      fileUrl: fileUrl,
+                                      title: docs?.title ?? "Document",
+                                    ),
                               ),
                             );
                           },
