@@ -138,7 +138,10 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                     textInputAction: TextInputAction.next,
                     controller: dateController,
                     hintText: "Due Date",
-                    prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.all(4.sp),
+                      child: SvgPicture.asset(Assets.icons.dateIcon),
+                    ),
                   ),
                 ),
               ),

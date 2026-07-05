@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:claradonaldson_app/common/custom_form_field.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
+import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_details.response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
 import 'package:claradonaldson_app/helpers/helpers_method.dart';
@@ -16,7 +17,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
 
 class CustomEditBookingCardWidget extends StatefulWidget {
   final int id;
@@ -264,10 +264,13 @@ class _CustomEditBookingCardWidgetState
                                       }
                                       return null;
                                     },
-                                    prefixIcon: SvgPicture.asset(
-                                      Assets.icons.dateIcon,
-                                      width: 14.w,
-                                      height: 14.h,
+                                    prefixIcon: Padding(
+                                      padding: EdgeInsets.all(4.sp),
+                                      child: SvgPicture.asset(
+                                        Assets.icons.dateIcon,
+                                        width: 14.w,
+                                        height: 14.h,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -377,10 +380,13 @@ class _CustomEditBookingCardWidgetState
                                     textInputAction: TextInputAction.next,
                                     controller: _endDateController,
                                     hintText: "End Date",
-                                    prefixIcon: SvgPicture.asset(
-                                      Assets.icons.dateIcon,
-                                      width: 14.w,
-                                      height: 14.h,
+                                    prefixIcon: Padding(
+                                      padding: EdgeInsets.all(4.sp),
+                                      child: SvgPicture.asset(
+                                        Assets.icons.dateIcon,
+                                        width: 14.w,
+                                        height: 14.h,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -430,8 +436,11 @@ class _CustomEditBookingCardWidgetState
                                     textInputAction: TextInputAction.next,
                                     controller: _startTimeController,
                                     hintText: "Start Time",
-                                    prefixIcon: SvgPicture.asset(
-                                      Assets.icons.tablerClock,
+                                    prefixIcon: Padding(
+                                      padding: EdgeInsets.all(4.sp),
+                                      child: SvgPicture.asset(
+                                        Assets.icons.tablerClock,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -473,8 +482,11 @@ class _CustomEditBookingCardWidgetState
                                     textInputAction: TextInputAction.next,
                                     controller: _endTimeController,
                                     hintText: "End Time",
-                                    prefixIcon: SvgPicture.asset(
-                                      Assets.icons.tablerClock,
+                                    prefixIcon: Padding(
+                                      padding: EdgeInsets.all(4.sp),
+                                      child: SvgPicture.asset(
+                                        Assets.icons.tablerClock,
+                                      ),
                                     ),
                                   ),
                                 ),

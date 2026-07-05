@@ -444,7 +444,7 @@ void showAddDocuments({required BuildContext context, required int id}) {
       return StatefulBuilder(
         builder: (context, setState) {
           return CustomModalShellWidget(
-            title: "Add Document",
+            title: "Documents",
             child: CustomAddDocumentsWidget(id: id),
           );
         },

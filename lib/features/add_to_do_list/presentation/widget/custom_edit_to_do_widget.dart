@@ -179,7 +179,10 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                           }
                           return null;
                         },
-                        prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                        prefixIcon: Padding(
+                          padding: EdgeInsets.all(4.sp),
+                          child: SvgPicture.asset(Assets.icons.dateIcon),
+                        ),
                       ),
                     ),
                   ),

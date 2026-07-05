@@ -205,10 +205,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                   }
                                   return null;
                                 },
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.dateIcon,
-                                  width: 14.w,
-                                  height: 14.h,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                    width: 14.w,
+                                    height: 14.h,
+                                  ),
                                 ),
                               ),
                             ),
@@ -303,11 +306,11 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                 // hintTextStyle: TextFontStyle
                                 //     .headline16w300cA0A4B8sfPro
                                 //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w500c1A1A1AsfPro
-                                    .copyWith(
-                                      // fontSize: 12.sp,
-                                      // overflow: TextOverflow.ellipsis,
-                                    ),
+                                // style: TextFontStyle.headline14w500c1A1A1AsfPro
+                                //     .copyWith(
+                                //       // fontSize: 12.sp,
+                                //       // overflow: TextOverflow.ellipsis,
+                                //     ),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   vertical: 16.h,
@@ -317,10 +320,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
                                 hintText: "End Date",
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.dateIcon,
-                                  width: 14.w,
-                                  height: 14.h,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.dateIcon,
+                                    width: 14.w,
+                                    height: 14.h,
+                                  ),
                                 ),
                               ),
                             ),
@@ -400,10 +406,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                   }
                                   return null;
                                 },
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.tablerClock,
-                                  width: 14,
-                                  height: 14,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.tablerClock,
+                                    width: 14,
+                                    height: 14,
+                                  ),
                                 ),
                               ),
                             ),
@@ -453,10 +462,13 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                 textInputAction: TextInputAction.next,
                                 controller: _endTimeController,
                                 hintText: "Select Time",
-                                prefixIcon: SvgPicture.asset(
-                                  Assets.icons.tablerClock,
-                                  width: 14,
-                                  height: 14,
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.all(4.sp),
+                                  child: SvgPicture.asset(
+                                    Assets.icons.tablerClock,
+                                    width: 14,
+                                    height: 14,
+                                  ),
                                 ),
                               ),
                             ),
