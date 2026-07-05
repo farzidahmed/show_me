@@ -12,6 +12,7 @@ class CustomFlightCard extends StatelessWidget {
   final String timeRange;
   final String airportName;
   final String confirmationCode;
+  final String iconPath;
 
   const CustomFlightCard({
     super.key,
@@ -21,6 +22,7 @@ class CustomFlightCard extends StatelessWidget {
     required this.airportName,
     required this.confirmationCode,
     required this.bookingType,
+    required this.iconPath,
   });
 
   @override
@@ -41,7 +43,10 @@ class CustomFlightCard extends StatelessWidget {
             spacing: 4.w,
             children: [
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              SvgPicture.asset(Assets.icons.bimanIcon, width: 32.w),
+              if (iconPath.isNotEmpty)
+                iconPath.startsWith('http')
+                    ? SvgPicture.network(iconPath, width: 16.w)
+                    : SvgPicture.asset(iconPath, width: 16.w),
               Flexible(
                 child: Text(
                   bookingType,
