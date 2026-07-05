@@ -307,7 +307,10 @@ class _CustomEditExpenseState extends State<CustomEditExpense> {
                       fillColor: AppColor.cFFFFFF,
                       controller: _startDateController,
                       hintText: "Select Date",
-                      prefixIcon: SvgPicture.asset(Assets.icons.dateIcon),
+                      prefixIcon: Padding(
+                        padding: EdgeInsets.all(4.sp),
+                        child: SvgPicture.asset(Assets.icons.dateIcon),
+                      ),
                     ),
                   ),
                 ),

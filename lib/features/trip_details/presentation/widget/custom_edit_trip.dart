@@ -7,7 +7,6 @@ import 'package:claradonaldson_app/common/iamge_picker.dart';
 import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_add_trip_widget.dart';
-import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/model/member_list_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
 import 'package:claradonaldson_app/gen/assets.gen.dart';
@@ -238,8 +237,11 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   //   }
                                   //   return null;
                                   // },
-                                  prefixIcon: SvgPicture.asset(
-                                    Assets.icons.dateIcon,
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.all(4.sp),
+                                    child: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -303,8 +305,11 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                                   //   }
                                   //   return null;
                                   // },
-                                  prefixIcon: SvgPicture.asset(
-                                    Assets.icons.dateIcon,
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.all(4.sp),
+                                    child: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                    ),
                                   ),
                                 ),
                               ),
