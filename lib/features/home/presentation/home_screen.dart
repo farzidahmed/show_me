@@ -3,7 +3,6 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/home/model/get_trip_response.dart';
 import 'package:claradonaldson_app/features/home/model/search_trip_response.dart';
-import 'package:claradonaldson_app/features/home/presentation/widget/custom_destination_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_home_headling_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/custom_trip_card_widget.dart';
 import 'package:claradonaldson_app/features/home/presentation/widget/home_emty_message.dart';
@@ -287,10 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Current Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              UIHelper.verticalSpaceMedium,
-
+              UIHelper.verticalSpaceSmall,
               buildCurrentTrip(currentTrips),
-              UIHelper.verticalSpaceMedium,
+              UIHelper.verticalSpaceSmall,
             ],
             // ------------------- UPCOMING -------------------
             if (upcomingTrips.isNotEmpty) ...[
@@ -298,11 +296,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Upcoming Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMedium,
 
+              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+              UIHelper.verticalSpaceSmall,
               buildUpcomingMethod(upcomingTrips),
-              UIHelper.verticalSpaceMedium,
+              UIHelper.verticalSpaceSmall,
             ],
 
             // ------------------- PAST -------------------
@@ -311,8 +309,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 "Past Trips",
                 style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
-              UIHelper.verticalSpaceMedium,
-
+              UIHelper.verticalSpaceSmall,
               buildPastTripMethod(pastTrips),
             ],
           ],
