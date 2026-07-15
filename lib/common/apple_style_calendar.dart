@@ -58,12 +58,11 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
               titleCentered: true,
             ),
             startingDayOfWeek: StartingDayOfWeek.monday,
+
             // daysOfWeekStyle: const DaysOfWeekStyle(
             //   weekdayStyle: TextStyle(color: Colors.grey),
             //   weekendStyle: TextStyle(color: Colors.grey),
             // ),
-
-            
             calendarStyle: CalendarStyle(
               tableBorder: TableBorder.all(color: Colors.transparent),
               cellMargin: EdgeInsets.zero,
@@ -78,6 +77,11 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
               todayDecoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.transparent,
+              ),
+              todayTextStyle: TextStyle(
+                color:
+                    Colors
+                        .black, 
               ),
             ),
 

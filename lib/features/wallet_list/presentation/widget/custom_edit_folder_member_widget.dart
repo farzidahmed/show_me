@@ -51,19 +51,15 @@ class _CustomEditFolderMemberWidgetState
           mainAxisSize: MainAxisSize.min,
           children: [
             // CLOSE ICON
-            Align(
-              alignment: Alignment.topRight,
-              child: GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Icon(Icons.close),
-              ),
-            ),
-
-            UIHelper.verticalSpaceMedium,
-            Text(
-              "Name",
-              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-            ),
+            // Align(
+            //   alignment: Alignment.topRight,
+            //   child: GestureDetector(
+            //     onTap: () => Navigator.pop(context),
+            //     child: Icon(Icons.close),
+            //   ),
+            // ),
+            //  UIHelper.verticalSpaceMedium,
+            Text("Name", style: TextFontStyle.headline14w500c1A1A1AsfPro),
             UIHelper.verticalSpaceSmall,
             CustomFormField(
               hintText: "Edit member name",

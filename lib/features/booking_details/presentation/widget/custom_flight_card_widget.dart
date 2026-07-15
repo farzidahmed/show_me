@@ -12,6 +12,7 @@ class CustomFlightCard extends StatelessWidget {
   final String timeRange;
   final String airportName;
   final String confirmationCode;
+  final String travelNotes;
   final String iconPath;
 
   const CustomFlightCard({
@@ -23,6 +24,7 @@ class CustomFlightCard extends StatelessWidget {
     required this.confirmationCode,
     required this.bookingType,
     required this.iconPath,
+    required this.travelNotes,
   });
 
   @override
@@ -45,14 +47,18 @@ class CustomFlightCard extends StatelessWidget {
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               if (iconPath.isNotEmpty)
                 iconPath.startsWith('http')
-                    ? SvgPicture.network(iconPath, width: 16.w)
+                    ? SvgPicture.network(
+                      iconPath,
+                      width: 16.w,
+                      color: AppColor.cA0A4B8,
+                    )
                     : SvgPicture.asset(iconPath, width: 16.w),
               Flexible(
                 child: Text(
                   bookingType,
                   style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
@@ -63,8 +69,8 @@ class CustomFlightCard extends StatelessWidget {
 
           // 🕓 Date & time
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 6.w,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            spacing: 4.w,
 
             children: [
               SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
@@ -113,10 +119,10 @@ class CustomFlightCard extends StatelessWidget {
           if (confirmationCode.isNotEmpty) ...[
             UIHelper.verticalSpaceMedium,
             Row(
-              spacing: 4.w,
+              // spacing: .w,
               children: [
                 Text(
-                  "Confirmation: ",
+                  "Confirmation Number: ",
                   style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
                     color: AppColor.c6C757D,
                   ),
@@ -124,6 +130,31 @@ class CustomFlightCard extends StatelessWidget {
                 Text(
                   confirmationCode,
                   style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                ),
+              ],
+            ),
+          ] else ...[
+            const SizedBox(),
+          ],
+
+          // 📝 Travel Notes
+          if (travelNotes.isNotEmpty) ...[
+            UIHelper.verticalSpaceMedium,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              // spacing: 4.w,
+              children: [
+                Text(
+                  "Travel Notes: ",
+                  style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                    color: AppColor.c6C757D,
+                  ),
+                ),
+                Flexible(
+                  child: Text(
+                    travelNotes,
+                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                  ),
                 ),
               ],
             ),

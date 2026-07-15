@@ -157,26 +157,48 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 UIHelper.verticalSpaceMedium,
                 Row(
-                  spacing: 16.w,
+                  spacing: 8.w,
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Issue Date",
+                            "Issue Date ",
                             style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(color: AppColor.c1A1A1A),
                           ),
-
                           UIHelper.verticalSpaceSmall,
                           GestureDetector(
                             onTap: () {
+                              DateTime initialDate = DateTime.now();
+                              DateTime maxDate = DateTime(2030);
+
+                              if (_startDateController.text.isNotEmpty) {
+                                try {
+                                  initialDate = DateTime.parse(
+                                    _startDateController.text,
+                                  );
+                                } catch (e) {}
+                              }
+
+                              if (_endDateController.text.isNotEmpty) {
+                                try {
+                                  DateTime parsedEnd = DateTime.parse(
+                                    _endDateController.text,
+                                  );
+                                  maxDate = parsedEnd;
+                                  if (initialDate.isAfter(maxDate)) {
+                                    initialDate = maxDate;
+                                  }
+                                } catch (e) {}
+                              }
+
                               showAppleStyleDatePicker(
                                 context: context,
-                                initialDate: DateTime.now(),
+                                initialDate: initialDate,
                                 minimumDate: DateTime(2020),
-                                maximumDate: DateTime(2030),
+                                maximumDate: maxDate,
                                 onDatePicked: (date) {
                                   final formatted = DateFormat(
                                     "yyyy-MM-dd",
@@ -185,33 +207,23 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                   // ✅ show picked date in text field
                                   _startDateController.text = formatted;
 
-                                  log("Picked End Date: $formatted");
+                                  log("Picked Start Date: $formatted");
                                 },
                               );
                             },
                             child: AbsorbPointer(
                               child: CustomFormField(
-                                fillColor: AppColor.cFFFFFF,
-                                // hintTextStyle: TextFontStyle
-                                //     .headline16w300cA0A4B8sfPro
-                                //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                                // .copyWith(fontSize: 12.sp),
+                                isRead: true,
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                   vertical: 16.h,
                                 ),
-                                isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
                                 controller: _startDateController,
                                 hintText: "Issue Date",
-                                // validator: (value) {
-                                //   if (value == null || value.isEmpty) {
-                                //     return "Start date is required";
-                                //   }
-                                //   return null;
-                                // },
+
                                 prefixIcon: Padding(
                                   padding: EdgeInsets.all(4.sp),
                                   child: SvgPicture.asset(
@@ -229,18 +241,42 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Expiry Date",
+                            "Expired Date ",
                             style: TextFontStyle.headline14w500c1A1A1AsfPro
                                 .copyWith(color: AppColor.c1A1A1A),
                           ),
-
                           UIHelper.verticalSpaceSmall,
                           GestureDetector(
                             onTap: () {
+                              DateTime minDate = DateTime(2020);
+                              DateTime initialDate = DateTime.now();
+
+                              if (_startDateController.text.isNotEmpty) {
+                                try {
+                                  minDate = DateTime.parse(
+                                    _startDateController.text,
+                                  );
+                                  if (initialDate.isBefore(minDate)) {
+                                    initialDate = minDate;
+                                  }
+                                } catch (e) {}
+                              }
+
+                              if (_endDateController.text.isNotEmpty) {
+                                try {
+                                  DateTime parsedEnd = DateTime.parse(
+                                    _endDateController.text,
+                                  );
+                                  if (!parsedEnd.isBefore(minDate)) {
+                                    initialDate = parsedEnd;
+                                  }
+                                } catch (e) {}
+                              }
+
                               showAppleStyleDatePicker(
                                 context: context,
-                                initialDate: DateTime.now(),
-                                minimumDate: DateTime(2020),
+                                initialDate: initialDate,
+                                minimumDate: minDate,
                                 maximumDate: DateTime(2030),
                                 onDatePicked: (date) {
                                   final formatted = DateFormat(
@@ -259,28 +295,26 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                 // hintTextStyle: TextFontStyle
                                 //     .headline16w300cA0A4B8sfPro
                                 //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                                // .copyWith(fontSize: 12.sp),
+                                // style: TextFontStyle.headline14w500c1A1A1AsfPro
+                                //     .copyWith(
+                                //       // fontSize: 12.sp,
+                                //       // overflow: TextOverflow.ellipsis,
+                                //     ),
+                                isRead: true,
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                   vertical: 16.h,
                                 ),
-                                isRead: true,
+                                fillColor: AppColor.cFFFFFF,
                                 textInputAction: TextInputAction.next,
                                 controller: _endDateController,
-                                hintText: "Expiry Date",
-                                // validator: (value) {
-                                //   if (value == null || value.isEmpty) {
-                                //     return "End date is required";
-                                //   }
-                                //   return null;
-                                // },
+                                hintText: "Expired Date",
+
                                 prefixIcon: Padding(
                                   padding: EdgeInsets.all(4.sp),
                                   child: SvgPicture.asset(
                                     Assets.icons.dateIcon,
-                                    width: 12.w,
                                   ),
                                 ),
                               ),

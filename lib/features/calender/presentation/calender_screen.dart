@@ -537,7 +537,7 @@ class _CalenderScreenState extends State<CalenderScreen> {
                             // Pass empty string when confirmation is absent so the
                             // widget renders nothing — the tile widget already skips
                             // empty confirmation strings.
-                            confirmation: confirmationNumber ?? '',
+                            confirmation: '',
                             iconPath: icon ?? "",
                             onTap: () {
                               log("booking title :${booking.bookingName}");

@@ -185,11 +185,11 @@ class _CustomAddBookingWidgetState extends State<CustomAddBookingWidget> {
                                 // hintTextStyle: TextFontStyle
                                 //     .headline16w300cA0A4B8sfPro
                                 //     .copyWith(fontSize: 12.sp),
-                                style: TextFontStyle.headline14w500c1A1A1AsfPro
-                                    .copyWith(
-                                      // fontSize: 12.sp,
-                                      // overflow: TextOverflow.ellipsis,
-                                    ),
+                                // style: TextFontStyle.headline14w500c1A1A1AsfPro
+                                //     .copyWith(
+                                //       // fontSize: 12.sp,
+                                //       // overflow: TextOverflow.ellipsis,
+                                //     ),
                                 contentPadding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   vertical: 16.h,

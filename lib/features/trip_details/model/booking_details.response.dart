@@ -193,8 +193,8 @@ class Data {
         json["attachments"] == null
             ? []
             : List<Attachment>.from(
-                json["attachments"]!.map((x) => Attachment.fromJson(x)),
-              ),
+              json["attachments"]!.map((x) => Attachment.fromJson(x)),
+            ),
     icon: json["icon"],
     actions: json["actions"] == null ? null : Actions.fromJson(json["actions"]),
   );
@@ -293,6 +293,7 @@ class Attachment {
   String? location;
   String? notes;
   String? file;
+  String? icon;
 
   Attachment({
     this.id,
@@ -303,6 +304,7 @@ class Attachment {
     this.location,
     this.notes,
     this.file,
+    this.icon,
   });
 
   factory Attachment.fromJson(Map<String, dynamic> json) => Attachment(
@@ -314,6 +316,7 @@ class Attachment {
     location: json["location"],
     notes: json["notes"],
     file: json["file"],
+    icon: json["icon"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -325,5 +328,6 @@ class Attachment {
     "location": location,
     "notes": notes,
     "file": file,
+    "icon": icon,
   };
 }

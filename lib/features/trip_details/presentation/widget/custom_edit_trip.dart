@@ -387,8 +387,11 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                         ),
                         child: Text(
                           "Invite",
-                          style: TextFontStyle.headline16w500C9A9A9AsfPro
-                              .copyWith(color: AppColor.cFFFFFF),
+                          style: TextFontStyle.headline14w400c3D4040sfPro
+                              .copyWith(
+                                color: AppColor.cFFFFFF,
+                                fontSize: 14.sp,
+                              ),
                         ),
                       ),
                     ),
@@ -486,42 +489,7 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceSmall,
-                  // CustomProfileTileWidget(
-                  //   titile: "Delete Trip",
-                  //   img: Assets.icons.deleteIcons,
-                  //   color: AppColor.cFF5C5C,
-                  //   ontap: () {
-                  //     // NavigationService.goBack;
-                  //     showCustomDialog(
-                  //       context: context,
-                  //       titile: 'Delete?',
-                  //       subTitile: 'Are you sure you want to delete this trip?',
-                  //       confirmButtonName: 'Yes, Delete Trip',
-                  //       cancleButtonName: 'No, Cancel',
-                  //       img: '',
-                  //       yesTap: () {
-                  //         deleleteTripRx
-                  //             .deleteTrip(id: widget.id)
-                  //             .waitingForSucess()
-                  //             .then((success) {
-                  //               if (success) {
-                  //                 getTripRx.getTrip(status: "current");
-                  //                 getTripRx.getTrip(status: "upcoming");
-                  //                 getTripRx.getTrip(status: "past");
-                  //                 ToastUtil.showLongToast("Remove Trip");
-                  //                 getExpenseRx.getExpense();
-                  //                 NavigationService.navigateToReplacementUntil(
-                  //                   Routes.navigationScreen,
-                  //                 );
-                  //               }
-                  //             });
-                  //       },
-                  //       noTap: () {
-                  //         NavigationService.goBack;
-                  //       },
-                  //     );
-                  //   },
-                  // ),
+
                   InkWell(
                     onTap: () {
                       showCustomDialog(
@@ -578,8 +546,13 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                           SvgPicture.asset(Assets.icons.deleteIcons),
                           Text(
                             "Delete Trip",
-                            style: TextFontStyle.headline16w500cFFFFFFsfPro
-                                .copyWith(color: AppColor.cFF5C5C),
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(
+                                  color: AppColor.cFF5C5C,
+                                  fontSize: 14.sp,
+                                ),
+                            //  TextFontStyle.headline16w500cFFFFFFsfPro
+                            //     .copyWith(color: AppColor.cFF5C5C),
                           ),
                         ],
                       ),
@@ -587,67 +560,9 @@ class _CustomEditTripWidgetState extends State<CustomEditTripWidget> {
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //   children: [
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  //     SizedBox(width: 48.h),
-                  //     Expanded(
-                  //       child: GestureDetector(
-                  //         onTap: () {
-                  //           NavigationService.goBack;
-                  //         },
-                  //         child: Text(
-                  //           "Cancel",
-                  //           style: TextFontStyle.headline16w500C9A9A9AsfPro
-                  //               .copyWith(color: AppColor.c2C3E50),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //     Expanded(
-                  //       child: CustomButton(
-                  //         onTap: () {
-                  //           editTripRx
-                  //               .editTrip(
-                  //                 tirpName: _tripNameController.text,
-                  //                 destination: _destinationController.text,
-                  //                 startDate: _startDateController.text,
-                  //                 endDate: _endDateController.text ?? "",
-                  //                 description: _descriptionController.text,
-                  //                 id: widget.id,
-                  //                 image:
-                  //                     imagePath.value != null
-                  //                         ? File(imagePath.value!.path)
-                  //                         : null,
-                  //               )
-                  //               .waitingForSucess()
-                  //               .then((success) {
-                  //                 if (success) {
-                  //                   NavigationService.goBack;
-                  //                   ToastUtil.showLongToast("Trip updated");
 
-                  //                   getTripDetailsRx.getTripDetails(
-                  //                     id: widget.id,
-                  //                   );
-                  //                   getTripRx.getTrip(status: "current");
-                  //                   getTripRx.getTrip(status: "upcoming");
-
-                  //                   // Current
-
-                  //                   // Past
-                  //                   getTripRx.getTrip(status: "past");
-                  //                   // getTripRx.getTrip(status: status)
-                  //                 }
-                  //               });
-                  //           log("Trip images>>>>>>>>${imagePath.value?.path}");
-                  //         },
-                  //         btnName: 'Save',
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                   CustomAddButtonWIdget(
-                    fontSize: 16,
+                    //fontSize: 16,
                     buttonName: "Save Changes",
                     onTap: () {
                       editTripRx

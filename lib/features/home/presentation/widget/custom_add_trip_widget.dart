@@ -175,7 +175,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
 
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
-              Row(
+               Row(
                 spacing: 8.w,
                 children: [
                   Expanded(
@@ -358,7 +358,7 @@ class _CustomAddTripWidgetState extends State<CustomAddTripWidget> {
                   ),
                 ],
               ),
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
               Text(
                 "Description",
@@ -417,11 +417,13 @@ class CustomAddButtonWIdget extends StatelessWidget {
   final VoidCallback onTap;
   final String buttonName;
   final int? fontSize;
+  final bool? isCancelButton;
   const CustomAddButtonWIdget({
     super.key,
     required this.onTap,
     required this.buttonName,
     this.fontSize,
+    this.isCancelButton = true,
   });
 
   @override
@@ -430,18 +432,20 @@ class CustomAddButtonWIdget extends StatelessWidget {
       // mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         const Spacer(),
-        GestureDetector(
-          onTap: () {
-            NavigationService.goBack;
-          },
-          child: Text(
-            "Cancel",
+        isCancelButton == true
+            ? GestureDetector(
+              onTap: () {
+                NavigationService.goBack;
+              },
+              child: Text(
+                "Cancel",
 
-            style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-              color: AppColor.c2C3E50,
-            ),
-          ),
-        ),
+                style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                  color: AppColor.c2C3E50,
+                ),
+              ),
+            )
+            : SizedBox(),
 
         // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
         UIHelper.horizontalSpace(24.w),

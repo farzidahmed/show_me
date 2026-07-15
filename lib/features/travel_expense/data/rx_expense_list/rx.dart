@@ -32,7 +32,7 @@ final class GetExpenseRx extends RxResponseInt<GetExpenseListResponse> {
   @override
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
-      if (error.response!.statusCode == 401) {
+      if (error.response?.statusCode == 401) {
         totalDataClean();
         appData.write(kKeyIsLoggedIn, false);
         NavigationService.navigateToReplacementUntil(Routes.loginScreen);

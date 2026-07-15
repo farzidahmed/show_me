@@ -88,6 +88,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        centerTitle: false,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           spacing: 12.w,
@@ -102,10 +103,8 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             Expanded(
               child: Text(
                 widget.titile,
-                textAlign: TextAlign.center,
-                style: TextFontStyle.headline20w600c1A1A1AsfPro.copyWith(
-                  fontWeight: FontWeight.w400,
-                ),
+                //   textAlign: TextAlign.center,
+                style: TextFontStyle.headline20w600c1A1A1AsfPro,
               ),
             ),
             GestureDetector(
@@ -154,10 +153,10 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                             ? response.data!.startTimeFormatted!
                             : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}",
                     airportName: response.data?.destination ?? "N/A",
-                    confirmationCode:
-                        response.data?.confirmationNumber ?? "N/A",
+                    confirmationCode: response.data?.confirmationNumber ?? "",
                     bookingType: response.data?.bookingName ?? "N/A",
                     iconPath: response.data?.icon ?? "",
+                    travelNotes: response.data?.travelNotes ?? "N/A",
                   ),
                   UIHelper.verticalSpaceMediumLarge,
                   // Text(
@@ -234,7 +233,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                             expiryDate:
                                 "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
                             status: "",
-                            iconPath: Assets.icons.pass,
+                            iconPath: docs?.icon??"",
                             tile: docs?.title ?? "",
                           ),
                         ),
@@ -287,39 +286,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                     ),
                   ),
                   UIHelper.verticalSpace(40.h),
-                  // CustomCheckInButton(
-                  //   text: 'Check In Online',
-                  //   img: Assets.icons.checkIcons,
-                  //   onTap: () {
-                  //     launchWebsite(response.data?.actions?.checkIn?.url ?? "");
-                  //   },
-                  // ),
-                  // UIHelper.verticalSpaceMedium,
-                  // CustomCheckInButton(
-                  //   text: 'Visit Website',
-                  //   img: Assets.icons.earthIcons,
-                  //   onTap: () {
-                  //     launchWebsite(
-                  //       response.data?.actions?.visitWebsite?.url ?? "",
-                  //     );
-                  //   },
-                  // ),
-                  // UIHelper.verticalSpaceMedium,
-                  // CustomCheckInButton(
-                  //   text: 'Open in Maps',
-                  //   img: Assets.icons.mapsIcons,
-                  //   onTap: () {
-                  //     launchURL(response.data?.actions?.openMap?.url ?? "");
-                  //     // launchUrl(
-                  //     //   Uri.parse(
-                  //     //     "mailto:${response.data?.actions?.openMap?.url}",
-                  //     //   ),
-                  //     // );
-                  //     //   NavigationService.navigateTo(Routes.mapScreen);
-                  //   },
-                  // ),
-                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  // UIHelper.verticalSpaceMedium,
+                  
                 ],
               );
             } else {

@@ -51,9 +51,10 @@ class CustomExpanse extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              child: iconPath.startsWith('http')
-                  ? SvgPicture.network(iconPath, width: 16.w)
-                  : SvgPicture.asset(iconPath, width: 16.w),
+              child:
+                  iconPath.startsWith('http')
+                      ? SvgPicture.network(iconPath, width: 16.w)
+                      : SvgPicture.asset(iconPath, width: 16.w),
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.horizontalSpaceMedium,
@@ -88,7 +89,7 @@ class CustomExpanse extends StatelessWidget {
                   SizedBox(height: 4.h),
                   Text(
                     amount,
-                    style: TextFontStyle.headline18w500c1A1A1AsfPro.copyWith(
+                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                       color: AppColor.c1A1A1A,
                     ),
                   ),

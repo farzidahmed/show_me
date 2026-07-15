@@ -39,7 +39,14 @@ class PassportCardWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(color: AppColor.cBAE6FD),
             ),
-            child: SvgPicture.asset(iconPath),
+            child:
+                iconPath.startsWith('http')
+                    ? SvgPicture.network(
+                      iconPath,
+                      width: 16.w,
+                      //  color: AppColor.cA0A4B8,
+                    )
+                    : SvgPicture.asset(iconPath, width: 16.w),
           ),
           Expanded(
             child: Column(

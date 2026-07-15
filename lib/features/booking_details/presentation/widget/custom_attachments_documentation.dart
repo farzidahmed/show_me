@@ -96,7 +96,7 @@ class _CustomAttachmentsDocumentationState
 
             UIHelper.verticalSpaceSmall,
             CustomFormField(
-              hintText: "US Passport",
+              hintText: "Restaurant",
               controller: _tripNameController,
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -363,7 +363,7 @@ class _CustomAttachmentsDocumentationState
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
             CustomAddButtonWIdget(
-              fontSize: 13,
+              // fontSize: 13,
               buttonName: "Add Document",
               onTap: () {
                 bookingAddDocumentsRx

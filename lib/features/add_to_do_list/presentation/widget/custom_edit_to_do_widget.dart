@@ -240,7 +240,7 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   CustomFormField(
                     fillColor: AppColor.cFFFFFF,
                     controller: _descriptionController,
-                    hintText: "Add Notes",
+                    hintText: "Edit To-Do",
                     maxline: 3,
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid

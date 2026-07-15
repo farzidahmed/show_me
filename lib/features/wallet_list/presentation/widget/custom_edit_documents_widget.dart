@@ -207,61 +207,86 @@ class _CustomEditDocumentesWidgetState
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,
                   Row(
-                    spacing: 16.w,
+                    spacing: 8.w,
                     children: [
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Issue Date",
+                              "Issue Date ",
                               style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
-
                             UIHelper.verticalSpaceSmall,
-                            CustomFormField(
-                              // hintTextStyle: TextFontStyle
-                              //     .headline16w300cA0A4B8sfPro
-                              //     .copyWith(fontSize: 12.sp),
-                              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                              // .copyWith(
-                              //   fontSize: 12.sp,
-                              //   // overflow: TextOverflow.ellipsis,
-                              // ),
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 4.w,
-                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                vertical: 16.h,
-                              ),
-                              controller: _startDateController,
-                              hintText: "Issue Date",
-                              prefixIcon: GestureDetector(
-                                onTap: () async {
-                                  final DateTime? picked = await showDatePicker(
-                                    context: context,
-                                    initialDate: selectedDate,
-                                    firstDate: DateTime.now(),
-                                    lastDate: DateTime(2100),
-                                    // barrierColor: Colors.transparent,
-                                  );
-                                  if (picked != null) {
-                                    setState(() {
-                                      selectedDate = picked;
-                                      // Format the date if needed
-                                      _startDateController
-                                          .text = formatDateYear(selectedDate);
-                                      // "${picked.year}-${picked.month}-${picked.day}";
-                                    });
-                                    log("Date $selectedDate");
-                                  }
-                                },
-                                child: Padding(
-                                  padding: EdgeInsets.all(4.sp),
-                                  child: SvgPicture.asset(
-                                    Assets.icons.dateIcon,
-                                    height: 12.h,
-                                    width: 12.w,
+                            GestureDetector(
+                              onTap: () {
+                                DateTime initialDate = DateTime.now();
+                                DateTime maxDate = DateTime(2030);
+
+                                if (_startDateController.text.isNotEmpty) {
+                                  try {
+                                    initialDate = DateTime.parse(
+                                      _startDateController.text,
+                                    );
+                                  } catch (e) {}
+                                }
+
+                                if (_endDateController.text.isNotEmpty) {
+                                  try {
+                                    DateTime parsedEnd = DateTime.parse(
+                                      _endDateController.text,
+                                    );
+                                    maxDate = parsedEnd;
+                                    if (initialDate.isAfter(maxDate)) {
+                                      initialDate = maxDate;
+                                    }
+                                  } catch (e) {}
+                                }
+
+                                showAppleStyleDatePicker(
+                                  context: context,
+                                  initialDate: initialDate,
+                                  minimumDate: DateTime(2020),
+                                  maximumDate: maxDate,
+                                  onDatePicked: (date) {
+                                    final formatted = DateFormat(
+                                      "yyyy-MM-dd",
+                                    ).format(date);
+
+                                    // ✅ show picked date in text field
+                                    _startDateController.text = formatted;
+
+                                    log("Picked Start Date: $formatted");
+                                  },
+                                );
+                              },
+                              child: AbsorbPointer(
+                                child: CustomFormField(
+                                  // hintTextStyle: TextFontStyle
+                                  //     .headline16w300cA0A4B8sfPro
+                                  //     .copyWith(fontSize: 12.sp),
+                                  // style: TextFontStyle.headline14w500c1A1A1AsfPro
+                                  //     .copyWith(
+                                  //       // fontSize: 12.sp,
+                                  //       // overflow: TextOverflow.ellipsis,
+                                  //     ),
+                                  isRead: true,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 4.w,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    vertical: 16.h,
+                                  ),
+                                  fillColor: AppColor.cFFFFFF,
+                                  textInputAction: TextInputAction.next,
+                                  controller: _startDateController,
+                                  hintText: "Issue Date",
+
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.all(4.sp),
+                                    child: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -274,50 +299,81 @@ class _CustomEditDocumentesWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Expiry Date",
+                              "Expired Date ",
                               style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
-
                             UIHelper.verticalSpaceSmall,
-                            CustomFormField(
-                              // hintTextStyle: TextFontStyle
-                              //     .headline16w300cA0A4B8sfPro
-                              //     .copyWith(fontSize: 14.sp),
-                              style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                              // .copyWith(
-                              //   fontSize: 12.sp,
-                              //   overflow: TextOverflow.ellipsis,
-                              // ),
-                              controller: _endDateController,
-                              hintText: "Expiry Date",
-                              prefixIcon: GestureDetector(
-                                onTap: () async {
-                                  final DateTime? picked = await showDatePicker(
-                                    context: context,
-                                    initialDate: endDate,
-                                    firstDate: DateTime.now(),
-                                    lastDate: DateTime(2100),
-                                    // barrierColor: Colors.transparent,
-                                  );
-                                  if (picked != null) {
-                                    setState(() {
-                                      endDate = picked;
-                                      // Format the date if needed
-                                      _endDateController.text = formatDateYear(
-                                        endDate,
-                                      );
-                                      // "${picked.year}-${picked.month}-${picked.day}";
-                                    });
-                                    log("Date $endDate");
-                                  }
-                                },
-                                child: Padding(
-                                  padding: EdgeInsets.all(4.sp),
-                                  child: SvgPicture.asset(
-                                    Assets.icons.dateIcon,
-                                    height: 12.h,
-                                    width: 12.w,
+                            GestureDetector(
+                              onTap: () {
+                                DateTime minDate = DateTime(2020);
+                                DateTime initialDate = DateTime.now();
+
+                                if (_startDateController.text.isNotEmpty) {
+                                  try {
+                                    minDate = DateTime.parse(
+                                      _startDateController.text,
+                                    );
+                                    if (initialDate.isBefore(minDate)) {
+                                      initialDate = minDate;
+                                    }
+                                  } catch (e) {}
+                                }
+
+                                if (_endDateController.text.isNotEmpty) {
+                                  try {
+                                    DateTime parsedEnd = DateTime.parse(
+                                      _endDateController.text,
+                                    );
+                                    if (!parsedEnd.isBefore(minDate)) {
+                                      initialDate = parsedEnd;
+                                    }
+                                  } catch (e) {}
+                                }
+
+                                showAppleStyleDatePicker(
+                                  context: context,
+                                  initialDate: initialDate,
+                                  minimumDate: minDate,
+                                  maximumDate: DateTime(2030),
+                                  onDatePicked: (date) {
+                                    final formatted = DateFormat(
+                                      "yyyy-MM-dd",
+                                    ).format(date);
+
+                                    // ✅ show picked date in text field
+                                    _endDateController.text = formatted;
+
+                                    log("Picked End Date: $formatted");
+                                  },
+                                );
+                              },
+                              child: AbsorbPointer(
+                                child: CustomFormField(
+                                  // hintTextStyle: TextFontStyle
+                                  //     .headline16w300cA0A4B8sfPro
+                                  //     .copyWith(fontSize: 12.sp),
+                                  // style: TextFontStyle.headline14w500c1A1A1AsfPro
+                                  //     .copyWith(
+                                  //       // fontSize: 12.sp,
+                                  //       // overflow: TextOverflow.ellipsis,
+                                  //     ),
+                                  isRead: true,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 4.w,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    vertical: 16.h,
+                                  ),
+                                  fillColor: AppColor.cFFFFFF,
+                                  textInputAction: TextInputAction.next,
+                                  controller: _endDateController,
+                                  hintText: "Expired Date",
+
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.all(4.sp),
+                                    child: SvgPicture.asset(
+                                      Assets.icons.dateIcon,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -337,118 +393,122 @@ class _CustomEditDocumentesWidgetState
 
                   _apiFileUrl != null
                       ? Container(
-                          width: double.infinity,
-                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                          padding: EdgeInsets.all(16.sp),
-                          decoration: BoxDecoration(
-                            color: AppColor.cEEF1F5,
-                            borderRadius: BorderRadius.circular(10.r),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    // Open Preview
-                                    final fileUrl = _apiFileUrl ?? "";
-                                    if (fileUrl.isNotEmpty) {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder:
-                                              (_) => DocumentViewerScreen(
-                                                fileUrl: fileUrl,
-                                                title: _titileController.text.isNotEmpty 
-                                                    ? _titileController.text 
-                                                    : "Document",
-                                              ),
-                                        ),
-                                      );
-                                    }
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.insert_drive_file, size: 20.h),
-                                      UIHelper.horizontalSpaceSmall,
-                                      Expanded(
-                                        child: Text(
-                                          _apiFileUrl!.split('/').last,
-                                          style: TextFontStyle
-                                              .headline14w400c3D4040sfPro,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
+                        width: double.infinity,
+                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                        padding: EdgeInsets.all(16.sp),
+                        decoration: BoxDecoration(
+                          color: AppColor.cEEF1F5,
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
                                 onTap: () {
-                                  getFile(); // replace/edit
-                                },
-                                child: Icon(
-                                  Icons.edit,
-                                  size: 18.h,
-                                  color: AppColor.c2C3E50,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : GestureDetector(
-                          onTap: () {
-                            getFile(); // upload new
-                          },
-                          child: ClipRRect(
-                              borderRadius: BorderRadius.circular(14.r),
-                              child: DottedBorder(
-                                options: RectDottedBorderOptions(
-                                  dashPattern: [5, 3],
-                                  strokeWidth: 1.5,
-                                  color: AppColor.cE2E5F0,
-                                ),
-                                child: Container(
-                                  padding: EdgeInsets.all(16.sp),
-                                  decoration: BoxDecoration(
-                                    color: AppColor.cFFFFFF,
-                                    borderRadius: BorderRadius.circular(14.r),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        width: double.infinity,
-                                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                        padding: EdgeInsets.all(16.sp),
-                                        decoration: BoxDecoration(
-                                          color: AppColor.cEEF1F5,
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: Icon(Icons.add, size: 18.h),
-                                      ),
-                                      UIHelper.verticalSpaceSmall,
-                                      Text(
-                                        "Add Document",
-                                        style: TextFontStyle
-                                            .headline16w500C9A9A9AsfPro
-                                            .copyWith(color: AppColor.c1A1A1A),
-                                      ),
-                                      UIHelper.verticalSpaceMedium,
-                                      Text(
-                                        "Upload passports, visas, insurance, or other travel documents",
-                                        style: TextFontStyle
-                                            .headline14w400c3D4040sfPro
-                                            .copyWith(
-                                              fontWeight: FontWeight.w200,
-                                              color: AppColor.c6C757D,
+                                  // Open Preview
+                                  final fileUrl = _apiFileUrl ?? "";
+                                  if (fileUrl.isNotEmpty) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder:
+                                            (_) => DocumentViewerScreen(
+                                              fileUrl: fileUrl,
+                                              title:
+                                                  _titileController
+                                                          .text
+                                                          .isNotEmpty
+                                                      ? _titileController.text
+                                                      : "Document",
                                             ),
-                                        textAlign: TextAlign.center,
                                       ),
-                                    ],
-                                  ),
+                                    );
+                                  }
+                                },
+                                child: Row(
+                                  children: [
+                                    Icon(Icons.insert_drive_file, size: 20.h),
+                                    UIHelper.horizontalSpaceSmall,
+                                    Expanded(
+                                      child: Text(
+                                        _apiFileUrl!.split('/').last,
+                                        style:
+                                            TextFontStyle
+                                                .headline14w400c3D4040sfPro,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                  ),
+                            GestureDetector(
+                              onTap: () {
+                                getFile(); // replace/edit
+                              },
+                              child: Icon(
+                                Icons.edit,
+                                size: 18.h,
+                                color: AppColor.c2C3E50,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                      : GestureDetector(
+                        onTap: () {
+                          getFile(); // upload new
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(14.r),
+                          child: DottedBorder(
+                            options: RectDottedBorderOptions(
+                              dashPattern: [5, 3],
+                              strokeWidth: 1.5,
+                              color: AppColor.cE2E5F0,
+                            ),
+                            child: Container(
+                              padding: EdgeInsets.all(16.sp),
+                              decoration: BoxDecoration(
+                                color: AppColor.cFFFFFF,
+                                borderRadius: BorderRadius.circular(14.r),
+                              ),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: double.infinity,
+                                    // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                    padding: EdgeInsets.all(16.sp),
+                                    decoration: BoxDecoration(
+                                      color: AppColor.cEEF1F5,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(Icons.add, size: 18.h),
+                                  ),
+                                  UIHelper.verticalSpaceSmall,
+                                  Text(
+                                    "Add Document",
+                                    style: TextFontStyle
+                                        .headline16w500C9A9A9AsfPro
+                                        .copyWith(color: AppColor.c1A1A1A),
+                                  ),
+                                  UIHelper.verticalSpaceMedium,
+                                  Text(
+                                    "Upload passports, visas, insurance, or other travel documents",
+                                    style: TextFontStyle
+                                        .headline14w400c3D4040sfPro
+                                        .copyWith(
+                                          fontWeight: FontWeight.w200,
+                                          color: AppColor.c6C757D,
+                                        ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,
                   Text(
