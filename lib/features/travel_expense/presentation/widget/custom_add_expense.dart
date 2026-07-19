@@ -512,7 +512,7 @@ class _CustomAddExpenseState extends State<CustomAddExpense> {
               controller: descriptionController,
               maxline: 3,
               fieldHeight: 56.h,
-              hintText: "Note here",
+              hintText: "Add notes here",
               fillColor: AppColor.cFFFFFF,
             ),
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid

@@ -3,6 +3,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/trip_details/model/booking_response.dart';
 import 'package:claradonaldson_app/features/trip_details/model/trip_details_response.dart';
+import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_Date_selected_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_add_booking_button_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_booking_card_tile_widget.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/widget/custom_trip_details_head_widget.dart';
@@ -17,10 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
-
-// NOTE: custom_Date_selected_widget.dart import removed — the date chip
-// is now built inline below so we can show the full "Friday, July 10"
-// style label instead of the short "Fri / 10" format.
 
 class TripDetailsScreen extends StatefulWidget {
   final int id;
@@ -205,9 +202,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                   return Padding(
                                     padding: EdgeInsets.only(right: 8.w),
                                     child: Container(
-                                      // widened a bit since chips now hold
-                                      // two lines of text ("Friday" / "July 10")
-                                      width: 88.w,
+                                      width: 48.w,
                                       height: 56.h,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(
@@ -253,73 +248,38 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                         selectedDate = thisDate;
                                       });
                                     },
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 12.w,
-                                        vertical: 8.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color:
-                                            isSelected
-                                                ? AppColor.c2C3E50
-                                                : AppColor.cFFFFFF,
-                                        borderRadius: BorderRadius.circular(
-                                          14.r,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CustomDateSelected(
+                                          day: dates[index]['day']!,
+                                          date: dates[index]['date']!,
+                                          hasBooking: hasBooking,
+                                          isSelected: isSelected,
+                                          backgroundColor:
+                                              isSelected
+                                                  ? AppColor.c2C3E50
+                                                  : AppColor.cFFFFFF,
+                                          textStyle: TextFontStyle
+                                              .headline14w400c52595FsfPro
+                                              .copyWith(
+                                                color:
+                                                    isSelected
+                                                        ? AppColor.cFFFFFF
+                                                        : AppColor.c52595F,
+                                              ),
+                                          dayStytle: TextFontStyle
+                                              .headline14w400c52595FsfPro
+                                              .copyWith(
+                                                color:
+                                                    isSelected
+                                                        ? AppColor.cFFFFFF
+                                                        : AppColor.c52595F,
+                                              ),
                                         ),
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          // Full weekday name, e.g. "Friday"
-                                          Text(
-                                            DateFormat('EEEE').format(thisDate),
-                                            style: TextFontStyle
-                                                .headline14w400c52595FsfPro
-                                                .copyWith(
-                                                  color:
-                                                      isSelected
-                                                          ? AppColor.cFFFFFF
-                                                          : AppColor.c52595F,
-                                                ),
-                                          ),
-                                          SizedBox(height: 2.h),
-                                          // Month + day, e.g. "July 10"
-                                          Text(
-                                            DateFormat(
-                                              'MMMM d',
-                                            ).format(thisDate),
-                                            style: TextFontStyle
-                                                .headline14w400c52595FsfPro
-                                                .copyWith(
-                                                  color:
-                                                      isSelected
-                                                          ? AppColor.cFFFFFF
-                                                          : AppColor.c52595F,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                          ),
-                                          // ✅ Dot নিচে দেখাবে যদি booking থাকে
-                                          if (hasBooking)
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                top: 4.h,
-                                              ),
-                                              child: Container(
-                                                width: 5.w,
-                                                height: 5.w,
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                      isSelected
-                                                          ? AppColor.cFFFFFF
-                                                          : AppColor.c2C3E50,
-                                                  shape: BoxShape.circle,
-                                                ),
-                                              ),
-                                            ),
-                                        ],
-                                      ),
+
+                                        
+                                      ],
                                     ),
                                   ),
                                 );
@@ -327,7 +287,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             ),
                           ),
                         if (hasTripData) ...[
-                          UIHelper.verticalSpaceMedium,
+                          UIHelper.verticalSpaceSmall,
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(

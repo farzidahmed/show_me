@@ -45,6 +45,7 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              UIHelper.verticalSpaceMedium,
               Text(
                 "Your Debts",
                 style: TextFontStyle.headline16w500cFFFFFFsfPro.copyWith(
@@ -54,8 +55,13 @@ class _ReimburseScreenState extends State<ReimburseScreen> {
               UIHelper.verticalSpaceMedium,
               ReimburseCard(
                 imageUrl:
-                    response.data?.yourDebt?.fromUserAvatar ??
-                    "https://curieoncology.com.sg/wp-content/uploads/21-214439_free-high-quality-person-icon-default-profile-picture.png",
+                    (response.data?.yourDebt?.fromUserAvatar != null &&
+                            response.data!.yourDebt!.fromUserAvatar!.isNotEmpty)
+                        ? response.data!.yourDebt!.fromUserAvatar!
+                        : (getProfileRx.profileImage?.isNotEmpty == true
+                            ? getProfileRx.profileImage!
+                            : '"https://curieoncology.com.sg/wp-content/uploads/21-214439_free-high-quality-person-icon-default-profile-picture.png"'),
+
                 textPrefix:
                     response.data?.yourDebt?.sentence ?? "Nothing to Reimburse",
                 // personName: "Clara",

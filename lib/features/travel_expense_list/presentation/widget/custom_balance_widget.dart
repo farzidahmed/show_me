@@ -33,6 +33,7 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
           return Column(
             children: [
               // Text("Overall, you owe \$145.00")
+              UIHelper.verticalSpaceMedium,
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

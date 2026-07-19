@@ -189,7 +189,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     controller: _numberController,
-                    hintText: "123456789",
+                    hintText: "ABC123",
                   ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,
@@ -201,7 +201,7 @@ class _CustomEditDocumentesWidgetState
                   UIHelper.verticalSpaceSmall,
                   CustomFormField(
                     controller: _lcoationController,
-                    hintText: "location",
+                    hintText: "Location",
                   ),
 
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -543,7 +543,7 @@ class _CustomEditDocumentesWidgetState
                           .then((success) {
                             if (success) {
                               ToastUtil.showLongToast("Edited Documents");
-                              getdocumentsRx.getDocuments(id: widget.id);
+                              //  getdocumentsRx.getDocuments(id: widget.id);
                               getPersonRx.getPerson();
                               if (widget.onSuccess != null) {
                                 widget.onSuccess!();

@@ -123,7 +123,7 @@ class CustomTripMemeberWidget extends StatelessWidget {
                               ),
                             ),
                           ),
-
+                        UIHelper.horizontalSpaceSmall,
                         if (participantImages.isEmpty)
                           CircleAvatar(
                             radius: 16.r,

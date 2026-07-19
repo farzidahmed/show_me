@@ -42,6 +42,7 @@ class CustomFlightCard extends StatelessWidget {
         children: [
           // ✈️ Airline name + flight number
           Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             spacing: 4.w,
             children: [
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -56,9 +57,8 @@ class CustomFlightCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   bookingType,
-                  style: TextFontStyle.headline16w600C9A9A9AsfPro.copyWith(
+                  style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
                     color: AppColor.c1A1A1A,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

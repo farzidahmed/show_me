@@ -231,18 +231,18 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                   ),
 
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                  UIHelper.verticalSpaceMedium,
-                  Text(
-                    "Notes",
-                    style: TextFontStyle.headline14w500c1A1A1AsfPro,
-                  ),
-                  UIHelper.verticalSpaceSmall,
-                  CustomFormField(
-                    fillColor: AppColor.cFFFFFF,
-                    controller: _descriptionController,
-                    hintText: "Edit To-Do",
-                    maxline: 3,
-                  ),
+                  // UIHelper.verticalSpaceMedium,
+                  // Text(
+                  //   "Notes",
+                  //   style: TextFontStyle.headline14w500c1A1A1AsfPro,
+                  // ),
+                  // UIHelper.verticalSpaceSmall,
+                  // CustomFormField(
+                  //   fillColor: AppColor.cFFFFFF,
+                  //   controller: _descriptionController,
+                  //   hintText: "Edit To-Do",
+                  //   maxline: 3,
+                  // ),
                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                   UIHelper.verticalSpaceMedium,
                   CustomAddButtonWIdget(

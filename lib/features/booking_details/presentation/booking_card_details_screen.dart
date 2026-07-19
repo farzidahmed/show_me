@@ -85,214 +85,219 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     log("booking id is ${widget.id}");
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        centerTitle: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          spacing: 12.w,
-          children: [
-            GestureDetector(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
-            ),
-            Expanded(
-              child: Text(
-                widget.titile,
-                //   textAlign: TextAlign.center,
-                style: TextFontStyle.headline20w600c1A1A1AsfPro,
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          centerTitle: false,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 12.w,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                child: SvgPicture.asset(Assets.icons.arrowLeft, width: 16.w),
               ),
-            ),
-            GestureDetector(
-              onTap: () {
-                log("Edit booking>>>>>>>>>>>>>>>${widget.id}");
-                showEditBookingDialog(context: context, id: widget.id);
-              },
-              child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
-            ),
-          ],
+              Expanded(
+                child: Text(
+                  widget.titile,
+                  //   textAlign: TextAlign.center,
+                  style: TextFontStyle.headline20w600c1A1A1AsfPro,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  log("Edit booking>>>>>>>>>>>>>>>${widget.id}");
+                  showEditBookingDialog(context: context, id: widget.id);
+                },
+                child: SvgPicture.asset(Assets.icons.editIcon4, width: 24.w),
+              ),
+            ],
+          ),
         ),
-      ),
-
-      body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: StreamBuilder(
-          stream: getBookingDetailsRx.getTripDetailsStream,
-          builder: (context, snapShot) {
-            if (snapShot.connectionState == ConnectionState.waiting) {
-              return Center(child: CircularProgressIndicator());
-            } else if (snapShot.hasData) {
-              GetBookingDetailsResponse response = snapShot.data;
-              String formatTime(String time) {
-                if (time.isEmpty) return "";
-
-                final parsedTime = DateFormat("HH:mm:ss").parse(time);
-                return DateFormat("HH:mm").format(parsedTime);
-              }
-
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomFlightCard(
-                    date: response.data?.dateFormatted.toString() ?? "N/A",
-                    timeRange:
-                        (response.data?.startTimeFormatted == null ||
-                                response.data!.startTimeFormatted!.isEmpty)
-                            ? (response.data?.endTimeFormatted == null ||
-                                    response.data!.endTimeFormatted!.isEmpty
-                                ? "N/A"
-                                : response.data!.endTimeFormatted!)
-                            : (response.data?.endTimeFormatted == null ||
-                                response.data!.endTimeFormatted!.isEmpty)
-                            ? response.data!.startTimeFormatted!
-                            : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}",
-                    airportName: response.data?.destination ?? "N/A",
-                    confirmationCode: response.data?.confirmationNumber ?? "",
-                    bookingType: response.data?.bookingName ?? "N/A",
-                    iconPath: response.data?.icon ?? "",
-                    travelNotes: response.data?.travelNotes ?? "N/A",
-                  ),
-                  UIHelper.verticalSpaceMediumLarge,
-                  // Text(
-                  //   "Location",
-                  //   style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                  //     color: AppColor.c1A1A1A,
-                  //   ),
-                  // ),
-                  // UIHelper.verticalSpaceSmall,
-                  // Container(
-                  //   height: 200.h,
-                  //   decoration: BoxDecoration(
-                  //     borderRadius: BorderRadius.circular(14.r),
-                  //   ),
-                  //   child: ClipRRect(
-                  //     borderRadius: BorderRadius.circular(14.r),
-                  //     child: GoogleMap(
-                  //       mapToolbarEnabled: true,
-                  //       initialCameraPosition: CameraPosition(
-                  //         target: getLatLngFromUrl(
-                  //           response.data?.actions?.openMap?.url ?? "N/A",
-                  //         ),
-                  //         zoom: 14,
-                  //       ),
-                  //       mapType: MapType.normal,
-                  //       myLocationEnabled: true,
-                  //       myLocationButtonEnabled: true,
-                  //       zoomControlsEnabled: true,
-                  //     ),
-                  //   ),
-                  // ),
-                  // UIHelper.verticalSpaceMediumLarge,
-                  Text(
-                    "Attachments",
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
+      
+        body: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: StreamBuilder(
+            stream: getBookingDetailsRx.getTripDetailsStream,
+            builder: (context, snapShot) {
+              if (snapShot.connectionState == ConnectionState.waiting) {
+                return Center(child: CircularProgressIndicator());
+              } else if (snapShot.hasData) {
+                GetBookingDetailsResponse response = snapShot.data;
+                String formatTime(String time) {
+                  if (time.isEmpty) return "";
+      
+                  final parsedTime = DateFormat("HH:mm:ss").parse(time);
+                  return DateFormat("HH:mm").format(parsedTime);
+                }
+      
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomFlightCard(
+                      date: response.data?.dateFormatted.toString() ?? "N/A",
+                      timeRange:
+                          (response.data?.startTimeFormatted == null ||
+                                  response.data!.startTimeFormatted!.isEmpty)
+                              ? (response.data?.endTimeFormatted == null ||
+                                      response.data!.endTimeFormatted!.isEmpty
+                                  ? "N/A"
+                                  : response.data!.endTimeFormatted!)
+                              : (response.data?.endTimeFormatted == null ||
+                                  response.data!.endTimeFormatted!.isEmpty)
+                              ? response.data!.startTimeFormatted!
+                              : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}",
+                      airportName: response.data?.destination ?? "N/A",
+                      confirmationCode: response.data?.confirmationNumber ?? "",
+                      bookingType: response.data?.bookingName ?? "N/A",
+                      iconPath: response.data?.icon ?? "",
+                      travelNotes: response.data?.travelNotes ?? "N/A",
                     ),
-                  ),
-
-                  UIHelper.verticalSpaceSmall,
-                  ListView.builder(
-                    padding: EdgeInsets.zero,
-                    itemCount: response.data?.attachments?.length,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      final docs = response.data?.attachments?[index];
-                      return Padding(
-                        // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                        padding: EdgeInsets.only(bottom: 8.h),
-                        child: GestureDetector(
-                          onTap: () {
-                            final fileUrl = docs?.file?.toString() ?? "";
-                            if (fileUrl.isEmpty) {
-                              ToastUtil.showLongToast(
-                                "No file uploaded for this document",
-                              );
-                              return;
-                            }
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder:
-                                    (_) => DocumentViewerScreen(
-                                      fileUrl: fileUrl,
-                                      title: docs?.title ?? "Document",
-                                    ),
-                              ),
-                            );
-                          },
-                          child: PassportCardWidget(
-                            country: docs?.location ?? "",
-                            number: docs?.number ?? "",
-                            expiryDate:
-                                "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
-                            status: "",
-                            iconPath: docs?.icon??"",
-                            tile: docs?.title ?? "",
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  //  UIHelper.verticalSpaceSmall,
-                  GestureDetector(
-                    onTap: () {
-                      showAttachnmentDocuments(context: context, id: widget.id);
-                    },
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(14.r),
-                      child: DottedBorder(
-                        options: RectDottedBorderOptions(
-                          dashPattern: [5, 3],
-                          strokeWidth: 1.5,
-
-                          color: AppColor.cE2E5F0,
-                        ),
-                        child: Container(
-                          padding: EdgeInsets.all(16.sp),
-                          decoration: BoxDecoration(
-                            color: AppColor.cFFFFFF,
-                            borderRadius: BorderRadius.circular(14.r),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "Add Document",
-                                style: TextFontStyle.headline16w200cA0A4B8sfPro
-                                    .copyWith(color: AppColor.c6C757D),
-                              ),
-
-                              Container(
-                                // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-                                padding: EdgeInsets.all(16.sp),
-                                decoration: BoxDecoration(
-                                  color: AppColor.cEEF1F5,
-                                  shape: BoxShape.circle,
+                    UIHelper.verticalSpaceMediumLarge,
+                    // Text(
+                    //   "Location",
+                    //   style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                    //     color: AppColor.c1A1A1A,
+                    //   ),
+                    // ),
+                    // UIHelper.verticalSpaceSmall,
+                    // Container(
+                    //   height: 200.h,
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(14.r),
+                    //   ),
+                    //   child: ClipRRect(
+                    //     borderRadius: BorderRadius.circular(14.r),
+                    //     child: GoogleMap(
+                    //       mapToolbarEnabled: true,
+                    //       initialCameraPosition: CameraPosition(
+                    //         target: getLatLngFromUrl(
+                    //           response.data?.actions?.openMap?.url ?? "N/A",
+                    //         ),
+                    //         zoom: 14,
+                    //       ),
+                    //       mapType: MapType.normal,
+                    //       myLocationEnabled: true,
+                    //       myLocationButtonEnabled: true,
+                    //       zoomControlsEnabled: true,
+                    //     ),
+                    //   ),
+                    // ),
+                    // UIHelper.verticalSpaceMediumLarge,
+                    Text(
+                      "Attachments",
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c1A1A1A,
+                      ),
+                    ),
+      
+                    UIHelper.verticalSpaceSmall,
+                    ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: response.data?.attachments?.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        final docs = response.data?.attachments?[index];
+                        return Padding(
+                          // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: GestureDetector(
+                            onTap: () {
+                              final fileUrl = docs?.file?.toString() ?? "";
+                              if (fileUrl.isEmpty) {
+                                ToastUtil.showLongToast(
+                                  "No file uploaded for this document",
+                                );
+                                return;
+                              }
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => DocumentViewerScreen(
+                                        fileUrl: fileUrl,
+                                        title: docs?.title ?? "Document",
+                                      ),
                                 ),
-                                child: Icon(Icons.add, size: 18.h),
-                              ),
-                            ],
+                              );
+                            },
+                            child: PassportCardWidget(
+                              country: docs?.location ?? "",
+                              number: docs?.number ?? "",
+                              expiryDate:
+                                  "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
+                              status: "",
+                              iconPath: docs?.icon??"",
+                              tile: docs?.title ?? "",
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+      
+                    //  UIHelper.verticalSpaceSmall,
+                    GestureDetector(
+                      onTap: () {
+                        showAttachnmentDocuments(context: context, id: widget.id);
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(14.r),
+                        child: DottedBorder(
+                          options: RectDottedBorderOptions(
+                            dashPattern: [5, 3],
+                            strokeWidth: 1.5,
+      
+                            color: AppColor.cE2E5F0,
+                          ),
+                          child: Container(
+                            padding: EdgeInsets.all(16.sp),
+                            decoration: BoxDecoration(
+                              color: AppColor.cFFFFFF,
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "Add Document",
+                                  style: TextFontStyle.headline16w200cA0A4B8sfPro
+                                      .copyWith(color: AppColor.c6C757D),
+                                ),
+      
+                                Container(
+                                  // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+                                  padding: EdgeInsets.all(16.sp),
+                                  decoration: BoxDecoration(
+                                    color: AppColor.cEEF1F5,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(Icons.add, size: 18.h),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  UIHelper.verticalSpace(40.h),
-                  
-                ],
-              );
-            } else {
-              return SizedBox.shrink();
-            }
-          },
+                    UIHelper.verticalSpace(40.h),
+                    
+                  ],
+                );
+              } else {
+                return SizedBox.shrink();
+              }
+            },
+          ),
         ),
       ),
     );

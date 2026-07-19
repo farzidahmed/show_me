@@ -1,6 +1,4 @@
-
 import 'dart:developer';
-
 
 import 'package:claradonaldson_app/constants/app_constants.dart';
 import 'package:claradonaldson_app/features/profile/data/rx_profile/api.dart';
@@ -17,6 +15,7 @@ import 'package:rxdart/streams.dart';
 import '../../../../../../networks/rx_base.dart';
 
 final class GetProfileRx extends RxResponseInt<ProfileResponse> {
+  String? profileImage;
   GetProfileRx({required super.empty, required super.dataFetcher});
 
   ValueStream get getProfileStream => dataFetcher.stream;
@@ -26,6 +25,7 @@ final class GetProfileRx extends RxResponseInt<ProfileResponse> {
     try {
       final data = await api.getProfile();
       handleSuccessWithReturn(data);
+      profileImage = data.data?.avatar ?? "";
       return true;
     } catch (error) {
       return handleErrorWithReturn(error);

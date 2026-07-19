@@ -287,25 +287,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
               return Dismissible(
                 key: ValueKey(response.data?[index]),
-                onDismissed: (direction) {
-                  deleteTodoRx
-                      .deleteTodo(id: allList?.id ?? 0)
-                      .waitingForSucess()
-                      .then((sucess) {
-                        if (sucess) {
-                          ToastUtil.showLongToast("To-Do remove successfully");
-                          getTodosListRx.getTOdos(id: widget.id, status: "all");
-                          getTodosListRx.getTOdos(
-                            id: widget.id,
-                            status: "mine",
-                          );
-                          getTodosListRx.getTOdos(
-                            id: widget.id,
-                            status: "complete",
-                          );
-                        }
-                      });
-                },
+                onDismissed: (direction) {},
                 child: Padding(
                   padding: EdgeInsets.only(top: 16.h),
                   child: CustomAddToDoListTileWidget(
@@ -352,7 +334,45 @@ class _AddToListScreenState extends State<AddToListScreen> {
                             }
                           });
                     },
-                    iconTap: () {},
+                    iconTap: () {
+                      showCustomDialog(
+                        context: context,
+                        titile: 'Delete?',
+                        subTitile:
+                            'Are you sure you want to delete this To-Do?',
+                        confirmButtonName: 'Yes',
+                        cancleButtonName: 'No',
+                        img: '',
+                        yesTap: () {
+                          deleteTodoRx
+                              .deleteTodo(id: allList?.id ?? 0)
+                              .waitingForSucess()
+                              .then((sucess) {
+                                if (sucess) {
+                                  NavigationService.goBack;
+                                  ToastUtil.showLongToast(
+                                    "To-Do remove successfully",
+                                  );
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "all",
+                                  );
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "mine",
+                                  );
+                                  getTodosListRx.getTOdos(
+                                    id: widget.id,
+                                    status: "complete",
+                                  );
+                                }
+                              });
+                        },
+                        noTap: () {
+                          NavigationService.goBack;
+                        },
+                      );
+                    },
                   ),
                 ),
               );

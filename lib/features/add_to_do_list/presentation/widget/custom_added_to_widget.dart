@@ -217,16 +217,16 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                 },
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              UIHelper.verticalSpaceMedium,
+              // UIHelper.verticalSpaceMedium,
 
-              Text("Notes", style: TextFontStyle.headline14w500c1A1A1AsfPro),
-              UIHelper.verticalSpaceSmall,
-              CustomFormField(
-                fillColor: AppColor.cFFFFFF,
-                controller: _descriptionController,
-                hintText: "Add Notes",
-                maxline: 3,
-              ),
+              // Text("Notes", style: TextFontStyle.headline14w500c1A1A1AsfPro),
+              // UIHelper.verticalSpaceSmall,
+              // CustomFormField(
+              //   fillColor: AppColor.cFFFFFF,
+              //   controller: _descriptionController,
+              //   hintText: "Add Notes",
+              //   maxline: 3,
+              // ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
               UIHelper.verticalSpaceMedium,
 

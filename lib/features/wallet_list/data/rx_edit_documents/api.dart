@@ -81,8 +81,8 @@ final class EditDocumentsApi {
         'number': number,
         "issue_date": issueDate,
         "expiry_date": expiryDate,
-        "location": notes,
-        // "file": notes,
+        "location": location,
+        // "file": notes,6
         "notes": notes,
       });
       if (file != null && await File(file.path).exists()) {
