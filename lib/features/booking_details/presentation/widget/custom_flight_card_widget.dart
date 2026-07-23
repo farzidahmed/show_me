@@ -14,6 +14,7 @@ class CustomFlightCard extends StatelessWidget {
   final String confirmationCode;
   final String travelNotes;
   final String iconPath;
+  final String destination;
 
   const CustomFlightCard({
     super.key,
@@ -25,6 +26,7 @@ class CustomFlightCard extends StatelessWidget {
     required this.bookingType,
     required this.iconPath,
     required this.travelNotes,
+    required this.destination,
   });
 
   @override
@@ -57,9 +59,10 @@ class CustomFlightCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   bookingType,
-                  style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                    color: AppColor.c1A1A1A,
-                  ),
+                  // style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                  //   color: AppColor.c1A1A1A,
+                  // ),
+                  style: TextFontStyle.headline20w600c1A1A1AsfPro,
                 ),
               ),
             ],
@@ -69,7 +72,7 @@ class CustomFlightCard extends StatelessWidget {
 
           // 🕓 Date & time
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4.w,
 
             children: [
@@ -136,6 +139,26 @@ class CustomFlightCard extends StatelessWidget {
           ] else ...[
             const SizedBox(),
           ],
+          // if (destination.isNotEmpty) ...[
+          //   UIHelper.verticalSpaceMedium,
+          //   Row(
+          //     // spacing: .w,
+          //     children: [
+          //       Text(
+          //         "Destination: ",
+          //         style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+          //           color: AppColor.c6C757D,
+          //         ),
+          //       ),
+          //       Text(
+          //         destination,
+          //         style: TextFontStyle.headline14w500c1A1A1AsfPro,
+          //       ),
+          //     ],
+          //   ),
+          // ] else ...[
+          //   const SizedBox(),
+          // ],
 
           // 📝 Travel Notes
           if (travelNotes.isNotEmpty) ...[

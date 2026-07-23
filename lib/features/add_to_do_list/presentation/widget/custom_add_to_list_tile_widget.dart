@@ -36,7 +36,7 @@ class CustomAddToDoListTileWidget extends StatelessWidget {
           children: [
             isIcons == true
                 ? GestureDetector(
-                  onTap: iconTap,
+                  onTap: onTap,
                   child: SvgPicture.asset(icons, width: 16.w),
                 )
                 : const SizedBox.shrink(),
@@ -56,17 +56,18 @@ class CustomAddToDoListTileWidget extends StatelessWidget {
               ),
             ),
             Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
               spacing: 4.h,
               children: [
+                GestureDetector(
+                  onTap: iconTap,
+                  child: Icon(Icons.close, color: AppColor.c993737),
+                ),
                 Text(
                   name,
                   style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
                     color: AppColor.c0D9488,
                   ),
-                ),
-                GestureDetector(
-                  onTap: iconTap,
-                  child: Icon(Icons.delete, color: AppColor.c993737),
                 ),
               ],
             ),

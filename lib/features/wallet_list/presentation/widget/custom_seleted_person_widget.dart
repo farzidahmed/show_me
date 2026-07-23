@@ -47,21 +47,26 @@ class CustomSeletedPersonWidget extends StatelessWidget {
               isCloseIcon == true
                   ? MainAxisAlignment.spaceBetween
                   : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           spacing: 8.w,
           children: [
             Container(
-              padding: EdgeInsets.all(9.sp),
+              width: 32.r,
+              height: 32.r,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: AppColor.c0D9488,
                 shape: BoxShape.circle,
               ),
-              child: Text(
-                charecter,
-                style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
-                  color: AppColor.cFFFFFF,
+              child: Center(
+                child: Text(
+                  charecter.toUpperCase(),
+                  style: TextFontStyle.headline14w500c52595FsfPro.copyWith(
+                    color: AppColor.cFFFFFF,
+                    height: 1.0,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
               ),
             ),
 

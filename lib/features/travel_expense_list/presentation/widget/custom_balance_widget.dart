@@ -44,7 +44,9 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                       RichText(
                         text: TextSpan(
                           text: "Overall, you owe ",
-                          style: TextFontStyle.headline16w600C9A9A9AsfPro
+                          // style: TextFontStyle.headline16w600C9A9A9AsfPro
+                          //     .copyWith(color: AppColor.c1A1A1A),
+                          style: TextFontStyle.headline16w500cFFFFFFsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                           children: [
                             TextSpan(
@@ -59,7 +61,9 @@ class _CustomBalanceWidgetState extends State<CustomBalanceWidget> {
                       RichText(
                         text: TextSpan(
                           text: "And you are owed ",
-                          style: TextFontStyle.headline16w600C9A9A9AsfPro
+                          // style: TextFontStyle.headline16w600C9A9A9AsfPro
+                          //     .copyWith(color: AppColor.c1A1A1A),
+                          style: TextFontStyle.headline16w500cFFFFFFsfPro
                               .copyWith(color: AppColor.c1A1A1A),
                           children: [
                             TextSpan(

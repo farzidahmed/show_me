@@ -36,10 +36,10 @@ class CustomWalletItemWidget extends StatelessWidget {
 
     // Try custom formats
     final formats = [
-      "d MMMM, yyyy",  // e.g. "22 June, 2026"
-      "d MMM, yyyy",   // e.g. "22 Jun, 2026"
-      "MMMM d, yyyy",  // e.g. "June 22, 2026"
-      "MMM d, yyyy",   // e.g. "Jun 22, 2026"
+      "d MMMM, yyyy", // e.g. "22 June, 2026"
+      "d MMM, yyyy", // e.g. "22 Jun, 2026"
+      "MMMM d, yyyy", // e.g. "June 22, 2026"
+      "MMM d, yyyy", // e.g. "Jun 22, 2026"
       "yyyy-MM-dd",
     ];
 
@@ -61,7 +61,11 @@ class CustomWalletItemWidget extends StatelessWidget {
         if (parsedDate != null) {
           final now = DateTime.now();
           final today = DateTime(now.year, now.month, now.day);
-          final exp = DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
+          final exp = DateTime(
+            parsedDate.year,
+            parsedDate.month,
+            parsedDate.day,
+          );
           isExpired = exp.isBefore(today);
         }
       } catch (_) {}
@@ -211,19 +215,27 @@ class CustomWalletItemWidget extends StatelessWidget {
                         SvgPicture.asset(
                           Assets.icons.tablerClock,
                           width: 16.w,
-                          colorFilter: isExpired
-                              ? const ColorFilter.mode(AppColor.cFF4842, BlendMode.srcIn)
-                              : null,
+                          colorFilter:
+                              isExpired
+                                  ? const ColorFilter.mode(
+                                    AppColor.cFF4842,
+                                    BlendMode.srcIn,
+                                  )
+                                  : null,
                         ),
                         SizedBox(width: 4.w),
                         Expanded(
                           child: Text(
-                            isExpired ? "Expired : $expiryDate" : "Expires : $expiryDate",
+                            isExpired
+                                ? "Expired: $expiryDate"
+                                : "Expires: $expiryDate",
                             style: TextFontStyle.headline14w400c3D4040sfPro
                                 .copyWith(
-                                    color: isExpired
-                                        ? AppColor.cFF4842
-                                        : AppColor.c6C757D),
+                                  color:
+                                      isExpired
+                                          ? AppColor.cFF4842
+                                          : AppColor.c6C757D,
+                                ),
                           ),
                         ),
                       ],

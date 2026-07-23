@@ -33,7 +33,13 @@ class CustomDateSelected extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(day, style: dayStytle),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 2.w),
+              child: Text(day, style: dayStytle),
+            ),
+          ),
           SizedBox(height: 2.h),
           Text(date, style: textStyle),
           if (hasBooking) ...[

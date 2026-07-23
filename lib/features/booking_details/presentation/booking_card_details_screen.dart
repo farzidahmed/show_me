@@ -121,7 +121,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
             ],
           ),
         ),
-      
+
         body: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -135,16 +135,17 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                 GetBookingDetailsResponse response = snapShot.data;
                 String formatTime(String time) {
                   if (time.isEmpty) return "";
-      
+
                   final parsedTime = DateFormat("HH:mm:ss").parse(time);
                   return DateFormat("HH:mm").format(parsedTime);
                 }
-      
+
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomFlightCard(
-                      date: response.data?.dateFormatted.toString() ?? "N/A",
+                      date:
+                          "${response.data?.dateFormatted.toString() ?? "N/A"} ",
                       timeRange:
                           (response.data?.startTimeFormatted == null ||
                                   response.data!.startTimeFormatted!.isEmpty)
@@ -161,6 +162,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                       bookingType: response.data?.bookingName ?? "N/A",
                       iconPath: response.data?.icon ?? "",
                       travelNotes: response.data?.travelNotes ?? "N/A",
+                      destination: response.data?.destination ?? "N/A",
                     ),
                     UIHelper.verticalSpaceMediumLarge,
                     // Text(
@@ -199,7 +201,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                         color: AppColor.c1A1A1A,
                       ),
                     ),
-      
+
                     UIHelper.verticalSpaceSmall,
                     ListView.builder(
                       padding: EdgeInsets.zero,
@@ -237,18 +239,21 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               expiryDate:
                                   "${docs?.issueDate ?? ""} - ${docs?.expiryDate ?? ""}",
                               status: "",
-                              iconPath: docs?.icon??"",
+                              iconPath: docs?.icon ?? "",
                               tile: docs?.title ?? "",
                             ),
                           ),
                         );
                       },
                     ),
-      
+
                     //  UIHelper.verticalSpaceSmall,
                     GestureDetector(
                       onTap: () {
-                        showAttachnmentDocuments(context: context, id: widget.id);
+                        showAttachnmentDocuments(
+                          context: context,
+                          id: widget.id,
+                        );
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(14.r),
@@ -256,7 +261,7 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                           options: RectDottedBorderOptions(
                             dashPattern: [5, 3],
                             strokeWidth: 1.5,
-      
+
                             color: AppColor.cE2E5F0,
                           ),
                           child: Container(
@@ -270,10 +275,11 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               children: [
                                 Text(
                                   "Add Document",
-                                  style: TextFontStyle.headline16w200cA0A4B8sfPro
+                                  style: TextFontStyle
+                                      .headline16w200cA0A4B8sfPro
                                       .copyWith(color: AppColor.c6C757D),
                                 ),
-      
+
                                 Container(
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                                   padding: EdgeInsets.all(16.sp),
@@ -290,7 +296,6 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                       ),
                     ),
                     UIHelper.verticalSpace(40.h),
-                    
                   ],
                 );
               } else {

@@ -227,16 +227,22 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 final isSelected = index == isSelectedDate;
 
                                 // ✅ Check if this date has any booking
-                                final thisDate = DateTime(
-                                  startDate!.year,
-                                  startDate.month,
-                                  int.parse(dates[index]['date']!),
-                                );
+                                final thisDate = startDate!.add(Duration(days: index));
                                 final hasBooking = bookingData.any(
                                   (b) =>
                                       b.startDate != null &&
                                       isSameDay(b.startDate!, thisDate),
                                 );
+
+                                final isCurrentTrip =
+                                    tripDetails?.data?.status?.toLowerCase() ==
+                                        'current';
+                                final isToday =
+                                    isCurrentTrip &&
+                                    isSameDay(thisDate, DateTime.now());
+
+                                final dayLabel =
+                                    isToday ? 'Today' : dates[index]['day']!;
 
                                 return Padding(
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -252,7 +258,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         CustomDateSelected(
-                                          day: dates[index]['day']!,
+                                          day: dayLabel,
                                           date: dates[index]['date']!,
                                           hasBooking: hasBooking,
                                           isSelected: isSelected,
@@ -275,6 +281,10 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                                     isSelected
                                                         ? AppColor.cFFFFFF
                                                         : AppColor.c52595F,
+                                                fontWeight:
+                                                    isToday
+                                                        ? FontWeight.bold
+                                                        : FontWeight.w400,
                                               ),
                                         ),
 

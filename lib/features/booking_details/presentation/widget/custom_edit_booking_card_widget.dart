@@ -31,8 +31,6 @@ class _CustomEditBookingCardWidgetState
     extends State<CustomEditBookingCardWidget> {
   final _bookingNameController = TextEditingController();
 
-  final _destinationController = TextEditingController();
-
   final _dateController = TextEditingController();
   final _locationController = TextEditingController();
   final _numberController = TextEditingController();
@@ -51,7 +49,6 @@ class _CustomEditBookingCardWidgetState
   @override
   void dispose() {
     _bookingNameController.dispose();
-    _destinationController.dispose();
     _dateController.dispose();
     _endTimeController.dispose();
     _startTimeController.dispose();
@@ -551,7 +548,7 @@ class _CustomEditBookingCardWidgetState
                                   _endDateController.text.isEmpty
                                       ? null
                                       : _endDateController.text,
-                              destination: _destinationController.text,
+                              destination: _locationController.text,
                               startTime: _startTimeController.text,
                               endTime: _endTimeController.text,
                               confirmationNumber: _numberController.text,

@@ -197,7 +197,19 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
-          if (response.data == null || response.data!.isEmpty) {
+          final hasMineTodos =
+              response.data != null && response.data!.isNotEmpty;
+          if (_hasMineTodos != hasMineTodos) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                setState(() {
+                  _hasMineTodos = hasMineTodos;
+                });
+              }
+            });
+          }
+
+          if (!hasMineTodos) {
             // DESIGN DOC FIX — Issue #17 (Mine tab):
             // Mine tab: tells the user they haven't personally added anything yet.
             return CustomEmptyScreenWidget(
@@ -253,7 +265,19 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: Lottie.asset(Assets.lottie.loading));
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
-          if (response.data == null || response.data!.isEmpty) {
+          final hasAllTodos =
+              response.data != null && response.data!.isNotEmpty;
+          if (_hasAllTodos != hasAllTodos) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                setState(() {
+                  _hasAllTodos = hasAllTodos;
+                });
+              }
+            });
+          }
+
+          if (!hasAllTodos) {
             // DESIGN DOC FIX — Issue #17 (All tab):
             // All tab: prompts users to create their first to-do using the + button.
             return CustomEmptyScreenWidget(
@@ -263,14 +287,6 @@ class _AddToListScreenState extends State<AddToListScreen> {
               icon: Assets.icons.toDoBoldIcon,
             );
           }
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            final hasTodos = response.data != null && response.data!.isNotEmpty;
-            if (_hasAllTodos != hasTodos) {
-              setState(() {
-                _hasAllTodos = hasTodos;
-              });
-            }
-          });
           return ListView.builder(
             padding: EdgeInsets.zero,
             shrinkWrap: true,

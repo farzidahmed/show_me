@@ -89,6 +89,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
             child: Column(
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     GestureDetector(
                       onTap: () {
