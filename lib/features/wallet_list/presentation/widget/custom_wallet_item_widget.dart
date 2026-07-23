@@ -12,6 +12,7 @@ class CustomWalletItemWidget extends StatelessWidget {
   final String number;
   final String country;
   final String expiryDate;
+  final String isuseDate;
   final String iconPath;
   final VoidCallback? onTap;
   final VoidCallback? onEdit;
@@ -27,6 +28,7 @@ class CustomWalletItemWidget extends StatelessWidget {
     this.onTap,
     this.onEdit,
     this.onDelete,
+    required this.isuseDate,
   });
 
   DateTime? _parseExpiryDate(String dateStr) {
@@ -209,6 +211,31 @@ class CustomWalletItemWidget extends StatelessWidget {
                     ),
 
                   /// Expiry
+                  if (isuseDate.isNotEmpty)
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          Assets.icons.tablerClock,
+                          width: 16.w,
+                          // colorFilter:
+                          //     isExpired
+                          //         ? const ColorFilter.mode(
+                          //           AppColor.cFF4842,
+                          //           BlendMode.srcIn,
+                          //         )
+                          //         : null,
+                        ),
+                        SizedBox(width: 4.w),
+                        Expanded(
+                          child: Text(
+                            "Issue date : $isuseDate",
+                            style: TextFontStyle.headline14w400c3D4040sfPro
+                                .copyWith(color: AppColor.c6C757D),
+                          ),
+                        ),
+                      ],
+                    ),
+                  UIHelper.verticalSpaceSmall,
                   if (expiryDate.isNotEmpty)
                     Row(
                       children: [

@@ -383,6 +383,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                     },
                   );
                 },
+                isuseDate: data?.issueDate ?? "",
               );
             },
           );
@@ -442,10 +443,11 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => DocumentViewerScreen(
-                        fileUrl: fileUrl,
-                        title: data?.title ?? "Document",
-                      ),
+                      builder:
+                          (_) => DocumentViewerScreen(
+                            fileUrl: fileUrl,
+                            title: data?.title ?? "Document",
+                          ),
                     ),
                   );
                 },
@@ -501,6 +503,7 @@ class _WalletListScreenState extends State<WalletListScreen> {
                   );
                   log("data?.id >>>> ${data?.id}");
                 },
+                isuseDate: data?.issueDate ?? "",
               );
             },
           );

@@ -57,6 +57,7 @@ class Data {
   DateTime? startDate;
   dynamic endDate;
   String? startDateFormatted;
+  String? endDateFormatted;
   String? dateFormatted;
   String? destination;
   String? startTime;
@@ -84,6 +85,7 @@ class Data {
     this.startDate,
     this.endDate,
     this.startDateFormatted,
+    this.endDateFormatted,
     this.dateFormatted,
     this.destination,
     this.startTime,
@@ -112,6 +114,7 @@ class Data {
     DateTime? startDate,
     dynamic endDate,
     String? startDateFormatted,
+    String? endDateFormatted,
     String? dateFormatted,
     String? destination,
     String? startTime,
@@ -138,6 +141,7 @@ class Data {
     startDate: startDate ?? this.startDate,
     endDate: endDate ?? this.endDate,
     startDateFormatted: startDateFormatted ?? this.startDateFormatted,
+    endDateFormatted: endDateFormatted ?? this.endDateFormatted,
     dateFormatted: dateFormatted ?? this.dateFormatted,
     destination: destination ?? this.destination,
     startTime: startTime ?? this.startTime,
@@ -177,6 +181,7 @@ class Data {
         json["start_date"] == null ? null : DateTime.parse(json["start_date"]),
     endDate: json["end_date"],
     startDateFormatted: json["start_date_formatted"],
+    endDateFormatted: json["end_date_formatted"],
     dateFormatted: json["date_formatted"],
     destination: json["destination"],
     startTime: json["start_time"],
@@ -213,6 +218,7 @@ class Data {
         "${startDate!.year.toString().padLeft(4, '0')}-${startDate!.month.toString().padLeft(2, '0')}-${startDate!.day.toString().padLeft(2, '0')}",
     "end_date": endDate,
     "start_date_formatted": startDateFormatted,
+    "end_date_formatted": endDateFormatted,
     "date_formatted": dateFormatted,
     "destination": destination,
     "start_time": startTime,

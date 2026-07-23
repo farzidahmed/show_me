@@ -145,7 +145,16 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                   children: [
                     CustomFlightCard(
                       date:
-                          "${response.data?.dateFormatted.toString() ?? "N/A"} ",
+                          (response.data?.dateFormatted == null ||
+                                  response.data!.dateFormatted!.isEmpty)
+                              ? (response.data?.endDateFormatted == null ||
+                                      response.data!.endDateFormatted!.isEmpty
+                                  ? "N/A"
+                                  : response.data!.endDateFormatted!)
+                              : (response.data?.endDateFormatted == null ||
+                                      response.data!.endDateFormatted!.isEmpty)
+                                  ? response.data!.dateFormatted!
+                                  : "${response.data!.dateFormatted} - ${response.data!.endDateFormatted}",
                       timeRange:
                           (response.data?.startTimeFormatted == null ||
                                   response.data!.startTimeFormatted!.isEmpty)
