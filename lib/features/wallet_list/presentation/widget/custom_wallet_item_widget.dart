@@ -212,30 +212,33 @@ class CustomWalletItemWidget extends StatelessWidget {
 
                   /// Expiry
                   if (isuseDate.isNotEmpty)
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          Assets.icons.tablerClock,
-                          width: 16.w,
-                          // colorFilter:
-                          //     isExpired
-                          //         ? const ColorFilter.mode(
-                          //           AppColor.cFF4842,
-                          //           BlendMode.srcIn,
-                          //         )
-                          //         : null,
-                        ),
-                        SizedBox(width: 4.w),
-                        Expanded(
-                          child: Text(
-                            "Issue date : $isuseDate",
-                            style: TextFontStyle.headline14w400c3D4040sfPro
-                                .copyWith(color: AppColor.c6C757D),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 4.h),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            Assets.icons.tablerClock,
+                            width: 16.w,
+                            // colorFilter:
+                            //     isExpired
+                            //         ? const ColorFilter.mode(
+                            //           AppColor.cFF4842,
+                            //           BlendMode.srcIn,
+                            //         )
+                            //         : null,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 4.w),
+                          Expanded(
+                            child: Text(
+                              "Issue date: $isuseDate",
+                              style: TextFontStyle.headline14w400c3D4040sfPro
+                                  .copyWith(color: AppColor.c6C757D),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  UIHelper.verticalSpaceSmall,
+                  // UIHelper.verticalSpaceSmall,
                   if (expiryDate.isNotEmpty)
                     Row(
                       children: [
@@ -254,8 +257,8 @@ class CustomWalletItemWidget extends StatelessWidget {
                         Expanded(
                           child: Text(
                             isExpired
-                                ? "Expired: $expiryDate"
-                                : "Expires: $expiryDate",
+                                ? "Expired date: $expiryDate"
+                                : "Expiry date: $expiryDate",
                             style: TextFontStyle.headline14w400c3D4040sfPro
                                 .copyWith(
                                   color:

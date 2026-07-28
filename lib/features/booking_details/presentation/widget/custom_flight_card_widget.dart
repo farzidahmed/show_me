@@ -43,32 +43,32 @@ class CustomFlightCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // ✈️ Airline name + flight number
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            spacing: 4.w,
-            children: [
-              // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-              if (iconPath.isNotEmpty)
-                iconPath.startsWith('http')
-                    ? SvgPicture.network(
-                      iconPath,
-                      width: 16.w,
-                      color: AppColor.cA0A4B8,
-                    )
-                    : SvgPicture.asset(iconPath, width: 16.w),
-              Flexible(
-                child: Text(
-                  bookingType,
-                  // style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                  //   color: AppColor.c1A1A1A,
-                  // ),
-                  style: TextFontStyle.headline20w600c1A1A1AsfPro,
-                ),
-              ),
-            ],
-          ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.start,
+          //   spacing: 4.w,
+          //   children: [
+          //     // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
+          //     if (iconPath.isNotEmpty)
+          //       iconPath.startsWith('http')
+          //           ? SvgPicture.network(
+          //             iconPath,
+          //             width: 16.w,
+          //             color: AppColor.cA0A4B8,
+          //           )
+          //           : SvgPicture.asset(iconPath, width: 16.w),
+          //     Flexible(
+          //       child: Text(
+          //         bookingType,
+          //         // style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+          //         //   color: AppColor.c1A1A1A,
+          //         // ),
+          //         style: TextFontStyle.headline20w600c1A1A1AsfPro,
+          //       ),
+          //     ),
+          //   ],
+          // ),
 
-          UIHelper.verticalSpaceMediumLarge,
+          // UIHelper.verticalSpaceMediumLarge,
 
           // 🕓 Date & time
           Row(
@@ -77,23 +77,25 @@ class CustomFlightCard extends StatelessWidget {
 
             children: [
               SvgPicture.asset(Assets.icons.tablerClock, width: 16.w),
-              Column(
-                spacing: 6.h,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    date,
-                    style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
-                      color: AppColor.c1A1A1A,
+              Expanded(
+                child: Column(
+                  spacing: 6.h,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      date,
+                      style: TextFontStyle.headline16w500C9A9A9AsfPro.copyWith(
+                        color: AppColor.c1A1A1A,
+                      ),
                     ),
-                  ),
-                  Text(
-                    timeRange,
-                    style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
-                      color: AppColor.c6C757D,
+                    Text(
+                      timeRange,
+                      style: TextFontStyle.headline14w400c3D4040sfPro.copyWith(
+                        color: AppColor.c6C757D,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),

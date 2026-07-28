@@ -248,7 +248,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Expired Date ",
+                              "Expiry Date",
                               style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -316,7 +316,7 @@ class _CustomAddDocumentsWidgetState extends State<CustomAddDocumentsWidget> {
                                   fillColor: AppColor.cFFFFFF,
                                   textInputAction: TextInputAction.next,
                                   controller: _endDateController,
-                                  hintText: "Expired Date",
+                                  hintText: "Expiry Date",
 
                                   prefixIcon: Padding(
                                     padding: EdgeInsets.all(4.sp),

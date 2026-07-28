@@ -154,7 +154,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               : (response.data?.endDateFormatted == null ||
                                       response.data!.endDateFormatted!.isEmpty)
                                   ? response.data!.dateFormatted!
-                                  : "${response.data!.dateFormatted} - ${response.data!.endDateFormatted}",
+                                  : (response.data!.dateFormatted == response.data!.endDateFormatted
+                                      ? response.data!.dateFormatted!
+                                      : "${response.data!.dateFormatted} - ${response.data!.endDateFormatted}"),
                       timeRange:
                           (response.data?.startTimeFormatted == null ||
                                   response.data!.startTimeFormatted!.isEmpty)
@@ -165,7 +167,9 @@ class _BookingCardDetailsScreenState extends State<BookingCardDetailsScreen> {
                               : (response.data?.endTimeFormatted == null ||
                                   response.data!.endTimeFormatted!.isEmpty)
                               ? response.data!.startTimeFormatted!
-                              : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}",
+                              : (response.data!.startTimeFormatted == response.data!.endTimeFormatted
+                                  ? response.data!.startTimeFormatted!
+                                  : "${response.data!.startTimeFormatted} - ${response.data!.endTimeFormatted}"),
                       airportName: response.data?.destination ?? "N/A",
                       confirmationCode: response.data?.confirmationNumber ?? "",
                       bookingType: response.data?.bookingName ?? "N/A",

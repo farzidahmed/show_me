@@ -227,7 +227,9 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                 final isSelected = index == isSelectedDate;
 
                                 // ✅ Check if this date has any booking
-                                final thisDate = startDate!.add(Duration(days: index));
+                                final thisDate = startDate!.add(
+                                  Duration(days: index),
+                                );
                                 final hasBooking = bookingData.any(
                                   (b) =>
                                       b.startDate != null &&
@@ -236,7 +238,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
 
                                 final isCurrentTrip =
                                     tripDetails?.data?.status?.toLowerCase() ==
-                                        'current';
+                                    'current';
                                 final isToday =
                                     isCurrentTrip &&
                                     isSameDay(thisDate, DateTime.now());
@@ -272,7 +274,14 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                                 color:
                                                     isSelected
                                                         ? AppColor.cFFFFFF
-                                                        : AppColor.c52595F,
+                                                        : AppColor.c1A1A1A,
+                                                fontWeight:
+                                                    isSameDay(
+                                                          thisDate,
+                                                          DateTime.now(),
+                                                        )
+                                                        ? FontWeight.bold
+                                                        : FontWeight.w400,
                                               ),
                                           dayStytle: TextFontStyle
                                               .headline14w400c52595FsfPro
@@ -280,15 +289,16 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                                 color:
                                                     isSelected
                                                         ? AppColor.cFFFFFF
-                                                        : AppColor.c52595F,
+                                                        : AppColor.c1A1A1A,
                                                 fontWeight:
-                                                    isToday
+                                                    isSameDay(
+                                                          thisDate,
+                                                          DateTime.now(),
+                                                        )
                                                         ? FontWeight.bold
                                                         : FontWeight.w400,
                                               ),
                                         ),
-
-                                        
                                       ],
                                     ),
                                   ),
