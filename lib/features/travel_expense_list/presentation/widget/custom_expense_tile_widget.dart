@@ -40,12 +40,12 @@ class CustomExpanse extends StatelessWidget {
           border: Border.all(color: AppColor.cE2E5F0),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
               alignment: Alignment.center,
-              padding: EdgeInsets.all(8.sp),
+              padding: EdgeInsets.all(4.sp),
               decoration: BoxDecoration(
                 color: AppColor.cE0F2FE,
                 borderRadius: BorderRadius.circular(8.r),

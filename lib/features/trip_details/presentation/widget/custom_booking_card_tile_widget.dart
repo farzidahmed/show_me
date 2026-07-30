@@ -40,9 +40,11 @@ class CustomBookingCardTileWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              padding: EdgeInsets.all(8.sp),
+              padding: EdgeInsets.all(4.sp),
               decoration: BoxDecoration(
                 color: iconBgColor,
                 borderRadius: BorderRadius.circular(8.r),
@@ -54,6 +56,7 @@ class CustomBookingCardTileWidget extends StatelessWidget {
             UIHelper.horizontalSpaceSmall,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
                   title,

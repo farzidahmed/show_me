@@ -91,7 +91,7 @@ class CustomWalletItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: EdgeInsets.all(8.sp),
+              padding: EdgeInsets.all(4.sp),
               decoration: BoxDecoration(
                 color: AppColor.cF0F9FF,
                 border: Border.all(color: AppColor.cBAE6FD),

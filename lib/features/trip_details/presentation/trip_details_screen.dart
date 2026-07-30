@@ -243,8 +243,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                     isCurrentTrip &&
                                     isSameDay(thisDate, DateTime.now());
 
-                                final dayLabel =
-                                    isToday ? 'Today' : dates[index]['day']!;
+                                dates[index]['day'];
 
                                 return Padding(
                                   // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
@@ -260,7 +259,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         CustomDateSelected(
-                                          day: dayLabel,
+                                          day: dates[index]['day']!,
                                           date: dates[index]['date']!,
                                           hasBooking: hasBooking,
                                           isSelected: isSelected,
