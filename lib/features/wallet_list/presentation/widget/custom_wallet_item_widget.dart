@@ -88,7 +88,7 @@ class CustomWalletItemWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               padding: EdgeInsets.all(8.sp),

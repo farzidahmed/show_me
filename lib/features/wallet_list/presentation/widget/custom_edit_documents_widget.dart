@@ -299,7 +299,7 @@ class _CustomEditDocumentesWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Expired Date ",
+                              "Expiry Date",
                               style: TextFontStyle.headline14w500c1A1A1AsfPro
                                   .copyWith(color: AppColor.c1A1A1A),
                             ),
@@ -367,7 +367,7 @@ class _CustomEditDocumentesWidgetState
                                   fillColor: AppColor.cFFFFFF,
                                   textInputAction: TextInputAction.next,
                                   controller: _endDateController,
-                                  hintText: "Expired Date",
+                                  hintText: "Expiry Date",
 
                                   prefixIcon: Padding(
                                     padding: EdgeInsets.all(4.sp),
@@ -533,7 +533,7 @@ class _CustomEditDocumentesWidgetState
                             number: _numberController.text,
                             issueDate: _startDateController.text,
                             expiryDate: _endDateController.text,
-                            
+
                             location: _lcoationController.text,
                             notes: _descriptionController.text,
                             id: widget.id,
