@@ -24,6 +24,8 @@ import 'package:claradonaldson_app/features/privecy_policy/presentation/privecy_
 import 'package:claradonaldson_app/features/profile/presentation/profile_screen.dart';
 import 'package:claradonaldson_app/features/reimburse_pay/presentation/reimburse_pay_screen.dart';
 import 'package:claradonaldson_app/features/terms_and_condition/presentation/terms_and_condition_screen.dart';
+import 'package:claradonaldson_app/features/expense_details/presentation/expense_details_screen.dart';
+import 'package:claradonaldson_app/features/travel_expense_list/model/expense_response.dart';
 import 'package:claradonaldson_app/features/travel_expense_list/presentation/travel_expense_list_screen.dart';
 import 'package:claradonaldson_app/features/trip_details/presentation/trip_details_screen.dart';
 import 'package:claradonaldson_app/features/wallet_list/presentation/wallet_list_screen.dart';
@@ -60,6 +62,7 @@ final class Routes {
   static const String mapScreen = '/mapScreen';
   static const String walletListScreen = '/walletListScreen';
   static const String reimbursePayScreen = '/reimbursePayScreen';
+  static const String expenseDetailsScreen = '/expenseDetailsScreen';
 }
 
 final class RouteGenerator {
@@ -303,6 +306,56 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(
               builder: (context) => ReimbursePayScreen(tripId: args['tripId']),
+            );
+
+      case Routes.expenseDetailsScreen:
+        final args = settings.arguments;
+        Expense? expense;
+        String? title;
+        String? amount;
+        String? paidBy;
+        String? date;
+        String? splitBy;
+        String? description;
+
+        if (args is Expense) {
+          expense = args;
+        } else if (args is Map) {
+          if (args['expense'] is Expense) {
+            expense = args['expense'] as Expense;
+          }
+          title = args['title']?.toString();
+          amount = args['amount']?.toString();
+          paidBy = args['paidBy']?.toString();
+          date = args['date']?.toString();
+          splitBy = args['splitBy']?.toString();
+          description = args['description']?.toString();
+        }
+
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: ExpenseDetailsScreen(
+                expense: expense,
+                title: title,
+                amount: amount,
+                paidBy: paidBy,
+                date: date,
+                splitBy: splitBy,
+                description: description,
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => ExpenseDetailsScreen(
+                    expense: expense,
+                    title: title,
+                    amount: amount,
+                    paidBy: paidBy,
+                    date: date,
+                    splitBy: splitBy,
+                    description: description,
+                  ),
             );
 
       default:
