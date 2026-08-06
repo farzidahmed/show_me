@@ -93,8 +93,8 @@ class CustomWalletItemWidget extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(4.sp),
               decoration: BoxDecoration(
-                color: AppColor.cF0F9FF,
-                border: Border.all(color: AppColor.cBAE6FD),
+                color: AppColor.cE0F2FE,
+                // border: Border.all(color: AppColor.cBAE6FD),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
