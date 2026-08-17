@@ -107,7 +107,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               ),
 
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
-            // UIHelper.verticalSpaceMedium,
+            UIHelper.verticalSpaceMedium,
             seletedIndex == 0
                 ? _buildAllMethod()
                 : seletedIndex == 1
@@ -288,7 +288,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             );
           }
           return ListView.builder(
-            padding: EdgeInsets.zero,
+            //padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemCount: response.data?.length,
@@ -305,7 +305,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                 key: ValueKey(response.data?[index]),
                 onDismissed: (direction) {},
                 child: Padding(
-                  padding: EdgeInsets.only(top: 16.h),
+                  padding: EdgeInsets.only(bottom: 16.h),
                   child: CustomAddToDoListTileWidget(
                     titile: allList?.title ?? '',
                     date: allList?.dueDate ?? "",

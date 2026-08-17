@@ -71,15 +71,15 @@ class _CustomAddFolderMemeberWidgetState
                 } else if (snapShot.hasData) {
                   PersonResponseWallet response = snapShot.data;
 
-                  if (response.data == null || response.data!.isEmpty) {
-                    return Center(
-                      child: Text(
-                        "No members found",
-                        style: TextFontStyle.headline14w400c3D4040sfPro
-                            .copyWith(color: AppColor.c6C757D),
-                      ),
-                    );
-                  }
+                  // if (response.data == null || response.data!.isEmpty) {
+                  //   return Center(
+                  //     child: Text(
+                  //       "No members found",
+                  //       style: TextFontStyle.headline14w400c3D4040sfPro
+                  //           .copyWith(color: AppColor.c6C757D),
+                  //     ),
+                  //   );
+                  // }
 
                   return ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),

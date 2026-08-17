@@ -2,7 +2,6 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../gen/assets.gen.dart';
 
 class TextFontStyle {
   TextFontStyle._();

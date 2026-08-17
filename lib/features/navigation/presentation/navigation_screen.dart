@@ -3,6 +3,7 @@ import 'package:claradonaldson_app/constants/color.dart';
 import 'package:claradonaldson_app/constants/text_font_style.dart';
 import 'package:claradonaldson_app/features/auth/data/rx_notification_token/api.dart';
 import 'package:claradonaldson_app/features/calender/presentation/calender_screen.dart';
+import 'package:claradonaldson_app/features/calender/presentation/second_calender_screen.dart';
 import 'package:claradonaldson_app/features/home/presentation/home_screen.dart';
 import 'package:claradonaldson_app/features/to_do_list/presentation/to_do_list_screen.dart';
 import 'package:claradonaldson_app/features/travel_expense/presentation/travel_expense_screen.dart';
@@ -26,7 +27,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    CalenderScreen(),
+    SecondCalenderScreen(),
     TravelExpenseScreen(),
     ToDoListScreen(),
     WalletListScreen(),
