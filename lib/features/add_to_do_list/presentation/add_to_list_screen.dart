@@ -45,6 +45,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
   bool _hasAllTodos = false;
   bool _hasMineTodos = false;
+  bool _hasCompletedTodos = false;
   @override
   Widget build(BuildContext context) {
     log("id is >>>>>>>>${widget.id}");
@@ -86,7 +87,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                   } else if (index == 1) {
                     getTodosListRx.getTOdos(id: widget.id, status: "mine");
                   } else if (index == 2) {
-                    getTodosListRx.getTOdos(id: widget.id, status: "completed");
+                    getTodosListRx.getTOdos(id: widget.id, status: "complete");
                   }
                 });
               },
@@ -94,7 +95,8 @@ class _AddToListScreenState extends State<AddToListScreen> {
             // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
             UIHelper.verticalSpaceMedium,
             if (_hasAllTodos && seletedIndex == 0 ||
-                _hasMineTodos && seletedIndex == 1)
+                _hasMineTodos && seletedIndex == 1 ||
+                _hasCompletedTodos && seletedIndex == 2)
               GestureDetector(
                 onTap: () {
                   //     showEditTodoDialog(context: context);
@@ -146,6 +148,18 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: CircularProgressIndicator());
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
+          final hasCompletedTodos =
+              response.data != null && response.data!.isNotEmpty;
+          if (_hasCompletedTodos != hasCompletedTodos) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                setState(() {
+                  _hasCompletedTodos = hasCompletedTodos;
+                });
+              }
+            });
+          }
+
           if (response.data == null || response.data!.isEmpty) {
             // DESIGN DOC FIX — Issue #17 (Completed tab):
             // Previously all three tabs showed the same generic message.
@@ -176,7 +190,44 @@ class _AddToListScreenState extends State<AddToListScreen> {
 
                   isIcons: true,
                   onTap: () {},
-                  iconTap: () {},
+                  iconTap: () {
+                    showCustomDialog(
+                      context: context,
+                      titile: 'Delete?',
+                      subTitile: 'Are you sure you want to delete this To-Do?',
+                      confirmButtonName: 'Yes',
+                      cancleButtonName: 'No',
+                      img: '',
+                      yesTap: () {
+                        deleteTodoRx
+                            .deleteTodo(id: complete?.id ?? 0)
+                            .waitingForSucess()
+                            .then((sucess) {
+                              if (sucess) {
+                                NavigationService.goBack;
+                                ToastUtil.showLongToast(
+                                  "To-Do remove successfully",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "all",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "mine",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "complete",
+                                );
+                              }
+                            });
+                      },
+                      noTap: () {
+                        NavigationService.goBack;
+                      },
+                    );
+                  },
                 ),
               );
             },
@@ -244,7 +295,44 @@ class _AddToListScreenState extends State<AddToListScreen> {
                           : Assets.icons.unselectedRatio,
                   isIcons: true,
                   onTap: () {},
-                  iconTap: () {},
+                  iconTap: () {
+                    showCustomDialog(
+                      context: context,
+                      titile: 'Delete?',
+                      subTitile: 'Are you sure you want to delete this To-Do?',
+                      confirmButtonName: 'Yes',
+                      cancleButtonName: 'No',
+                      img: '',
+                      yesTap: () {
+                        deleteTodoRx
+                            .deleteTodo(id: mineTodo?.id ?? 0)
+                            .waitingForSucess()
+                            .then((sucess) {
+                              if (sucess) {
+                                NavigationService.goBack;
+                                ToastUtil.showLongToast(
+                                  "To-Do remove successfully",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "all",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "mine",
+                                );
+                                getTodosListRx.getTOdos(
+                                  id: widget.id,
+                                  status: "complete",
+                                );
+                              }
+                            });
+                      },
+                      noTap: () {
+                        NavigationService.goBack;
+                      },
+                    );
+                  },
                 ),
               );
             },

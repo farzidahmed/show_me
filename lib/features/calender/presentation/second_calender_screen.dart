@@ -330,8 +330,8 @@ class _SecondCalenderScreenState extends State<SecondCalenderScreen> {
           children: [
             // Day number
             Container(
-              width: 24.w,
-              height: 24.w,
+              width: 22.w,
+              height: 22.w,
               decoration:
                   isSelected
                       ? BoxDecoration(
@@ -355,10 +355,10 @@ class _SecondCalenderScreenState extends State<SecondCalenderScreen> {
             ),
 
             if (hasBooking) ...[
-              SizedBox(height: 1.h),
+              SizedBox(height: 2.h),
               Container(
-                width: 4.w,
-                height: 4.w,
+                width: 5.w,
+                height: 5.w,
                 decoration: const BoxDecoration(
                   color: AppColor.c2C57AA,
                   shape: BoxShape.circle,
@@ -379,8 +379,9 @@ class _SecondCalenderScreenState extends State<SecondCalenderScreen> {
             ? 0
             : (segments.map((s) => s.trackIndex).reduce(math.max) + 1);
 
-    // Height expands dynamically per track: 32.h for 0 tracks, 52.h for 1 track, 72.h for 2 tracks...
-    final double weekRowHeight = maxTracks == 0 ? 32.h : 32.h + (maxTracks * 20.h);
+    // Height expands dynamically per track: 36.h for 0 tracks, 56.h for 1 track, 76.h for 2 tracks...
+    final double weekRowHeight =
+        maxTracks == 0 ? 36.h : 36.h + (maxTracks * 20.h);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -410,7 +411,7 @@ class _SecondCalenderScreenState extends State<SecondCalenderScreen> {
                 Positioned(
                   left: seg.startIndex * dayWidth,
                   width: (seg.endIndex - seg.startIndex + 1) * dayWidth,
-                  top: 30.h + (seg.trackIndex * 20.h),
+                  top: 36.h + (seg.trackIndex * 20.h),
                   height: 18.h,
                   child: Container(
                     decoration: BoxDecoration(

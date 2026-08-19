@@ -101,7 +101,7 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
                           dropdownColor: Colors.white,
                           borderRadius: BorderRadius.circular(10),
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF2E3A46),
                           ),
@@ -114,7 +114,7 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
                                 child: Text(
                                   '$year',
                                   style: const TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.w600,
                                     color: Color(0xFF2E3A46),
                                   ),
@@ -172,44 +172,42 @@ class _AppleStyleCalendarState extends State<AppleStyleCalendar> {
               firstDay: firstDate,
               lastDay: lastDate,
               focusedDay: _focusedDay,
-            weekNumbersVisible: false,
-            headerVisible: false,
-            startingDayOfWeek: StartingDayOfWeek.monday,
-            onPageChanged: (focusedDay) {
-              setState(() {
-                _focusedDay = focusedDay;
-              });
-            },
-            calendarStyle: CalendarStyle(
-              tableBorder: TableBorder.all(color: Colors.transparent),
-              cellMargin: EdgeInsets.zero,
-              cellPadding: EdgeInsets.zero,
-              selectedDecoration: BoxDecoration(
-                color: Color(0xFF2E3A46),
-                shape: BoxShape.circle,
+              weekNumbersVisible: false,
+              headerVisible: false,
+              startingDayOfWeek: StartingDayOfWeek.monday,
+              onPageChanged: (focusedDay) {
+                setState(() {
+                  _focusedDay = focusedDay;
+                });
+              },
+              calendarStyle: CalendarStyle(
+                tableBorder: TableBorder.all(color: Colors.transparent),
+                cellMargin: EdgeInsets.zero,
+                cellPadding: EdgeInsets.zero,
+                selectedDecoration: BoxDecoration(
+                  color: Color(0xFF2E3A46),
+                  shape: BoxShape.circle,
+                ),
+                selectedTextStyle: TextStyle(color: Colors.white),
+                todayDecoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.transparent,
+                ),
+                todayTextStyle: TextStyle(color: Colors.black),
               ),
-              selectedTextStyle: TextStyle(color: Colors.white),
-              todayDecoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.transparent,
-              ),
-              todayTextStyle: TextStyle(
-                color: Colors.black,
-              ),
-            ),
-            selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-            onDaySelected: (selectedDay, focusedDay) {
-              setState(() {
-                _selectedDay = selectedDay;
-                _focusedDay = focusedDay;
-              });
+              selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+              onDaySelected: (selectedDay, focusedDay) {
+                setState(() {
+                  _selectedDay = selectedDay;
+                  _focusedDay = focusedDay;
+                });
 
-              widget.onDatePicked(selectedDay);
-            },
-          ),
-        ],
+                widget.onDatePicked(selectedDay);
+              },
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
