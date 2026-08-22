@@ -265,14 +265,6 @@ class _CustomEditTodoWidgetState extends State<CustomEditTodoWidget> {
                                 id: widget.id,
                                 status: "all",
                               );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "mine",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "complete",
-                              );
                             }
                           });
 

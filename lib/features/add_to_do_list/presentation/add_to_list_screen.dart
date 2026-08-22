@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
-
+ 
 class AddToListScreen extends StatefulWidget {
   final int id;
   final String tile;
@@ -31,13 +31,20 @@ class AddToListScreen extends StatefulWidget {
 
 class _AddToListScreenState extends State<AddToListScreen> {
   int seletedIndex = 0;
-  final Set<int> _selectedIndexes = {};
-  //  final Set<int> _selectedMineIndexes = {};
+
+  void _fetchCurrentTodos() {
+    String status = "all";
+    if (seletedIndex == 1) {
+      status = "mine";
+    } else if (seletedIndex == 2) {
+      status = "complete";
+    }
+    getTodosListRx.getTOdos(id: widget.id, status: status);
+  }
+
   @override
   void initState() {
-    getTodosListRx.getTOdos(id: widget.id, status: "all");
-    getTodosListRx.getTOdos(id: widget.id, status: "mine");
-    getTodosListRx.getTOdos(id: widget.id, status: "complete");
+    _fetchCurrentTodos();
     getFatchPersonRx.getFatchPerson(id: widget.id);
 
     super.initState();
@@ -81,14 +88,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               onSelected: (index) {
                 setState(() {
                   seletedIndex = index;
-
-                  if (index == 0) {
-                    getTodosListRx.getTOdos(id: widget.id, status: "all");
-                  } else if (index == 1) {
-                    getTodosListRx.getTOdos(id: widget.id, status: "mine");
-                  } else if (index == 2) {
-                    getTodosListRx.getTOdos(id: widget.id, status: "complete");
-                  }
+                  _fetchCurrentTodos();
                 });
               },
             ),
@@ -148,8 +148,9 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return Center(child: CircularProgressIndicator());
         } else if (snapShot.hasData) {
           TodosResponse response = snapShot.data;
-          final hasCompletedTodos =
-              response.data != null && response.data!.isNotEmpty;
+          final completedTodos =
+              response.data?.where((item) => item.isCompleted == true).toList() ?? [];
+          final hasCompletedTodos = completedTodos.isNotEmpty;
           if (_hasCompletedTodos != hasCompletedTodos) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted) {
@@ -160,7 +161,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             });
           }
 
-          if (response.data == null || response.data!.isEmpty) {
+          if (completedTodos.isEmpty) {
             // DESIGN DOC FIX — Issue #17 (Completed tab):
             // Previously all three tabs showed the same generic message.
             // Per spec each tab needs its own contextual empty-state copy.
@@ -175,21 +176,33 @@ class _AddToListScreenState extends State<AddToListScreen> {
           return ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
-            itemCount: response.data?.length,
+            itemCount: completedTodos.length,
             itemBuilder: (context, index) {
-              final complete = response.data?[index];
-              //   final bool isSelected = _selectedIndexes.contains(index);
+              final complete = completedTodos[index];
+              bool isSelected = complete.isCompleted == true;
               return Padding(
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 padding: EdgeInsets.only(bottom: 16.h),
                 child: CustomAddToDoListTileWidget(
-                  titile: complete?.title ?? '',
-                  date: complete?.dueDate ?? "",
-                  name: complete?.assignedToUsername.toString() ?? "",
-                  icons: Assets.icons.selectedRation,
-
+                  titile: complete.title ?? '',
+                  date: complete.dueDate ?? "",
+                  name: complete.assignedToUsername ?? "",
+                  icons:
+                      isSelected
+                          ? Assets.icons.selectedRation
+                          : Assets.icons.unselectedRatio,
                   isIcons: true,
-                  onTap: () {},
+                  onTap: () {
+                    toggleTodoRx
+                        .toggleTodo(id: complete.id ?? 0)
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showLongToast("To-Do status updated");
+                            _fetchCurrentTodos();
+                          }
+                        });
+                  },
                   iconTap: () {
                     showCustomDialog(
                       context: context,
@@ -200,7 +213,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                       img: '',
                       yesTap: () {
                         deleteTodoRx
-                            .deleteTodo(id: complete?.id ?? 0)
+                            .deleteTodo(id: complete.id ?? 0)
                             .waitingForSucess()
                             .then((sucess) {
                               if (sucess) {
@@ -208,18 +221,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                                 ToastUtil.showLongToast(
                                   "To-Do remove successfully",
                                 );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "all",
-                                );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "mine",
-                                );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "complete",
-                                );
+                                _fetchCurrentTodos();
                               }
                             });
                       },
@@ -278,10 +280,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
               final mineTodo = response.data?[index];
               //   final mineTodo = response.data?[index];
 
-              bool apiCompleted = mineTodo?.isCompleted == true;
-              bool isSelected =
-                  apiCompleted || _selectedIndexes.contains(mineTodo?.id);
-              // final bool isSelected = _selectedIndexes.contains(index);
+              bool isSelected = mineTodo?.isCompleted == true;
               return Padding(
                 // DESIGN DOC FIX — Issue #1: Spacing updated to match 8pt grid
                 padding: EdgeInsets.only(bottom: 16.h),
@@ -294,7 +293,19 @@ class _AddToListScreenState extends State<AddToListScreen> {
                           ? Assets.icons.selectedRation
                           : Assets.icons.unselectedRatio,
                   isIcons: true,
-                  onTap: () {},
+                  onTap: () {
+                    toggleTodoRx
+                        .toggleTodo(id: mineTodo?.id ?? 0)
+                        .waitingForSucess()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showLongToast(
+                              "To-Do status updated",
+                            );
+                            _fetchCurrentTodos();
+                          }
+                        });
+                  },
                   iconTap: () {
                     showCustomDialog(
                       context: context,
@@ -313,18 +324,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                                 ToastUtil.showLongToast(
                                   "To-Do remove successfully",
                                 );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "all",
-                                );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "mine",
-                                );
-                                getTodosListRx.getTOdos(
-                                  id: widget.id,
-                                  status: "complete",
-                                );
+                                _fetchCurrentTodos();
                               }
                             });
                       },
@@ -383,9 +383,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
             itemBuilder: (context, index) {
               final allList = response.data?[index];
 
-              bool apiCompleted = allList?.isCompleted == true;
-              bool isSelected =
-                  apiCompleted || _selectedIndexes.contains(allList?.id);
+              bool isSelected = allList?.isCompleted == true;
 
               //    bool isSelected = _selectedIndexes.contains(allList?.id ?? "");
 
@@ -412,29 +410,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                               ToastUtil.showLongToast(
                                 "To-Do completed successfully",
                               );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "all",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "mine",
-                              );
-                              getTodosListRx.getTOdos(
-                                id: widget.id,
-                                status: "complete",
-                              );
-                              // getTodosListRx.getTOdos(
-                              //   id: widget.id,
-                              //   status: 'complete',
-                              // );
-                              setState(() {
-                                if (_selectedIndexes.contains(allList?.id)) {
-                                  _selectedIndexes.remove(allList?.id);
-                                } else {
-                                  _selectedIndexes.add(allList!.id!);
-                                }
-                              });
+                              _fetchCurrentTodos();
                             }
                           });
                     },
@@ -457,18 +433,7 @@ class _AddToListScreenState extends State<AddToListScreen> {
                                   ToastUtil.showLongToast(
                                     "To-Do remove successfully",
                                   );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "all",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "mine",
-                                  );
-                                  getTodosListRx.getTOdos(
-                                    id: widget.id,
-                                    status: "complete",
-                                  );
+                                  _fetchCurrentTodos();
                                 }
                               });
                         },

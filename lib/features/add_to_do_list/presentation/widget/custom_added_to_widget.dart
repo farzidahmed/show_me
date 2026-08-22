@@ -255,14 +255,6 @@ class _CustomAddedToWidgetState extends State<CustomAddedToWidget> {
                               id: widget.id,
                               status: "all",
                             );
-                            getTodosListRx.getTOdos(
-                              id: widget.id,
-                              status: "mine",
-                            );
-                            getTodosListRx.getTOdos(
-                              id: widget.id,
-                              status: "complete",
-                            );
                             NavigationService.goBack;
                           }
                         });
