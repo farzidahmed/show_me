@@ -20,6 +20,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
  
+ 
 class AddToListScreen extends StatefulWidget {
   final int id;
   final String tile;
